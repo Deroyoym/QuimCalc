@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Reactivo limitante y rendimiento: 2 ejemplos | QuimCalc</title>
+  <meta name="description" content="El reactivo limitante no siempre es el que tiene menos moles. Calcúlalo en 7 pasos y comprueba tu rendimiento con la calculadora gratis.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://quimcalc.com/blog/posts/reactivo-limitante-y-rendimiento.html">
+  <link rel="canonical" href="https://quimcalc.com/blog/posts/reactivo-limitante-y-rendimiento.html" />
+  <meta property="og:title" content="Reactivo limitante y rendimiento: 2 ejemplos | QuimCalc">
+  <meta property="og:description" content="El reactivo limitante no siempre es el que tiene menos moles. Calcúlalo en 7 pasos y comprueba tu rendimiento con la calculadora gratis.">
+  <meta property="og:image" content="https://quimcalc.com/blog/posts/img/og/reactivo-limitante-y-rendimiento.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Reactivo limitante y rendimiento de una reacción: cómo calcularlos — QuimCalc">
+  <meta property="og:site_name" content="QuimCalc">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Reactivo limitante y rendimiento: 2 ejemplos | QuimCalc">
+  <meta name="twitter:description" content="El reactivo limitante no siempre es el que tiene menos moles. Calcúlalo en 7 pasos y comprueba tu rendimiento con la calculadora gratis.">
+  <meta name="twitter:image" content="https://quimcalc.com/blog/posts/img/og/reactivo-limitante-y-rendimiento.jpg">
+  <meta name="author" content="QuimCalc">
+  <meta property="article:published_time" content="2026-11-26">
+
+  <link rel="preload" href="../../styles.css" as="style">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="manifest" href="../../assets/site.webmanifest">
+  <meta name="theme-color" content="#1C2E22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QuimCalc">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Reactivo limitante y rendimiento de una reacción: cómo calcularlos",
+    "description": "El reactivo limitante no siempre es el que tiene menos moles. Calcúlalo en 7 pasos y comprueba tu rendimiento con la calculadora gratis.",
+    "image": "https://quimcalc.com/blog/posts/img/reactivo-limitante-y-rendimiento.webp",
+    "datePublished": "2026-11-26",
+    "dateModified": "2026-11-26",
+    "author": {
+      "@type": "Organization",
+      "name": "QuimCalc"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "QuimCalc",
+      "url": "https://quimcalc.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://quimcalc.com/assets/android-chrome-512x512.png"
+      }
+    },
+    "mainEntityOfPage": "https://quimcalc.com/blog/posts/reactivo-limitante-y-rendimiento.html",
+    "inLanguage": "es"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "dateModified": "2026-11-26",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Cómo se calcula el reactivo limitante?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Se escribe la ecuación balanceada, se pasa cada reactivo a moles y se divide cada valor por su coeficiente estequiométrico. El reactivo con el cociente menor es el limitante. Si todos los coeficientes son iguales, basta con comparar los moles. Nunca se comparan gramos, porque la masa no refleja la proporción en que reaccionan las sustancias."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿El reactivo limitante es siempre el que tiene menos masa o menos moles?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Una sustancia con masa molar baja aporta muchos moles con poca masa, y los coeficientes de la ecuación cambian la proporción necesaria. En CaCO₃ + 2 HCl, 0,100 mol de HCl limitan frente a solo 0,0799 mol de CaCO₃, porque cada mol de carbonato necesita dos de ácido. Siempre hay que comparar moles divididos por coeficiente."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cómo se calcula el rendimiento teórico y el porcentual?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "El rendimiento teórico se obtiene a partir del reactivo limitante: sus moles se multiplican por la relación de coeficientes producto/limitante y por la masa molar del producto. El rendimiento porcentual es la masa real dividida por la teórica, multiplicada por 100. Con 2,05 g reales y 2,609 g teóricos, el rendimiento es 78,6 %."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Puede el rendimiento superar el 100 %?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Con producto puro, no. Un rendimiento mayor que el 100 % suele indicar que el producto se pesó húmedo o con restos de disolvente, que contiene impurezas, o que el rendimiento teórico se calculó con el reactivo equivocado. Conviene secar hasta masa constante y repetir el cálculo estequiométrico antes de informar el resultado."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cómo se calcula cuánto sobra del reactivo en exceso?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Se calculan los moles del reactivo en exceso que consume el limitante, con la relación de coeficientes, y se restan de los moles iniciales. El resultado se multiplica por la masa molar para pasarlo a gramos. En el ejemplo del carbonato se consumen 0,0500 mol de CaCO₃ (5,00 g) y quedan unos 3,00 g sin reaccionar."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://quimcalc.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://quimcalc.com/blog/index.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Reactivo limitante y rendimiento"
+      }
+    ]
+  }
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Google tag (gtag.js) + Consent Mode v2 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: denegado por defecto hasta que la persona acepte
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-JPQ3QTH9BN');
+  </script>
+  <script src="../../js/consent-banner.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="contenedor">
+      <div class="header__inner">
+        <a href="../../index.html" class="header__logo">Quim<span>Calc</span></a>
+        <nav class="header__nav" aria-label="Navegación principal">
+          <a href="../../index.html#herramientas">Herramientas</a>
+          <a href="../index.html" class="activo">Blog</a>
+          <a href="../../sobre-el-proyecto.html">Sobre el proyecto</a>
+          <a href="../../contacto.html">Contacto</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="contenedor">
+
+      <nav class="breadcrumb breadcrumb--top" aria-label="Ubicación en el sitio">
+        <a href="../../index.html">Inicio</a>
+        <span aria-hidden="true">›</span>
+        <a href="../index.html">Blog</a>
+        <span aria-hidden="true">›</span>
+        <span>Reactivo limitante y rendimiento</span>
+      </nav>
+
+      <div class="post-layout">
+
+        <!-- ── ARTÍCULO ────────────────────────────────── -->
+        <article>
+
+          <header class="post-header">
+            <p class="post-header__categoria">
+              <span style="color: #1A5C38;">Química básica</span>
+            </p>
+            <h1 class="post-header__titulo">
+              Reactivo limitante y rendimiento de una reacción: cómo calcularlos
+            </h1>
+            <p class="post-header__resumen">
+              Cómo identificar el reactivo limitante y el reactivo en exceso, cómo calcular el rendimiento teórico y el porcentual, los errores más comunes y dos ejemplos de laboratorio resueltos: la síntesis de aspirina y el carbonato de calcio con ácido clorhídrico.
+            </p>
+            <div class="post-header__meta">
+              <span class="post-header__meta-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                Noviembre 2026
+              </span>
+              <span class="post-header__meta-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                8 min de lectura
+              </span>
+            </div>
+          </header>
+
+          <figure class="post-figura">
+            <img src="img/reactivo-limitante-y-rendimiento.webp"
+                 alt="Balanza analítica con ácido salicílico pesado, junto a un matraz Erlenmeyer y un embudo Büchner con cristales de aspirina filtrados"
+                 class="post-figura__img" width="1536" height="864" loading="eager">
+          </figure>
+
+          <div class="post-contenido">
+
+            <p>
+              El <strong>reactivo limitante</strong> es el que se agota primero en una reacción y fija la cantidad máxima de producto, es decir, el rendimiento teórico. Para encontrarlo, se pasa cada reactivo a moles y se divide por su coeficiente en la ecuación balanceada: el cociente menor indica el limitante.
+            </p>
+
+            <p>
+              Un ejemplo: si mezclas 2,00 g de ácido salicílico con 5,00 mL de anhídrido acético, como máximo obtendrás 2,61 g de aspirina. No importa cuánto anhídrido sobre: el ácido salicílico se agota primero y la reacción se detiene.
+            </p>
+
+            <p>
+              En la práctica nunca se llega a ese máximo. Hay pérdidas en la filtración, en el lavado o por reacciones secundarias. Por eso se calcula el <strong>rendimiento porcentual</strong>, que compara lo que obtuviste con lo que deberías haber obtenido. En esta guía verás cómo calcular los dos, con dos ejemplos de laboratorio resueltos paso a paso.
+            </p>
+
+            <h2 id="que-es-el-reactivo-limitante">Qué es el reactivo limitante</h2>
+
+            <p>
+              El reactivo limitante es el que se agota primero en una reacción y, por lo tanto, determina la cantidad máxima de producto. El <strong>reactivo en exceso</strong> es el que sobra cuando la reacción termina.
+            </p>
+
+            <p>
+              Una analogía útil: para preparar un sándwich necesitas 2 rebanadas de pan y 1 de queso. Con 10 rebanadas de pan y 3 de queso solo puedes preparar 3 sándwiches. El queso es el limitante y sobran 4 rebanadas de pan.
+            </p>
+
+            <p>
+              Ojo: el limitante <strong>no es siempre el que tiene menos masa ni menos moles</strong>. Depende de la proporción en que reaccionan las sustancias, es decir, de los coeficientes de la ecuación balanceada.
+            </p>
+
+            <h2 id="rendimiento-teorico-real-porcentual">Rendimiento teórico, real y porcentual: fórmula</h2>
+
+            <ul>
+              <li><strong>Rendimiento teórico:</strong> la masa máxima de producto que se puede formar, calculada por estequiometría a partir del reactivo limitante.</li>
+              <li><strong>Rendimiento real (masa obtenida):</strong> la masa de producto que obtienes en el laboratorio, una vez seco y pesado.</li>
+              <li><strong>Rendimiento porcentual:</strong> qué fracción del teórico obtuviste.</li>
+            </ul>
+
+            <div class="post-formula" role="note" aria-label="Fórmula del rendimiento porcentual">
+              % rendimiento = masa real / masa teórica × 100
+            </div>
+
+            <p>
+              Si ya tienes la masa teórica, puedes obtener el porcentaje al instante con la <a href="../../herramientas/calculadora-rendimiento.html">calculadora de % de rendimiento</a>. Qué valor se considera bueno depende de la reacción: en prácticas de síntesis orgánica, entre 70 y 90 % suele ser un buen resultado, y en reacciones con varias etapas de purificación es normal obtener menos.
+            </p>
+
+            <h2 id="como-calcular-reactivo-limitante">Cómo calcular el reactivo limitante paso a paso</h2>
+
+            <ol>
+              <li><strong>Escribe y balancea (ajusta) la ecuación.</strong> Sin coeficientes correctos, todo lo que sigue falla.</li>
+              <li><strong>Pasa cada reactivo a moles.</strong> Para sólidos, n = masa / masa molar. Para disoluciones (soluciones), n = M × V, con el volumen en litros (repasa <a href="que-es-la-molaridad.html">qué es la molaridad y cómo se calcula</a>). Para líquidos puros, primero calcula la masa (masa = volumen × densidad) y luego divide por la masa molar.</li>
+              <li><strong>Divide los moles de cada reactivo por su coeficiente estequiométrico.</strong> El reactivo con el cociente menor es el limitante.</li>
+              <li><strong>Calcula los moles de producto a partir del limitante</strong>, con la relación de coeficientes producto/limitante.</li>
+              <li><strong>Pasa a gramos</strong> multiplicando por la masa molar del producto: ese es el rendimiento teórico.</li>
+              <li><strong>Calcula el rendimiento porcentual</strong> con la masa real obtenida.</li>
+            </ol>
+
+            <p>
+              Para las masas molares puedes usar la <a href="../../herramientas/masa-molar.html">calculadora de masa molar</a>, y si un reactivo viene en solución, la <a href="../../herramientas/calculadora-molaridad.html">calculadora de molaridad y masa</a>.
+            </p>
+
+            <h3>Cómo calcular el reactivo en exceso</h3>
+
+            <p>
+              El séptimo paso, opcional, es calcular cuánto sobra del reactivo en exceso: a sus moles iniciales se les restan los moles que consume el limitante (con la relación de coeficientes), y el resultado se multiplica por su masa molar para pasarlo a gramos.
+            </p>
+
+            <h2 id="ejemplo-aspirina">Ejemplo resuelto: reactivo limitante en la síntesis de aspirina</h2>
+
+            <p>
+              En una práctica se hacen reaccionar 2,00 g de ácido salicílico con 5,00 mL de anhídrido acético (densidad 1,08 g/mL), con unas gotas de H<sub>2</sub>SO<sub>4</sub> concentrado como catalizador y en campana, porque el anhídrido acético es corrosivo y lacrimógeno. Tras filtrar y secar, se obtienen 2,05 g de aspirina. ¿Cuál es el reactivo limitante y cuál es el rendimiento?
+            </p>
+
+            <p><strong>Paso 1. Ecuación balanceada</strong></p>
+
+            <div class="post-formula" role="note" aria-label="Ecuación de la síntesis de aspirina">
+              C<sub>7</sub>H<sub>6</sub>O<sub>3</sub>(s) + C<sub>4</sub>H<sub>6</sub>O<sub>3</sub>(l) → C<sub>9</sub>H<sub>8</sub>O<sub>4</sub>(s) + CH<sub>3</sub>COOH(l)
+            </div>
+
+            <p>
+              Ácido salicílico + anhídrido acético → aspirina (ácido acetilsalicílico) + ácido acético. La relación ácido salicílico : anhídrido acético : aspirina es 1 : 1 : 1.
+            </p>
+
+            <p><strong>Paso 2. Moles de cada reactivo</strong></p>
+
+            <div class="tabla-wrapper">
+              <table class="tabla-referencia">
+                <thead>
+                  <tr><th>Reactivo</th><th>Masa molar (g/mol)</th><th>Masa usada</th><th>Moles</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Ácido salicílico</td><td>138,12</td><td>2,00 g</td><td>2,00 / 138,12 = 0,01448 mol</td></tr>
+                  <tr><td>Anhídrido acético</td><td>102,09</td><td>5,00 mL × 1,08 g/mL = 5,40 g</td><td>5,40 / 102,09 = 0,05289 mol</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              En los pasos intermedios se conserva una cifra de más, para no acumular errores de redondeo, y se redondea solo el resultado final.
+            </p>
+
+            <p><strong>Paso 3. Reactivo limitante</strong></p>
+
+            <p>
+              Como los dos coeficientes son 1, se comparan los moles directamente: 0,01448 &lt; 0,05289. El <strong>ácido salicílico es el limitante</strong> y el anhídrido acético está en exceso.
+            </p>
+
+            <p><strong>Pasos 4 y 5. Rendimiento teórico</strong></p>
+
+            <p>
+              moles de aspirina = 0,01448 mol (relación 1 : 1)<br>
+              masa teórica = 0,01448 mol × 180,16 g/mol = 2,609 g ≈ <strong>2,61 g</strong>
+            </p>
+
+            <p><strong>Paso 6. Rendimiento porcentual</strong></p>
+
+            <p>
+              % rendimiento = (2,05 g / 2,609 g) × 100 = <strong>78,6 %</strong>
+            </p>
+
+            <p><strong>Paso 7. Reactivo en exceso que sobra</strong></p>
+
+            <p>
+              moles sobrantes = 0,05289 − 0,01448 = 0,03841 mol de anhídrido<br>
+              masa sobrante = 0,03841 mol × 102,09 g/mol = <strong>3,92 g sin reaccionar</strong>
+            </p>
+
+            <p>
+              Es normal: en esta síntesis se usa anhídrido en exceso para que la reacción sea más rápida y completa. El exceso también consume la humedad y actúa como medio de reacción.
+            </p>
+
+            <h2 id="ejemplo-carbonato-hcl">Ejemplo 2: cuando el limitante tiene más moles</h2>
+
+            <p>
+              Se agregan 50,0 mL de HCl 2,00 M sobre 8,00 g de carbonato de calcio. Por pérdida de masa se miden 1,98 g de CO<sub>2</sub> liberado. ¿Qué reactivo limita y cuál es el rendimiento? (Si tienes que preparar el ácido diluido, sigue la guía <a href="como-preparar-hcl-1m-desde-hcl-37.html">cómo preparar HCl 1 M a partir de HCl al 37 %</a>.)
+            </p>
+
+            <p><strong>Paso 1. Ecuación balanceada</strong></p>
+
+            <div class="post-formula" role="note" aria-label="Ecuación del carbonato de calcio con ácido clorhídrico">
+              CaCO<sub>3</sub>(s) + 2 HCl(ac) → CaCl<sub>2</sub>(ac) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)
+            </div>
+
+            <p><strong>Paso 2. Moles de cada reactivo</strong></p>
+
+            <ul>
+              <li>CaCO<sub>3</sub>: 8,00 g / 100,09 g/mol = 0,0799 mol</li>
+              <li>HCl: 2,00 mol/L × 0,0500 L = 0,100 mol</li>
+            </ul>
+
+            <p>A simple vista hay más moles de HCl. Pero falta dividir por los coeficientes.</p>
+
+            <p><strong>Paso 3. Dividir por el coeficiente</strong></p>
+
+            <ul>
+              <li>CaCO<sub>3</sub>: 0,0799 / 1 = 0,0799</li>
+              <li>HCl: 0,100 / 2 = 0,0500</li>
+            </ul>
+
+            <p>
+              El cociente menor es el del HCl: <strong>el HCl es el limitante</strong>, aunque tenga más moles. Para consumir todo el CaCO<sub>3</sub> harían falta 0,160 mol de HCl, y solo hay 0,100 mol.
+            </p>
+
+            <p><strong>Pasos 4 y 5. Rendimiento teórico de CO<sub>2</sub></strong></p>
+
+            <p>
+              moles de CO<sub>2</sub> = 0,100 mol HCl × (1 mol CO<sub>2</sub> / 2 mol HCl) = 0,0500 mol<br>
+              masa teórica = 0,0500 mol × 44,01 g/mol = <strong>2,20 g</strong>
+            </p>
+
+            <p><strong>Paso 6. Rendimiento porcentual</strong></p>
+
+            <p>
+              % rendimiento = (1,98 g / 2,20 g) × 100 = <strong>90,0 %</strong>
+            </p>
+
+            <p>
+              Esta reacción llega prácticamente a completarse, así que la diferencia con el 100 % se debe sobre todo a la medida: parte del CO<sub>2</sub> queda disuelto en la solución, y la pérdida de masa también incluye algo de vapor de agua.
+            </p>
+
+            <p><strong>Paso 7. Exceso de CaCO<sub>3</sub></strong></p>
+
+            <p>
+              Se consumen 0,0500 mol de CaCO<sub>3</sub> (5,00 g), así que quedan unos <strong>3,00 g de carbonato sin reaccionar</strong> en el fondo del vaso.
+            </p>
+
+            <h2 id="errores-comunes">Errores comunes</h2>
+
+            <h3>1. Comparar gramos en lugar de moles</h3>
+            <p>
+              La masa no dice nada sobre la proporción en que reaccionan las sustancias. Siempre hay que pasar a moles.
+            </p>
+
+            <h3>2. Olvidar dividir por el coeficiente</h3>
+            <p>
+              Es justo lo que hace que, en el ejemplo 2, el HCl sea el limitante aunque tenga más moles.
+            </p>
+
+            <h3>3. Usar la ecuación sin balancear</h3>
+            <p>
+              Un coeficiente mal puesto cambia el limitante y el rendimiento teórico.
+            </p>
+
+            <h3>4. No corregir por pureza o concentración</h3>
+            <p>
+              Si el reactivo tiene una pureza del 98 % o viene en solución, los moles reales son menos que los calculados con la masa total. Multiplica la masa pesada por la pureza expresada en decimal (0,95 para un 95 %) antes de pasar a moles: 10,0 g de un reactivo al 95 % aportan 9,5 g de sustancia pura. Para entender cómo se expresa la pureza, repasa la <a href="concentracion-porcentual-pp-pv-vv.html">concentración porcentual (% p/p)</a>; la <a href="../../herramientas/solucion-desde-solido.html">calculadora de solución desde sólido con pureza</a> hace la corrección por ti.
+            </p>
+
+            <h3>5. Pesar el producto húmedo</h3>
+            <p>
+              Un rendimiento mayor que el 100 % casi siempre indica producto con agua o disolvente (solvente) retenido, o un error en el cálculo teórico.
+            </p>
+
+            <h2 id="preguntas-frecuentes">Preguntas frecuentes</h2>
+
+            <div class="faq-item">
+              <h3>¿Cómo se calcula el reactivo limitante?</h3>
+              <p>
+                Se escribe la ecuación balanceada, se pasa cada reactivo a moles y se divide cada valor por su coeficiente estequiométrico. El reactivo con el cociente menor es el limitante. Si todos los coeficientes son iguales, basta con comparar los moles. Nunca se comparan gramos, porque la masa no refleja la proporción en que reaccionan las sustancias.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>¿El reactivo limitante es siempre el que tiene menos masa o menos moles?</h3>
+              <p>
+                No. Una sustancia con masa molar baja aporta muchos moles con poca masa, y los coeficientes de la ecuación cambian la proporción necesaria. En CaCO<sub>3</sub> + 2 HCl, 0,100 mol de HCl limitan frente a solo 0,0799 mol de CaCO<sub>3</sub>, porque cada mol de carbonato necesita dos de ácido. Siempre hay que comparar moles divididos por coeficiente.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>¿Cómo se calcula el rendimiento teórico y el porcentual?</h3>
+              <p>
+                El rendimiento teórico se obtiene a partir del reactivo limitante: sus moles se multiplican por la relación de coeficientes producto/limitante y por la masa molar del producto. El rendimiento porcentual es la masa real dividida por la teórica, multiplicada por 100. Con 2,05 g reales y 2,609 g teóricos, el rendimiento es 78,6 %.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>¿Puede el rendimiento superar el 100 %?</h3>
+              <p>
+                Con producto puro, no. Un rendimiento mayor que el 100 % suele indicar que el producto se pesó húmedo o con restos de disolvente, que contiene impurezas, o que el rendimiento teórico se calculó con el reactivo equivocado. Conviene secar hasta masa constante y repetir el cálculo estequiométrico antes de informar el resultado.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>¿Cómo se calcula cuánto sobra del reactivo en exceso?</h3>
+              <p>
+                Se calculan los moles del reactivo en exceso que consume el limitante, con la relación de coeficientes, y se restan de los moles iniciales. El resultado se multiplica por la masa molar para pasarlo a gramos. En el ejemplo del carbonato se consumen 0,0500 mol de CaCO<sub>3</sub> (5,00 g) y quedan unos 3,00 g sin reaccionar.
+              </p>
+            </div>
+
+            <h2 id="fuentes-consultadas">Fuentes consultadas</h2>
+
+            <ul>
+              <li>Chang, R. y Goldsby, K. A. (2017). <em>Química</em> (12.ª ed.). McGraw-Hill. (Reactivo limitante y rendimiento de reacción.)</li>
+              <li>Petrucci, R. H., Herring, F. G., Madura, J. D. y Bissonnette, C. (2017). <em>Química general</em> (11.ª ed.). Pearson.</li>
+              <li>Prohaska, T. et al. (2022). Standard atomic weights of the elements 2021 (IUPAC Technical Report). <em>Pure and Applied Chemistry</em>, 94(5), 573–600.</li>
+              <li>Pavia, D. L., Lampman, G. M., Kriz, G. S. y Engel, R. G. <em>A Microscale Approach to Organic Laboratory Techniques</em> (6.ª ed.). Cengage Learning. (Síntesis de ácido acetilsalicílico.)</li>
+            </ul>
+
+          </div><!-- /post-contenido -->
+          <div class="cta-herramienta">
+            <p class="cta-herramienta__texto">Una vez que tienes la masa teórica a partir del reactivo limitante, la calculadora hace el resto: de los tres campos (masa obtenida, masa teórica y rendimiento), completa dos y deja vacío el que quieras calcular. Es gratis, no requiere registro y funciona desde el móvil o el celular, incluso en el laboratorio.</p>
+            <a href="../../herramientas/calculadora-rendimiento.html" class="btn btn--primario cta-herramienta__btn">Usar la calculadora de rendimiento →</a>
+          </div>
+
+          <!-- Botones de compartir -->
+          <div class="compartir">
+            <p class="compartir__etiqueta">Compartir:</p>
+            <div class="compartir__botones">
+          
+              <a class="compartir__btn compartir__btn--fb"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Compartir en Facebook">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+                </svg>
+              </a>
+          
+              <a class="compartir__btn compartir__btn--x"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Compartir en X (Twitter)">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              </a>
+          
+              <a class="compartir__btn compartir__btn--li"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Compartir en LinkedIn">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+              </a>
+          
+              <a class="compartir__btn compartir__btn--wa"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Compartir por WhatsApp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+                </svg>
+              </a>
+          
+            </div>
+          </div>
+          <script>
+            // Rellena los links de compartir con la URL y título del post actual
+            (function () {
+              var url    = encodeURIComponent(window.location.href);
+              var titulo = encodeURIComponent(document.title);
+          
+              var mapa = {
+                'compartir__btn--fb': 'https://www.facebook.com/sharer/sharer.php?u=' + url,
+                'compartir__btn--x' : 'https://twitter.com/intent/tweet?url=' + url + '&text=' + titulo,
+                'compartir__btn--li': 'https://www.linkedin.com/sharing/share-offsite/?url=' + url,
+                'compartir__btn--wa': 'https://wa.me/?text=' + titulo + '%20' + url,
+              };
+          
+              Object.keys(mapa).forEach(function (clase) {
+                var btn = document.querySelector('.' + clase);
+                if (btn) btn.href = mapa[clase];
+              });
+            })();
+          </script>
+
+        </article>
+
+        <!-- ── SIDEBAR ──────────────────────────────────── -->
+        <aside class="post-sidebar" aria-label="Contenido relacionado">
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">En este artículo</p>
+            <ul class="toc-lista" role="list">
+              <li><a href="#que-es-el-reactivo-limitante">Qué es el reactivo limitante</a></li>
+              <li><a href="#rendimiento-teorico-real-porcentual">Rendimiento teórico, real y porcentual</a></li>
+              <li><a href="#como-calcular-reactivo-limitante">Cómo calcular el reactivo limitante</a></li>
+              <li><a href="#ejemplo-aspirina">Ejemplo 1: síntesis de aspirina</a></li>
+              <li><a href="#ejemplo-carbonato-hcl">Ejemplo 2: carbonato de calcio y HCl</a></li>
+              <li><a href="#errores-comunes">Errores comunes</a></li>
+              <li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li>
+              <li><a href="#fuentes-consultadas">Fuentes consultadas</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">Herramientas relacionadas</p>
+            <ul class="herramientas-relacionadas" role="list">
+              <li><a href="../../herramientas/calculadora-rendimiento.html">→ Calculadora de % de rendimiento</a></li>
+              <li><a href="../../herramientas/masa-molar.html">→ Calculadora de masa molar</a></li>
+              <li><a href="../../herramientas/calculadora-molaridad.html">→ Calculadora de molaridad</a></li>
+              <li><a href="../../herramientas/solucion-desde-solido.html">→ Solución desde sólido con pureza</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">También te puede interesar</p>
+            <ul class="herramientas-relacionadas" role="list">
+              <li><a href="que-es-la-molaridad.html">→ ¿Qué es la molaridad?</a></li>
+              <li><a href="concentracion-porcentual-pp-pv-vv.html">→ Concentración porcentual: % p/p, p/v y v/v</a></li>
+              <li><a href="como-preparar-hcl-1m-desde-hcl-37.html">→ Cómo preparar HCl 1 M desde HCl al 37 %</a></li>
+            </ul>
+          </div>
+
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="contenedor">
+      <div class="footer__inner">
+        <p class="footer__texto">© 2026 QuimCalc — Herramientas para laboratorio químico.</p>
+        <nav class="footer__links" aria-label="Links del pie de página">
+          <a href="../../sobre-el-proyecto.html">Sobre el proyecto</a>
+          <a href="../../politicas-de-privacidad.html">Privacidad</a>
+          <a href="../../terminos-de-uso.html">Términos de uso</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vercel Speed Insights -->
+  <script type="module" src="../../js/init-speed-insights.js"></script>
+  <script src="../../js/pwa-register.js"></script>
+  <script src="../../js/compartir.js"></script>
+
+</body>
+</html>

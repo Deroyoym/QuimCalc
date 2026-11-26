@@ -36,7 +36,7 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "dateModified": "2026-06-08",
+    "dateModified": "2026-11-26",
     "name": "Calculadora de % de Rendimiento",
     "description": "Calcula el porcentaje de rendimiento de una reacción química comparando masa real y teórica.",
     "applicationCategory": "EducationalApplication",
@@ -61,7 +61,7 @@
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "dateModified": "2026-06-08",
+    "dateModified": "2026-11-26",
     "mainEntity": [
       {
         "@type": "Question",
@@ -76,7 +76,7 @@
         "name": "¿Cómo calculo la masa teórica?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "A partir de la estequiometría de la reacción: calculas los moles del reactivo limitante, los multiplicas por el coeficiente estequiométrico del producto, y los conviertes a gramos usando el peso molecular del producto. Si necesitas ayuda con ese cálculo, usa nuestra calculadora de molaridad y masa ."
+          "text": "A partir de la estequiometría de la reacción: calculas los moles del reactivo limitante, los multiplicas por la relación de coeficientes producto/limitante y los conviertes a gramos con la masa molar del producto. Si no sabes cuál es el limitante, pasa cada reactivo a moles y divide por su coeficiente: el cociente menor es el limitante. Para los moles de una solución, usa la calculadora de molaridad y masa."
         }
       }
     ]
@@ -229,11 +229,18 @@
         <div class="faq-item">
           <h3>¿Cómo calculo la masa teórica?</h3>
           <p>
-            A partir de la estequiometría de la reacción: calculas los moles del reactivo limitante, los multiplicas por el coeficiente estequiométrico del producto, y los conviertes a gramos usando el peso molecular del producto. Si necesitas ayuda con ese cálculo, usa nuestra <a href="calculadora-molaridad.html">calculadora de molaridad y masa</a>.
+            A partir de la estequiometría de la reacción: calculas los moles del reactivo limitante, los multiplicas por la relación de coeficientes producto/limitante y los conviertes a gramos con la masa molar del producto. Si no sabes cuál es el limitante, pasa cada reactivo a moles y divide por su coeficiente: el cociente menor es el limitante (ver <a href="../blog/posts/reactivo-limitante-y-rendimiento.html">cómo calcular el reactivo limitante paso a paso</a>). Para los moles de una solución, usa la <a href="calculadora-molaridad.html">calculadora de molaridad y masa</a>.
           </p>
         </div>
 
       </section>
+
+      <div class="bloque-blog-relacionado bloque-profundizar">
+        <p class="bloque-blog-relacionado__etiqueta">Para profundizar</p>
+        <ul class="otras-conversiones">
+          <li><a href="../blog/posts/reactivo-limitante-y-rendimiento.html">Reactivo limitante y rendimiento de una reacción: cómo calcularlos</a>: cómo encontrar el reactivo limitante, calcular el rendimiento teórico y el porcentual, y dos ejemplos de laboratorio resueltos paso a paso.</li>
+        </ul>
+      </div>
 
     </div>
   </main>
