@@ -170,7 +170,7 @@ Decisiones del editor (3/12): aplicar todo; ejemplo 2 con un cultivo bacteriano 
 - [x] FAQ de 5 preguntas, igual en el JSON-LD
 - [x] Article + FAQPage + BreadcrumbList; canonical; OG; resumen; fuentes consultadas
 - [x] Entrada en posts.json + og_highlight «1:1000, no 1:30»
-- [ ] Imagen 1536×864 y tarjeta OG (pendiente: falta la imagen)
+- [x] Imagen 1536×864 y tarjeta OG (publicado el 3/12)
 - [x] Herramienta: «Para profundizar» (post, C₁V₁, ppm), enlace desde la FAQ «¿Cuántos pasos…?» y desde «Aplicaciones comunes», id en «Aplicaciones», dateModified. Title de la herramienta: sin cambios; se revisa en 4–6 semanas
 - [x] Enlaces entrantes desde los posts de C₁V₁, curva de calibración y ppm (con dateModified)
 - [x] LinkedIn: correcciones 31–36 y T13, en el chat
