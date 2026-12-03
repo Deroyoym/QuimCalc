@@ -254,5 +254,21 @@
     "minutes": 14,
     "image": "img/incertidumbre-para-no-estadisticos.webp",
     "image_alt": "Balanza analítica de precisión para medición con incertidumbre en laboratorio ISO 17025"
+  },
+  {
+    "slug": "reactivo-limitante-y-rendimiento",
+    "title": "Reactivo limitante y rendimiento de una reacción: cómo calcularlos",
+    "description": "El reactivo limitante no siempre es el que tiene menos moles. Calcúlalo en 7 pasos y comprueba tu rendimiento con la calculadora gratis.",
+    "category": "Química básica",
+    "category_color": "#1A5C38",
+    "date": "Diciembre 2026",
+    "date_sort": "2026-12-03",
+    "minutes": 8,
+    "image": "img/reactivo-limitante-y-rendimiento.webp",
+    "image_alt": "Balanza analítica con ácido salicílico pesado, junto a un matraz Erlenmeyer y un embudo Büchner con cristales de aspirina filtrados",
+    "og_highlight": {
+      "valor": "0,0500 < 0,0799",
+      "texto": "el HCl limita aunque tiene más moles"
+    }
   }
 ]
