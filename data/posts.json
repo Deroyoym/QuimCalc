@@ -270,5 +270,21 @@
       "valor": "0,0500 < 0,0799",
       "texto": "el HCl limita aunque tiene más moles"
     }
+  },
+  {
+    "slug": "diluciones-seriadas-como-calcularlas",
+    "title": "Diluciones seriadas: qué son, cómo se calculan y ejemplos resueltos",
+    "description": "Tres diluciones 1:10 dan 1:1000, no 1:30. Aprende a calcular diluciones seriadas, UFC/mL y cuántos pasos necesitas, con 3 ejemplos y calculadora.",
+    "category": "Química básica",
+    "category_color": "#1A5C38",
+    "date": "Diciembre 2026",
+    "date_sort": "2026-12-03",
+    "minutes": 8,
+    "image": "img/diluciones-seriadas-como-calcularlas.webp",
+    "image_alt": "Gradilla con seis tubos de ensayo de una dilución seriada, con la solución cada vez más clara, junto a una micropipeta y placas de Petri con colonias sobre una mesa de laboratorio",
+    "og_highlight": {
+      "valor": "1:1000, no 1:30",
+      "texto": "tres diluciones 1:10 seguidas"
+    }
   }
 ]
