@@ -189,7 +189,7 @@ Decisiones del editor (26/11): aplicar todo; ejemplo 2 con 8,00 g; title A; meta
 - [x] Enlace a la calculadora después de la fórmula; enlaces a molaridad, concentración %, solución desde sólido y HCl 1 M
 - [x] FAQ de 5 preguntas, igual en el JSON-LD; «qué rendimiento es bueno» y «por qué exceso» pasados al cuerpo
 - [x] Article + FAQPage + BreadcrumbList; canonical; OG
-- [ ] Imagen 1536×864 + tarjeta OG (pendiente: falta la imagen; og_highlight «0,0500 < 0,0799» ya cargado)
+- [x] Imagen 1536×864 + tarjeta OG (publicado el 3/12, con og_highlight «0,0500 < 0,0799»)
 - [x] «Para profundizar» en calculadora-rendimiento y masa-molar; enlace en la FAQ de la calculadora (y «masa .» corregido); dateModified
 - [x] Fuentes consultadas
 - [x] LinkedIn: corregido en el chat (8,00 g, «primer ejemplo», sin «\», flechas en líneas separadas)
