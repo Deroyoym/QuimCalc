@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Diluciones seriadas: fórmula y 3 ejemplos | QuimCalc</title>
+  <meta name="description" content="Tres diluciones 1:10 dan 1:1000, no 1:30. Aprende a calcular diluciones seriadas, UFC/mL y cuántos pasos necesitas, con 3 ejemplos y calculadora.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://quimcalc.com/blog/posts/diluciones-seriadas-como-calcularlas.html">
+  <link rel="canonical" href="https://quimcalc.com/blog/posts/diluciones-seriadas-como-calcularlas.html" />
+  <meta property="og:title" content="Diluciones seriadas: fórmula y 3 ejemplos | QuimCalc">
+  <meta property="og:description" content="Tres diluciones 1:10 dan 1:1000, no 1:30. Aprende a calcular diluciones seriadas, UFC/mL y cuántos pasos necesitas, con 3 ejemplos y calculadora.">
+  <meta property="og:image" content="https://quimcalc.com/blog/posts/img/og/diluciones-seriadas-como-calcularlas.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Diluciones seriadas: qué son, cómo se calculan y ejemplos resueltos — QuimCalc">
+  <meta property="og:site_name" content="QuimCalc">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Diluciones seriadas: fórmula y 3 ejemplos | QuimCalc">
+  <meta name="twitter:description" content="Tres diluciones 1:10 dan 1:1000, no 1:30. Aprende a calcular diluciones seriadas, UFC/mL y cuántos pasos necesitas, con 3 ejemplos y calculadora.">
+  <meta name="twitter:image" content="https://quimcalc.com/blog/posts/img/og/diluciones-seriadas-como-calcularlas.jpg">
+  <meta name="author" content="QuimCalc">
+  <meta property="article:published_time" content="2026-12-03">
+
+  <link rel="preload" href="../../styles.css" as="style">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="manifest" href="../../assets/site.webmanifest">
+  <meta name="theme-color" content="#1C2E22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QuimCalc">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Diluciones seriadas: qué son, cómo se calculan y ejemplos resueltos",
+    "description": "Tres diluciones 1:10 dan 1:1000, no 1:30. Aprende a calcular diluciones seriadas, UFC/mL y cuántos pasos necesitas, con 3 ejemplos y calculadora.",
+    "image": "https://quimcalc.com/blog/posts/img/diluciones-seriadas-como-calcularlas.webp",
+    "datePublished": "2026-12-03",
+    "dateModified": "2026-12-03",
+    "author": {
+      "@type": "Organization",
+      "name": "QuimCalc"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "QuimCalc",
+      "url": "https://quimcalc.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://quimcalc.com/assets/android-chrome-512x512.png"
+      }
+    },
+    "mainEntityOfPage": "https://quimcalc.com/blog/posts/diluciones-seriadas-como-calcularlas.html",
+    "inLanguage": "es"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "dateModified": "2026-12-03",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Qué diferencia hay entre una dilución simple y una seriada?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "En una dilución simple (o directa), la solución final se prepara en un solo paso a partir de la solución madre, con C₁V₁ = C₂V₂. En una dilución seriada, cada tubo se prepara a partir del anterior. Así se llega a diluciones de 1 en 10 000 o más con volúmenes cómodos de pipetear, como 1 mL en 9 mL."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cómo se calcula el factor de dilución total de una serie?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Se multiplican los factores de cada paso; nunca se suman. Si todos usan el mismo factor F, el total después de n pasos es Fⁿ: cuatro diluciones 1:10 dan 10⁴ = 10 000. Con factores distintos se multiplican uno a uno: una dilución 1:10 seguida de una 1:5 da un factor total de 50."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué significa 10⁻³ en una dilución?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Es la notación de microbiología para una dilución total de 1 en 1000: la muestra está diluida mil veces, es decir, la dilución es 1/F. En una serie decimal, cada tubo añade un orden de magnitud: 10⁻¹, 10⁻², 10⁻³… Para volver a la concentración original se multiplica por el factor, en este caso 1000."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cómo se calculan las UFC/mL a partir de una dilución seriada?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Se elige la placa con un número contable de colonias (30–300 según Standard Methods) y se multiplica el recuento por el factor de dilución total, dividido por el volumen sembrado. Con 156 colonias en 0,1 mL de la dilución 10⁻⁵: 156 × 10⁵ / 0,1 = 1,6 × 10⁸ UFC/mL. La ISO 7218 usa un promedio ponderado de dos diluciones."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cuándo conviene una dilución seriada y cuándo una directa?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Como regla práctica, conviene la seriada cuando el factor total supera unas 100 veces o cuando se necesitan varios niveles, como los patrones de una curva de calibración. Para un único patrón con un factor pequeño es mejor la dilución directa, porque cada paso adicional suma error de pipeteo y aforo."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://quimcalc.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://quimcalc.com/blog/index.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Diluciones seriadas"
+      }
+    ]
+  }
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Google tag (gtag.js) + Consent Mode v2 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: denegado por defecto hasta que la persona acepte
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-JPQ3QTH9BN');
+  </script>
+  <script src="../../js/consent-banner.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="contenedor">
+      <div class="header__inner">
+        <a href="../../index.html" class="header__logo">Quim<span>Calc</span></a>
+        <nav class="header__nav" aria-label="Navegación principal">
+          <a href="../../index.html#herramientas">Herramientas</a>
+          <a href="../index.html" class="activo">Blog</a>
+          <a href="../../sobre-el-proyecto.html">Sobre el proyecto</a>
+          <a href="../../contacto.html">Contacto</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="contenedor">
+
+      <nav class="breadcrumb breadcrumb--top" aria-label="Ubicación en el sitio">
+        <a href="../../index.html">Inicio</a>
+        <span aria-hidden="true">›</span>
+        <a href="../index.html">Blog</a>
+        <span aria-hidden="true">›</span>
+        <span>Diluciones seriadas</span>
+      </nav>
+
+      <div class="post-layout">
+
+        <!-- ── ARTÍCULO ────────────────────────────────── -->
+        <article>
+
+          <header class="post-header">
+            <p class="post-header__categoria">
+              <span style="color: #1A5C38;">Química básica</span>
+            </p>
+            <h1 class="post-header__titulo">
+              Diluciones seriadas: qué son, cómo se calculan y ejemplos resueltos
+            </h1>
+            <p class="post-header__resumen">
+              Qué es una dilución seriada, cómo se calculan el factor total, la concentración de cada tubo y el número de pasos, con tres ejemplos resueltos: patrones para una curva de calibración, recuento en UFC/mL y una serie 1:2.
+            </p>
+            <div class="post-header__meta">
+              <span class="post-header__meta-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                Diciembre 2026
+              </span>
+              <span class="post-header__meta-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                8 min de lectura
+              </span>
+            </div>
+          </header>
+
+          <figure class="post-figura">
+            <img src="img/diluciones-seriadas-como-calcularlas.webp"
+                 alt="Gradilla con seis tubos de ensayo de una dilución seriada, con la solución cada vez más clara, junto a una micropipeta y placas de Petri con colonias sobre una mesa de laboratorio"
+                 class="post-figura__img" width="1536" height="864" loading="eager">
+          </figure>
+
+          <div class="post-contenido">
+
+            <p>
+              Las <strong>diluciones seriadas</strong> son diluciones sucesivas en las que cada tubo se prepara a partir del anterior, normalmente con el mismo factor. El factor total es el producto de los factores de cada paso: cuatro diluciones 1:10 dan 1:10 000, y la concentración del tubo n es C<sub>0</sub> ÷ F<sup>n</sup>.
+            </p>
+
+            <p>
+              Un caso típico: necesitas un patrón (o estándar) de 0,1 mg/L y solo tienes una solución madre de 1000 mg/L. En un solo paso tendrías que tomar 10 µL y llevarlos a 100 mL, un volumen tan pequeño que el error relativo de pipeteo es mucho mayor. Lo práctico es repartir esa dilución de 1 en 10 000 en varios pasos pequeños: eso es una dilución seriada.
+            </p>
+
+            <p>
+              Las diluciones seriadas se usan a diario en el laboratorio. Sirven para preparar los patrones de una curva de calibración (o de calibrado), contar bacterias en agua o alimentos y determinar la concentración mínima inhibitoria (CMI) de un antimicrobiano, es decir, la menor concentración que impide su crecimiento. También sirven para bajar una muestra demasiado concentrada al rango de trabajo del equipo.
+            </p>
+
+            <p>
+              En esta guía verás cómo calcular el factor de dilución total, la concentración de cada tubo y cuántos pasos necesitas, con tres ejemplos resueltos. Al final puedes generar la tabla completa de tu serie con la <a href="../../herramientas/diluciones-seriadas.html">calculadora de diluciones seriadas</a>.
+            </p>
+
+            <h2 id="que-es">Qué es una dilución seriada</h2>
+
+            <p>
+              Una dilución seriada es una secuencia de diluciones en la que cada tubo se prepara a partir del anterior, y no a partir de la solución madre como en una dilución simple (o directa) con la <a href="formula-dilucion-c1v1-c2v2.html">fórmula de dilución C<sub>1</sub>V<sub>1</sub> = C<sub>2</sub>V<sub>2</sub></a>. Lo habitual es usar siempre el mismo factor (por ejemplo, 1:10), de modo que la concentración baja de forma geométrica: 1000, 100, 10, 1…
+            </p>
+
+            <p>
+              La ventaja es que, con volúmenes cómodos de pipetear (1 mL, 0,5 mL), se llega a diluciones de 1 en 10 000 o de 1 en un millón. La desventaja es que los errores se arrastran: si un paso sale mal, todos los siguientes heredan el error. Un sesgo en cada paso se acumula, y los errores aleatorios se combinan, así que conviene <a href="../../herramientas/incertidumbre.html">estimar la incertidumbre de la serie</a> cuando el resultado es crítico.
+            </p>
+
+            <h2 id="factor-de-dilucion">Factor de dilución de cada paso</h2>
+
+            <p>El factor de dilución (F) indica cuántas veces se diluye la solución en un paso:</p>
+
+            <div class="post-formula" role="note" aria-label="Fórmula del factor de dilución">
+              F = V<sub>final</sub> / V<sub>alícuota</sub> = (V<sub>alícuota</sub> + V<sub>diluyente</sub>) / V<sub>alícuota</sub>
+            </div>
+
+            <p>
+              Por ejemplo, 1 mL de muestra en 9 mL de diluyente da un volumen final de 10 mL y F = 10. Se escribe 1:10, y la dilución es 1/F = 1/10, que en microbiología se escribe 10<sup>−1</sup>. La <a href="../../herramientas/diluciones-seriadas.html">calculadora de diluciones seriadas</a> da la alícuota y el diluyente de cada tubo a partir del factor y del volumen final.
+            </p>
+
+            <p>
+              Ojo con la notación. En microbiología y en diluciones de muestras, «1:10» suele significar 1 parte en 10 partes totales (1 + 9). En la preparación de reactivos, en cambio, es habitual la notación parte:parte: «HCl 1:1» o «1+1» quiere decir 1 volumen de ácido más 1 de agua. Si el procedimiento no lo aclara, revisa los volúmenes antes de calcular. Más detalle en <a href="formula-dilucion-c1v1-c2v2.html#factor-de-dilucion">factor de dilución y notación 1:10</a>.
+            </p>
+
+            <h2 id="factor-total">Factor total y concentración de cada tubo</h2>
+
+            <p>En una serie, los factores de cada paso se multiplican. Si todos los pasos usan el mismo factor F, después de n pasos:</p>
+
+            <div class="post-formula" role="note" aria-label="Factor total y concentración del tubo n">
+              F<sub>total</sub> = F<sup>n</sup> &nbsp;&nbsp;&nbsp; C<sub>n</sub> = C<sub>0</sub> / F<sup>n</sup>
+            </div>
+
+            <p>
+              Con pasos distintos, los factores se multiplican uno a uno: una dilución 1:10 seguida de una 1:5 da un factor total de 50.
+            </p>
+
+            <p>
+              El factor no tiene unidades, así que la concentración de cada tubo queda en la misma unidad que la inicial. Vale directamente para unidades por volumen (mg/L, mol/L, µg/mL, % m/v). Con ppm o % en masa es una buena aproximación solo en soluciones acuosas diluidas (ver <a href="que-son-las-ppm-y-como-convertirlas.html">qué son las ppm y cómo convertirlas a mg/L</a>); con soluciones concentradas, como los ácidos comerciales, hay que considerar la densidad.
+            </p>
+
+            <h2 id="cuantos-pasos">Cuántos pasos necesitas</h2>
+
+            <p>Si sabes de qué concentración partes (C<sub>0</sub>) y a cuál quieres llegar (C<sub>f</sub>), despeja n:</p>
+
+            <div class="post-formula" role="note" aria-label="Número de pasos de una dilución seriada">
+              n = log(C<sub>0</sub> / C<sub>f</sub>) / log F
+            </div>
+
+            <p>
+              Si n no es un número entero, redondea hacia arriba y comprueba que el último tubo quede en el rango que necesitas (o ajusta el factor de algún paso).
+            </p>
+
+            <h2 id="volumen-transferido">El volumen que se pierde en cada tubo</h2>
+
+            <p>
+              Cada tubo intermedio pierde la alícuota que transfieres al siguiente. Con 1 mL + 9 mL, en cada tubo quedan solo 9 mL. Si necesitas 10 mL de cada patrón, prepara la serie con más volumen y el mismo factor: por ejemplo, 2 mL en 18 mL de diluyente (20 mL, F = 10). Transfiere 2 mL al tubo siguiente y en cada uno te quedarán 18 mL.
+            </p>
+
+            <h2 id="ejemplos-resueltos">Ejemplos resueltos de diluciones seriadas</h2>
+
+            <h3 id="ejemplo-curva-calibracion">Ejemplo 1: serie de patrones para una curva de calibración</h3>
+
+            <p>Tienes una solución madre de 1000 mg/L y necesitas patrones de 100, 10, 1 y 0,1 mg/L. Cada patrón tiene un volumen final de 10 mL.</p>
+
+            <ol>
+              <li>Pasos necesarios: n = log(1000 ÷ 0,1) ÷ log 10 = 4.</li>
+              <li>Factor de cada paso: pasar de 1000 a 100 es dividir por 10, así que F = 10 (1:10).</li>
+              <li>Volúmenes: alícuota = 10 mL ÷ 10 = 1 mL. Diluyente = 10 − 1 = 9 mL.</li>
+              <li>Procedimiento: toma 1 mL de la solución madre y llévalo a 10 mL → patrón 1. Mezcla bien, toma 1 mL del patrón 1 y llévalo a 10 mL → patrón 2, y así hasta el patrón 4.</li>
+            </ol>
+
+            <div class="tabla-wrapper">
+              <table class="tabla-referencia">
+                <thead>
+                  <tr><th>Patrón</th><th>Factor total</th><th>Concentración (mg/L)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1</td><td>10</td><td>100</td></tr>
+                  <tr><td>2</td><td>100</td><td>10</td></tr>
+                  <tr><td>3</td><td>1000</td><td>1</td></tr>
+                  <tr><td>4</td><td>10 000</td><td>0,1</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              En química analítica, toma la alícuota con pipeta aforada y lleva a volumen en matraz aforado, con la matriz del método (por ejemplo, HNO<sub>3</sub> al 1 % para patrones de metales). La cuenta es la misma.
+            </p>
+
+            <p>
+              Para una curva de calibración real, conviene que los patrones queden repartidos dentro del rango lineal del método. Una serie 1:10 sirve para cubrir varios órdenes de magnitud; una 1:2, para puntos más próximos entre sí. Repasa <a href="como-construir-curva-de-calibracion.html">cómo construir una curva de calibración paso a paso</a> y, con los patrones medidos, ajusta la recta con la <a href="../../herramientas/curva-calibracion.html">calculadora de curva de calibración</a>.
+            </p>
+
+            <h3 id="ejemplo-ufc">Ejemplo 2: diluciones seriadas en microbiología, recuento en UFC/mL</h3>
+
+            <p>
+              El resultado de un recuento en placa se expresa en UFC/mL (unidades formadoras de colonias por mililitro). Se hace una serie decimal de un cultivo bacteriano en caldo: 1 mL de cultivo + 9 mL de diluyente (10<sup>−1</sup>), y así hasta 10<sup>−6</sup>. Se siembran 0,1 mL de las diluciones 10<sup>−4</sup>, 10<sup>−5</sup> y 10<sup>−6</sup> en placa. Tras la incubación se cuentan más de 300 colonias, 156 colonias y 14 colonias, respectivamente.
+            </p>
+
+            <ol>
+              <li>Placa a usar: la que cae en el rango contable. Para recuento en placa de agua, Standard Methods acepta entre 30 y 300 colonias; otras normas usan 25–250 o piden un mínimo de 10 colonias (ISO). Sigue el rango de tu norma. Según el criterio 30–300, la placa válida es la de 10<sup>−5</sup>, con 156 colonias.</li>
+              <li>Fórmula, con el factor de dilución total de la placa (F<sub>total</sub> = 10<sup>5</sup>, es decir, la inversa de la dilución 10<sup>−5</sup>):
+                <div class="post-formula" role="note" aria-label="Fórmula de UFC por mililitro">
+                  UFC/mL = colonias × F<sub>total</sub> / V<sub>sembrado</sub> (mL)
+                </div>
+              </li>
+              <li>Cálculo: 156 × 10<sup>5</sup> / 0,1 mL = 1,56 × 10<sup>8</sup> UFC/mL.</li>
+              <li>Resultado informado: <strong>1,6 × 10<sup>8</sup> UFC/mL</strong> (según ISO 7218 y Standard Methods, los recuentos se informan con dos cifras significativas).</li>
+            </ol>
+
+            <p>
+              La ISO 7218 combina los recuentos de dos diluciones consecutivas con un promedio ponderado. Con ese criterio también se retiene la placa 10<sup>−6</sup> (14 colonias): N = ΣC / (V × 1,1 × d) = (156 + 14) / (0,1 × 1,1 × 10<sup>−5</sup>) = <strong>1,5 × 10<sup>8</sup> UFC/mL</strong>, donde d es la dilución menor retenida y 1,1 corresponde a una placa por dilución en dos diluciones consecutivas. Si trabajas bajo esa norma, aplica su fórmula y sus límites vigentes.
+            </p>
+
+            <h3 id="ejemplo-diluciones-1-2">Ejemplo 3: ¿cuántos pasos 1:2 necesito?</h3>
+
+            <p>Para un ensayo de sensibilidad, partes de una solución de 1000 µg/mL y quieres llegar a 1 µg/mL o menos con diluciones 1:2 (a la mitad).</p>
+
+            <ol>
+              <li>Pasos: n = log(1000 ÷ 1) ÷ log 2 = 3 ÷ 0,301 = 9,97.</li>
+              <li>Redondea hacia arriba: <strong>10 pasos</strong>.</li>
+              <li>Comprobación: C<sub>10</sub> = 1000 ÷ 2<sup>10</sup> = 1000 ÷ 1024 = <strong>0,98 µg/mL</strong>, por debajo de 1 µg/mL.</li>
+            </ol>
+
+            <p>Con 9 pasos te quedarías en 1000 ÷ 512 = 1,95 µg/mL, todavía por encima del objetivo.</p>
+
+            <h2 id="errores-comunes">Errores comunes en las diluciones seriadas</h2>
+
+            <h3>1. Sumar los factores en lugar de multiplicarlos</h3>
+            <p>Tres pasos 1:10 dan 1:1000, no 1:30.</p>
+
+            <h3>2. Confundir 1:10 con 1 + 10</h3>
+            <p>1 mL en 10 mL de diluyente da F = 11, no 10. En una serie de diluciones, «1:10» es 1 parte en 10 totales.</p>
+
+            <h3>3. No mezclar antes de transferir</h3>
+            <p>La alícuota no es representativa y el error se arrastra a todos los tubos siguientes. Repasa cómo <a href="como-preparar-soluciones-estandar-correctamente.html#5-homogeneizacion-y-almacenamiento">homogeneizar la solución antes de transferir</a>.</p>
+
+            <h3>4. Reutilizar la misma punta de pipeta</h3>
+            <p>El arrastre de la solución más concentrada contamina el tubo siguiente: cambia de punta en cada paso.</p>
+
+            <h3>5. Olvidar el volumen que se transfiere</h3>
+            <p>Los tubos intermedios quedan con menos volumen del que crees. Prepara la serie con volumen de sobra.</p>
+
+            <h2 id="preguntas-frecuentes">Preguntas frecuentes</h2>
+
+            <div class="faq-item">
+              <h3>¿Qué diferencia hay entre una dilución simple y una seriada?</h3>
+              <p>
+                En una dilución simple (o directa), la solución final se prepara en un solo paso a partir de la solución madre, con C<sub>1</sub>V<sub>1</sub> = C<sub>2</sub>V<sub>2</sub>. En una dilución seriada, cada tubo se prepara a partir del anterior. Así se llega a diluciones de 1 en 10 000 o más con volúmenes cómodos de pipetear, como 1 mL en 9 mL.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>¿Cómo se calcula el factor de dilución total de una serie?</h3>
+              <p>
+                Se multiplican los factores de cada paso; nunca se suman. Si todos usan el mismo factor F, el total después de n pasos es F<sup>n</sup>: cuatro diluciones 1:10 dan 10<sup>4</sup> = 10 000. Con factores distintos se multiplican uno a uno: una dilución 1:10 seguida de una 1:5 da un factor total de 50.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>¿Qué significa 10⁻³ en una dilución?</h3>
+              <p>
+                Es la notación de microbiología para una dilución total de 1 en 1000: la muestra está diluida mil veces, es decir, la dilución es 1/F. En una serie decimal, cada tubo añade un orden de magnitud: 10<sup>−1</sup>, 10<sup>−2</sup>, 10<sup>−3</sup>… Para volver a la concentración original se multiplica por el factor, en este caso 1000.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>¿Cómo se calculan las UFC/mL a partir de una dilución seriada?</h3>
+              <p>
+                Se elige la placa con un número contable de colonias (30–300 según Standard Methods) y se multiplica el recuento por el factor de dilución total, dividido por el volumen sembrado. Con 156 colonias en 0,1 mL de la dilución 10<sup>−5</sup>: 156 × 10<sup>5</sup> / 0,1 = 1,6 × 10<sup>8</sup> UFC/mL. La ISO 7218 usa un promedio ponderado de dos diluciones.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>¿Cuándo conviene una dilución seriada y cuándo una directa?</h3>
+              <p>
+                Como regla práctica, conviene la seriada cuando el factor total supera unas 100 veces o cuando se necesitan varios niveles, como los patrones de una curva de calibración. Para un único patrón con un factor pequeño es mejor la dilución directa, porque cada paso adicional suma error de pipeteo y aforo.
+              </p>
+            </div>
+
+            <h2 id="fuentes-consultadas">Fuentes consultadas</h2>
+
+            <ul>
+              <li>Harris, D. C. (2016). <em>Análisis químico cuantitativo</em> (9.ª ed.). Reverté.</li>
+              <li>Skoog, D. A., West, D. M., Holler, F. J. y Crouch, S. R. (2014). <em>Fundamentos de química analítica</em> (9.ª ed.). Cengage Learning.</li>
+              <li>APHA, AWWA y WEF. <em>Standard Methods for the Examination of Water and Wastewater</em>, método 9215 (recuento heterotrófico en placa).</li>
+              <li>ISO 7218. <em>Microbiology of the food chain — General requirements and guidance for microbiological examinations</em>. Organización Internacional de Normalización.</li>
+            </ul>
+
+          </div><!-- /post-contenido -->
+          <div class="cta-herramienta">
+            <p class="cta-herramienta__texto">Con la calculadora de diluciones seriadas introduces la concentración inicial, el factor (constante en toda la serie), el número de pasos y el volumen final. Obtienes la tabla completa: volumen de alícuota, volumen de diluyente, factor acumulado y concentración de cada tubo, en mg/L, ppm, mol/L, µg/mL, ng/mL o %. Es gratis, sin registro y funciona en el móvil o celular. ¿Solo necesitas un paso? Usa la <a href="../../herramientas/calculadora-diluciones.html">calculadora C<sub>1</sub>V<sub>1</sub> = C<sub>2</sub>V<sub>2</sub></a>.</p>
+            <a href="../../herramientas/diluciones-seriadas.html" class="btn btn--primario cta-herramienta__btn">Generar la tabla de mi serie →</a>
+          </div>
+
+          <!-- Botones de compartir -->
+          <div class="compartir">
+            <p class="compartir__etiqueta">Compartir:</p>
+            <div class="compartir__botones">
+          
+              <a class="compartir__btn compartir__btn--fb"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Compartir en Facebook">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+                </svg>
+              </a>
+          
+              <a class="compartir__btn compartir__btn--x"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Compartir en X (Twitter)">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              </a>
+          
+              <a class="compartir__btn compartir__btn--li"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Compartir en LinkedIn">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+              </a>
+          
+              <a class="compartir__btn compartir__btn--wa"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Compartir por WhatsApp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+                </svg>
+              </a>
+          
+            </div>
+          </div>
+          <script>
+            // Rellena los links de compartir con la URL y título del post actual
+            (function () {
+              var url    = encodeURIComponent(window.location.href);
+              var titulo = encodeURIComponent(document.title);
+          
+              var mapa = {
+                'compartir__btn--fb': 'https://www.facebook.com/sharer/sharer.php?u=' + url,
+                'compartir__btn--x' : 'https://twitter.com/intent/tweet?url=' + url + '&text=' + titulo,
+                'compartir__btn--li': 'https://www.linkedin.com/sharing/share-offsite/?url=' + url,
+                'compartir__btn--wa': 'https://wa.me/?text=' + titulo + '%20' + url,
+              };
+          
+              Object.keys(mapa).forEach(function (clase) {
+                var btn = document.querySelector('.' + clase);
+                if (btn) btn.href = mapa[clase];
+              });
+            })();
+          </script>
+
+        </article>
+
+        <!-- ── SIDEBAR ──────────────────────────────────── -->
+        <aside class="post-sidebar" aria-label="Contenido relacionado">
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">En este artículo</p>
+            <ul class="toc-lista" role="list">
+              <li><a href="#que-es">Qué es una dilución seriada</a></li>
+              <li><a href="#factor-de-dilucion">Factor de dilución de cada paso</a></li>
+              <li><a href="#factor-total">Factor total y concentración</a></li>
+              <li><a href="#cuantos-pasos">Cuántos pasos necesitas</a></li>
+              <li><a href="#volumen-transferido">El volumen que se pierde</a></li>
+              <li><a href="#ejemplos-resueltos">Ejemplos resueltos</a></li>
+              <li><a href="#errores-comunes">Errores comunes</a></li>
+              <li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li>
+              <li><a href="#fuentes-consultadas">Fuentes consultadas</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">Herramientas relacionadas</p>
+            <ul class="herramientas-relacionadas" role="list">
+              <li><a href="../../herramientas/diluciones-seriadas.html">→ Diluciones seriadas</a></li>
+              <li><a href="../../herramientas/calculadora-diluciones.html">→ Diluciones C₁V₁ = C₂V₂</a></li>
+              <li><a href="../../herramientas/curva-calibracion.html">→ Curva de calibración</a></li>
+              <li><a href="../../herramientas/incertidumbre.html">→ Incertidumbre de medición</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">También te puede interesar</p>
+            <ul class="herramientas-relacionadas" role="list">
+              <li><a href="formula-dilucion-c1v1-c2v2.html">→ Fórmula de dilución C₁V₁ = C₂V₂</a></li>
+              <li><a href="como-construir-curva-de-calibracion.html">→ Cómo construir una curva de calibración</a></li>
+              <li><a href="que-son-las-ppm-y-como-convertirlas.html">→ Qué son las ppm y cómo convertirlas</a></li>
+            </ul>
+          </div>
+
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="contenedor">
+      <div class="footer__inner">
+        <p class="footer__texto">© 2026 QuimCalc — Herramientas para laboratorio químico.</p>
+        <nav class="footer__links" aria-label="Links del pie de página">
+          <a href="../../sobre-el-proyecto.html">Sobre el proyecto</a>
+          <a href="../../politicas-de-privacidad.html">Privacidad</a>
+          <a href="../../terminos-de-uso.html">Términos de uso</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vercel Speed Insights -->
+  <script type="module" src="../../js/init-speed-insights.js"></script>
+  <script src="../../js/pwa-register.js"></script>
+  <script src="../../js/compartir.js"></script>
+
+</body>
+</html>

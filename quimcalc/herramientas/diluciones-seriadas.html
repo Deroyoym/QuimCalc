@@ -38,7 +38,7 @@
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "dateModified": "2026-10-16",
+  "dateModified": "2026-12-03",
   "name": "Calculadora de Diluciones Seriadas",
   "description": "Calcula las concentraciones de cada paso en una dilución seriada de laboratorio.",
   "applicationCategory": "EducationalApplication",
@@ -64,7 +64,7 @@
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "dateModified": "2026-10-16",
+    "dateModified": "2026-12-03",
     "mainEntity": [
       {
         "@type": "Question",
@@ -248,9 +248,9 @@
           <p>Tubo 1: 100 mg/L · Tubo 2: 10 mg/L · Tubo 3: 1 mg/L · Tubo 4: 0,1 mg/L · Tubo 5: 0,01 mg/L</p>
         </div>
 
-        <h2>Aplicaciones comunes</h2>
+        <h2 id="aplicaciones">Aplicaciones comunes</h2>
         <p>
-          Las diluciones seriadas se usan en microbiología para recuento de colonias (UFC/mL), en química analítica para preparar curvas de calibración, en serología para titulación de anticuerpos, y en toxicología para preparar estándares de trabajo a partir de soluciones madre certificadas.
+          Las diluciones seriadas se usan en microbiología para recuento de colonias (<a href="../blog/posts/diluciones-seriadas-como-calcularlas.html#ejemplo-ufc">UFC/mL</a>), en química analítica para preparar <a href="curva-calibracion.html">curvas de calibración</a>, en serología para titulación de anticuerpos, y en toxicología para preparar estándares de trabajo a partir de soluciones madre certificadas.
         </p>
 
         <h2>Preguntas frecuentes</h2>
@@ -265,7 +265,7 @@
         <div class="faq-item">
           <h3>¿Cuántos pasos necesito para llegar a una concentración objetivo?</h3>
           <p>
-            Usa la fórmula: n = log(C₀/Cf) / log(factor). Por ejemplo, para ir de 1000 mg/L a 0,01 mg/L con factor 10: n = log(1000/0,01) / log(10) = log(100 000) / 1 = 5 pasos.
+            Usa la fórmula: n = log(C₀/Cf) / log(factor). Por ejemplo, para ir de 1000 mg/L a 0,01 mg/L con factor 10: n = log(1000/0,01) / log(10) = log(100 000) / 1 = 5 pasos. Hay más casos, como una serie 1:2 que no da un número entero de pasos, en la <a href="../blog/posts/diluciones-seriadas-como-calcularlas.html#cuantos-pasos">guía de diluciones seriadas con ejemplos</a>.
           </p>
         </div>
 
@@ -274,6 +274,8 @@
       <div class="bloque-blog-relacionado bloque-profundizar">
         <p class="bloque-blog-relacionado__etiqueta">Para profundizar</p>
         <ul class="otras-conversiones">
+          <li><a href="../blog/posts/diluciones-seriadas-como-calcularlas.html">Diluciones seriadas: qué son, cómo se calculan y ejemplos resueltos</a>: tres diluciones 1:10 dan 1:1000, no 1:30. Factor total, concentración de cada tubo, cuántos pasos necesitas y recuento en UFC/mL, con tres ejemplos resueltos.</li>
+          <li><a href="../blog/posts/formula-dilucion-c1v1-c2v2.html">Fórmula de dilución C₁V₁ = C₂V₂</a>: para preparar una dilución en un solo paso.</li>
           <li><a href="../blog/posts/que-son-las-ppm-y-como-convertirlas.html">Qué son las PPM y cómo convertirlas a mg/L o g/L fácilmente</a>: Convierte ppm a mg/L y g/L sin errores: qué significan, la fórmula exacta y ejemplos de laboratorio resueltos paso a paso.</li>
         </ul>
       </div>
