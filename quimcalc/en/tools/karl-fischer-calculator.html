@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" data-herramienta="calculadora-karl-fischer">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karl Fischer Calculator: Water Content &amp; Titer | QuimCalc</title>
+  <meta name="description" content="Calculate the Karl Fischer titer with water, sodium tartrate or a standard, and % water by volumetric or coulometric KF, with CV %. Free, no sign-up.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quimcalc.com/en/tools/karl-fischer-calculator.html">
+  <meta property="og:title" content="Karl Fischer Calculator: Water Content &amp; Titer | QuimCalc">
+  <meta property="og:description" content="Calculate the Karl Fischer titer with water, sodium tartrate or a standard, and % water by volumetric or coulometric KF, with CV %. Free, no sign-up.">
+  <meta property="og:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta property="og:site_name" content="QuimCalc">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Karl Fischer Calculator: Water Content &amp; Titer | QuimCalc">
+  <meta name="twitter:description" content="Calculate the Karl Fischer titer with water, sodium tartrate or a standard, and % water by volumetric or coulometric KF, with CV %. Free, no sign-up.">
+  <meta name="twitter:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta name="author" content="QuimCalc">
+  <link rel="canonical" href="https://quimcalc.com/en/tools/karl-fischer-calculator.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../herramientas/css/volumetria-lab.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="manifest" href="../../assets/site.webmanifest">
+  <meta name="theme-color" content="#1C2E22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QuimCalc">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "dateModified": "2026-12-06",
+    "name": "Karl Fischer Calculator: Reagent Titer and Water Content",
+    "description": "Karl Fischer reagent titer with pure water, sodium tartrate dihydrate or a liquid water standard, and % water by volumetric or coulometric titration.",
+    "url": "https://quimcalc.com/en/tools/karl-fischer-calculator.html",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "isAccessibleForFree": true,
+    "inLanguage": "en",
+    "featureList": [
+      "Reagent titer from replicates, with standard deviation and CV %",
+      "% water by volumetric KF with blank correction",
+      "% water by coulometric KF",
+      "Result in % and in mg/kg"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "provider": {
+      "@type": "Organization",
+      "name": "QuimCalc",
+      "url": "https://quimcalc.com/en/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "dateModified": "2026-12-06",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do you calculate % water by Karl Fischer titration?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Subtract the blank from the titrant volume, multiply by the reagent titer (mg of water per mL) and divide by the sample mass in milligrams. Multiply by 100 to get % water. For example, 2.35 mL × 4.998 mg/mL / 1000 mg × 100 = 1.175 %. To report the result in mg/kg, multiply the % by 10,000."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which standard is best for the titer determination?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sodium tartrate dihydrate is a stable solid with a known water content (15.66 %), so it is easy to weigh. Pure water is the most direct standard, but you must weigh drops of 10 to 30 mg very carefully. Certified liquid water standards (0.1, 1 or 10 mg of water per gram) are practical for low-titer reagents and for checking a coulometer with a recovery test."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When should I use volumetric KF and when coulometric KF?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Volumetric KF suits medium and high water contents, from about 0.01 % up to 100 %. Coulometric KF is for trace water, from 1 mg/kg up to 1 to 5 % (ideally below 1 %). It generates iodine by electrolysis, so it needs no titer. With high water contents the coulometric titration becomes slow, and volumetric KF is the better choice."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How often should the titer be determined?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The reagent loses strength over time because of ambient moisture and light. Most labs determine the titer at the start of each day, and whenever the reagent is changed or a new bottle is opened, always in duplicate or triplicate. Your lab procedure sets the exact frequency."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are the blank and the drift for?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The working medium in the cell and the moisture that leaks into the system also consume reagent. Subtracting the blank (in mL, volumetric) or the accumulated drift (in µg, coulometric) makes the result reflect only the water in the sample. Many coulometers already correct for drift automatically. In that case, do not subtract it again."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://quimcalc.com/en/" },
+      { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://quimcalc.com/en/index.html#tools" },
+      { "@type": "ListItem", "position": 3, "name": "Karl Fischer Calculator", "item": "https://quimcalc.com/en/tools/karl-fischer-calculator.html" }
+    ]
+  }
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+
+  <!-- Internal traffic: if this browser is flagged (localStorage quimcalc_interno = 1), GA4 sends no data -->
+  <script>
+    try {
+      if (localStorage.getItem('quimcalc_interno') === '1') {
+        window['ga-disable-G-JPQ3QTH9BN'] = true;
+      }
+    } catch (e) {}
+  </script>
+  <!-- Google tag (gtag.js) + Consent Mode v2 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: denied by default until the visitor accepts
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-JPQ3QTH9BN');
+  </script>
+  <script src="../../js/consent-banner.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header"></header>
+
+  <main>
+    <div class="pagina-herramienta">
+      <div class="contenedor">
+
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">›</span>
+          <a href="../index.html#tools">Tools</a>
+          <span aria-hidden="true">›</span>
+          <span>Karl Fischer</span>
+        </nav>
+
+        <div class="pagina-herramienta__encabezado">
+          <h1 class="pagina-herramienta__titulo">Karl Fischer Calculator: Reagent Titer and Water Content</h1>
+          <p class="pagina-herramienta__descripcion">
+            Calculate the titer (water equivalence factor) of a Karl Fischer reagent with pure water, sodium tartrate dihydrate or a liquid water standard. Then get the water content of your sample by volumetric or coulometric titration, in % and in mg/kg.
+          </p>
+        </div>
+
+        <div class="calculadora" role="form" aria-label="Karl Fischer calculator: reagent titer and water content">
+
+          <div class="campo-grupo">
+            <label for="modo">What do you want to calculate?</label>
+            <select id="modo">
+              <option value="factor">Reagent titer (water equivalence factor)</option>
+              <option value="volumetrico">% water: volumetric KF</option>
+              <option value="coulometrico">% water: coulometric KF</option>
+            </select>
+          </div>
+
+          <fieldset class="bloque-modo" data-modo="factor" style="border:none;padding:0;margin:0 0 var(--espacio-lg);">
+            <legend class="rotulo-seccion rotulo-seccion--fuerte">Reagent standardization</legend>
+            <div class="campo-grupo">
+              <label for="patron">Standard</label>
+              <select id="patron">
+                <option value="agua">Pure water</option>
+                <option value="tartrato">Sodium tartrate dihydrate (15.66 % water)</option>
+                <option value="estandar">Certified liquid water standard</option>
+              </select>
+              <span class="ayuda">If the tartrate certificate states a different water content, choose «Certified liquid water standard» and enter that content in mg/g (15.66 % = 156.6 mg/g).</span>
+            </div>
+            <div class="campo-grupo" id="campo-contenido" hidden>
+              <label for="contenido">Water content of the standard (mg/g)</label>
+              <input type="number" id="contenido" step="any" placeholder="e.g. 10.0">
+              <span class="ayuda">Shown on the certificate of the standard (usually 0.1, 1.0 or 10.0 mg/g).</span>
+            </div>
+            <p class="rotulo-seccion rotulo-seccion--sm">Replicates (up to 3)</p>
+            <table class="tabla-replicas">
+              <thead><tr><th scope="col">#</th><th scope="col">Standard mass (mg)</th><th scope="col">Titrant volume (mL)</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td><input type="number" id="rep-m-1" step="any" aria-label="Standard mass (mg), replicate 1" placeholder="e.g. 150.0"></td><td><input type="number" id="rep-v-1" step="any" aria-label="Titrant volume (mL), replicate 1" placeholder="e.g. 4.70"></td></tr>
+                <tr><td>2</td><td><input type="number" id="rep-m-2" step="any" aria-label="Standard mass (mg), replicate 2"></td><td><input type="number" id="rep-v-2" step="any" aria-label="Titrant volume (mL), replicate 2"></td></tr>
+                <tr><td>3</td><td><input type="number" id="rep-m-3" step="any" aria-label="Standard mass (mg), replicate 3"></td><td><input type="number" id="rep-v-3" step="any" aria-label="Titrant volume (mL), replicate 3"></td></tr>
+              </tbody>
+            </table>
+          </fieldset>
+
+          <fieldset class="bloque-modo" data-modo="volumetrico" style="border:none;padding:0;margin:0 0 var(--espacio-lg);" hidden>
+            <legend class="rotulo-seccion rotulo-seccion--fuerte">Sample (volumetric)</legend>
+            <div class="campo-grupo">
+              <label for="vol-factor">Reagent titer (mg/mL)</label>
+              <input type="number" id="vol-factor" step="any" placeholder="e.g. 4.998">
+              <span class="ayuda">If you do not have it yet, calculate it first in «Reagent titer» mode.</span>
+            </div>
+            <div class="campo-grupo">
+              <label for="vol-v">Titrant volume consumed (mL)</label>
+              <input type="number" id="vol-v" step="any" placeholder="e.g. 2.35">
+            </div>
+            <div class="campo-grupo">
+              <label for="vol-blanco">Solvent blank (mL), optional</label>
+              <input type="number" id="vol-blanco" step="any" placeholder="e.g. 0.05">
+            </div>
+            <div class="campo-grupo">
+              <label for="vol-masa">Sample mass (g)</label>
+              <input type="number" id="vol-masa" step="any" placeholder="e.g. 1.0000">
+            </div>
+          </fieldset>
+
+          <fieldset class="bloque-modo" data-modo="coulometrico" style="border:none;padding:0;margin:0 0 var(--espacio-lg);" hidden>
+            <legend class="rotulo-seccion rotulo-seccion--fuerte">Sample (coulometric)</legend>
+            <div class="campo-grupo">
+              <label for="cou-ug">Water found by the instrument (µg)</label>
+              <input type="number" id="cou-ug" step="any" placeholder="e.g. 1250">
+            </div>
+            <div class="campo-grupo">
+              <label for="cou-blanco">Blank or accumulated drift (µg), optional</label>
+              <input type="number" id="cou-blanco" step="any" placeholder="e.g. 15">
+              <span class="ayuda">Only if the instrument does not subtract it automatically. Most coulometers already report the µg of water with the drift corrected.</span>
+            </div>
+            <div class="campo-grupo">
+              <label for="cou-masa">Sample mass (g)</label>
+              <input type="number" id="cou-masa" step="any" placeholder="e.g. 0.5000">
+            </div>
+          </fieldset>
+
+          <button class="btn btn--primario" id="btn-calcular" type="button">Calculate</button>
+
+          <div class="resultado" id="resultado" role="status" aria-live="polite">
+            <p class="resultado__etiqueta" id="resultado-etiqueta">Result</p>
+            <p class="resultado__valor" id="resultado-valor">—</p>
+            <p class="resultado__formula" id="resultado-formula"></p>
+            <div id="resultado-extra"></div>
+          </div>
+        </div><!-- /calculadora -->
+
+        <div class="seccion-educativa">
+
+          <h2 id="factor-reactivo">How to calculate the Karl Fischer reagent titer</h2>
+          <p>
+            The titer (also called the water equivalence factor) is the mass of water, in milligrams, that reacts with each milliliter of Karl Fischer reagent. You determine it by titrating a known amount of water:
+          </p>
+          <div class="ejemplo-bloque">
+            <strong>Reagent titer</strong>
+            <p>F (mg/mL) = m<sub>water</sub> (mg) / V (mL)</p>
+            <p>With sodium tartrate dihydrate: m<sub>water</sub> = m<sub>tartrate</sub> × 0.1566 (2 × 18.015 / 230.08)</p>
+          </div>
+
+          <h2 id="porcentaje-humedad">How to calculate % water</h2>
+          <div class="ejemplo-bloque">
+            <strong>Volumetric KF</strong>
+            <p>% H<sub>2</sub>O = (V − V<sub>blank</sub>) × F / (10 × m<sub>sample</sub>)</p>
+            <p>V in mL, F in mg/mL and m in g. To report the result in mg/kg, multiply the % by 10,000. For other units, use the <a href="../../herramientas/conversor-ppm-mgl.html" hreflang="es">ppm to mg/L converter</a> (in Spanish).</p>
+          </div>
+          <div class="ejemplo-bloque">
+            <strong>Coulometric KF</strong>
+            <p>% H<sub>2</sub>O = (µg<sub>water</sub> − µg<sub>blank</sub>) / (m<sub>sample</sub> × 10<sup>4</sup>)</p>
+            <p>The instrument generates iodine by electrolysis and reports the µg of water directly.</p>
+          </div>
+          <p>
+            These are the calculations behind USP &lt;921&gt; Water Determination (Method Ia, volumetric, and Method Ic, coulometric) and Ph. Eur. 2.5.12 (semi-micro determination of water). Ph. Eur. 2.5.32 covers the coulometric micro determination.
+          </p>
+
+          <h2 id="ejemplo-resuelto">Worked example</h2>
+          <div class="ejemplo-bloque">
+            <p>You titrate 150.0 mg of sodium tartrate dihydrate and consume 4.70 mL: F = 150.0 × 0.1566 / 4.70 = <strong>4.998 mg/mL</strong>.</p>
+            <p>With that reagent, 1.0000 g of sample consumes 2.35 mL: % H<sub>2</sub>O = 2.35 × 4.998 / (10 × 1.0000) = <strong>1.175 %</strong> (11,745 mg/kg).</p>
+            <p>For the chemistry of the method and another example with pure water, see the <a href="../../blog/posts/calculo-karl-fischer-humedad-factor.html" hreflang="es">step-by-step Karl Fischer calculation</a> (in Spanish).</p>
+          </div>
+
+          <h2 id="preguntas-frecuentes">Frequently asked questions</h2>
+
+          <div class="faq-item">
+            <h3>How do you calculate % water by Karl Fischer titration?</h3>
+            <p>Subtract the blank from the titrant volume, multiply by the reagent titer (mg of water per mL) and divide by the sample mass in milligrams. Multiply by 100 to get % water. For example, 2.35 mL × 4.998 mg/mL / 1000 mg × 100 = 1.175 %. To report the result in mg/kg, multiply the % by 10,000.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Which standard is best for the titer determination?</h3>
+            <p>Sodium tartrate dihydrate is a stable solid with a known water content (15.66 %), so it is easy to weigh. Pure water is the most direct standard, but you must weigh drops of 10 to 30 mg very carefully. Certified liquid water standards (0.1, 1 or 10 mg of water per gram) are practical for low-titer reagents and for checking a coulometer with a recovery test.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>When should I use volumetric KF and when coulometric KF?</h3>
+            <p>Volumetric KF suits medium and high water contents, from about 0.01 % up to 100 %. Coulometric KF is for trace water, from 1 mg/kg up to 1 to 5 % (ideally below 1 %). It generates iodine by electrolysis, so it needs no titer. With high water contents the coulometric titration becomes slow, and volumetric KF is the better choice.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>How often should the titer be determined?</h3>
+            <p>The reagent loses strength over time because of ambient moisture and light. Most labs determine the titer at the start of each day, and whenever the reagent is changed or a new bottle is opened, always in duplicate or triplicate. Your lab procedure sets the exact frequency.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>What are the blank and the drift for?</h3>
+            <p>The working medium in the cell and the moisture that leaks into the system also consume reagent. Subtracting the blank (in mL, volumetric) or the accumulated drift (in µg, coulometric) makes the result reflect only the water in the sample. Many coulometers already correct for drift automatically. In that case, do not subtract it again.</p>
+          </div>
+
+        </div>
+
+        <div class="bloque-blog-relacionado">
+          <p class="bloque-blog-relacionado__etiqueta">Related tools</p>
+          <ul class="otras-conversiones">
+            <li><a href="../../herramientas/factor-correccion-estandarizacion.html" hreflang="es">Titrant standardization factor</a> (in Spanish): standardize NaOH, HCl, EDTA and other titrants.</li>
+            <li><a href="grubbs-dixon-outlier-test.html">Grubbs and Dixon outlier test</a>: mean, SD and outlier tests for your replicates.</li>
+            <li><a href="measurement-uncertainty-calculator.html">Measurement uncertainty calculator</a>: estimate the uncertainty of the result.</li>
+          </ul>
+        </div>
+
+        <div class="bloque-blog-relacionado bloque-profundizar">
+          <p class="bloque-blog-relacionado__etiqueta">Further reading</p>
+          <ul class="otras-conversiones">
+            <li><a href="../../blog/posts/calculo-karl-fischer-humedad-factor.html" hreflang="es">Karl Fischer calculation: water content and titer</a> (in Spanish): the principle of the method, the standardization and a worked example.</li>
+            <li><a href="../../blog/posts/como-armar-presupuesto-incertidumbre-volumetria.html" hreflang="es">How to build an uncertainty budget for a titration</a> (in Spanish): which error sources to combine.</li>
+          </ul>
+        </div>
+
+        <p class="ayuda">This calculator is also available <a href="../../herramientas/calculadora-karl-fischer.html" hreflang="es" lang="es">in Spanish</a>.</p>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer"></footer>
+
+  <script src="../../js/formato-numero.js"></script>
+  <script src="../../js/medicion.js"></script>
+  <script src="../../herramientas/js/calculadora-karl-fischer.js"></script>
+  <script type="module" src="../../js/init-speed-insights.js"></script>
+  <script src="../../js/pwa-register.js"></script>
+  <script src="../../js/historial.js"></script>
+  <script src="../../js/compartir.js"></script>
+  <script src="../../js/copiar-resultado.js"></script>
+
+</body>
+</html>
