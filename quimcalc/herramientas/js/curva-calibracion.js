@@ -293,6 +293,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
     /* Dibujamos el gráfico */
     dibujarGrafico(reg);
+    /* Medición diferida: la curva se recalcula sola al agregar o quitar puntos,
+       así que se envía un evento 1,5 s después del último cambio */
+    if (window.trackCalculoDiferido) trackCalculoDiferido('curva-calibracion');
   }
 
   /* ── DIBUJAR GRÁFICO EN CANVAS ───────────────────────────

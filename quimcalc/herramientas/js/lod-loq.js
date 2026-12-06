@@ -219,6 +219,7 @@ document.addEventListener('DOMContentLoaded', function () {
     detalleCalculo.textContent = conComa(`${metodoTexto}\n\n${detalle}`);
 
     bloqueResultado.classList.add('visible');
+    if (window.trackCalculo) trackCalculo('lod-loq');   /* medición: resultado válido */
     bloqueResultado.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 

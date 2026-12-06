@@ -8,7 +8,8 @@
        QuimCalcHistorial.registrar(valor, detalle)
    normalmente desde su función mostrarResultado(). El módulo se
    encarga solo de la persistencia y de su propia UI; no requiere
-   HTML adicional en la página.
+   HTML adicional en la página. registrar() también envía el evento
+   de medición «calcular» (js/medicion.js) con el slug de la página.
    ============================================================ */
 (function () {
   'use strict';
@@ -113,7 +114,11 @@
 
   window.QuimCalcHistorial = {
     registrar: function (valor, detalle) {
-      if (!store || valor == null || valor === '') return;
+      if (valor == null || valor === '') return;
+      /* Medición: un resultado válido = un evento «calcular» (js/medicion.js).
+         Va antes del chequeo de localStorage para contar igual si está bloqueado. */
+      if (typeof window.trackCalculo === 'function') window.trackCalculo(pagina);
+      if (!store) return;
       var arr = leer();
       arr.unshift({ r: String(valor), d: detalle ? String(detalle) : '', t: Date.now() });
       escribir(arr);

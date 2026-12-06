@@ -12,6 +12,10 @@
 //      resultado con coma decimal ni texto en español.
 //   3b. Todas las páginas de /en/: sin restos en español en el texto
 //      visible, title, description, alt, aria-label, placeholder ni JSON-LD.
+//   3c. Medición (js/medicion.js): cada caso cuenta los eventos «calcular»
+//      que llegan a gtag. Un caso con error (resultado--error, sección sin
+//      mostrar, «Todavía no hay…») debe dar 0; uno válido, un evento por
+//      cada clic en Calcular o Enter.
 //   4. Datos: las masas de la tabla periódica coinciden con
 //      herramientas/js/masas-atomicas.js (fuente única, CIAAW/IUPAC).
 //
@@ -620,6 +624,15 @@ for (const ruta of paginas) {
 for (const c of CASOS.filter(c => c.pagina.includes(FILTRO))) {
   const nombre = `${c.pagina} — ${c.nombre}`;
   const { page, errores } = await abrir(rutaDe(c.pagina));
+  // Intercepta gtag para contar los eventos «calcular» sin enviar nada
+  await page.evaluate(() => {
+    window.__eventos = [];
+    const original = window.gtag;
+    window.gtag = function () {
+      if (arguments[0] === 'event' && arguments[1] === 'calcular') window.__eventos.push(arguments[2]);
+      if (typeof original === 'function') return original.apply(this, arguments);
+    };
+  });
   try {
     for (const [acc, sel, val] of c.pasos) {
       if (acc === 'fill') await page.fill(sel, val);
@@ -653,12 +666,88 @@ for (const c of CASOS.filter(c => c.pagina.includes(FILTRO))) {
         fallos.push(`resultado «0,000…»: «${valor}»`);
       }
     }
+    // Medición: 0 eventos si el caso espera un error; si no, uno por cálculo
+    const esError = c.espera.some(e => e.clase === 'resultado--error' || /:not\(\.visible\)/.test(e.sel) ||
+      /Todavía no hay|No components added yet|No points added yet/.test(e.contiene || '') || e.contiene === '—');
+    const disparos = c.pasos.filter(([acc, sel, val]) => (acc === 'click' && sel === '#btn-calcular') || (acc === 'press' && val === 'Enter')).length;
+    // Herramientas que recalculan en vivo: un solo evento, 1,5 s después del último cambio
+    const diferida = /curva-calibracion|calibration-curve|conversor-concentracion/.test(c.pagina);
+    if (diferida) await page.waitForTimeout(1700);
+    const eventos = await page.evaluate(() => window.__eventos);
+    const esperados = esError ? 0 : (diferida ? Math.min(disparos, 1) : disparos);
+    const slug = c.pagina.startsWith('en/') ? null : c.pagina;
+    if (eventos.length !== esperados) fallos.push(`eventos «calcular»: ${eventos.length}, se esperaban ${esperados}`);
+    else if (eventos.length && slug && eventos.some(e => e.herramienta !== slug)) fallos.push(`slug del evento: ${JSON.stringify(eventos)}`);
     if (errores.length) fallos.push('errores de JS: ' + errores.join(' | '));
     fallos.length ? falla(nombre, fallos.join('; ')) : ok(nombre);
   } catch (err) {
     falla(nombre, err.message.split('\n')[0]);
   }
   await page.close();
+}
+
+// 2b. Medición: casos que no encajan en CASOS
+async function grabarEventos(page) {
+  await page.evaluate(() => {
+    window.__eventos = [];
+    const original = window.gtag;
+    window.gtag = function () {
+      if (arguments[0] === 'event' && arguments[1] === 'calcular') window.__eventos.push(arguments[2]);
+      if (typeof original === 'function') return original.apply(this, arguments);
+    };
+  });
+}
+const MEDICION = [
+  ['herramientas/conversor-concentracion.html', 'Medición en vivo: tipear «0,25» da un solo evento, 1,5 s después', async p => {
+    await p.selectOption('#unidad-entrada', 'mol/L'); await p.fill('#masa-molar', '58,44');
+    await p.locator('#valor').pressSequentially('0,25', { delay: 80 });
+    await p.waitForTimeout(400);
+    const antes = (await p.evaluate(() => window.__eventos)).length;   // todavía no venció la espera
+    await p.waitForTimeout(1500);
+    const ev = await p.evaluate(() => window.__eventos);
+    return antes === 0 && ev.length === 1 && ev[0].herramienta === 'conversor-concentracion' && ev[0].idioma === 'es';
+  }],
+  ['herramientas/conversor-concentracion.html', 'Medición en vivo: valor inválido antes de que venza la espera, sin evento', async p => {
+    await p.selectOption('#unidad-entrada', 'mol/L'); await p.fill('#masa-molar', '58,44');
+    await p.fill('#valor', '0,25'); await p.fill('#valor', '-5');
+    await p.waitForTimeout(1900);
+    return (await p.evaluate(() => window.__eventos)).length === 0;
+  }],
+  ['en/tools/lod-loq-calculator.html', 'Medición en inglés: mismo slug, idioma «en»', async p => {
+    await p.selectOption('#metodo', 'curva'); await p.fill('#pendiente', '0.04523'); await p.fill('#se-regresion', '0.00124');
+    await p.click('#btn-calcular');
+    const ev = await p.evaluate(() => window.__eventos);
+    return ev.length === 1 && ev[0].herramienta === 'lod-loq' && ev[0].idioma === 'en';
+  }],
+  ['herramientas/tabla-indicadores.html', 'Las tablas no cargan medicion.js ni envían «calcular»', async p => {
+    await p.fill('#buscador', 'fenol'); await p.waitForTimeout(300);
+    return (await p.evaluate(() => typeof window.trackCalculo === 'undefined' && window.__eventos.length === 0));
+  }],
+];
+for (const [ruta, nombre, prueba] of MEDICION.filter(t => t[0].includes(FILTRO))) {
+  const { page, errores } = await abrir(ruta);
+  try {
+    await grabarEventos(page);
+    const bien = await prueba(page);
+    bien && !errores.length ? ok(`${ruta} — ${nombre}`) : falla(`${ruta} — ${nombre}`, errores.join(' | ') || 'no se cumple');
+  } catch (err) {
+    falla(`${ruta} — ${nombre}`, err.message.split('\n')[0]);
+  }
+  await page.close();
+}
+if ('interno'.includes(FILTRO) || FILTRO === '') {
+  // Tráfico interno: con la marca en localStorage, gtag queda desactivado antes de cargar
+  const ctx2 = await browser.newContext();
+  await ctx2.route(/googletagmanager|google-analytics|_vercel|fonts\.(googleapis|gstatic)/, r => r.abort());
+  await ctx2.addInitScript(() => { try { localStorage.setItem('quimcalc_interno', '1'); localStorage.setItem('quimcalc-consent', 'denied'); } catch (e) {} });
+  const p2 = await ctx2.newPage();
+  await p2.goto(`${BASE}/herramientas/conversor-ppm-mgl.html`, { waitUntil: 'load' });
+  const desactivado = await p2.evaluate(() => window['ga-disable-G-JPQ3QTH9BN'] === true);
+  const p3 = await ctx.newPage();
+  await p3.goto(`${BASE}/herramientas/conversor-ppm-mgl.html`, { waitUntil: 'load' });
+  const normal = await p3.evaluate(() => window['ga-disable-G-JPQ3QTH9BN'] === undefined);
+  desactivado && normal ? ok('Tráfico interno: quimcalc_interno = 1 desactiva GA4; sin la marca, no') : falla('Tráfico interno', `con marca: ${desactivado}; sin marca sin desactivar: ${normal}`);
+  await p3.close(); await ctx2.close();
 }
 
 // 3. Tablas de referencia

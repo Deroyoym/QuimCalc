@@ -195,6 +195,7 @@
       }
 
       document.getElementById('seccion-resultados').classList.add('visible');
+      if (window.trackCalculo) trackCalculo('recuperacion-error');   /* medición: resultado válido */
     }
 
     function ocultarResultados() {

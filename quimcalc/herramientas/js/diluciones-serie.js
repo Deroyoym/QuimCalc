@@ -82,6 +82,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     /* ── Renderizamos la tabla ────────────────────────────── */
     mostrarTabla(filas, unidad, vFinal, factor, vTransferencia, vSolvente);
+    if (window.trackCalculo) trackCalculo('diluciones-seriadas');   /* medición: resultado válido */
   });
 
   /* ── Función que construye la tabla HTML ──────────────────  */

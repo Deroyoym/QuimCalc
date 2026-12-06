@@ -306,6 +306,7 @@ def update_sw(tools):
         "  '/assets/site.webmanifest'",
         "  '/js/entrada-decimal.js'",
         "  '/js/formato-numero.js'",                  # QCFormato: lo usan varias calculadoras
+        "  '/js/medicion.js'",                        # evento «calcular» de GA4 en las calculadoras
         "  '/herramientas/js/masas-atomicas.js'",     # masas atómicas (masa molar)
     ]
 

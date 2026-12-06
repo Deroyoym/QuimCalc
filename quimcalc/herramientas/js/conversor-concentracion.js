@@ -93,6 +93,7 @@
           errorDiv.style.display = 'block';
         }
         renderGrid(null, null, false);
+        if (window.cancelarCalculoDiferido) cancelarCalculoDiferido('conversor-concentracion');   /* vacío o inválido: no se mide */
         return;
       }
 
@@ -100,6 +101,7 @@
          másicas; las molares quedan como "requiere M". */
       if (necesitaMInput && (isNaN(M) || M <= 0)) {
         renderGrid(null, null, false, unidadIn, val * A_GL[unidadIn]);
+        if (window.trackCalculoDiferido) trackCalculoDiferido('conversor-concentracion');   /* conversión entre unidades másicas: resultado válido */
         return;
       }
 
@@ -107,11 +109,13 @@
       if (isNaN(molL)) {
         errorDiv.style.display = 'block';
         document.getElementById('error-texto').textContent = 'No se pudo convertir el valor ingresado.';
+        if (window.cancelarCalculoDiferido) cancelarCalculoDiferido('conversor-concentracion');
         return;
       }
 
       var tieneMolar = !isNaN(M) && M > 0;
       renderGrid(molL, M, tieneMolar, unidadIn);
+      if (window.trackCalculoDiferido) trackCalculoDiferido('conversor-concentracion');   /* medición diferida: recalcula en vivo */
     }
 
     function renderGrid(molL, M, tieneMolar, unidadActiva, gL) {

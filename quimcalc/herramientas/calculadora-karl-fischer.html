@@ -114,6 +114,14 @@
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
 
+  <!-- Tráfico interno: si este navegador está marcado (localStorage quimcalc_interno = 1), GA4 no envía datos -->
+  <script>
+    try {
+      if (localStorage.getItem('quimcalc_interno') === '1') {
+        window['ga-disable-G-JPQ3QTH9BN'] = true;
+      }
+    } catch (e) {}
+  </script>
   <!-- Google tag (gtag.js) + Consent Mode v2 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
   <script>
@@ -349,6 +357,7 @@
   </footer>
 
   <script src="../js/formato-numero.js"></script>
+  <script src="../js/medicion.js"></script>
   <script src="./js/calculadora-karl-fischer.js"></script>
   <script type="module" src="../js/init-speed-insights.js"></script>
   <script src="../js/pwa-register.js"></script>
