@@ -117,7 +117,10 @@
       if (valor == null || valor === '') return;
       /* Medición: un resultado válido = un evento «calcular» (js/medicion.js).
          Va antes del chequeo de localStorage para contar igual si está bloqueado. */
-      if (typeof window.trackCalculo === 'function') window.trackCalculo(pagina);
+      /* En las páginas en inglés, <html data-herramienta="slug-es"> mantiene el slug en español */
+      if (typeof window.trackCalculo === 'function') {
+        window.trackCalculo(document.documentElement.getAttribute('data-herramienta') || pagina);
+      }
       if (!store) return;
       var arr = leer();
       arr.unshift({ r: String(valor), d: detalle ? String(detalle) : '', t: Date.now() });
