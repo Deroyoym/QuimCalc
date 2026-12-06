@@ -158,6 +158,18 @@ def update_cms(categorias):
 
 
 # ── 2. sitemap.xml ────────────────────────────────────────────────
+NOINDEX_RE = re.compile(r'<meta\s+name=["\']robots["\']\s+content=["\'][^"\']*noindex', re.I)
+
+
+def tiene_noindex(loc):
+    """True si el archivo de esa URL pide noindex en su <meta name="robots">."""
+    ruta = loc.replace(i18n.DOMINIO + '/', '', 1)
+    if ruta == '' or ruta.endswith('/'):
+        ruta += 'index.html'
+    path = os.path.join(SITE, ruta)
+    return os.path.exists(path) and bool(NOINDEX_RE.search(read(path)))
+
+
 def update_sitemap(posts, tools):
     today = date.today().strftime('%Y-%m-%d')
 
@@ -190,6 +202,14 @@ def update_sitemap(posts, tools):
                if loc in url_en]
 
     all_urls = static + tool_urls + post_urls + en_urls
+
+    # Fuera del sitemap las páginas con <meta name="robots" content="noindex">
+    # (privacidad y términos, en ambos idiomas): Search Console marca como
+    # error enviar en el sitemap una URL que pide no ser indexada.
+    excluidas = [loc for loc, *_ in all_urls if tiene_noindex(loc)]
+    all_urls = [u for u in all_urls if u[0] not in excluidas]
+    for loc in excluidas:
+        print(f'  · sin sitemap (noindex): {loc}')
 
     # Cada par lleva sus alternates (es, en, x-default → español)
     alt_de = {}
