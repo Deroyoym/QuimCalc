@@ -7,7 +7,7 @@
 //   • Todo lo demás   → Network-First con fallback al caché
 // ============================================================
 
-const CACHE_VERSION   = 'v3.082';                           // ← incrementar cuando hagas cambios grandes
+const CACHE_VERSION   = 'v3.083';                           // ← incrementar cuando hagas cambios grandes
 const CACHE_ESTATICO  = `quimcalc-estatico-${CACHE_VERSION}`;
 const CACHE_PAGINAS   = `quimcalc-paginas-${CACHE_VERSION}`;
 
@@ -20,6 +20,7 @@ const PRECACHE_URLS = [
   '/assets/site.webmanifest',
   '/js/entrada-decimal.js',
   '/js/formato-numero.js',
+  '/js/medicion.js',
   '/herramientas/js/masas-atomicas.js',
   '/herramientas/lod-loq.html',
   '/herramientas/calculadora-titulacion.html',

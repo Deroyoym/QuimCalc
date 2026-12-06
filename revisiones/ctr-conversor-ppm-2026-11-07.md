@@ -41,3 +41,19 @@ Por qué:
 
 ## Cómo medir (a partir del 5/12/2026)
 En Search Console → Rendimiento → filtro de página `conversor-ppm-mgl.html` → Fecha → **Comparar** «últimas 4 semanas» contra las 4 semanas anteriores al 7/11. Mirar CTR y clics de «ppm a mg/l» y «mg/l a ppm», no solo el total, y comparar con la posición: si la posición se mantiene y el CTR sube, el cambio funcionó.
+
+## Resultado (medido el 6/12/2026)
+Search Console, página `conversor-ppm-mgl`, comparando las 4 semanas posteriores con las 4 anteriores:
+
+| Período | Clics | Impresiones | CTR | Posición |
+|---|---|---|---|---|
+| Antes (10/10–6/11) | 17 | 6.428 | 0,26 % | 8,3 |
+| Después (7/11–4/12) | 31 | 6.521 | 0,48 % | 7,1 |
+
+- Los clics casi se duplicaron con las mismas impresiones: el CTR pasó de 0,26 % a 0,48 %.
+- La posición también mejoró, de 8,3 a 7,1, así que una parte de la subida viene de ahí y no solo del texto nuevo.
+- La consulta principal, «ppm a mg/l», no mejoró: 2 clics en 898 impresiones, aun en la posición 3,8. Confirma que Google ya muestra «1 ppm = 1 mg/L» en la página de resultados y casi nadie entra.
+- La subida viene de las variantes: «mg/l a ppm» (de 0 a 2 clics), «de ppm a mg/l» (de 0 a 2), «partes por millón a mg/l», «ppm a mg/kg» y «conversión de ppm a mg l».
+- Los números son chicos (de 17 a 31 clics), así que hay que tomarlo como una señal positiva, no como prueba.
+
+**Decisión:** mantener el title y la description nuevos. Para «ppm a mg/l» no conviene tocar más el texto, porque la respuesta ya aparece en la propia búsqueda.

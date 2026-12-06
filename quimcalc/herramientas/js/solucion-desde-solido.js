@@ -95,6 +95,7 @@
       ].map(function (p) { return '<li>' + p + '</li>'; }).join('');
 
       document.getElementById('pasos').classList.add('visible');
+      if (window.trackCalculo) trackCalculo('solucion-desde-solido');   /* medición: resultado válido */
     }
 
 

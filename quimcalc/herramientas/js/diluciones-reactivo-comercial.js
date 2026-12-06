@@ -152,6 +152,7 @@
       }).join(''));
 
       document.getElementById('pasos').classList.add('visible');
+      if (window.trackCalculo) trackCalculo('diluciones-reactivo-comercial');   /* medición: resultado válido */
 
       /* Alerta de seguridad para reactivos con densidad > 1.1 */
       if (densidad > 1.1) {

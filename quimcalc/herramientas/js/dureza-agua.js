@@ -71,6 +71,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     mostrarResultados(valor, unidadOrigen.nombre, valorBase, resultados);
+    if (window.trackCalculo) trackCalculo('dureza-agua');   /* medición: resultado válido */
   });
 
   /* ── Renderiza la tabla de resultados ──────────────────── */

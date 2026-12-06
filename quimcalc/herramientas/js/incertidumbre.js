@@ -288,6 +288,7 @@ document.addEventListener('DOMContentLoaded', function () {
     renderizarTablaDesglose(componentes, uc);
 
     bloqueResultado.classList.add('visible');
+    if (window.trackCalculo) trackCalculo('incertidumbre');   /* medición: resultado válido */
     bloqueResultado.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
 

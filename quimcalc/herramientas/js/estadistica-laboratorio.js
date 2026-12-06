@@ -278,6 +278,7 @@
       dibujarDotPlot(arr, xb, ciLo, ciHi, outlierRes);
 
       document.getElementById('seccion-resultados').classList.add('visible');
+      if (window.trackCalculo) trackCalculo('estadistica-laboratorio');   /* medición: resultado válido */
       document.getElementById('seccion-resultados').scrollIntoView({ behavior:'smooth', block:'nearest' });
     }
 
