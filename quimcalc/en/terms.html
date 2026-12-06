@@ -3,6 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Consent Mode v2: set before any Google tag (AdSense and gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // EEA, UK and Switzerland: denied until Google's consent banner grants it (AdSense > Privacy & messaging)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
+    // Rest of the world: denied until the visitor accepts our own notice (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+  <!-- Google AdSense: site tag only, no ad units. Loads Google's certified consent banner -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>
 
   <title>Terms of Use | QuimCalc</title>
   <meta name="description" content="QuimCalc terms of use. The tools are free for personal and professional use. Results are for guidance and should be verified.">
@@ -54,18 +77,12 @@
       }
     } catch (e) {}
   </script>
-  <!-- Google tag (gtag.js) + Consent Mode v2 -->
+  <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    // Consent Mode v2: denied by default until the visitor accepts
-    gtag('consent', 'default', {
-      ad_storage: 'denied',
-      ad_user_data: 'denied',
-      ad_personalization: 'denied',
-      analytics_storage: 'denied'
-    });
+    // Consent Mode v2: defaults are set at the top of <head>
     gtag('js', new Date());
     gtag('config', 'G-JPQ3QTH9BN');
   </script>
@@ -77,9 +94,9 @@
   <header class="header">
     <div class="contenedor">
       <div class="header__inner">
-        <a href="index.html" class="header__logo">Quim<span>Calc</span></a>
+        <a href="/en/" class="header__logo">Quim<span>Calc</span></a>
         <nav class="header__nav" aria-label="Main navigation">
-          <a href="index.html#tools">Tools</a>
+          <a href="/en/#tools">Tools</a>
           <a href="about.html">About</a>
           <a href="contact.html">Contact</a>
           <a href="../terminos-de-uso.html" class="header__idioma" hreflang="es" lang="es" title="Versión en español">ES</a>
@@ -93,7 +110,7 @@
       <article class="pagina-legal">
 
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="index.html">Home</a>
+          <a href="/en/">Home</a>
           <span aria-hidden="true">›</span>
           <span>Terms of Use</span>
         </nav>

@@ -1,13 +1,30 @@
 /* ============================================================
-   BANNER DE CONSENTIMIENTO DE COOKIES (Google Consent Mode v2)
+   AVISO DE COOKIES PROPIO (Google Consent Mode v2)
    Archivo: js/consent-banner.js
 
-   Google Analytics 4 arranca con analytics_storage: 'denied'
-   (ver el bloque gtag en el <head> de cada página). Este script
-   muestra un banner para que la persona acepte o rechace las
-   cookies de medición; solo al aceptar se actualiza el estado a
-   'granted' y GA4 escribe la cookie _ga. La decisión se guarda en
-   localStorage para no volver a mostrar el banner.
+   Quién decide el consentimiento según la región:
+   • EEE, Reino Unido y Suiza → el banner de consentimiento
+     certificado de Google (AdSense > Privacidad y mensajes), que
+     carga adsbygoogle.js y actualiza solo el Consent Mode. Este
+     script NO muestra su aviso ahí, para que nadie vea dos avisos.
+   • Resto del mundo → este aviso, igual que antes: Aceptar o
+     Rechazar, y la decisión se guarda en localStorage.
+
+   Los valores por defecto (todo denegado) se definen al principio
+   del <head> de cada página, antes de cargar AdSense y gtag.js.
+
+   Cómo se sabe la región: el banner de Google expone la API TCF
+   (window.__tcfapi), que informa gdprApplies = true en el EEE, el
+   Reino Unido y Suiza. Para no demorar a los visitantes de fuera
+   de Europa, se usa la zona horaria del navegador:
+   • zona horaria fuera de Europa → aviso propio al instante (como
+     antes); si igual aparece el banner de Google con gdprApplies =
+     true (viaje, VPN), se retira el aviso propio sin guardar nada.
+   • zona horaria europea → se espera la respuesta del banner de
+     Google hasta ESPERA_EUROPA ms. Si no aplica el RGPD (Rusia,
+     Turquía, Serbia…) o el banner de Google no cargó (por ejemplo,
+     porque el mensaje todavía no está publicado en AdSense), se usa
+     el aviso propio.
    ============================================================ */
 (function () {
   'use strict';
@@ -15,6 +32,8 @@
   var CLAVE = 'quimcalc-consent';   /* valores: 'granted' | 'denied' */
   var EN = (document.documentElement.lang || '').slice(0, 2) === 'en';
   var POLITICA = EN ? '/en/privacy.html' : '/politicas-de-privacidad.html';
+  var ESPERA_EUROPA = 4000;  /* ms que se espera al banner de Google con zona horaria europea */
+  var LIMITE_TCF = 15000;    /* ms durante los que se sigue atento a la API TCF */
 
   var almacen;
   try { almacen = window.localStorage; } catch (e) { almacen = null; }
@@ -37,18 +56,45 @@
     });
   }
 
-  /* Si ya hay una decisión previa, la aplicamos sin mostrar el banner. */
-  var previa = leer();
-  if (previa === 'granted') { actualizarConsentimiento('granted'); return; }
-  if (previa === 'denied')  { return; }  /* sigue denegado por defecto */
+  /* ── Región ─────────────────────────────────────────────── */
+  function zonaHorariaEuropea() {
+    var tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    return /^Europe\//.test(tz) ||
+      /^Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe)$/.test(tz) ||
+      tz === 'Arctic/Longyearbyen';
+  }
+
+  /* Llama a alAplicar(true|false) una sola vez, cuando el banner de Google
+     informa si aplica el RGPD. Si no aparece en LIMITE_TCF ms, no llama. */
+  function escucharTcf(alAplicar) {
+    var inicio = Date.now();
+    var avisado = false;
+    function avisar(valor) { if (!avisado) { avisado = true; alAplicar(valor); } }
+    (function sondear() {
+      if (typeof window.__tcfapi === 'function') {
+        try {
+          window.__tcfapi('addEventListener', 2, function (tcData, ok) {
+            if (ok && tcData && typeof tcData.gdprApplies === 'boolean') avisar(tcData.gdprApplies);
+          });
+        } catch (e) {}
+        return;
+      }
+      if (Date.now() - inicio < LIMITE_TCF) setTimeout(sondear, 200);
+    })();
+  }
+
+  /* ── Aviso propio ───────────────────────────────────────── */
+  var banner = null;        /* aviso visible, si lo hay */
+  var modoPropioActivo = false;
 
   function construirBanner() {
-    var banner = document.createElement('div');
-    banner.className = 'consent-banner';
-    banner.setAttribute('role', 'dialog');
-    banner.setAttribute('aria-live', 'polite');
-    banner.setAttribute('aria-label', EN ? 'Cookie notice' : 'Aviso de cookies');
-    banner.innerHTML =
+    var el = document.createElement('div');
+    el.className = 'consent-banner';
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-live', 'polite');
+    el.setAttribute('aria-label', EN ? 'Cookie notice' : 'Aviso de cookies');
+    el.innerHTML =
       '<p class="consent-banner__texto">' +
         (EN
           ? 'We use Google Analytics cookies to measure site usage anonymously. ' +
@@ -62,18 +108,18 @@
         '<button type="button" class="consent-banner__btn consent-banner__btn--rechazar" data-consent="denied">' + (EN ? 'Reject' : 'Rechazar') + '</button>' +
         '<button type="button" class="consent-banner__btn consent-banner__btn--aceptar" data-consent="granted">' + (EN ? 'Accept' : 'Aceptar') + '</button>' +
       '</div>';
-    return banner;
+    return el;
   }
 
-  function ocultar(banner) {
-    banner.classList.add('consent-banner--oculto');
+  function ocultar(el) {
+    el.classList.add('consent-banner--oculto');
     setTimeout(function () {
-      if (banner.parentNode) banner.parentNode.removeChild(banner);
+      if (el.parentNode) el.parentNode.removeChild(el);
     }, 300);
   }
 
   function mostrarBanner() {
-    var banner = construirBanner();
+    banner = construirBanner();
     banner.addEventListener('click', function (ev) {
       var btn = ev.target.closest ? ev.target.closest('[data-consent]') : null;
       if (!btn) return;
@@ -81,11 +127,42 @@
       guardar(decision);
       actualizarConsentimiento(decision);
       ocultar(banner);
+      banner = null;
     });
     document.body.appendChild(banner);
   }
 
-  if (document.body) mostrarBanner();
-  else document.addEventListener('DOMContentLoaded', mostrarBanner);
+  /* Fuera del EEE, el Reino Unido y Suiza: el comportamiento de siempre. */
+  function modoPropio() {
+    if (modoPropioActivo) return;
+    modoPropioActivo = true;
+    var previa = leer();
+    if (previa === 'granted') { actualizarConsentimiento('granted'); return; }
+    if (previa === 'denied') return;  /* sigue denegado por defecto */
+    if (document.body) mostrarBanner();
+    else document.addEventListener('DOMContentLoaded', mostrarBanner);
+  }
+
+  /* EEE, Reino Unido y Suiza: decide el banner de Google. Si el aviso
+     propio llegó a mostrarse y nadie respondió, se retira sin guardar. */
+  function modoGoogle() {
+    if (banner) { ocultar(banner); banner = null; }
+  }
+
+  /* ── Arranque ───────────────────────────────────────────── */
+  if (zonaHorariaEuropea()) {
+    var resuelto = false;
+    escucharTcf(function (aplica) {
+      if (resuelto) { if (aplica) modoGoogle(); return; }
+      resuelto = true;
+      if (aplica) modoGoogle(); else modoPropio();
+    });
+    setTimeout(function () {
+      if (!resuelto) { resuelto = true; modoPropio(); }
+    }, ESPERA_EUROPA);
+  } else {
+    modoPropio();
+    escucharTcf(function (aplica) { if (aplica) modoGoogle(); });
+  }
 
 })();

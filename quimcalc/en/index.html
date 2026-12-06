@@ -3,6 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Consent Mode v2: set before any Google tag (AdSense and gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // EEA, UK and Switzerland: denied until Google's consent banner grants it (AdSense > Privacy & messaging)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
+    // Rest of the world: denied until the visitor accepts our own notice (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+  <!-- Google AdSense: site tag only, no ad units. Loads Google's certified consent banner -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>
 
   <title>QuimCalc — Analytical Chemistry Lab Calculators</title>
   <meta name="description" content="Free calculators for the analytical chemistry lab: LOD/LOQ, calibration curves, titrant standardization, Karl Fischer, normality and uncertainty.">
@@ -60,18 +83,12 @@
       }
     } catch (e) {}
   </script>
-  <!-- Google tag (gtag.js) + Consent Mode v2 -->
+  <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    // Consent Mode v2: denied by default until the visitor accepts
-    gtag('consent', 'default', {
-      ad_storage: 'denied',
-      ad_user_data: 'denied',
-      ad_personalization: 'denied',
-      analytics_storage: 'denied'
-    });
+    // Consent Mode v2: defaults are set at the top of <head>
     gtag('js', new Date());
     gtag('config', 'G-JPQ3QTH9BN');
   </script>
@@ -83,12 +100,12 @@
   <header class="header">
     <div class="contenedor">
       <div class="header__inner">
-        <a href="index.html" class="header__logo">Quim<span>Calc</span></a>
+        <a href="/en/" class="header__logo">Quim<span>Calc</span></a>
         <nav class="header__nav" aria-label="Main navigation">
           <a href="#tools">Tools</a>
           <a href="about.html">About</a>
           <a href="contact.html">Contact</a>
-          <a href="../index.html" class="header__idioma" hreflang="es" lang="es" title="Versión en español">ES</a>
+          <a href="/" class="header__idioma" hreflang="es" lang="es" title="Versión en español">ES</a>
         </nav>
       </div>
     </div>
@@ -189,7 +206,7 @@
           <h2 id="about-title">About QuimCalc</h2>
         </div>
         <p>
-          QuimCalc started as a Spanish-language set of calculators for chemistry labs. The English section is growing, starting with the tools for analytical method validation (ICH Q2, ISO/IEC 17025). The <a href="../index.html" hreflang="es" lang="es">Spanish site</a> has 24 calculators and a blog.
+          QuimCalc started as a Spanish-language set of calculators for chemistry labs. The English section is growing, starting with the tools for analytical method validation (ICH Q2, ISO/IEC 17025). The <a href="/" hreflang="es" lang="es">Spanish site</a> has 24 calculators and a blog.
         </p>
       </div>
     </section>

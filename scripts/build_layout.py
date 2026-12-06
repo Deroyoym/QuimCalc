@@ -32,6 +32,17 @@ def rel(from_dir, target):
     return os.path.relpath(os.path.join(SITE, target), from_dir).replace(os.sep, '/')
 
 
+# Las portadas se enlazan por su URL canónica con barra ("/" y "/en/"), no
+# como index.html: así Google no ve dos URLs para la misma página.
+# blog/index.html sigue igual porque su canonical es /blog/index.html.
+PORTADAS = {'index.html': '/', 'en/index.html': '/en/'}
+
+
+def enlace(from_dir, target):
+    """href hacia una página del sitio: absoluto para las portadas, relativo para el resto."""
+    return PORTADAS.get(target) or rel(from_dir, target)
+
+
 def selector_idioma(file_abs, pares):
     """Enlace al otro idioma, solo si la página tiene traducción."""
     d = os.path.dirname(file_abs)
@@ -43,7 +54,7 @@ def selector_idioma(file_abs, pares):
         destino, code, texto, titulo = inv[rel_site], 'es', 'ES', 'Versión en español'
     else:
         return ''
-    href = rel(d, destino)
+    href = enlace(d, destino)
     return (f'          <a href="{href}" class="header__idioma" hreflang="{code}" lang="{code}" '
             f'title="{titulo}">{texto}</a>\n')
 
@@ -52,8 +63,8 @@ def build_header_en(file_abs, pares):
     d = os.path.dirname(file_abs)
     rel_site = os.path.relpath(file_abs, SITE).replace(os.sep, '/')
     is_home = (rel_site == 'en/index.html')
-    logo  = rel(d, 'en/index.html')
-    tools = '#tools' if is_home else rel(d, 'en/index.html') + '#tools'
+    logo  = enlace(d, 'en/index.html')
+    tools = '#tools' if is_home else enlace(d, 'en/index.html') + '#tools'
     a_tools = ' class="activo"' if rel_site.startswith('en/tools/') else ''
     blog = ''
     if os.path.exists(os.path.join(SITE, 'en/blog/index.html')):
@@ -118,9 +129,9 @@ def build_header(file_abs, pares=None):
     in_herramientas = rel_site.startswith('herramientas/')
     in_blog = rel_site == 'blog/index.html' or rel_site.startswith('blog/posts/')
 
-    logo     = rel(d, 'index.html')
+    logo     = enlace(d, 'index.html')
     # En el index raíz, "Herramientas" apunta al ancla local de la misma página.
-    herr     = '#herramientas' if is_root_index else rel(d, 'index.html') + '#herramientas'
+    herr     = '#herramientas' if is_root_index else enlace(d, 'index.html') + '#herramientas'
     blog     = rel(d, 'blog/index.html')
     sobre    = rel(d, 'sobre-el-proyecto.html')
     contacto = rel(d, 'contacto.html')

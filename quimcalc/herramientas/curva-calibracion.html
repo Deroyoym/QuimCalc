@@ -3,6 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Consent Mode v2: va antes de cualquier etiqueta de Google (AdSense y gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // EEE, Reino Unido y Suiza: denegado hasta que lo otorgue el banner de consentimiento de Google (AdSense > Privacidad y mensajes)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
+    // Resto del mundo: denegado hasta que la persona acepte el aviso propio (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+  <!-- Google AdSense: solo la etiqueta del sitio, sin bloques de anuncios. Carga el banner de consentimiento certificado de Google -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>
 
   <title>Curva de calibrado o de calibración online: recta y R²</title>
   <meta name="description" content="Genera tu curva de calibración o recta de calibrado: regresión lineal, R², LOD/LOQ e interpolación de muestras. Para espectrofotometría y más. Gratis.">
@@ -149,18 +172,12 @@
       }
     } catch (e) {}
   </script>
-  <!-- Google tag (gtag.js) + Consent Mode v2 -->
+  <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    // Consent Mode v2: denegado por defecto hasta que la persona acepte
-    gtag('consent', 'default', {
-      ad_storage: 'denied',
-      ad_user_data: 'denied',
-      ad_personalization: 'denied',
-      analytics_storage: 'denied'
-    });
+    // Consent Mode v2: los valores por defecto se definen al principio del <head>
     gtag('js', new Date());
     gtag('config', 'G-JPQ3QTH9BN');
   </script>
@@ -173,9 +190,9 @@
   <header class="header">
     <div class="contenedor">
       <div class="header__inner">
-        <a href="../index.html" class="header__logo">Quim<span>Calc</span></a>
+        <a href="/" class="header__logo">Quim<span>Calc</span></a>
         <nav class="header__nav" aria-label="Navegación principal">
-          <a href="../index.html#herramientas" class="activo">Herramientas</a>
+          <a href="/#herramientas" class="activo">Herramientas</a>
           <a href="../blog/index.html">Blog</a>
           <a href="../sobre-el-proyecto.html">Sobre el proyecto</a>
           <a href="../contacto.html">Contacto</a>
@@ -189,7 +206,7 @@
     <div class="contenedor">
 
       <nav class="breadcrumb" aria-label="Ubicación en el sitio">
-        <a href="../index.html">Inicio</a>
+        <a href="/">Inicio</a>
         <span aria-hidden="true">›</span>
         <span>Curva de Calibración</span>
       </nav>
@@ -461,6 +478,8 @@
         <ul class="otras-conversiones">
           <li><a href="../blog/posts/como-construir-curva-de-calibracion.html">Cómo construir una curva de calibración paso a paso</a>: Domina la preparación y el análisis de tus curvas de calibración. Una guía paso a paso para ingresar datos correctamente, evaluar el coeficiente de correlación (R²), interpolar muestras y asegurar la trazabilidad.</li>
           <li><a href="../blog/posts/espectrofotometria-curva-calibracion.html">Espectrofotometría UV-Vis y curva de calibración: guía práctica</a>: Ley de Beer-Lambert, cómo construir una curva de calibración correctamente, cómo interpretar el R² y calcular concentraciones de muestras desconocidas.</li>
+          <li><a href="../blog/posts/que-es-el-limite-de-deteccion.html">Qué es el límite de detección (LOD) y cómo se calcula</a>: cómo obtener el LOD y el LOQ a partir de la curva.</li>
+          <li><a href="../blog/posts/como-documentar-validacion-metodo-interno.html">Cómo documentar la validación de un método interno</a>: dónde entra la linealidad en el informe de validación.</li>
         </ul>
       </div>
 

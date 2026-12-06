@@ -34,24 +34,6 @@
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://quimcalc.com/politicas-de-privacidad.html</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://quimcalc.com/politicas-de-privacidad.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://quimcalc.com/en/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://quimcalc.com/politicas-de-privacidad.html"/>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://quimcalc.com/terminos-de-uso.html</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://quimcalc.com/terminos-de-uso.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://quimcalc.com/en/terms.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://quimcalc.com/terminos-de-uso.html"/>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
     <loc>https://quimcalc.com/herramientas/tabla-solubilidad.html</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
@@ -395,24 +377,6 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://quimcalc.com/contacto.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://quimcalc.com/en/contact.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://quimcalc.com/contacto.html"/>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://quimcalc.com/en/privacy.html</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://quimcalc.com/politicas-de-privacidad.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://quimcalc.com/en/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://quimcalc.com/politicas-de-privacidad.html"/>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://quimcalc.com/en/terms.html</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://quimcalc.com/terminos-de-uso.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://quimcalc.com/en/terms.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://quimcalc.com/terminos-de-uso.html"/>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
