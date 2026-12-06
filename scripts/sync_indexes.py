@@ -320,8 +320,7 @@ def update_sw(tools):
     content = bump_sw_version(content)
 
     static_urls = [
-        "  '/'",
-        "  '/index.html'",
+        "  '/'",                                      # /index.html redirige a / (vercel.json): no se precachea
         "  '/styles.css'",
         "  '/assets/site.webmanifest'",
         "  '/js/entrada-decimal.js'",
