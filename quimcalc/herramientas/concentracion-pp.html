@@ -3,6 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Consent Mode v2: va antes de cualquier etiqueta de Google (AdSense y gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // EEE, Reino Unido y Suiza: denegado hasta que lo otorgue el banner de consentimiento de Google (AdSense > Privacidad y mensajes)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
+    // Resto del mundo: denegado hasta que la persona acepte el aviso propio (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+  <!-- Google AdSense: solo la etiqueta del sitio, sin bloques de anuncios. Carga el banner de consentimiento certificado de Google -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>
 
   <title>Porcentaje p/p, p/v y v/v: calculadora de soluciones</title>
   <meta name="description" content="Calcula el porcentaje p/p, p/v o v/v de una solución, o cuánto soluto pesar o medir para prepararla. Con fórmulas y ejemplos resueltos. Gratis.">
@@ -141,18 +164,12 @@
       }
     } catch (e) {}
   </script>
-  <!-- Google tag (gtag.js) + Consent Mode v2 -->
+  <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    // Consent Mode v2: denegado por defecto hasta que la persona acepte
-    gtag('consent', 'default', {
-      ad_storage: 'denied',
-      ad_user_data: 'denied',
-      ad_personalization: 'denied',
-      analytics_storage: 'denied'
-    });
+    // Consent Mode v2: los valores por defecto se definen al principio del <head>
     gtag('js', new Date());
     gtag('config', 'G-JPQ3QTH9BN');
   </script>

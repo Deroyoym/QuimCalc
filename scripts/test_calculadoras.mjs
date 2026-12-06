@@ -714,7 +714,7 @@ const chromium = loadChromium();
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const ctx = await browser.newContext({ viewport: { width: 375, height: 800 } });
 // Sin analíticas ni recursos externos durante las pruebas
-await ctx.route(/googletagmanager|google-analytics|_vercel|fonts\.(googleapis|gstatic)/, r => r.abort());
+await ctx.route(/googletagmanager|google-analytics|googlesyndication|fundingchoices|_vercel|fonts\.(googleapis|gstatic)/, r => r.abort());
 await ctx.addInitScript(() => { try { localStorage.setItem('quimcalc-consent', 'denied'); } catch (e) {} });
 
 async function abrir(ruta) {
@@ -871,7 +871,7 @@ for (const [ruta, nombre, prueba] of MEDICION.filter(t => t[0].includes(FILTRO))
 if ('interno'.includes(FILTRO) || FILTRO === '') {
   // Tráfico interno: con la marca en localStorage, gtag queda desactivado antes de cargar
   const ctx2 = await browser.newContext();
-  await ctx2.route(/googletagmanager|google-analytics|_vercel|fonts\.(googleapis|gstatic)/, r => r.abort());
+  await ctx2.route(/googletagmanager|google-analytics|googlesyndication|fundingchoices|_vercel|fonts\.(googleapis|gstatic)/, r => r.abort());
   await ctx2.addInitScript(() => { try { localStorage.setItem('quimcalc_interno', '1'); localStorage.setItem('quimcalc-consent', 'denied'); } catch (e) {} });
   const p2 = await ctx2.newPage();
   await p2.goto(`${BASE}/herramientas/conversor-ppm-mgl.html`, { waitUntil: 'load' });
