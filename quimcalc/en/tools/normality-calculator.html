@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en" data-herramienta="calculadora-normalidad">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Normality Calculator: N, M and Grams to Weigh | QuimCalc</title>
+  <meta name="description" content="How much to weigh for 250 mL of 0.1 N Na₂CO₃? Calculate normality, equivalence factor and equivalent weight for 15 common reagents. Free.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quimcalc.com/en/tools/normality-calculator.html">
+  <meta property="og:title" content="Normality Calculator: N, M and Grams to Weigh | QuimCalc">
+  <meta property="og:description" content="How much to weigh for 250 mL of 0.1 N Na₂CO₃? Calculate normality, equivalence factor and equivalent weight for 15 common reagents. Free.">
+  <meta property="og:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta property="og:site_name" content="QuimCalc">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Normality Calculator: N, M and Grams to Weigh | QuimCalc">
+  <meta name="twitter:description" content="How much to weigh for 250 mL of 0.1 N Na₂CO₃? Calculate normality, equivalence factor and equivalent weight for 15 common reagents. Free.">
+  <meta name="twitter:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta name="author" content="QuimCalc">
+  <link rel="canonical" href="https://quimcalc.com/en/tools/normality-calculator.html">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="es" href="https://quimcalc.com/herramientas/calculadora-normalidad.html">
+  <link rel="alternate" hreflang="en" href="https://quimcalc.com/en/tools/normality-calculator.html">
+  <link rel="alternate" hreflang="x-default" href="https://quimcalc.com/herramientas/calculadora-normalidad.html">
+  <!-- /hreflang -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../herramientas/css/volumetria-lab.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="manifest" href="../../assets/site.webmanifest">
+  <meta name="theme-color" content="#1C2E22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QuimCalc">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "dateModified": "2026-12-06",
+    "name": "Normality and Equivalent Weight Calculator",
+    "description": "How much to weigh for 250 mL of 0.1 N Na₂CO₃? Calculate normality, equivalence factor and equivalent weight for 15 common reagents. Free.",
+    "url": "https://quimcalc.com/en/tools/normality-calculator.html",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "isAccessibleForFree": true,
+    "inLanguage": "en",
+    "featureList": [
+      "Normality to molarity conversion (N ↔ M)",
+      "Equivalent weight",
+      "Mass to weigh with purity correction",
+      "15 preset reagents with the equivalence factor for their usual reaction",
+      "Warnings for non-primary standards, poorly soluble reagents and liquid acids"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "provider": {
+      "@type": "Organization",
+      "name": "QuimCalc",
+      "url": "https://quimcalc.com/en/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "dateModified": "2026-12-06",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do you calculate the normality of a solution?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Divide the equivalents of solute by the volume of solution in liters. In practice, calculate the molarity and multiply it by the equivalence factor: N = M × f. For example, 4.904 g of H₂SO₄ (98.072 g/mol) in 1 L gives 0.05000 M. With f = 2 in an acid-base titration, the solution is 0.1000 N."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between normality and molarity?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Molarity counts moles of solute per liter and does not depend on the reaction. Normality counts equivalents per liter, so it does depend on the reaction: it is the molarity multiplied by the equivalence factor f. For HCl or NaOH (f = 1) both are equal. For H₂SO₄ (f = 2), a 1 M solution is 2 N."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why can H₃PO₄ have different normalities?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Because it does not always give up all its protons. Titrated to the first equivalence point (pH ≈ 4.7), one H⁺ reacts and f = 1. Titrated to the second (pH ≈ 9.7), f = 2. The third H⁺ (pKa₃ ≈ 12.35) cannot be titrated directly in water, so f = 3 applies only to reactions in which all three react, such as the precipitation of Ag₃PO₄."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you find the equivalence factor in a redox reaction?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It is the number of electrons gained or lost by each mole of the reagent. In acidic medium, permanganate goes from Mn(VII) to Mn(II) and gains 5 electrons, so f = 5. Dichromate goes from 2 Cr(VI) to 2 Cr(III) and gains 6 electrons, so f = 6."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is normality still used?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "IUPAC discourages normality and recommends mol/L together with the stoichiometry of the reaction. Even so, many classical titration methods (acidity, alkalinity, permanganometry) and some pharmacopeias, such as the USP–NF, still use it. That is why it is worth knowing how to convert it."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://quimcalc.com/en/" },
+      { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://quimcalc.com/en/index.html#tools" },
+      { "@type": "ListItem", "position": 3, "name": "Normality and equivalent weight", "item": "https://quimcalc.com/en/tools/normality-calculator.html" }
+    ]
+  }
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+
+  <!-- Internal traffic: if this browser is flagged (localStorage quimcalc_interno = 1), GA4 sends no data -->
+  <script>
+    try {
+      if (localStorage.getItem('quimcalc_interno') === '1') {
+        window['ga-disable-G-JPQ3QTH9BN'] = true;
+      }
+    } catch (e) {}
+  </script>
+  <!-- Google tag (gtag.js) + Consent Mode v2 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: denied by default until the visitor accepts
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-JPQ3QTH9BN');
+  </script>
+  <script src="../../js/consent-banner.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="contenedor">
+      <div class="header__inner">
+        <a href="../index.html" class="header__logo">Quim<span>Calc</span></a>
+        <nav class="header__nav" aria-label="Main navigation">
+          <a href="../index.html#tools" class="activo">Tools</a>
+          <a href="../about.html">About</a>
+          <a href="../contact.html">Contact</a>
+          <a href="../../herramientas/calculadora-normalidad.html" class="header__idioma" hreflang="es" lang="es" title="Versión en español">ES</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="pagina-herramienta">
+      <div class="contenedor">
+
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">›</span>
+          <a href="../index.html#tools">Tools</a>
+          <span aria-hidden="true">›</span>
+          <span>Normality and equivalent weight</span>
+        </nav>
+
+        <div class="pagina-herramienta__encabezado">
+          <h1 class="pagina-herramienta__titulo">Normality and Equivalent Weight Calculator</h1>
+          <p class="pagina-herramienta__descripcion">
+            Pick the reagent, check its equivalence factor and convert normality (eq/L) to molarity (mol/L). Or find how many grams to weigh for a normal solution, corrected for purity.
+          </p>
+        </div>
+
+        <div class="calculadora" role="form" aria-label="Normality and equivalent weight calculator">
+
+          <fieldset style="border:none;padding:0;margin:0 0 var(--espacio-lg);">
+            <legend class="rotulo-seccion rotulo-seccion--fuerte">Reagent</legend>
+            <div class="campo-grupo">
+              <label for="reactivo">Reagent</label>
+              <select id="reactivo">
+                <option value="hcl">HCl (hydrochloric acid)</option>
+                <option value="hno3">HNO₃ (nitric acid)</option>
+                <option value="h2so4">H₂SO₄ (sulfuric acid)</option>
+                <option value="h3po4">H₃PO₄ (phosphoric acid)</option>
+                <option value="acetico">CH₃COOH (acetic acid)</option>
+                <option value="oxalico">H₂C₂O₄·2H₂O (oxalic acid dihydrate)</option>
+                <option value="naoh">NaOH (sodium hydroxide)</option>
+                <option value="koh">KOH (potassium hydroxide)</option>
+                <option value="caoh2">Ca(OH)₂ (calcium hydroxide)</option>
+                <option value="na2co3">Na₂CO₃ (sodium carbonate)</option>
+                <option value="kmno4">KMnO₄ (potassium permanganate)</option>
+                <option value="k2cr2o7">K₂Cr₂O₇ (potassium dichromate)</option>
+                <option value="tiosulf">Na₂S₂O₃·5H₂O (sodium thiosulfate pentahydrate)</option>
+                <option value="iodo">I₂ (iodine)</option>
+                <option value="agno3">AgNO₃ (silver nitrate)</option>
+                <option value="otro">Other reagent</option>
+              </select>
+              <span class="ayuda" id="nota-reactivo" aria-live="polite"></span>
+            </div>
+            <div class="campo-grupo">
+              <label for="masa-molar">Molar mass (g/mol)</label>
+              <input type="number" id="masa-molar" step="any" placeholder="e.g. 98.072">
+              <span class="ayuda">For other reagents, use the <a href="../../herramientas/masa-molar.html" hreflang="es">molar mass calculator</a> (in Spanish).</span>
+            </div>
+            <div class="campo-grupo">
+              <label for="feq">Equivalence factor f (H⁺, OH⁻ or e⁻ per mol)</label>
+              <input type="number" id="feq" step="any" placeholder="e.g. 2">
+            </div>
+          </fieldset>
+
+          <div class="campo-grupo">
+            <label for="modo">What do you want to calculate?</label>
+            <select id="modo">
+              <option value="convertir">Convert between normality and molarity</option>
+              <option value="preparar">Mass to weigh for a normal (N) solution</option>
+            </select>
+          </div>
+
+          <fieldset class="bloque-modo" data-modo="convertir" style="border:none;padding:0;margin:0 0 var(--espacio-lg);">
+            <div class="campo-grupo">
+              <label for="conc">Known concentration</label>
+              <div class="campo-fila">
+                <input type="number" id="conc" step="any" placeholder="e.g. 0.1">
+                <select id="unidad-conc" aria-label="Concentration unit">
+                  <option value="M">mol/L (M)</option>
+                  <option value="N">eq/L (N)</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="bloque-modo" data-modo="preparar" style="border:none;padding:0;margin:0 0 var(--espacio-lg);" hidden>
+            <div class="campo-grupo">
+              <label for="n-deseada">Target normality (eq/L)</label>
+              <input type="number" id="n-deseada" step="any" placeholder="e.g. 0.1">
+            </div>
+            <div class="campo-grupo">
+              <label for="v-prep">Volume to prepare</label>
+              <div class="campo-fila">
+                <input type="number" id="v-prep" step="any" placeholder="e.g. 250">
+                <select id="unidad-v" aria-label="Volume unit">
+                  <option value="mL">mL</option>
+                  <option value="L">L</option>
+                </select>
+              </div>
+            </div>
+            <div class="campo-grupo">
+              <label for="pureza">Reagent purity (%)</label>
+              <input type="number" id="pureza" step="any" placeholder="e.g. 99.5">
+              <span class="ayuda">Leave it blank to use 100 %. Use the assay from the label or the certificate of analysis.</span>
+            </div>
+          </fieldset>
+
+          <button class="btn btn--primario" id="btn-calcular" type="button">Calculate</button>
+
+          <div class="resultado" id="resultado" role="status" aria-live="polite">
+            <p class="resultado__etiqueta" id="resultado-etiqueta">Result</p>
+            <p class="resultado__valor" id="resultado-valor">—</p>
+            <p class="resultado__formula" id="resultado-formula"></p>
+            <div id="resultado-extra"></div>
+          </div>
+        </div><!-- /calculadora -->
+
+        <div class="seccion-educativa">
+
+          <h2 id="normality-formula">How to calculate normality</h2>
+          <p>
+            Normality is calculated as N = M × f, where f is the number of H⁺, OH⁻ or electrons that each mole of the reagent exchanges in the reaction. It expresses equivalents (gram equivalents) of solute per liter of solution. Routine methods also use milliequivalents per liter (meq/L). Because it depends on the reaction, the normality of the same solution can change with the method. Molarity does not.
+          </p>
+          <div class="ejemplo-bloque">
+            <strong>Formulas</strong>
+            <p>N = M × f</p>
+            <p>EW (g/eq) = M<sub>m</sub> / f</p>
+            <p>mass to weigh (g) = N × V (L) × EW / (P / 100)</p>
+            <p>f = H⁺, OH⁻ or electrons exchanged per mole in the reaction; EW = equivalent weight; M<sub>m</sub> = molar mass; P = purity (%).</p>
+          </div>
+
+          <h2 id="equivalence-factors">Equivalence factors of the preset reagents</h2>
+          <p>
+            The factor is not a property of the compound alone: it comes from the reaction you use. These are the defaults in the calculator. Change f if your method uses a different reaction.
+          </p>
+          <div class="tabla-wrapper">
+            <table class="tabla-referencia tabla-referencia--compacta">
+              <thead>
+                <tr><th>Reagent</th><th>f</th><th>Basis</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>HCl, HNO<sub>3</sub>, CH<sub>3</sub>COOH</td><td>1</td><td>1 H⁺ per mol</td></tr>
+                <tr><td>H<sub>2</sub>SO<sub>4</sub></td><td>2</td><td>2 H⁺ per mol (acid-base)</td></tr>
+                <tr><td>H<sub>3</sub>PO<sub>4</sub></td><td>1 or 2</td><td>1st or 2nd end point (pH ≈ 4.7 or 9.7)</td></tr>
+                <tr><td>H<sub>2</sub>C<sub>2</sub>O<sub>4</sub>·2H<sub>2</sub>O</td><td>2</td><td>2 H⁺ as an acid, 2 e⁻ as a reducing agent</td></tr>
+                <tr><td>NaOH, KOH</td><td>1</td><td>1 OH⁻ per mol</td></tr>
+                <tr><td>Ca(OH)<sub>2</sub></td><td>2</td><td>2 OH⁻ per mol</td></tr>
+                <tr><td>Na<sub>2</sub>CO<sub>3</sub></td><td>2 or 1</td><td>To CO<sub>2</sub> (methyl orange) or to HCO<sub>3</sub>⁻ (phenolphthalein)</td></tr>
+                <tr><td>KMnO<sub>4</sub></td><td>5 or 3</td><td>Acidic medium (→ Mn²⁺) or neutral medium (→ MnO<sub>2</sub>)</td></tr>
+                <tr><td>K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub></td><td>6</td><td>Cr<sub>2</sub>O<sub>7</sub>²⁻ → 2 Cr³⁺</td></tr>
+                <tr><td>Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub>·5H<sub>2</sub>O</td><td>1</td><td>1 e⁻ per mol with iodine</td></tr>
+                <tr><td>I<sub>2</sub></td><td>2</td><td>I<sub>2</sub> → 2 I⁻</td></tr>
+                <tr><td>AgNO<sub>3</sub></td><td>1</td><td>1 Ag⁺ per mol (precipitation)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="worked-examples">Worked examples</h2>
+          <div class="ejemplo-bloque">
+            <p>H<sub>2</sub>SO<sub>4</sub> (M<sub>m</sub> = 98.072 g/mol; f = 2): EW = 98.072 / 2 = <strong>49.036 g/eq</strong>.</p>
+            <p>250 mL of 0.1 N Na<sub>2</sub>CO<sub>3</sub> (f = 2, titrated to CO<sub>2</sub>): m = 0.1 × 0.250 × 105.988 / 2 = <strong>1.3249 g</strong>.</p>
+            <p>1 L of 0.1 N KMnO<sub>4</sub> in acidic medium (f = 5): m = 0.1 × 1 × 158.032 / 5 = <strong>3.1606 g</strong>. KMnO<sub>4</sub> is not a primary standard, so standardize the solution afterward with the <a href="titrant-standardization-calculator.html">titrant standardization calculator</a>.</p>
+          </div>
+
+          <h2 id="before-you-weigh">Before you weigh</h2>
+          <ul>
+            <li><strong>Non-primary standards.</strong> NaOH, KOH, Ca(OH)<sub>2</sub>, KMnO<sub>4</sub>, Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> and I<sub>2</sub> do not give an exact normality by weighing. Prepare an approximate solution and standardize it.</li>
+            <li><strong>Liquid acids.</strong> HCl, HNO<sub>3</sub>, H<sub>2</sub>SO<sub>4</sub>, H<sub>3</sub>PO<sub>4</sub> and acetic acid come as concentrated liquids. Convert to M = N / f and use the <a href="concentrated-acid-dilution-calculator.html">concentrated acid dilution calculator</a> to find the volume to measure.</li>
+            <li><strong>Ca(OH)<sub>2</sub> solubility.</strong> A saturated solution is only about 0.047 N at 20 °C. Use NaOH or KOH for higher concentrations.</li>
+            <li><strong>Iodine.</strong> I<sub>2</sub> barely dissolves in water. Dissolve it in concentrated KI solution (about 40 g/L for 0.1 N), which forms I<sub>3</sub>⁻.</li>
+          </ul>
+
+          <h2 id="faq">Frequently asked questions</h2>
+
+          <div class="faq-item">
+            <h3>How do you calculate the normality of a solution?</h3>
+            <p>Divide the equivalents of solute by the volume of solution in liters. In practice, calculate the molarity and multiply it by the equivalence factor: N = M × f. For example, 4.904 g of H₂SO₄ (98.072 g/mol) in 1 L gives 0.05000 M. With f = 2 in an acid-base titration, the solution is 0.1000 N.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>What is the difference between normality and molarity?</h3>
+            <p>Molarity counts moles of solute per liter and does not depend on the reaction. Normality counts equivalents per liter, so it does depend on the reaction: it is the molarity multiplied by the equivalence factor f. For HCl or NaOH (f = 1) both are equal. For H₂SO₄ (f = 2), a 1 M solution is 2 N.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Why can H₃PO₄ have different normalities?</h3>
+            <p>Because it does not always give up all its protons. Titrated to the first equivalence point (pH ≈ 4.7), one H⁺ reacts and f = 1. Titrated to the second (pH ≈ 9.7), f = 2. The third H⁺ (pKa₃ ≈ 12.35) cannot be titrated directly in water, so f = 3 applies only to reactions in which all three react, such as the precipitation of Ag₃PO₄.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>How do you find the equivalence factor in a redox reaction?</h3>
+            <p>It is the number of electrons gained or lost by each mole of the reagent. In acidic medium, permanganate goes from Mn(VII) to Mn(II) and gains 5 electrons, so f = 5. Dichromate goes from 2 Cr(VI) to 2 Cr(III) and gains 6 electrons, so f = 6.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Is normality still used?</h3>
+            <p>IUPAC discourages normality and recommends mol/L together with the stoichiometry of the reaction. Even so, many classical titration methods (acidity, alkalinity, permanganometry) and some pharmacopeias, such as the USP–NF, still use it. That is why it is worth knowing how to convert it.</p>
+          </div>
+
+        </div>
+
+        <div class="bloque-blog-relacionado">
+          <p class="bloque-blog-relacionado__etiqueta">Related tools</p>
+          <ul class="otras-conversiones">
+            <li><a href="titrant-standardization-calculator.html">Titrant standardization calculator</a>: find the actual concentration after you prepare the solution.</li>
+            <li><a href="concentrated-acid-dilution-calculator.html">Concentrated acid dilution calculator</a>: for concentrated liquid acids (use M = N / f).</li>
+            <li><a href="../../herramientas/solucion-desde-solido.html" hreflang="es">Solution from a solid with purity</a> (in Spanish): when the concentration is in mol/L or g/L.</li>
+            <li><a href="../../herramientas/calculadora-titulacion.html" hreflang="es">Titration calculator</a> (in Spanish): find the concentration of a sample with N₁V₁ = N₂V₂.</li>
+          </ul>
+        </div>
+
+        <div class="bloque-blog-relacionado bloque-profundizar">
+          <p class="bloque-blog-relacionado__etiqueta">Further reading</p>
+          <ul class="otras-conversiones">
+            <li><a href="../../blog/posts/normalidad-vs-molaridad.html" hreflang="es">Normality vs. molarity</a> (in Spanish): differences, equivalence factors and when to use each.</li>
+            <li><a href="../../blog/posts/como-preparar-hcl-1m-desde-hcl-37.html" hreflang="es">How to prepare 1 M HCl from 37 % HCl</a> (in Spanish): including a recipe given in normality.</li>
+          </ul>
+        </div>
+
+        <p class="ayuda">This calculator is also available <a href="../../herramientas/calculadora-normalidad.html" hreflang="es" lang="es">in Spanish</a>.</p>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="contenedor">
+      <div class="footer__inner">
+        <p class="footer__texto">© 2026 QuimCalc — Tools for the chemistry lab.</p>
+        <nav class="footer__links" aria-label="Footer links">
+          <a href="../about.html">About</a>
+          <a href="../privacy.html">Privacy</a>
+          <a href="../terms.html">Terms of use</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../js/formato-numero.js"></script>
+  <script src="../../herramientas/js/masas-atomicas.js"></script>
+  <script src="../../js/medicion.js"></script>
+  <script src="../../herramientas/js/calculadora-normalidad.js"></script>
+  <script type="module" src="../../js/init-speed-insights.js"></script>
+  <script src="../../js/pwa-register.js"></script>
+  <script src="../../js/historial.js"></script>
+  <script src="../../js/compartir.js"></script>
+  <script src="../../js/copiar-resultado.js"></script>
+
+</body>
+</html>
