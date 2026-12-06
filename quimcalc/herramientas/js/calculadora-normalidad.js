@@ -203,7 +203,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (LIQUIDOS.indexOf(clave) >= 0) {
         avisos.push(T.avisoLiquido(F(N / f, 4)));
       }
-      if (clave === 'caoh2' && N > 0.04) {
+      if (clave === 'caoh2' && N > 0.047) {   /* solubilidad ≈ 0,047 N a 20 °C */
         avisos.push(T.avisoCaOH2);
       }
       if (clave === 'iodo') {
