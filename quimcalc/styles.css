@@ -2313,3 +2313,10 @@ input[aria-invalid="true"] {
   background: none; border: none; padding: 0; cursor: pointer;
   font: inherit; color: var(--color-texto-suave); text-decoration: underline;
 }
+.btn--secundario-autor {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 12px 20px; border-radius: var(--radio-sm);
+  border: 1px solid var(--color-borde); background-color: transparent;
+  color: var(--color-texto); font-weight: 600; text-decoration: none;
+}
+.btn--secundario-autor:hover { border-color: var(--color-acento); color: var(--color-acento); }
