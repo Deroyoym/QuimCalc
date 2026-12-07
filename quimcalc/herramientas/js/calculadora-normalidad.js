@@ -145,9 +145,10 @@ document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.bloque-modo').forEach(function (b) { b.hidden = b.dataset.modo !== selModo.value; });
     limpiar();
   }
-  function limpiar() { res.classList.remove('visible', 'resultado--error'); resExtra.innerHTML = ''; }
+  function limpiar() { res.classList.remove('visible', 'resultado--error'); resExtra.innerHTML = ''; if (window.QCSiguientePaso) QCSiguientePaso.ocultar(); }
 
   function mostrarError(msg) {
+    if (window.QCSiguientePaso) QCSiguientePaso.ocultar();
     res.classList.add('visible', 'resultado--error');
     resEtiq.textContent = T.error; resValor.textContent = msg; resForm.textContent = ''; resExtra.innerHTML = '';
   }
@@ -190,6 +191,14 @@ document.addEventListener('DOMContentLoaded', function () {
         u === 'N' ? F(M, 5) + ' mol/L (M)' : F(N, 5) + ' eq/L (N)',
         u === 'N' ? 'M = N / f = ' + E(c) + ' / ' + E(f) : 'N = M × f = ' + E(c) + ' × ' + E(f),
         [[T.miniN, F(N, 5) + ' N'], [T.miniM, F(M, 5) + ' M'], [T.miniPE, F(PE, 5) + ' g/eq']], avisos, nombre);
+      if (window.QCSiguientePaso) {
+        QCSiguientePaso.mostrar([
+          { titulo: 'Diluir esta solución', detalle: 'C₁V₁ = C₂V₂ a partir de ' + F(c, 4) + (u === 'N' ? ' N' : ' M'),
+            herramienta: 'calculadora-diluciones', params: { c1: c } },
+          { titulo: 'Normalidad vs. molaridad', detalle: 'Artículo · cuándo conviene usar cada una',
+            url: '../blog/posts/normalidad-vs-molaridad.html' }
+        ]);
+      }
     } else {
       const N = leer('n-deseada'), V = leer('v-prep'), Pl = leer('pureza');
       const P = Pl === null ? 100 : Pl;
@@ -215,6 +224,20 @@ document.addEventListener('DOMContentLoaded', function () {
       mostrar(T.masaDe(etq), masaTexto(m),
         'm = N × V × ' + T.pe + ' / (P/100) = ' + E(N) + ' eq/L × ' + E(VL) + ' L × ' + F(PE, 5) + ' g/eq' + (P < 100 ? ' / ' + E(P / 100) : ''),
         [[T.miniPE, F(PE, 5) + ' g/eq'], [T.miniEq, F(N * VL, 5) + ' eq'], [T.miniM, F(N / f, 5) + ' M']], avisos, nombre);
+      if (window.QCSiguientePaso) {
+        const pasos = [];
+        if (LIQUIDOS.indexOf(clave) >= 0) {
+          pasos.push({ titulo: 'Calcular el volumen del ácido concentrado', detalle: 'Se compra líquido: la molaridad (' + F(N / f, 4) + ' mol/L) ya va cargada',
+            herramienta: 'diluciones-reactivo-comercial', params: { 'c-final': N / f, 'unidad-c': 'mol/L', 'v-final': V, 'unidad-v': uV, 'masa-molar': Mm } });
+        }
+        if (A_ESTANDARIZAR.indexOf(clave) >= 0 || LIQUIDOS.indexOf(clave) >= 0) {
+          pasos.push({ titulo: 'Estandarizar la solución', detalle: 'No es patrón primario: calcula su factor de corrección',
+            herramienta: 'factor-correccion-estandarizacion', params: { 'c-nominal': N / f } });
+        }
+        pasos.push({ titulo: 'Preparar soluciones más diluidas', detalle: 'C₁V₁ = C₂V₂ a partir de ' + F(N, 4) + ' N',
+          herramienta: 'calculadora-diluciones', params: { c1: N } });
+        QCSiguientePaso.mostrar(pasos);
+      }
     }
   }
 

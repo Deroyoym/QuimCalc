@@ -193,6 +193,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* ── Limpiar todo ───────────────────────────────────────── */
   btnLimpiar.addEventListener('click', function () {
+    if (window.QCSiguientePaso) QCSiguientePaso.ocultar();
     puntos = [];
     actualizarTabla();
     limpiarGrafico();
@@ -296,6 +297,16 @@ document.addEventListener('DOMContentLoaded', function () {
     /* Medición diferida: la curva se recalcula sola al agregar o quitar puntos,
        así que se envía un evento 1,5 s después del último cambio */
     if (window.trackCalculoDiferido) trackCalculoDiferido('curva-calibracion');
+    if (window.QCSiguientePaso) {
+      QCSiguientePaso.mostrar([
+        { titulo: 'Comparar el LOD y el LOQ con otros métodos', detalle: 'Blanco o señal/ruido; la pendiente y el Se de esta recta ya van cargados',
+          herramienta: 'lod-loq', params: { metodo: 'curva', pendiente: reg.m, 'se-regresion': reg.Se } },
+        { titulo: 'Preparar los patrones por diluciones seriadas', detalle: 'Tabla de volúmenes para cada tubo',
+          herramienta: 'diluciones-seriadas', params: {} },
+        { titulo: 'Verificar la exactitud con un ensayo de recuperación', detalle: '% de recuperación, sesgo y CV',
+          herramienta: 'recuperacion-error', params: {} }
+      ]);
+    }
   }
 
   /* ── DIBUJAR GRÁFICO EN CANVAS ───────────────────────────

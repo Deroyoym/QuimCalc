@@ -72,6 +72,17 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     mostrarResultado(res[0], res[1], res[2], !enVivo);
     mostrarEquivalencias(ppm, mgl);
+    if (window.QCSiguientePaso) {
+      const mglTxt = conComa(formatear(mgl));
+      QCSiguientePaso.mostrar([
+        { titulo: 'Preparar este patrón diluyendo', detalle: 'Paso ' + mglTxt + ' mg/L a la calculadora C₁V₁ = C₂V₂',
+          herramienta: 'calculadora-diluciones', params: { c1: mgl } },
+        { titulo: 'Pasarlo a molaridad', detalle: 'Con la masa molar del soluto',
+          herramienta: 'conversor-concentracion', params: { valor: mgl, 'unidad-entrada': 'mg/L' } },
+        { titulo: 'Entender cuándo ppm ≠ mg/L', detalle: 'Artículo · densidad, sólidos y gases',
+          url: '../blog/posts/que-son-las-ppm-y-como-convertirlas.html' }
+      ]);
+    }
 
     const registrar = function () {
       if (window.QuimCalcHistorial) window.QuimCalcHistorial.registrar(conComa(res[0]), conComa(res[2]));
@@ -132,11 +143,13 @@ document.addEventListener('DOMContentLoaded', function () {
   function ocultar() {
     bloqueResultado.classList.remove('visible');
     ocultarEquivalencias();
+    if (window.QCSiguientePaso) QCSiguientePaso.ocultar();
   }
 
   function mostrarError(mensaje) {
     mensaje = conComa(mensaje);
     ocultarEquivalencias();
+    if (window.QCSiguientePaso) QCSiguientePaso.ocultar();
     bloqueResultado.classList.add('resultado--error');
     etiquetaResultado.textContent = 'Error';
     valorResultado.textContent    = mensaje;

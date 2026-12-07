@@ -1,0 +1,137 @@
+/* ============================================================
+   SIGUIENTE PASO — «¿Y ahora qué necesitas?»
+   Archivo: js/siguiente-paso.js
+
+   1. En la herramienta de origen: después de un resultado válido,
+      la herramienta llama a
+          QCSiguientePaso.mostrar([
+            { titulo, detalle, herramienta: 'calculadora-diluciones', params: { c1: 250 } },
+            { titulo, detalle, url: '../blog/posts/…html' }
+          ]);
+      y aparece un bloque debajo de la calculadora con enlaces que
+      llevan los valores en la URL (?c1=250&desde=conversor-ppm-mgl).
+      Si el resultado deja de ser válido: QCSiguientePaso.ocultar().
+      Cada clic envía a GA4 el evento «siguiente_paso» { desde, hacia }.
+
+   2. En la herramienta de destino: al cargar, completa los campos
+      cuyo id coincide con un parámetro de la URL (los <select> solo
+      si la opción existe), dispara input/change para que la página
+      reaccione y avisa de dónde vienen los datos.
+
+   Los números viajan con punto decimal; en las páginas en español,
+   entrada-decimal.js los muestra con coma.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var EN = (document.documentElement.lang || '').slice(0, 2) === 'en';
+  var pagina = (location.pathname.split('/').pop() || '').replace('.html', '');
+
+  /* Nombres para el aviso «Traje los datos desde…» */
+  var NOMBRES = {
+    'conversor-ppm-mgl': 'el conversor ppm ↔ mg/L',
+    'calculadora-molaridad': 'la calculadora de molaridad',
+    'diluciones-reactivo-comercial': 'la dilución desde reactivo comercial',
+    'curva-calibracion': 'la curva de calibración',
+    'calculadora-normalidad': 'la calculadora de normalidad'
+  };
+
+  /* Número → texto corto para la URL (6 cifras significativas, sin ceros de más) */
+  function num(n) {
+    if (typeof n !== 'number') return String(n);
+    if (!isFinite(n)) return '';
+    return String(Number(n.toPrecision(6)));
+  }
+
+  /* ── 1. Bloque en la herramienta de origen ─────────────── */
+  function ocultar() {
+    var b = document.getElementById('siguiente-paso');
+    if (b) b.remove();
+  }
+
+  function mostrar(opciones) {
+    ocultar();
+    var calc = document.querySelector('.calculadora');
+    if (!calc || !opciones || !opciones.length) return;
+
+    var bloque = document.createElement('section');
+    bloque.id = 'siguiente-paso';
+    bloque.className = 'siguiente-paso';
+    bloque.setAttribute('aria-labelledby', 'siguiente-paso-titulo');
+
+    var html = '<h2 class="siguiente-paso__titulo" id="siguiente-paso-titulo">' +
+      (EN ? 'What do you need next?' : '¿Y ahora qué necesitas?') + '</h2><ul class="siguiente-paso__lista">';
+    opciones.forEach(function (o) {
+      var href = o.url || '';
+      if (o.herramienta) {
+        var q = new URLSearchParams();
+        Object.keys(o.params || {}).forEach(function (k) {
+          var v = num(o.params[k]);
+          if (v !== '') q.set(k, v);
+        });
+        q.set('desde', pagina);
+        href = o.herramienta + '.html?' + q.toString();
+      }
+      var hacia = o.herramienta || href.replace(/^.*\//, '').replace('.html', '');
+      html += '<li><a class="siguiente-paso__opcion" href="' + href + '" data-hacia="' + hacia + '">' +
+        '<span class="siguiente-paso__texto"><strong>' + o.titulo + '</strong>' +
+        (o.detalle ? '<span>' + o.detalle + '</span>' : '') + '</span>' +
+        '<span class="siguiente-paso__flecha" aria-hidden="true">›</span></a></li>';
+    });
+    html += '</ul>';
+    bloque.innerHTML = html;
+    calc.insertAdjacentElement('afterend', bloque);
+
+    bloque.addEventListener('click', function (e) {
+      var a = e.target.closest('a.siguiente-paso__opcion');
+      if (a && typeof gtag === 'function') {
+        gtag('event', 'siguiente_paso', { desde: pagina, hacia: a.dataset.hacia });
+      }
+    });
+  }
+
+  /* ── 2. Completar campos en la herramienta de destino ───── */
+  function completarDesdeURL() {
+    var q = new URLSearchParams(location.search);
+    var desde = q.get('desde');
+    var completados = 0;
+    q.forEach(function (valor, clave) {
+      if (clave === 'desde') return;
+      var el = document.getElementById(clave);
+      if (!el || !/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) return;
+      if (el.tagName === 'SELECT') {
+        var existe = Array.prototype.some.call(el.options, function (o) { return o.value === valor; });
+        if (!existe) return;
+        el.value = valor;
+        el.dispatchEvent(new Event('change', { bubbles: true }));
+      } else {
+        el.value = valor;
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      completados++;
+    });
+    if (!completados) return;
+
+    var calc = document.querySelector('.calculadora');
+    if (calc) {
+      var aviso = document.createElement('p');
+      aviso.className = 'siguiente-paso__aviso';
+      aviso.setAttribute('role', 'status');
+      aviso.textContent = (EN ? 'We filled in the data you brought' : 'Completamos los datos que traes') +
+        (desde && NOMBRES[desde] && !EN ? ' desde ' + NOMBRES[desde] : '') +
+        (EN ? '. Fill in the rest and calculate.' : '. Completa lo que falta y calcula.');
+      calc.insertBefore(aviso, calc.firstChild);
+      /* Foco en el primer campo vacío y visible */
+      var vacio = Array.prototype.find.call(calc.querySelectorAll('input'), function (i) {
+        return !i.value && i.offsetParent !== null && i.type !== 'hidden';
+      });
+      if (vacio) vacio.focus({ preventScroll: true });
+    }
+  }
+
+  /* Después de los DOMContentLoaded de la herramienta, para que sus
+     manejadores de input/change ya estén conectados */
+  document.addEventListener('DOMContentLoaded', function () { setTimeout(completarDesdeURL, 0); });
+
+  window.QCSiguientePaso = { mostrar: mostrar, ocultar: ocultar, num: num };
+})();

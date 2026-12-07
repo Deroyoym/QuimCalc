@@ -82,6 +82,17 @@ document.addEventListener('DOMContentLoaded', function () {
       `masa = (${molaridad} mol/L × ${volumenLitros} L × ${pesoMolecular} g/mol) / (${pureza}% / 100)`;
 
     mostrarResultado(QCFormato.masa(masa), textoFormula);
+    if (window.QCSiguientePaso) {
+      QCSiguientePaso.mostrar([
+        { titulo: 'Ver los pasos de preparación', detalle: 'Con la corrección por pureza y cómo aforar',
+          herramienta: 'solucion-desde-solido',
+          params: { 'c-deseada': molaridad, 'unidad-c': 'mol/L', 'v-final': volumen, 'unidad-v': unidad, 'masa-molar': pesoMolecular, pureza: pureza } },
+        { titulo: 'Diluir esta solución', detalle: 'Paso ' + conComa(QCFormato.num(molaridad, 6, true)) + ' mol/L a la calculadora C₁V₁ = C₂V₂',
+          herramienta: 'calculadora-diluciones', params: { c1: molaridad } },
+        { titulo: 'Cómo preparar una solución estándar', detalle: 'Artículo · pesada, aforo y un ejemplo resuelto',
+          url: '../blog/posts/como-preparar-soluciones-estandar-correctamente.html' }
+      ]);
+    }
   });
 
   /* ── Función auxiliar: muestra un resultado exitoso ──────── */
@@ -105,6 +116,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* ── Función auxiliar: muestra un mensaje de error ────────── */
   function mostrarError(mensaje) {
+    if (window.QCSiguientePaso) QCSiguientePaso.ocultar();
     bloqueResultado.classList.add('resultado--error');
 
     etiquetaResultado.textContent  = 'Error';

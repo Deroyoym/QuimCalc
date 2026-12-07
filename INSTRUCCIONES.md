@@ -362,6 +362,27 @@ Los scripts compartidos (historial, copiar resultado, compartir, cookies, instal
 
 ---
 
+## 6b. «¿Y ahora qué necesitas?» y medición
+
+Después de un resultado válido, una herramienta puede ofrecer el paso siguiente con `js/siguiente-paso.js` (cargado en las 23 calculadoras en español, después del JS propio):
+
+```js
+if (window.QCSiguientePaso) {
+  QCSiguientePaso.mostrar([
+    { titulo: 'Preparar este patrón diluyendo', detalle: 'Paso 250 mg/L a C₁V₁',
+      herramienta: 'calculadora-diluciones', params: { c1: 250 } },   // params = ids de los campos de destino
+    { titulo: 'Artículo relacionado', url: '../blog/posts/....html' }
+  ]);
+}
+// y en los caminos de error o al limpiar: QCSiguientePaso.ocultar();
+```
+
+La herramienta de destino completa sola los campos cuyo `id` coincide con un parámetro de la URL (los `<select>`, solo si la opción existe) y muestra un aviso. Los números viajan con punto. Cada clic se mide en GA4 como `siguiente_paso` { desde, hacia }.
+
+Hoy lo usan: conversor ppm ↔ mg/L, molaridad, dilución desde reactivo comercial, curva de calibración y normalidad.
+
+Otros eventos de GA4: `calcular` { herramienta, idioma } (js/medicion.js) e `instalar_app` { resultado } (tarjeta «Instalar» de js/pwa-register.js, que aparece después del primer cálculo).
+
 ## Checklist rápido — Post nuevo
 
 ```
