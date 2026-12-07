@@ -82,6 +82,25 @@
     gtag('config', 'G-JPQ3QTH9BN');
   </script>
   <script src="js/consent-banner.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "url": "https://quimcalc.com/sobre-el-proyecto.html",
+    "mainEntity": {
+      "@type": "Person",
+      "@id": "https://quimcalc.com/sobre-el-proyecto.html#sobre-mi",
+      "name": "Sebastián Yedro",
+      "jobTitle": "Técnico Químico",
+      "description": "Analista de laboratorio en la industria aceitera; trabaja en control de calidad desde 2019.",
+      "url": "https://quimcalc.com/sobre-el-proyecto.html#sobre-mi",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "AR"
+      }
+    }
+  }
+  </script>
 </head>
 
 <body>
@@ -175,22 +194,12 @@
         </ul>
       </section>
 
-      <!-- Stack tecnológico -->
+      <!-- Cómo funciona -->
       <section class="seccion-sobre" aria-labelledby="titulo-stack">
-        <h2 id="titulo-stack">¿Con qué está hecho?</h2>
+        <h2 id="titulo-stack">¿Cómo funciona?</h2>
         <p>
-          El sitio está construido con tecnologías web estándar, sin ninguna dependencia externa. Todo el código es legible y está comentado en español para facilitar el aprendizaje y el mantenimiento.
+          QuimCalc es un sitio liviano: no pide registro, los cálculos se hacen en tu navegador sin enviar tus datos a ningún servidor y, una vez instalado en el celular o la computadora, funciona sin conexión.
         </p>
-        <div class="stack" role="list">
-          <span class="stack__tag" role="listitem">HTML5 semántico</span>
-          <span class="stack__tag" role="listitem">CSS3 con Variables</span>
-          <span class="stack__tag" role="listitem">JavaScript vanilla (ES6)</span>
-          <span class="stack__tag" role="listitem">BEM (nomenclatura de clases)</span>
-          <span class="stack__tag" role="listitem">JSON-LD (SEO estructurado)</span>
-          <span class="stack__tag" role="listitem">PWA (disponible offline)</span>
-          <span class="stack__tag" role="listitem">Sin frameworks</span>
-          <span class="stack__tag" role="listitem">Sin dependencias externas</span>
-        </div>
       </section>
 
       <!-- Herramientas disponibles -->
@@ -219,6 +228,32 @@
         </p>
       </section>
       
+
+      <!-- Sobre mí -->
+      <section class="seccion-sobre" id="sobre-mi" aria-labelledby="titulo-sobre-mi">
+        <h2 id="titulo-sobre-mi">Sobre mí</h2>
+        <div class="autor-tarjeta">
+          <div class="autor-avatar" aria-hidden="true">SY</div>
+          <div>
+            <p class="autor-tarjeta__etiqueta">Quién está detrás</p>
+            <p class="autor-tarjeta__nombre">Sebastián Yedro</p>
+            <p class="autor-tarjeta__cargo">Técnico Químico · Analista de laboratorio en la industria aceitera</p>
+            <p class="autor-tarjeta__bio">
+              Trabajo en control de calidad desde 2019. Cada herramienta de QuimCalc empezó como una planilla mía para no rehacer a mano diluciones, factores de corrección o conversiones de ppm. Las ordené, les agregué la fórmula y un ejemplo, y las dejé gratis para quien las necesite.
+            </p>
+            <ul class="autor-chips" aria-label="Datos del autor">
+              <li>Técnico Químico</li>
+              <li>Laboratorio industrial desde 2019</li>
+              <li>Argentina</li>
+            </ul>
+            <div class="autor-acciones">
+              <!-- LINKEDIN -->
+              <a href="contacto.html" class="btn btn--primario">Sugerir una herramienta</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </div><!-- /contenedor -->
   </main>
 
