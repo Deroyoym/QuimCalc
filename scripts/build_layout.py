@@ -127,7 +127,7 @@ def build_footer_en(file_abs):
     about = rel(d, 'en/about.html') if ex('en/about.html') else rel(d, 'sobre-el-proyecto.html')
     marca = ('          <a href="/en/" class="footer__logo">Quim<span>Calc</span></a>\n'
              '          <p class="footer__texto">Free calculators for the chemistry lab. Made by '
-             f'<a href="{about}">Sebastián Yedro</a>, chemical technician.</p>')
+             f'<a href="{about}" lang="es">Sebastián Yedro</a>, chemical technician.</p>')
     return _footer([('Tools', tools), ('Project', proyecto)], marca,
                    '© 2026 QuimCalc — Tools for the chemistry lab.', 'Footer links')
 

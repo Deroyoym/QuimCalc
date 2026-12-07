@@ -31,6 +31,8 @@
     if (typeof gtag === 'function') {
       gtag('event', 'calcular', { herramienta: herramienta, idioma: IDIOMA });
     }
+    /* Aviso para otros scripts (p. ej. la tarjeta «Instalar» de pwa-register.js) */
+    try { window.dispatchEvent(new CustomEvent('quimcalc:calculo', { detail: { herramienta: herramienta } })); } catch (e) {}
   }
 
   /* Para cálculos en vivo: reinicia la espera en cada resultado válido */

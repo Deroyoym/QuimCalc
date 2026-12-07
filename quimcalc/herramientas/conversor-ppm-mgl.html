@@ -60,9 +60,9 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "dateModified": "2026-10-16",
+    "dateModified": "2026-12-07",
     "name": "Calculadora de ppm a mg/L y mg/L a ppm",
-    "description": "Convierte ppm a mg/L y mg/L a ppm con la densidad de la solución, con equivalencias en %, mg/mL, g/L, µg/mL y ppb. Incluye molaridad ↔ normalidad.",
+    "description": "Convierte ppm a mg/L y mg/L a ppm con la densidad de la solución, con equivalencias en %, mg/mL, g/L, µg/mL y ppb.",
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "Web",
     "inLanguage": "es",
@@ -70,8 +70,7 @@
     "url": "https://quimcalc.com/herramientas/conversor-ppm-mgl.html",
     "featureList": [
       "ppm ↔ mg/L corregido por densidad",
-      "Equivalencias en %, mg/mL, g/L, µg/mL y ppb",
-            "Molaridad ↔ normalidad"
+      "Equivalencias en %, mg/mL, g/L, µg/mL y ppb"
     ],
     "offers": {
       "@type": "Offer",
@@ -88,7 +87,7 @@
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "dateModified": "2026-10-16",
+    "dateModified": "2026-12-07",
     "mainEntity": [
       {
         "@type": "Question",
@@ -128,14 +127,6 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "Una parte por millón es una unidad de soluto por cada millón de unidades de muestra. Un millón de miligramos de agua es 1 kg, que ocupa prácticamente 1 L; por eso, en agua, 1 parte por millón equivale a 1 mg/L."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Para qué sirve la normalidad en la práctica?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "La normalidad es especialmente útil en volumetrías ácido-base y redox. En una titulación, el punto de equivalencia se alcanza cuando los equivalentes de titulante igualan a los del analito. Usar normalidad simplifica esos cálculos: en el punto de equivalencia, N₁ × V₁ = N₂ × V₂."
         }
       }
     ]
@@ -220,30 +211,18 @@
       <div class="pagina-herramienta__encabezado">
         <h1 class="pagina-herramienta__titulo">Conversor de ppm a mg/L (y de mg/L a ppm)</h1>
         <p class="pagina-herramienta__descripcion">
-          En agua y soluciones diluidas, <strong>1 ppm = 1 mg/L</strong>. Esta calculadora convierte ppm a mg/L y mg/L a ppm, corrige por la densidad cuando la solución no es agua y da las equivalencias en %, mg/mL, g/L, µg/mL y ppb. También convierte molaridad a normalidad.
+          Esta calculadora convierte ppm a mg/L y mg/L a ppm mientras escribes, corrige por la densidad cuando la solución no es agua y da las equivalencias en %, mg/mL, g/L, µg/mL y ppb. Para pasar de molaridad a normalidad, usa la <a href="calculadora-normalidad.html">calculadora de normalidad</a>.
         </p>
+      </div>
+
+      <div class="respuesta-rapida" role="note">
+        <strong>Respuesta rápida:</strong> en agua y soluciones diluidas, <strong>1 ppm = 1 mg/L</strong>. Solo cambia si la densidad se aparta de 1 g/mL.
       </div>
 
       <!-- ── FORMULARIO ──────────────────────────────────── -->
       <div class="calculadora" role="region" aria-label="Conversor de unidades">
 
-        <!-- Selector de tipo de conversión -->
-        <div class="campo-grupo">
-          <label for="tipo-conversion">Tipo de conversión</label>
-          <select id="tipo-conversion" name="tipo-conversion">
-            <option value="ppm">ppm ↔ mg/L</option>
-            <option value="norm">Molaridad ↔ Normalidad</option>
-          </select>
-        </div>
-
-        <!-- ────────────────────────────────────────────────
-             PANEL 1: ppm ↔ mg/L
-             El atributo "hidden" lo hace invisible por defecto.
-             El JS lo muestra/oculta según lo que elija el usuario.
-             ─────────────────────────────────────────────── -->
-        <div id="panel-ppm" class="panel-conversion">
-          <p class="conversion-activa">ppm ↔ mg/L</p>
-
+        <div id="panel-ppm">
           <div class="campo-grupo">
             <label for="dir-ppm">Dirección de la conversión</label>
             <select id="dir-ppm" name="dir-ppm">
@@ -278,49 +257,6 @@
               aria-describedby="ayuda-densidad-ppm"
             >
             <span class="ayuda" id="ayuda-densidad-ppm">Para soluciones acuosas diluidas déjala en 1. Cámbiala solo con soluciones concentradas o solventes no acuosos.</span>
-          </div>
-        </div>
-
-        <!-- ────────────────────────────────────────────────
-             PANEL 2: Molaridad ↔ Normalidad
-             ─────────────────────────────────────────────── -->
-        <div id="panel-normalidad" class="panel-conversion" hidden>
-          <p class="conversion-activa">Molaridad ↔ Normalidad</p>
-
-          <div class="campo-grupo">
-            <label for="dir-norm">Dirección de la conversión</label>
-            <select id="dir-norm" name="dir-norm">
-              <option value="mol-a-norm">Molaridad (M) → Normalidad (N)</option>
-              <option value="norm-a-mol">Normalidad (N) → Molaridad (M)</option>
-            </select>
-          </div>
-
-          <div class="campo-grupo">
-            <label for="valor-mol">Valor a convertir</label>
-            <input
-              type="number"
-              id="valor-mol"
-              name="valor-mol"
-              placeholder="Ej: 1"
-              min="0"
-              step="any"
-            >
-          </div>
-
-          <div class="campo-grupo">
-            <label for="valencia">Valencia / número de equivalentes</label>
-            <input
-              type="number"
-              id="valencia"
-              name="valencia"
-              placeholder="Ej: 2 (para H₂SO₄)"
-              min="1"
-              step="1"
-              aria-describedby="ayuda-valencia"
-            >
-            <span class="ayuda" id="ayuda-valencia">
-              Ejemplos: HCl = 1, H₂SO₄ = 2, H₃PO₄ = 1 o 2 (según el punto final), NaOH = 1, Ca(OH)₂ = 2. Para el peso equivalente o los gramos a pesar, usa la <a href="calculadora-normalidad.html">calculadora de normalidad</a>.
-            </span>
           </div>
         </div>
 
@@ -407,17 +343,9 @@
           <p><strong>Resultado:</strong> C₁ × V₁ = C₂ × V₂ → V₁ = 5 ppm × 100 mL ÷ 1 000 ppm = <strong>0,5 mL</strong>, y se lleva a 100 mL con agua.</p>
         </div>
 
-        <!-- Molaridad y Normalidad -->
-        <h2>Molaridad y normalidad</h2>
         <p>
-          La normalidad (N) es una unidad de concentración que considera la <strong>capacidad reactiva</strong> de la sustancia, no solo la cantidad de moles. Se calcula multiplicando la molaridad por la valencia (número de equivalentes por mol).
+          ¿Necesitas pasar de molaridad a normalidad o calcular el peso equivalente? Usa la <a href="calculadora-normalidad.html">calculadora de normalidad</a>, que tiene los factores de equivalencia de 15 reactivos.
         </p>
-
-        <div class="ejemplo-bloque">
-          <strong>Ejemplo: H₂SO₄ 1 M → Normalidad</strong>
-          <p>El ácido sulfúrico (H₂SO₄) tiene valencia = 2 porque puede ceder 2 protones (H⁺).</p>
-          <p><strong>Resultado:</strong> N = 1 M × 2 = <strong>2 N</strong></p>
-        </div>
 
         <h2>Preguntas frecuentes</h2>
 
@@ -453,13 +381,6 @@
           <h3>¿Qué es una parte por millón en mg/L?</h3>
           <p>
             Una parte por millón es una unidad de soluto por cada millón de unidades de muestra. Un millón de miligramos de agua es 1 kg, que ocupa prácticamente 1 L; por eso, en agua, 1 parte por millón equivale a 1 mg/L.
-          </p>
-        </div>
-
-        <div class="faq-item">
-          <h3>¿Para qué sirve la normalidad en la práctica?</h3>
-          <p>
-            La normalidad es especialmente útil en volumetrías ácido-base y redox. En una titulación, el punto de equivalencia se alcanza cuando los equivalentes de titulante igualan a los del analito. Usar normalidad simplifica esos cálculos: en el punto de equivalencia, N₁ × V₁ = N₂ × V₂.
           </p>
         </div>
 

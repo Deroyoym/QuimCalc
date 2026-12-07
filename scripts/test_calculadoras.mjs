@@ -155,14 +155,11 @@ const CASOS = [
 
   // Conversor ppm / normalidad
   CALC('conversor-ppm-mgl', 'mg/L → ppm con densidad 1,02',
-    [select('#tipo-conversion', 'ppm'), select('#dir-ppm', 'mgl-a-ppm'), fill('#valor-ppm', '4,08'), fill('#densidad-ppm', '1,02'), click()],
+    [select('#dir-ppm', 'mgl-a-ppm'), fill('#valor-ppm', '4,08'), fill('#densidad-ppm', '1,02'), click()],
     [{ sel: RV, contiene: '4 ppm' }]),
   CALC('conversor-ppm-mgl', 'Densidad negativa: error (antes se usaba 1 sin avisar)',
-    [select('#tipo-conversion', 'ppm'), fill('#valor-ppm', 10), fill('#densidad-ppm', -3), click()],
+    [fill('#valor-ppm', 10), fill('#densidad-ppm', -3), click()],
     [{ sel: '#resultado', clase: 'resultado--error' }]),
-  CALC('conversor-ppm-mgl', 'M → N muy chico (antes «0,0000 N»)',
-    [select('#tipo-conversion', 'norm'), select('#dir-norm', 'mol-a-norm'), fill('#valor-mol', '0,00001'), fill('#valencia', 2), click()],
-    [{ sel: RV, contiene: '2 × 10⁻⁵ N' }]),
 
   // Dureza
   CALC('dureza-agua', '0,5 mmol/L sin notación «e-1»',
@@ -845,6 +842,22 @@ const MEDICION = [
     await p.fill('#valor', '0,25'); await p.fill('#valor', '-5');
     await p.waitForTimeout(1900);
     return (await p.evaluate(() => window.__eventos)).length === 0;
+  }],
+  ['herramientas/conversor-ppm-mgl.html', 'Recalcula al escribir y registra un solo cálculo 1,5 s después', async p => {
+    await p.locator('#valor-ppm').pressSequentially('250', { delay: 60 });
+    const texto = (await p.textContent('#resultado-valor')).trim();
+    const visible = await p.evaluate(() => document.getElementById('resultado').classList.contains('visible'));
+    const antes = (await p.evaluate(() => window.__eventos)).length;
+    await p.waitForTimeout(1700);
+    const ev = await p.evaluate(() => window.__eventos);
+    return visible && texto === '250 mg/L' && antes === 0 && ev.length === 1 && ev[0].herramienta === 'conversor-ppm-mgl';
+  }],
+  ['herramientas/conversor-ppm-mgl.html', 'Al escribir un valor inválido no muestra error hasta tocar Convertir', async p => {
+    await p.fill('#valor-ppm', '10'); await p.fill('#densidad-ppm', '-3');
+    const oculto = await p.evaluate(() => !document.getElementById('resultado').classList.contains('visible'));
+    await p.click('#btn-calcular');
+    const error = await p.evaluate(() => document.getElementById('resultado').classList.contains('resultado--error'));
+    return oculto && error;
   }],
   ['en/tools/lod-loq-calculator.html', 'Medición en inglés: mismo slug, idioma «en»', async p => {
     await p.selectOption('#metodo', 'curva'); await p.fill('#pendiente', '0.04523'); await p.fill('#se-regresion', '0.00124');
