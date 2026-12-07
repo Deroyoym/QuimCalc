@@ -3,6 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Consent Mode v2: set before any Google tag (AdSense and gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // EEA, UK and Switzerland: denied until Google's consent banner grants it (AdSense > Privacy & messaging)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
+    // Rest of the world: denied until the visitor accepts our own notice (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+  <!-- Google AdSense: site tag only, no ad units. Loads Google's certified consent banner -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>
 
   <title>Privacy Policy | QuimCalc</title>
   <meta name="description" content="QuimCalc privacy policy: all calculations run in your browser, with no sign-up and no ads. Google Analytics only with your consent.">
@@ -54,18 +77,12 @@
       }
     } catch (e) {}
   </script>
-  <!-- Google tag (gtag.js) + Consent Mode v2 -->
+  <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    // Consent Mode v2: denied by default until the visitor accepts
-    gtag('consent', 'default', {
-      ad_storage: 'denied',
-      ad_user_data: 'denied',
-      ad_personalization: 'denied',
-      analytics_storage: 'denied'
-    });
+    // Consent Mode v2: defaults are set at the top of <head>
     gtag('js', new Date());
     gtag('config', 'G-JPQ3QTH9BN');
   </script>
@@ -77,9 +94,9 @@
   <header class="header">
     <div class="contenedor">
       <div class="header__inner">
-        <a href="index.html" class="header__logo">Quim<span>Calc</span></a>
+        <a href="/en/" class="header__logo">Quim<span>Calc</span></a>
         <nav class="header__nav" aria-label="Main navigation">
-          <a href="index.html#tools">Tools</a>
+          <a href="/en/#tools">Tools</a>
           <a href="about.html">About</a>
           <a href="contact.html">Contact</a>
           <a href="../politicas-de-privacidad.html" class="header__idioma" hreflang="es" lang="es" title="Versión en español">ES</a>
@@ -93,13 +110,13 @@
       <article class="pagina-legal">
 
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="index.html">Home</a>
+          <a href="/en/">Home</a>
           <span aria-hidden="true">›</span>
           <span>Privacy Policy</span>
         </nav>
 
         <h1>Privacy Policy</h1>
-        <p class="fecha">Last updated: July 2026</p>
+        <p class="fecha">Last updated: December 2026</p>
 
         <p>
           QuimCalc takes privacy seriously. This page explains in plain terms what information is handled when you use the site, and how this may change as the project adds new features.
@@ -142,6 +159,11 @@
         </p>
         <p>
           We also use <strong>Vercel Web Analytics</strong>, the analytics service of our hosting provider. It measures visits and page views anonymously and in aggregate: it <strong>does not use cookies</strong> and does not collect personal data that could identify you. That is why it works even if you reject Google Analytics cookies.
+        </p>
+
+        <!-- Advertising and Google's consent manager -->
+        <p>
+          <strong>Google AdSense and Google's consent manager.</strong> The site loads the <strong>Google AdSense</strong> tag, Google's advertising service, in preparation for showing ads in the future; for now it shows none. Once there are ads, Google and its partners may use <strong>advertising cookies</strong> (for example <code>__gads</code>, <code>__gpi</code> or <code>IDE</code>) to serve them, limit how often you see the same ad and measure their performance, and, only if you allow it, to personalize them based on your browsing on this and other sites. If you are in the European Economic Area, the United Kingdom or Switzerland, consent is managed by <strong>Google's consent management platform</strong>, certified under the IAB Europe Transparency and Consent Framework (TCF): you will see its notice instead of ours, and Google Analytics and advertising cookies stay off until you choose. You can change your choice from the privacy link that this consent manager adds, or by clearing the site data in your browser. Everywhere else, our own notice described above also controls advertising cookies. More information on <a href="https://policies.google.com/technologies/partner-sites?hl=en" target="_blank" rel="noopener noreferrer">how Google uses information from sites that use its services</a>; you can turn off personalized ads in <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google's ad settings</a>.
         </p>
 
         <h2>Children</h2>

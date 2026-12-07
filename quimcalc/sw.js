@@ -7,7 +7,7 @@
 //   • Todo lo demás   → Network-First con fallback al caché
 // ============================================================
 
-const CACHE_VERSION   = 'v3.086';                           // ← incrementar cuando hagas cambios grandes
+const CACHE_VERSION   = 'v3.087';                           // ← incrementar cuando hagas cambios grandes
 const CACHE_ESTATICO  = `quimcalc-estatico-${CACHE_VERSION}`;
 const CACHE_PAGINAS   = `quimcalc-paginas-${CACHE_VERSION}`;
 
@@ -15,7 +15,6 @@ const CACHE_PAGINAS   = `quimcalc-paginas-${CACHE_VERSION}`;
 // Son los archivos que queremos que estén SIEMPRE disponibles offline.
 const PRECACHE_URLS = [
   '/',
-  '/index.html',
   '/styles.css',
   '/assets/site.webmanifest',
   '/js/entrada-decimal.js',
