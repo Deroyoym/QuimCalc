@@ -305,6 +305,73 @@ def update_en_home(tools):
     print(f'✓ en/index.html    — {len(items)} herramienta(s) en inglés')
 
 
+# ── 2c. Portada en español: herramientas agrupadas, buscador y las más usadas ──
+CATEGORIAS = ['Concentración y diluciones', 'Conversores', 'pH y volumetría', 'Calidad y estadística', 'Tablas de referencia']
+# Las más visitadas según Vercel Analytics (noviembre 2026)
+MAS_USADAS = ['tabla-indicadores', 'curva-calibracion', 'conversor-ppm-mgl', 'conversor-concentracion', 'tabla-pka']
+# Orden dentro de cada categoría (de lo más básico a lo más específico); lo no listado va al final
+ORDEN_PORTADA = ['calculadora-molaridad', 'calculadora-normalidad', 'concentracion-pp', 'masa-molar', 'solucion-desde-solido',
+                 'calculadora-diluciones', 'diluciones-seriadas', 'diluciones-reactivo-comercial',
+                 'conversor-ppm-mgl', 'conversor-concentracion', 'dureza-agua', 'conversor-temperatura',
+                 'calculadora-ph', 'calculadora-buffers', 'calculadora-titulacion', 'factor-correccion-estandarizacion',
+                 'calculadora-karl-fischer', 'calculadora-rendimiento',
+                 'curva-calibracion', 'lod-loq', 'incertidumbre', 'recuperacion-error', 'estadistica-laboratorio',
+                 'tabla-indicadores', 'tabla-pka', 'tabla-periodica', 'tabla-solubilidad']
+
+
+def update_es_home(tools):
+    path = os.path.join(SITE, 'index.html')
+    content = read(path)
+    if '<!-- ES_TOOLS -->' not in content:
+        return
+    por_slug = {t['slug']: t for t in tools}
+    nombre = lambda t: t.get('nombre_portada') or t['title']
+
+    def item(t, ind):
+        return (f'{ind}<a href="herramientas/{t["slug"]}.html" class="indice-item" role="listitem">\n'
+                f'{ind}  <div class="indice-item__icono" aria-hidden="true">\n'
+                f'{ind}    {t.get("icon_svg", "")}\n'
+                f'{ind}  </div>\n'
+                f'{ind}  <span class="indice-item__texto">{nombre(t)}</span>\n'
+                f'{ind}  <span class="indice-item__flecha" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>\n'
+                f'{ind}</a>')
+
+    partes = ['<!-- ES_TOOLS -->',
+              '        <div class="buscador-herramientas">',
+              '          <label for="buscar-herramienta" class="sr-only">Buscar una herramienta</label>',
+              '          <input type="search" id="buscar-herramienta" class="buscador-herramientas__input" '
+              'placeholder="Buscar: molaridad, ppm, pH, titulación…" autocomplete="off">',
+              '          <p class="buscador-herramientas__vacio" id="buscar-sin-resultados" hidden>'
+              'No encontramos esa herramienta. <a href="contacto.html">Sugiérela</a>.</p>',
+              '        </div>',
+              '        <div class="mas-usadas" aria-label="Las más usadas">',
+              '          <span class="mas-usadas__titulo">Las más usadas:</span>']
+    for slug in MAS_USADAS:
+        t = por_slug.get(slug)
+        if t:
+            partes.append(f'          <a href="herramientas/{slug}.html" class="mas-usadas__chip">{nombre(t)}</a>')
+    partes.append('        </div>')
+    for cat in CATEGORIAS:
+        grupo = sorted((t for t in tools if t.get('categoria') == cat),
+                       key=lambda t: ORDEN_PORTADA.index(t['slug']) if t['slug'] in ORDEN_PORTADA else 999)
+        if not grupo:
+            continue
+        cid = re.sub(r'[^a-z]+', '-', cat.lower().translate(str.maketrans('áéíóúñ', 'aeioun'))).strip('-')
+        partes.append(f'        <div class="categoria-herramientas" data-categoria="{cid}">')
+        partes.append(f'          <h3 class="categoria-herramientas__titulo" id="cat-{cid}">{cat}</h3>')
+        partes.append(f'          <div class="indice-herramientas" role="list" aria-labelledby="cat-{cid}">')
+        partes += [item(t, '            ') for t in grupo]
+        partes.append('          </div>')
+        partes.append('        </div>')
+    sin_cat = [t['slug'] for t in tools if t.get('categoria') not in CATEGORIAS]
+    if sin_cat:
+        print(f'  ⚠ herramientas sin categoría (no salen en la portada): {sin_cat}')
+    partes.append('        <!-- /ES_TOOLS -->')
+    content = re.sub(r'<!-- ES_TOOLS -->.*?<!-- /ES_TOOLS -->', '\n'.join(partes), content, flags=re.S)
+    write(path, content)
+    print(f'✓ index.html       — {sum(1 for t in tools if t.get("categoria") in CATEGORIAS)} herramientas en {len(CATEGORIAS)} categorías')
+
+
 # ── 3. sw.js ──────────────────────────────────────────────────────
 def bump_sw_version(content):
     def _bump(m):
@@ -373,6 +440,7 @@ def main():
     update_sitemap(posts, tools)
     update_hreflang()
     update_en_home(tools)
+    update_es_home(tools)
     update_sw(tools)
 
     print('\nListo. Todos los índices sincronizados.')
