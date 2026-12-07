@@ -2320,3 +2320,4 @@ input[aria-invalid="true"] {
   color: var(--color-texto); font-weight: 600; text-decoration: none;
 }
 .btn--secundario-autor:hover { border-color: var(--color-acento); color: var(--color-acento); }
+.seccion-sobre .autor-tarjeta__nombre { color: var(--color-texto); }
