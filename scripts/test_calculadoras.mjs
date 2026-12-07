@@ -859,6 +859,50 @@ const MEDICION = [
     const error = await p.evaluate(() => document.getElementById('resultado').classList.contains('resultado--error'));
     return oculto && error;
   }],
+  // «¿Y ahora qué necesitas?» (js/siguiente-paso.js)
+  ['herramientas/conversor-ppm-mgl.html', 'Siguiente paso: aparece tras el resultado, lleva el valor y se oculta con un error', async p => {
+    await p.locator('#valor-ppm').pressSequentially('250', { delay: 40 });
+    const hrefs = await p.$$eval('#siguiente-paso a', as => as.map(a => a.getAttribute('href')));
+    const ok1 = hrefs.length === 3 && hrefs[0] === 'calculadora-diluciones.html?c1=250&desde=conversor-ppm-mgl'
+      && hrefs[1].startsWith('conversor-concentracion.html?valor=250&unidad-entrada=mg%2FL');
+    await p.fill('#densidad-ppm', '-1');
+    const oculto = (await p.$('#siguiente-paso')) === null;
+    return ok1 && oculto;
+  }],
+  ['herramientas/conversor-ppm-mgl.html', 'Siguiente paso: el clic envía «siguiente_paso» a GA4', async p => {
+    await p.evaluate(() => { window.__todos = []; const g = window.gtag; window.gtag = function () { window.__todos.push([...arguments]); return g.apply(this, arguments); }; });
+    await p.fill('#valor-ppm', '5'); await p.click('#btn-calcular');
+    await p.$eval('#siguiente-paso a', a => a.addEventListener('click', e => e.preventDefault()));
+    await p.click('#siguiente-paso a');
+    const ev = await p.evaluate(() => window.__todos.filter(x => x[1] === 'siguiente_paso').map(x => x[2]));
+    return ev.length === 1 && ev[0].desde === 'conversor-ppm-mgl' && ev[0].hacia === 'calculadora-diluciones';
+  }],
+  ['herramientas/calculadora-diluciones.html?c1=250&desde=conversor-ppm-mgl', 'Siguiente paso: la calculadora de destino completa C₁ y avisa', async p => {
+    const v = await p.inputValue('#c1');
+    const aviso = (await p.textContent('.siguiente-paso__aviso')) || '';
+    return parseFloat(v) === 250 && aviso.includes('desde el conversor ppm ↔ mg/L');
+  }],
+  ['herramientas/calculadora-molaridad.html', 'Siguiente paso: molaridad → solución desde sólido con todos los datos', async p => {
+    await p.fill('#molaridad', '0,1'); await p.fill('#volumen', '500'); await p.fill('#peso-molecular', '40'); await p.fill('#pureza', '98'); await p.click('#btn-calcular');
+    const href = await p.getAttribute('#siguiente-paso a', 'href');
+    await p.goto(new URL(href, p.url()).href);
+    const vals = await p.evaluate(() => ['c-deseada', 'v-final', 'masa-molar', 'pureza', 'unidad-c', 'unidad-v'].map(id => document.getElementById(id).value.replace(',', '.')));
+    await p.click('#btn-calcular');
+    const r = (await p.textContent('#resultado .resultado__valor') || '').replace(/\s+/g, ' ');
+    return vals.join('|') === '0.1|500|40|98|mol/L|mL' && r.includes('2,0408 g');
+  }],
+  ['herramientas/curva-calibracion.html', 'Siguiente paso: curva → LOD/LOQ con la pendiente y el Se cargados', async p => {
+    for (const [x, y] of [[0, '0,002'], [1, '0,101'], [2, '0,205'], [3, '0,298']]) { await p.fill('#input-x', String(x)); await p.fill('#input-y', y); await p.click('#btn-agregar'); }
+    await p.click('#btn-calcular');
+    const href = await p.getAttribute('#siguiente-paso a', 'href');
+    await p.goto(new URL(href, p.url()).href);
+    const metodo = await p.inputValue('#metodo');
+    const num = async sel => parseFloat((await p.inputValue(sel)).replace(',', '.'));
+    const m = await num('#pendiente'), se = await num('#se-regresion');
+    await p.click('#btn-calcular');
+    const lod = (await p.textContent('#valor-lod')) || '';
+    return metodo === 'curva' && m > 0.09 && m < 0.11 && se > 0 && /\d/.test(lod);
+  }],
   ['en/tools/lod-loq-calculator.html', 'Medición en inglés: mismo slug, idioma «en»', async p => {
     await p.selectOption('#metodo', 'curva'); await p.fill('#pendiente', '0.04523'); await p.fill('#se-regresion', '0.00124');
     await p.click('#btn-calcular');

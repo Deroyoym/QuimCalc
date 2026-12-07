@@ -2321,3 +2321,40 @@ input[aria-invalid="true"] {
 }
 .btn--secundario-autor:hover { border-color: var(--color-acento); color: var(--color-acento); }
 .seccion-sobre .autor-tarjeta__nombre { color: var(--color-texto); }
+
+/* ── «¿Y ahora qué necesitas?» (js/siguiente-paso.js) ─────── */
+.siguiente-paso { margin: var(--espacio-lg) 0; }
+.siguiente-paso__titulo { font-size: 1.15rem; font-weight: 600; margin-bottom: var(--espacio-sm); }
+.siguiente-paso__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espacio-sm); }
+.siguiente-paso__opcion {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--espacio-md);
+  padding: var(--espacio-md);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  background-color: var(--color-fondo-card);
+  color: var(--color-texto);
+  text-decoration: none;
+}
+.siguiente-paso__opcion:hover { border-color: var(--color-acento); }
+.siguiente-paso__texto { display: grid; gap: 2px; }
+.siguiente-paso__texto span { font-size: 0.85rem; color: var(--color-texto-suave); }
+.siguiente-paso__flecha { font-size: 1.4rem; color: var(--color-acento); line-height: 1; }
+.siguiente-paso__aviso {
+  background-color: var(--color-acento-claro);
+  border-radius: var(--radio-sm);
+  padding: var(--espacio-sm) var(--espacio-md);
+  font-size: 0.9rem;
+  margin-bottom: var(--espacio-md);
+}
+
+/* Negritas dentro del texto de un recuadro de ejemplo: en línea, como cualquier negrita
+   (el estilo de etiqueta en mayúsculas es solo para el título del recuadro) */
+.ejemplo-bloque p strong,
+.ejemplo-bloque li strong {
+  display: inline;
+  font-size: inherit;
+  text-transform: none;
+  letter-spacing: normal;
+  color: inherit;
+  margin: 0;
+}

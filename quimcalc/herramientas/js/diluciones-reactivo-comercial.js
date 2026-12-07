@@ -73,12 +73,14 @@
     });
 
     function limpiar() {
+      if (window.QCSiguientePaso) QCSiguientePaso.ocultar();
       document.getElementById('resultado').classList.remove('visible', 'resultado--error');
       document.getElementById('pasos').classList.remove('visible');
       document.getElementById('alerta-seguridad').classList.remove('visible');
     }
 
     function mostrarError(msg) {
+      if (window.QCSiguientePaso) QCSiguientePaso.ocultar();
       var r = document.getElementById('resultado');
       r.className = 'resultado resultado--error visible';
       r.querySelector('.resultado__etiqueta').textContent = 'Error';
@@ -153,6 +155,16 @@
 
       document.getElementById('pasos').classList.add('visible');
       if (window.trackCalculo) trackCalculo('diluciones-reactivo-comercial');   /* medición: resultado válido */
+      if (window.QCSiguientePaso) {
+        QCSiguientePaso.mostrar([
+          { titulo: 'Estandarizar la solución', detalle: 'El ácido diluido no queda con concentración exacta: calcula su factor de corrección',
+            herramienta: 'factor-correccion-estandarizacion', params: { 'c-nominal': cFinalMolL } },
+          { titulo: 'Preparar soluciones de trabajo', detalle: 'Diluir a partir de esta solución con C₁V₁ = C₂V₂',
+            herramienta: 'calculadora-diluciones', params: { c1: cFinalMolL } },
+          { titulo: 'Cómo preparar HCl 1 M desde HCl al 37 %', detalle: 'Artículo · ejemplo resuelto y seguridad',
+            url: '../blog/posts/como-preparar-hcl-1m-desde-hcl-37.html' }
+        ]);
+      }
 
       /* Alerta de seguridad para reactivos con densidad > 1.1 */
       if (densidad > 1.1) {

@@ -88,7 +88,7 @@
         '<button type="button" class="btn btn--primario" id="btn-instalar-pwa">' + (EN ? 'Install' : 'Instalar') + '</button>' +
         '<button type="button" class="pwa-tarjeta__cerrar" id="btn-cerrar-pwa">' + (EN ? 'Not now' : 'Ahora no') + '</button>' +
       '</div>';
-    calc.insertAdjacentElement('afterend', tarjeta);
+    (document.getElementById('siguiente-paso') || calc).insertAdjacentElement('afterend', tarjeta);
 
     tarjeta.querySelector('#btn-instalar-pwa').addEventListener('click', async () => {
       if (!eventoInstalacion) return;
