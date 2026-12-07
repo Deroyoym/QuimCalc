@@ -137,15 +137,19 @@
   },
   {
     "slug": "como-preparar-soluciones-estandar-correctamente",
-    "title": "Cómo preparar soluciones estándar correctamente",
-    "description": "Evita errores de enrase y pesada. Descubre la guía paso a paso para preparar soluciones estándar con la precisión y rigurosidad que exige la ISO 17025.",
+    "title": "Cómo preparar una solución estándar: 5 pasos y ejemplo resuelto",
+    "description": "Para 250 mL de KHP 0,1000 M se pesan 5,106 g. Aprende a preparar una solución estándar en 5 pasos, sin error de paralaje, y calcula la masa gratis.",
     "category": "Química básica",
     "category_color": "#1A5C38",
     "date": "Mayo 2026",
-    "date_sort": "2026-05-01",
-    "minutes": 5,
+    "date_sort": "2026-05-28",
+    "minutes": 8,
     "image": "img/como-preparar-soluciones-estandar-correctamente.webp",
-    "image_alt": "Analista utilizando una pipeta para transferir una solución transparente a una cubeta de vidrio frente a un espectrofotómetro"
+    "image_alt": "Mano con guante azul sostiene una tarjeta blanca detrás del cuello de un matraz aforado de 100 mL para leer el menisco sobre la línea de aforo",
+    "og_highlight": {
+      "valor": "5,106 g",
+      "texto": "de KHP para 250 mL 0,1000 M"
+    }
   },
   {
     "slug": "que-es-el-limite-de-deteccion",
