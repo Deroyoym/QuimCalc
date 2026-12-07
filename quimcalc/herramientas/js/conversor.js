@@ -1,11 +1,15 @@
 /* ============================================================
-   CONVERSOR DE UNIDADES DE CONCENTRACIÓN
+   CONVERSOR ppm ↔ mg/L
    Archivo: herramientas/js/conversor.js
 
-   Conversiones incluidas:
-     1. ppm ↔ mg/L
-     2. Molaridad ↔ Normalidad
-   (% p/v ↔ g/L se movió a concentracion-pp.html y conversor-concentracion.html)
+   Convierte ppm ↔ mg/L corrigiendo por la densidad de la solución.
+   Recalcula mientras se escribe; el botón «Convertir» muestra
+   además los errores. Molaridad ↔ normalidad está en
+   calculadora-normalidad.html.
+
+   Historial y medición (QuimCalcHistorial.registrar → evento GA4
+   «calcular»): al tocar el botón se registra enseguida; mientras se
+   escribe, una sola vez, 1,5 s después de la última tecla.
    ============================================================ */
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -13,132 +17,74 @@ document.addEventListener('DOMContentLoaded', function () {
   function conComa(s) { return String(s).replace(/(\d)\.(\d)/g, '$1,$2'); }
 
   /* ── Referencias a elementos del HTML ──────────────────── */
-  const selectTipo      = document.getElementById('tipo-conversion');
-  const botonCalcular   = document.getElementById('btn-calcular');
-  const bloqueResultado = document.getElementById('resultado');
-  const valorResultado  = document.getElementById('resultado-valor');
+  const botonCalcular    = document.getElementById('btn-calcular');
+  const bloqueResultado  = document.getElementById('resultado');
+  const valorResultado   = document.getElementById('resultado-valor');
   const formulaResultado = document.getElementById('resultado-formula');
   const etiquetaResultado = document.getElementById('resultado-etiqueta');
-  const listaEquiv      = document.getElementById('resultado-equivalencias');
+  const listaEquiv       = document.getElementById('resultado-equivalencias');
 
-  /* Paneles de inputs: uno por tipo de conversión */
-  const panelPpm        = document.getElementById('panel-ppm');
-  const panelNorm       = document.getElementById('panel-normalidad');
+  const inputPpm      = document.getElementById('valor-ppm');
+  const selectDirPpm  = document.getElementById('dir-ppm');
+  const inputDensidad = document.getElementById('densidad-ppm');
 
-  /* Inputs de ppm ↔ mg/L */
-  const inputPpm        = document.getElementById('valor-ppm');
-  const selectDirPpm    = document.getElementById('dir-ppm');
-  const inputDensidad   = document.getElementById('densidad-ppm');
+  const ESPERA_MS = 1500;
+  let pendiente = null;
 
-  /* Inputs de Molaridad ↔ Normalidad */
-  const inputMol        = document.getElementById('valor-mol');
-  const inputValencia   = document.getElementById('valencia');
-  const selectDirNorm   = document.getElementById('dir-norm');
+  /* ── Cálculo ────────────────────────────────────────────
+     mg/L = ppm × densidad (g/mL);  ppm = mg/L ÷ densidad (g/mL)
+     Con densidad = 1 g/mL (acuosa diluida): 1 ppm = 1 mg/L.
+     modo 'boton': muestra errores y registra enseguida.
+     modo 'vivo':  si falta un dato o es inválido, solo oculta el
+                   resultado; registra con espera.
+     ──────────────────────────────────────────────────────── */
+  function calcular(modo) {
+    clearTimeout(pendiente);
+    const enVivo = modo === 'vivo';
+    const texto = String(inputPpm.value).trim();
+    const valor = parseFloat(inputPpm.value);
+    const dir   = selectDirPpm.value; /* "ppm-a-mgl" o "mgl-a-ppm" */
 
-  /* ── Mostrar/ocultar el panel correcto al cambiar el selector ── */
-  selectTipo.addEventListener('change', function () {
-    /* Ocultamos todos los paneles */
-    panelPpm.hidden        = true;
-    panelNorm.hidden       = true;
-
-    /* Mostramos solo el que corresponde al valor seleccionado */
-    if (selectTipo.value === 'ppm')     panelPpm.hidden        = false;
-    if (selectTipo.value === 'norm')    panelNorm.hidden       = false;
-
-    /* Limpiamos el resultado anterior */
-    bloqueResultado.classList.remove('visible');
-  });
-
-  /* ── Función principal de cálculo ───────────────────────── */
-  botonCalcular.addEventListener('click', function () {
-
-    const tipo = selectTipo.value;
-
-    /* ── Conversión 1: ppm ↔ mg/L ───────────────────────────
-       Fórmulas corregidas por densidad de la solución:
-         mg/L = ppm × densidad(g/mL)
-         ppm  = mg/L ÷ densidad(g/mL)
-       (la densidad en g/mL es numéricamente igual a kg/L).
-       Con densidad = 1 g/mL (soluciones acuosas diluidas) la
-       conversión vuelve a ser directa: 1 ppm = 1 mg/L.
-       ──────────────────────────────────────────────────────── */
-    if (tipo === 'ppm') {
-      const valor = parseFloat(inputPpm.value);
-      const dir   = selectDirPpm.value; /* "ppm-a-mgl" o "mgl-a-ppm" */
-
-      if (isNaN(valor) || valor < 0) {
-        mostrarError('Ingresa un valor numérico válido (mayor o igual a cero).');
-        return;
-      }
-
-      /* Densidad de la solución; si queda vacía o es inválida, usamos 1 */
-      /* Densidad: vacía → 1 g/mL (acuosa diluida); inválida o ≤ 0 → error */
-      let densidad = 1;
-      if (String(inputDensidad.value).trim() !== '') {
-        densidad = parseFloat(inputDensidad.value);
-        if (isNaN(densidad) || densidad <= 0) {
-          mostrarError('La densidad debe ser un número mayor que 0 (o déjala vacía para usar 1 g/mL).');
-          return;
-        }
-      }
-
-      let ppm, mgl;
-      if (dir === 'ppm-a-mgl') {
-        ppm = valor;
-        mgl = valor * densidad;
-        mostrarResultado(
-          formatear(mgl) + ' mg/L',
-          'mg/L = ppm × densidad (g/mL)',
-          `${valor} ppm × ${densidad} g/mL = ${formatear(mgl)} mg/L`
-        );
-      } else {
-        mgl = valor;
-        ppm = valor / densidad;
-        mostrarResultado(
-          formatear(ppm) + ' ppm',
-          'ppm = mg/L ÷ densidad (g/mL)',
-          `${valor} mg/L ÷ ${densidad} g/mL = ${formatear(ppm)} ppm`
-        );
-      }
-      mostrarEquivalencias(ppm, mgl);
+    if (texto === '' || isNaN(valor) || valor < 0) {
+      if (enVivo) return ocultar();
+      return mostrarError('Ingresa un valor numérico válido (mayor o igual a cero).');
     }
 
-    /* ── Conversión 2: Molaridad ↔ Normalidad ────────────────
-       N = M × valencia (número de equivalentes)
-       M = N / valencia
-       ──────────────────────────────────────────────────────── */
-    else if (tipo === 'norm') {
-      const valor    = parseFloat(inputMol.value);
-      const valencia = parseFloat(inputValencia.value);
-      const dir      = selectDirNorm.value;
-
-      if (isNaN(valor) || valor < 0) {
-        mostrarError('Ingresa un valor numérico válido para la concentración.');
-        return;
-      }
-
-      if (isNaN(valencia) || valencia <= 0 || !Number.isInteger(valencia)) {
-        mostrarError('La valencia debe ser un número entero positivo (1, 2, 3...).');
-        return;
-      }
-
-      if (dir === 'mol-a-norm') {
-        const resultado = valor * valencia;
-        mostrarResultado(
-          formatear(resultado) + ' N',
-          'N = M × valencia',
-          `${valor} M × ${valencia} = ${formatear(resultado)} N`
-        );
-      } else {
-        const resultado = valor / valencia;
-        mostrarResultado(
-          formatear(resultado) + ' M',
-          'M = N / valencia',
-          `${valor} N ÷ ${valencia} = ${formatear(resultado)} M`
-        );
+    /* Densidad: vacía → 1 g/mL (acuosa diluida); inválida o ≤ 0 → error */
+    let densidad = 1;
+    if (String(inputDensidad.value).trim() !== '') {
+      densidad = parseFloat(inputDensidad.value);
+      if (isNaN(densidad) || densidad <= 0) {
+        if (enVivo) return ocultar();
+        return mostrarError('La densidad debe ser un número mayor que 0 (o déjala vacía para usar 1 g/mL).');
       }
     }
+
+    let ppm, mgl, res;
+    if (dir === 'ppm-a-mgl') {
+      ppm = valor; mgl = valor * densidad;
+      res = [formatear(mgl) + ' mg/L', 'mg/L = ppm × densidad (g/mL)',
+             `${valor} ppm × ${densidad} g/mL = ${formatear(mgl)} mg/L`];
+    } else {
+      mgl = valor; ppm = valor / densidad;
+      res = [formatear(ppm) + ' ppm', 'ppm = mg/L ÷ densidad (g/mL)',
+             `${valor} mg/L ÷ ${densidad} g/mL = ${formatear(ppm)} ppm`];
+    }
+    mostrarResultado(res[0], res[1], res[2], !enVivo);
+    mostrarEquivalencias(ppm, mgl);
+
+    const registrar = function () {
+      if (window.QuimCalcHistorial) window.QuimCalcHistorial.registrar(conComa(res[0]), conComa(res[2]));
+    };
+    if (enVivo) pendiente = setTimeout(registrar, ESPERA_MS);
+    else registrar();
+  }
+
+  botonCalcular.addEventListener('click', function () { calcular('boton'); });
+  [inputPpm, inputDensidad].forEach(function (el) {
+    el.addEventListener('input', function () { calcular('vivo'); });
   });
+  selectDirPpm.addEventListener('change', function () { calcular('vivo'); });
 
   /* ── Funciones auxiliares ───────────────────────────────── */
 
@@ -172,16 +118,20 @@ document.addEventListener('DOMContentLoaded', function () {
     listaEquiv.hidden = true;
   }
 
-  function mostrarResultado(valor, descripcion, formula) {
+  function mostrarResultado(valor, descripcion, formula, desplazar) {
     valor = conComa(valor); descripcion = conComa(descripcion); formula = conComa(formula);
     ocultarEquivalencias();
-    if (window.QuimCalcHistorial) window.QuimCalcHistorial.registrar(valor, formula);
     bloqueResultado.classList.remove('resultado--error');
     etiquetaResultado.textContent = descripcion;
     valorResultado.textContent    = valor;
     formulaResultado.textContent  = formula;
     bloqueResultado.classList.add('visible');
-    bloqueResultado.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (desplazar) bloqueResultado.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function ocultar() {
+    bloqueResultado.classList.remove('visible');
+    ocultarEquivalencias();
   }
 
   function mostrarError(mensaje) {
@@ -193,12 +143,5 @@ document.addEventListener('DOMContentLoaded', function () {
     formulaResultado.textContent  = '';
     bloqueResultado.classList.add('visible');
   }
-
-  /* ── Limpiamos al editar cualquier input ────────────────── */
-  document.querySelectorAll('input, select').forEach(function (el) {
-    el.addEventListener('input', function () {
-      bloqueResultado.classList.remove('visible');
-    });
-  });
 
 });

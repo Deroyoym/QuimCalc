@@ -92,30 +92,44 @@ def build_header_en(file_abs, pares):
     )
 
 
+def _footer(cols, marca, legal, aria):
+    """Pie en columnas: marca + firma, y listas de enlaces (título, [(texto, href)])."""
+    out = ['  <footer class="footer">', '    <div class="contenedor">', '      <div class="footer__grid">',
+           '        <div class="footer__col footer__col--marca">',
+           marca,
+           '        </div>']
+    for titulo, links in cols:
+        out.append(f'        <nav class="footer__col" aria-label="{titulo}">')
+        out.append(f'          <p class="footer__titulo">{titulo}</p>')
+        out.append('          <ul class="footer__lista">')
+        for texto, href in links:
+            out.append(f'            <li><a href="{href}">{texto}</a></li>')
+        out.append('          </ul>')
+        out.append('        </nav>')
+    out += ['      </div>', f'      <p class="footer__legal">{legal}</p>', '    </div>', '  </footer>']
+    return '\n'.join(out)
+
+
 def build_footer_en(file_abs):
     d = os.path.dirname(file_abs)
-    priv = rel(d, 'en/privacy.html')
-    if os.path.exists(os.path.join(SITE, 'en/terms.html')):
-        term = f'<a href="{rel(d, "en/terms.html")}">Terms of use</a>'
-    else:
-        term = f'<a href="{rel(d, "terminos-de-uso.html")}" hreflang="es">Terms of use (Spanish)</a>'
-    about = ''
-    if os.path.exists(os.path.join(SITE, 'en/about.html')):
-        about = f'          <a href="{rel(d, "en/about.html")}">About</a>\n'
-    return (
-        '  <footer class="footer">\n'
-        '    <div class="contenedor">\n'
-        '      <div class="footer__inner">\n'
-        '        <p class="footer__texto">© 2026 QuimCalc — Tools for the chemistry lab.</p>\n'
-        '        <nav class="footer__links" aria-label="Footer links">\n'
-        + about +
-        f'          <a href="{priv}">Privacy</a>\n'
-        f'          {term}\n'
-        '        </nav>\n'
-        '      </div>\n'
-        '    </div>\n'
-        '  </footer>'
-    )
+    def ex(r): return os.path.exists(os.path.join(SITE, r))
+    tools = [(t, rel(d, f'en/tools/{s}.html')) for t, s in [
+        ('Calibration curve', 'calibration-curve-calculator'), ('LOD and LOQ', 'lod-loq-calculator'),
+        ('Concentrated acid dilution', 'concentrated-acid-dilution-calculator'), ('Karl Fischer', 'karl-fischer-calculator')]
+        if ex(f'en/tools/{s}.html')]
+    tools.append(('All tools', '/en/#tools'))
+    proyecto = []
+    if ex('en/about.html'): proyecto.append(('About', rel(d, 'en/about.html')))
+    if ex('en/contact.html'): proyecto.append(('Contact', rel(d, 'en/contact.html')))
+    proyecto.append(('Privacy', rel(d, 'en/privacy.html')))
+    proyecto.append(('Terms of use', rel(d, 'en/terms.html')) if ex('en/terms.html')
+                    else ('Terms of use (Spanish)', rel(d, 'terminos-de-uso.html')))
+    about = rel(d, 'en/about.html') if ex('en/about.html') else rel(d, 'sobre-el-proyecto.html')
+    marca = ('          <a href="/en/" class="footer__logo">Quim<span>Calc</span></a>\n'
+             '          <p class="footer__texto">Free calculators for the chemistry lab. Made by '
+             f'<a href="{about}" lang="es">Sebastián Yedro</a>, chemical technician.</p>')
+    return _footer([('Tools', tools), ('Project', proyecto)], marca,
+                   '© 2026 QuimCalc — Tools for the chemistry lab.', 'Footer links')
 
 
 def build_header(file_abs, pares=None):
@@ -163,24 +177,22 @@ def build_footer(file_abs):
     if i18n.es_ingles(os.path.relpath(file_abs, SITE)):
         return build_footer_en(file_abs)
     d = os.path.dirname(file_abs)
-    sobre = rel(d, 'sobre-el-proyecto.html')
-    priv  = rel(d, 'politicas-de-privacidad.html')
-    term  = rel(d, 'terminos-de-uso.html')
-
-    return (
-        '  <footer class="footer">\n'
-        '    <div class="contenedor">\n'
-        '      <div class="footer__inner">\n'
-        '        <p class="footer__texto">© 2026 QuimCalc — Herramientas para laboratorio químico.</p>\n'
-        '        <nav class="footer__links" aria-label="Links del pie de página">\n'
-        f'          <a href="{sobre}">Sobre el proyecto</a>\n'
-        f'          <a href="{priv}">Privacidad</a>\n'
-        f'          <a href="{term}">Términos de uso</a>\n'
-        '        </nav>\n'
-        '      </div>\n'
-        '    </div>\n'
-        '  </footer>'
-    )
+    h = lambda slug: rel(d, f'herramientas/{slug}.html')
+    b = lambda slug: rel(d, f'blog/posts/{slug}.html')
+    # Las más visitadas según Vercel Analytics (noviembre 2026)
+    herramientas = [('Tabla de indicadores', h('tabla-indicadores')), ('Curva de calibración', h('curva-calibracion')),
+                    ('Conversor ppm ↔ mg/L', h('conversor-ppm-mgl')), ('Conversor de concentración', h('conversor-concentracion')),
+                    ('Tabla de pKa', h('tabla-pka')), ('Ver las 27 herramientas', '/#herramientas')]
+    blog = [('Concentración porcentual', b('concentracion-porcentual-pp-pv-vv')), ('Normalidad vs. molaridad', b('normalidad-vs-molaridad')),
+            ('Qué son las ppm', b('que-son-las-ppm-y-como-convertirlas')), ('Preparar una solución estándar', b('como-preparar-soluciones-estandar-correctamente')),
+            ('Todos los artículos', rel(d, 'blog/index.html'))]
+    proyecto = [('Sobre el proyecto', rel(d, 'sobre-el-proyecto.html')), ('Contacto', rel(d, 'contacto.html')),
+                ('Privacidad', rel(d, 'politicas-de-privacidad.html')), ('Términos de uso', rel(d, 'terminos-de-uso.html'))]
+    marca = ('          <a href="/" class="footer__logo">Quim<span>Calc</span></a>\n'
+             '          <p class="footer__texto">Herramientas gratuitas para el laboratorio químico. Hecho por '
+             f'<a href="{rel(d, "sobre-el-proyecto.html")}#sobre-mi">Sebastián Yedro</a>, Técnico Químico.</p>')
+    return _footer([('Herramientas', herramientas), ('Del blog', blog), ('Proyecto', proyecto)], marca,
+                   '© 2026 QuimCalc — Herramientas para laboratorio químico.', 'Links del pie de página')
 
 
 HEADER_RE = re.compile(r'[ \t]*<header class="header">.*?</header>', re.S)
