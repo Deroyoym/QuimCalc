@@ -2199,7 +2199,7 @@ input[aria-invalid="true"] {
 .autor-acciones a { font-weight: 600; }
 .post-autor { margin: var(--espacio-xl) 0 var(--espacio-lg); }
 .post-autor .autor-tarjeta__nombre { font-size: 1.15rem; }
-.post-header__autor { display: block; }
+.post-header__autor { display: block; flex-basis: 100%; }
 .post-header__autor a { font-weight: 600; }
 
 @media (max-width: 560px) {

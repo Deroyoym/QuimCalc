@@ -127,7 +127,7 @@ def build_footer_en(file_abs):
     about = rel(d, 'en/about.html') if ex('en/about.html') else rel(d, 'sobre-el-proyecto.html')
     marca = ('          <a href="/en/" class="footer__logo">Quim<span>Calc</span></a>\n'
              '          <p class="footer__texto">Free calculators for the chemistry lab. Made by '
-             f'<a href="{about}" lang="es">Sebastián Yedro</a>, chemical technician.</p>\n'
+             f'<a href="{about}" lang="es">Sebastián Yedro</a>.</p>\n'
              '          <p class="footer__texto"><a href="https://www.linkedin.com/in/sebastian-yedro" target="_blank" rel="noopener">LinkedIn</a></p>')
     return _footer([('Tools', tools), ('Project', proyecto)], marca,
                    '© 2026 QuimCalc — Tools for the chemistry lab.', 'Footer links')
@@ -191,7 +191,7 @@ def build_footer(file_abs):
                 ('Privacidad', rel(d, 'politicas-de-privacidad.html')), ('Términos de uso', rel(d, 'terminos-de-uso.html'))]
     marca = ('          <a href="/" class="footer__logo">Quim<span>Calc</span></a>\n'
              '          <p class="footer__texto">Herramientas gratuitas para el laboratorio químico. Hecho por '
-             f'<a href="{rel(d, "sobre-el-proyecto.html")}#sobre-mi">Sebastián Yedro</a>, Técnico Químico.</p>\n'
+             f'<a href="{rel(d, "sobre-el-proyecto.html")}#sobre-mi">Sebastián Yedro</a>.</p>\n'
              '          <p class="footer__texto"><a href="https://www.linkedin.com/in/sebastian-yedro" target="_blank" rel="noopener">LinkedIn</a></p>')
     return _footer([('Herramientas', herramientas), ('Del blog', blog), ('Proyecto', proyecto)], marca,
                    '© 2026 QuimCalc — Herramientas para laboratorio químico.', 'Links del pie de página')

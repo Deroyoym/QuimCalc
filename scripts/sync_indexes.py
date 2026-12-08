@@ -67,7 +67,7 @@ def build_post_card(p):
                   <span>{p['date']}</span>
                   <span>·</span>
                   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                  <span>{p['minutes']} min lectura</span>
+                  <span>{p['minutes']} min de lectura</span>
                 </div>
                 <span class="post-card__leer-mas">Leer artículo →</span>
               </a>
