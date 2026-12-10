@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Consent Mode v2: va antes de cualquier etiqueta de Google (AdSense y gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // EEE, Reino Unido y Suiza: denegado hasta que lo otorgue el banner de consentimiento de Google (AdSense > Privacidad y mensajes)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
+    // Resto del mundo: denegado hasta que la persona acepte el aviso propio (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+  <!-- Google AdSense: solo la etiqueta del sitio, sin bloques de anuncios. Carga el banner de consentimiento certificado de Google -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>
+
+  <title>Estandarización de NaOH con biftalato: 3 réplicas | QuimCalc</title>
+  <meta name="description" content="Para estandarizar NaOH 0,1 M se pesan unos 0,51 g de biftalato. Fórmula del factor, 8 pasos, errores comunes y calculadora gratis.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://quimcalc.com/blog/posts/estandarizacion-naoh-factor-correccion.html">
+  <link rel="canonical" href="https://quimcalc.com/blog/posts/estandarizacion-naoh-factor-correccion.html" />
+  <meta property="og:title" content="Estandarización de NaOH con biftalato: 3 réplicas | QuimCalc">
+  <meta property="og:description" content="Para estandarizar NaOH 0,1 M se pesan unos 0,51 g de biftalato. Fórmula del factor, 8 pasos, errores comunes y calculadora gratis.">
+  <meta property="og:image" content="https://quimcalc.com/blog/posts/img/og/estandarizacion-naoh-factor-correccion.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Estandarización de NaOH con biftalato: cómo calcular el factor de corrección — QuimCalc">
+  <meta property="og:site_name" content="QuimCalc">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Estandarización de NaOH con biftalato: 3 réplicas | QuimCalc">
+  <meta name="twitter:description" content="Para estandarizar NaOH 0,1 M se pesan unos 0,51 g de biftalato. Fórmula del factor, 8 pasos, errores comunes y calculadora gratis.">
+  <meta name="twitter:image" content="https://quimcalc.com/blog/posts/img/og/estandarizacion-naoh-factor-correccion.jpg">
+  <meta name="author" content="QuimCalc">
+  <meta property="article:published_time" content="2026-12-10">
+  <link rel="preload" href="../../styles.css" as="style">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="manifest" href="../../assets/site.webmanifest">
+  <meta name="theme-color" content="#1C2E22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QuimCalc">
+
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Estandarización de NaOH con biftalato: cómo calcular el factor de corrección",
+    "description": "Para estandarizar NaOH 0,1 M se pesan unos 0,51 g de biftalato. Fórmula del factor, 8 pasos, errores comunes y calculadora gratis.",
+    "image": "https://quimcalc.com/blog/posts/img/estandarizacion-naoh-factor-correccion.webp",
+    "datePublished": "2026-12-10",
+    "dateModified": "2026-12-10",
+    "author": {
+      "@type": "Person",
+      "@id": "https://quimcalc.com/sobre-el-proyecto.html#sobre-mi",
+      "name": "Sebastián Yedro",
+      "jobTitle": "Técnico Químico",
+      "url": "https://quimcalc.com/sobre-el-proyecto.html#sobre-mi",
+      "sameAs": [
+        "https://www.linkedin.com/in/sebastian-yedro"
+      ],
+      "image": "https://quimcalc.com/assets/autor-sebastian-yedro.webp"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "QuimCalc",
+      "url": "https://quimcalc.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://quimcalc.com/assets/android-chrome-512x512.png"
+      }
+    },
+    "mainEntityOfPage": "https://quimcalc.com/blog/posts/estandarizacion-naoh-factor-correccion.html",
+    "inLanguage": "es"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "dateModified": "2026-12-10",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Es lo mismo estandarizar, valorar, normalizar y factorizar?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sí. En la práctica de laboratorio son sinónimos: todos designan el proceso de determinar la concentración exacta de una solución titulándola contra un patrón primario. «Valorar» se usa en todos los países; «normalizar» y «factorizar» son más frecuentes en España, y «estandarizar» en Latinoamérica. El resultado siempre se expresa como concentración real o como factor de corrección."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cuánto biftalato de potasio hay que pesar para estandarizar NaOH 0,1 M?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Con una bureta de 50 mL conviene gastar unos 25 mL (y no menos de 20 mL), así que se pesan alrededor de 0,51 g de biftalato de potasio (m = 0,1 mol/L × 0,025 L × 204,22 g/mol). Basta con pesar entre 0,45 y 0,55 g en balanza analítica y anotar la masa exacta con cuatro decimales."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿El factor de corrección cambia si trabajo con normalidad en vez de molaridad?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Para el NaOH, no: tiene un solo OH⁻, así que 0,1 M y 0,1 N son la misma concentración y el factor es idéntico. En general, el factor no depende de la unidad siempre que la concentración nominal y la real se expresen igual. De todos modos, la normalidad está en desuso: la IUPAC recomienda expresar la concentración en mol/L. Más detalle en Normalidad vs. molaridad y en la calculadora de normalidad."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué hago si el factor sale fuera de 0,95–1,05?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Primero revisa los cálculos, la pureza y el secado del patrón, y la lectura de la bureta. Si todo está bien, la solución se preparó con una concentración muy distinta de la nominal. Puedes corregirla agregando NaOH concentrado o agua y volver a estandarizarla, o prepararla de nuevo desde el principio."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Puedo estandarizar NaOH con HCl en lugar de biftalato?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sí, pero solo si antes se estandarizó el HCl contra un patrón primario, por ejemplo, carbonato de sodio (ver cómo estandarizar el HCl). En ese caso el HCl actúa como patrón secundario y la incertidumbre del resultado es mayor, porque se suman los errores de las dos titulaciones. Con el KHP la trazabilidad es directa y el cálculo, más simple."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://quimcalc.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://quimcalc.com/blog/index.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Estandarización de NaOH"
+      }
+    ]
+  }
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Tráfico interno: si este navegador está marcado (localStorage quimcalc_interno = 1), GA4 no envía datos -->
+  <script>
+    try {
+      if (localStorage.getItem('quimcalc_interno') === '1') {
+        window['ga-disable-G-JPQ3QTH9BN'] = true;
+      }
+    } catch (e) {}
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: los valores por defecto se definen al principio del <head>
+    gtag('js', new Date());
+    gtag('config', 'G-JPQ3QTH9BN');
+  </script>
+  <script src="../../js/consent-banner.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="contenedor">
+      <div class="header__inner">
+        <a href="/" class="header__logo">Quim<span>Calc</span></a>
+        <nav class="header__nav" aria-label="Navegación principal">
+          <a href="/#herramientas">Herramientas</a>
+          <a href="../index.html" class="activo">Blog</a>
+          <a href="../../sobre-el-proyecto.html">Sobre el proyecto</a>
+          <a href="../../contacto.html">Contacto</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="contenedor">
+
+      <nav class="breadcrumb breadcrumb--top" aria-label="Ubicación en el sitio">
+        <a href="/">Inicio</a>
+        <span aria-hidden="true">›</span>
+        <a href="../index.html">Blog</a>
+        <span aria-hidden="true">›</span>
+        <span>Estandarización de NaOH</span>
+      </nav>
+
+      <div class="post-layout">
+
+        <!-- ── ARTÍCULO ────────────────────────────────── -->
+        <article>
+
+          <header class="post-header">
+            <p class="post-header__categoria">
+              <span style="color: #D97706;">Análisis volumétrico</span>
+            </p>
+            <h1 class="post-header__titulo">
+              Estandarización de NaOH con biftalato: cómo calcular el factor de corrección
+            </h1>
+            <p class="post-header__resumen">
+              Qué es el factor de corrección, por qué el biftalato de potasio es el patrón de referencia, cuánto pesar, el procedimiento en 8 pasos y un ejemplo resuelto con tres réplicas.
+            </p>
+            <div class="post-header__meta">
+              <span class="post-header__meta-item post-header__autor">
+                Por <a href="/sobre-el-proyecto.html#sobre-mi">Sebastián Yedro</a>
+              </span>
+              <span class="post-header__meta-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                Diciembre 2026
+              </span>
+              <span class="post-header__meta-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                8 min de lectura
+              </span>
+            </div>
+          </header>
+
+          <figure class="post-figura">
+            <img src="img/estandarizacion-naoh-factor-correccion.webp"
+                 alt="Bureta con solución de NaOH sobre un matraz Erlenmeyer con biftalato de potasio que muestra el primer rosa pálido de la fenolftaleína, junto a una balanza analítica en una mesa de laboratorio"
+                 class="post-figura__img" width="1536" height="864" loading="eager">
+          </figure>
+
+          <div class="post-contenido">
+
+            <p>
+              La <strong>estandarización de NaOH</strong> consiste en titular una masa exacta de biftalato de potasio (KHP) seco con la solución de NaOH y fenolftaleína hasta el primer rosa pálido. Con la masa y el volumen gastado se calcula la concentración real, y el factor de corrección es f = C<sub>real</sub> / C<sub>nominal</sub>.
+            </p>
+
+            <p>
+              Si preparas NaOH 0,1 M pesando las lentejas (o perlas), tu solución casi nunca tiene 0,1000 mol/L. El hidróxido de sodio sólido absorbe agua y dióxido de carbono del aire, así que no toda la masa que pesas es NaOH. Por eso, antes de usar la solución como titulante (o agente valorante, como se dice en España), hay que estandarizarla (también se dice <em>valorar</em>, <em>normalizar</em> o <em>factorizar</em>) y calcular su <strong>factor de corrección</strong>. Se hace contra un patrón primario: una sustancia muy pura y estable que se puede pesar con exactitud.
+            </p>
+
+            <p>
+              En esta guía verás qué es el factor, por qué el biftalato de potasio (ftalato ácido de potasio) es el patrón más usado, cuánto pesar, el procedimiento paso a paso y un ejemplo resuelto con tres réplicas.
+            </p>
+
+            <h2 id="factor-de-correccion">Qué es el factor de corrección de una solución</h2>
+
+            <p>El factor de corrección (<em>f</em>) es el número por el que se multiplica la concentración nominal de una solución (o disolución) para obtener su concentración real:</p>
+
+            <div class="post-formula" role="note" aria-label="Definición del factor de corrección">
+              C<sub>real</sub> = f × C<sub>nominal</sub>
+            </div>
+
+            <p>
+              Una solución rotulada «NaOH 0,1 M» con f = 0,9929 contiene en realidad 0,09929 mol/L. Un factor mayor que 1 indica que la solución está más concentrada de lo previsto; uno menor que 1, que está más diluida.
+            </p>
+
+            <p>
+              Como regla práctica, un factor entre <strong>0,95 y 1,05</strong> indica que la solución se preparó bien. Algunos procedimientos internos y farmacopeas piden un rango más estrecho, como 0,970–1,030. El factor se informa con cuatro decimales, y puedes obtenerlo directamente con la <a href="../../herramientas/factor-correccion-estandarizacion.html">calculadora de factor de corrección</a>.
+            </p>
+
+            <h2 id="por-que-estandarizar">Por qué el NaOH no es un patrón primario</h2>
+
+            <p>El NaOH no sirve como patrón primario por tres razones:</p>
+
+            <ol>
+              <li><strong>Es higroscópico:</strong> absorbe humedad mientras lo pesas, así que la masa en la balanza incluye agua.</li>
+              <li><strong>Reacciona con el CO<sub>2</sub> del aire</strong> y forma carbonato de sodio: 2&nbsp;NaOH(s) + CO<sub>2</sub>(g) → Na<sub>2</sub>CO<sub>3</sub>(s) + H<sub>2</sub>O(l). Las lentejas comerciales ya traen una fracción de carbonato.</li>
+              <li><strong>Su concentración cambia con el tiempo:</strong> una solución mal tapada sigue absorbiendo CO<sub>2</sub> y pierde título (es decir, baja su concentración efectiva).</li>
+            </ol>
+
+            <p>
+              Por eso se prepara una solución de concentración <em>aproximada</em> y luego se determina la concentración <em>exacta</em> titulando un patrón primario.
+            </p>
+
+            <p>
+              El carbonato produce además un error que depende del indicador. Con fenolftaleína, el CO<sub>3</sub><sup>2−</sup> solo pasa a HCO<sub>3</sub><sup>−</sup>: consume un H<sup>+</sup> por cada dos OH<sup>−</sup> que se perdieron al carbonatarse. Si después la solución se usa con un indicador que vira en zona ácida, como el naranja de metilo, el carbonato consume dos H<sup>+</sup> y el error cambia. Por eso conviene estandarizar con el mismo indicador con el que se usará la solución. Para trabajo exacto, el NaOH se prepara a partir de una solución al 50 % decantada o filtrada, en la que el Na<sub>2</sub>CO<sub>3</sub> es prácticamente insoluble.
+            </p>
+
+            <h2 id="patron-primario-khp">El patrón primario: biftalato de potasio (KHP)</h2>
+
+            <p>
+              El biftalato de potasio, también llamado ftalato ácido de potasio o hidrogenoftalato de potasio (KHC<sub>8</sub>H<sub>4</sub>O<sub>4</sub>, abreviado <strong>KHP</strong>), es el patrón primario de referencia para bases porque:
+            </p>
+
+            <ul>
+              <li>se consigue con pureza muy alta (≥ 99,95 % en calidad patrón), indicada en el certificado de análisis;</li>
+              <li>es estable, no higroscópico y se seca sin descomponerse (más detalle en <a href="como-preparar-soluciones-estandar-correctamente.html#patron-primario-o-secundario">cómo preparar una solución estándar</a>);</li>
+              <li>tiene una masa molar alta (<strong>204,22 g/mol</strong>), lo que reduce el error relativo de pesada;</li>
+              <li>reacciona con el NaOH en relación <strong>1:1</strong>, con un único protón ácido:</li>
+            </ul>
+
+            <div class="post-formula" role="note" aria-label="Reacción del biftalato de potasio con hidróxido de sodio">
+              KHC<sub>8</sub>H<sub>4</sub>O<sub>4</sub>(ac) + NaOH(ac) → KNaC<sub>8</sub>H<sub>4</sub>O<sub>4</sub>(ac) + H<sub>2</sub>O(l)
+            </div>
+
+            <p>
+              El punto de equivalencia queda en pH ligeramente básico (cerca de 9), por lo que el indicador adecuado es la <strong>fenolftaleína</strong>, que vira de incoloro a rosa entre pH 8,2 y 10. El naranja de metilo, que vira entre pH 3,1 y 4,4, daría un punto final muy anticipado. Puedes consultar otros rangos de viraje en la <a href="../../herramientas/tabla-indicadores.html">tabla de indicadores</a>.
+            </p>
+
+            <h2 id="formula">La fórmula del factor de corrección</h2>
+
+            <p>Como la relación es 1:1, los moles de NaOH en el punto de equivalencia son iguales a los moles del KHP pesado:</p>
+
+            <div class="post-formula" role="note" aria-label="Fórmula de la concentración real y del factor">
+              C<sub>real</sub> (mol/L) = [m × (P/100) / M] / [(V − V<sub>blanco</sub>) / 1000] &nbsp;&nbsp;&nbsp; f = C<sub>real</sub> / C<sub>nominal</sub>
+            </div>
+
+            <p>donde:</p>
+
+            <ul>
+              <li><em>m</em> = masa de KHP pesada (g)</li>
+              <li><em>P</em> = pureza del KHP (%), según el certificado</li>
+              <li><em>M</em> = masa molar del KHP = 204,22 g/mol</li>
+              <li><em>V</em> = volumen de NaOH gastado (mL)</li>
+              <li><em>V<sub>blanco</sub></em> = volumen gastado al titular solo el agua con indicador (mL), si se determina</li>
+            </ul>
+
+            <p>
+              Para otros pares titulante/patrón hay que multiplicar los moles de patrón por r, los moles de titulante por mol de patrón: 2 para HCl con carbonato de sodio y 0,4 para KMnO<sub>4</sub> con oxalato de sodio. El procedimiento es análogo; por ejemplo, para <a href="como-preparar-hcl-1m-desde-hcl-37.html#estandarizar">estandarizar HCl con carbonato de sodio</a>.
+            </p>
+
+            <h2 id="cuanto-pesar">Cuánto biftalato pesar</h2>
+
+            <p>
+              Lo ideal es que cada titulación gaste al menos 20 mL (entre el 40 % y el 90 % de una bureta de 50 mL), para que el error relativo de lectura sea pequeño. Para NaOH 0,1 M, si apuntas a unos 25 mL:
+            </p>
+
+            <div class="post-formula" role="note" aria-label="Masa de biftalato a pesar">
+              m = C × V × M = 0,1 mol/L × 0,025 L × 204,22 g/mol ≈ 0,51 g de KHP
+            </div>
+
+            <p>
+              Pesa entre 0,45 y 0,55 g con balanza analítica (resolución de 0,1 mg) y anota la masa exacta: no hace falta que sea justo 0,5100 g, pero sí que sepas cuánto pesaste.
+            </p>
+
+            <h2 id="procedimiento">Cómo estandarizar NaOH con biftalato paso a paso</h2>
+
+            <ol>
+              <li><strong>Seca el KHP</strong> en estufa a 110–120 °C durante 1–2 h (sin superar unos 125 °C) y déjalo enfriar en desecador.</li>
+              <li><strong>Prepara la solución de NaOH</strong> con agua hervida unos 5 minutos y enfriada tapada (libre de CO<sub>2</sub>). Guárdala en un frasco de polietileno bien tapado: las soluciones alcalinas atacan lentamente el vidrio.</li>
+              <li><strong>Pesa tres porciones de KHP</strong> (≈ 0,51 g cada una) por diferencia (pesando el pesasustancias antes y después de verter cada porción), directamente en tres matraces Erlenmeyer de 250 mL.</li>
+              <li><strong>Disuelve cada porción</strong> en unos 50 mL de agua libre de CO<sub>2</sub> y agrega 2–3 gotas de fenolftaleína.</li>
+              <li><strong>Enjuaga la bureta</strong> dos o tres veces con la propia solución de NaOH (lo que se llama curarla o ambientarla), llénala y llévala a cero (enrásala), sin burbujas en la punta.</li>
+              <li><strong>Titula</strong> agitando constantemente hasta el primer rosa pálido que persista al menos 30 segundos. Un rosa intenso indica que te pasaste del punto final.</li>
+              <li><strong>Haz un blanco</strong> (opcional, pero recomendable): titula el mismo volumen de agua libre de CO<sub>2</sub> (unos 75 mL, el volumen final aproximado) con las mismas gotas de fenolftaleína y resta ese volumen.</li>
+              <li><strong>Calcula el factor de cada réplica</strong>, luego la media y el coeficiente de variación (CV). Muchos procedimientos aceptan el resultado si el CV es ≤ 0,2 %.</li>
+            </ol>
+
+            <h2 id="ejemplo-resuelto">Ejemplo resuelto: factor de NaOH 0,1 M con tres réplicas</h2>
+
+            <p>
+              <strong>Datos:</strong> KHP de pureza 99,95 % (M = 204,22 g/mol). Volumen del blanco: 0,03 mL. Concentración nominal del NaOH: 0,1 mol/L.
+            </p>
+
+            <div class="tabla-wrapper">
+              <table class="tabla-referencia">
+                <thead>
+                  <tr><th>Réplica</th><th>Masa de KHP (g)</th><th>Volumen gastado (mL)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1</td><td>0,4987</td><td>24,62</td></tr>
+                  <tr><td>2</td><td>0,5214</td><td>25,71</td></tr>
+                  <tr><td>3</td><td>0,5093</td><td>25,15</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <ol>
+              <li><strong>Moles de KHP (réplica 1):</strong> n = m × (P/100) / M = 0,4987 × 0,9995 / 204,22 = <strong>0,0024407 mol</strong>.</li>
+              <li><strong>Volumen neto de NaOH:</strong> V<sub>neto</sub> = 24,62 − 0,03 = 24,59 mL = 0,02459 L.</li>
+              <li><strong>Concentración real:</strong> como la relación es 1:1, n(NaOH) = n(KHP), y C = 0,0024407 mol / 0,02459 L = <strong>0,09926 mol/L</strong>.</li>
+              <li><strong>Factor de la réplica 1:</strong> f<sub>1</sub> = 0,09926 / 0,1 = <strong>0,9926</strong>.</li>
+              <li><strong>Repite con las otras réplicas:</strong></li>
+            </ol>
+
+            <div class="tabla-wrapper">
+              <table class="tabla-referencia">
+                <thead>
+                  <tr><th>Réplica</th><th>n KHP (mol)</th><th>V neto (mL)</th><th>C real (mol/L)</th><th>f</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1</td><td>0,0024407</td><td>24,59</td><td>0,09926</td><td>0,9926</td></tr>
+                  <tr><td>2</td><td>0,0025518</td><td>25,68</td><td>0,09937</td><td>0,9937</td></tr>
+                  <tr><td>3</td><td>0,0024926</td><td>25,12</td><td>0,09923</td><td>0,9923</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              <strong>Media y CV:</strong> f medio = <strong>0,9929</strong> · desviación estándar (desviación típica, en España) = 0,00075 · <strong>CV = 0,08 %</strong>. La calculadora muestra f = 0,99285 (cinco cifras significativas) y M = 204,222 g/mol; redondeado a cuatro decimales, el factor es el mismo: 0,9929.
+            </p>
+
+            <p>
+              <strong>Resultado:</strong> el NaOH «0,1 M» tiene un factor de <strong>0,9929</strong>, es decir, una concentración real de <strong>0,09929 mol/L</strong>. El CV está por debajo de 0,2 %, así que las réplicas concuerdan y el resultado se acepta. Si una réplica se hubiera alejado de las demás, se podría evaluar con la <a href="dixon-o-grubbs-test-valores-anomalos.html">prueba de Dixon o de Grubbs</a> antes de descartarla.
+            </p>
+
+            <h3 id="ejemplo-vinagre">Cómo aplicar el factor: ejemplo con vinagre</h3>
+
+            <p>Supón que titulas 2,00 mL de vinagre y gastas 16,60 mL de ese NaOH.</p>
+
+            <ul>
+              <li><strong>Con el factor:</strong> n = 0,09929 × 0,01660 = 0,0016482 mol de ácido acético → 0,0016482 × 60,05 g/mol = 0,09898 g en 2,00 mL → <strong>4,95 g/100 mL</strong>.</li>
+              <li><strong>Sin el factor</strong> (usando 0,1000 M): <strong>4,98 g/100 mL</strong>.</li>
+            </ul>
+
+            <p>
+              La diferencia (unos 0,7 %, igual a 1/f − 1) parece pequeña, pero es un error sistemático: afecta a <em>todos</em> los resultados obtenidos con esa solución. Puedes hacer este cálculo con la <a href="../../herramientas/calculadora-titulacion.html">calculadora de titulación volumétrica</a> usando la concentración corregida.
+            </p>
+
+            <h2 id="errores-comunes">Errores comunes al estandarizar NaOH</h2>
+
+            <h3>1. No secar el KHP</h3>
+            <p>La humedad hace que peses menos patrón del que crees: se gasta menos NaOH del esperado y el factor sale <strong>alto</strong>.</p>
+
+            <h3>2. Usar agua con CO<sub>2</sub></h3>
+            <p>El ácido carbónico consume NaOH y desplaza el punto final, así que el factor sale bajo.</p>
+
+            <h3>3. Pasarse del punto final</h3>
+            <p>El rosa debe ser pálido. Un rosa fucsia significa exceso de titulante y factor bajo.</p>
+
+            <h3>4. Hacer una sola titulación</h3>
+            <p>Sin réplicas no hay forma de detectar un error de pesada o de lectura.</p>
+
+            <h3>5. Olvidar la pureza del patrón</h3>
+            <p>Si no se corrige por pureza, con un KHP del 99,5 % el error ya es del 0,5 %.</p>
+
+            <h3>6. No volver a estandarizar</h3>
+            <p>
+              El NaOH cambia con el tiempo. Guardada en un frasco de polietileno bien tapado, idealmente con un tubo de cal sodada que retenga el CO<sub>2</sub>, la solución mantiene su título varias semanas. Aun así, reestandarízala según tu procedimiento (muchos laboratorios lo hacen semanal o mensualmente), antes de análisis críticos y siempre que prepares una solución nueva.
+            </p>
+
+            <p>Más detalles en <a href="errores-comunes-titulacion.html">Los 5 errores más comunes en titulaciones</a>.</p>
+
+            <h2 id="preguntas-frecuentes">Preguntas frecuentes</h2>
+
+            <div class="faq-item">
+              <h3>¿Es lo mismo estandarizar, valorar, normalizar y factorizar?</h3>
+              <p>
+                Sí. En la práctica de laboratorio son sinónimos: todos designan el proceso de determinar la concentración exacta de una solución titulándola contra un patrón primario. «Valorar» se usa en todos los países; «normalizar» y «factorizar» son más frecuentes en España, y «estandarizar» en Latinoamérica. El resultado siempre se expresa como concentración real o como factor de corrección.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>¿Cuánto biftalato de potasio hay que pesar para estandarizar NaOH 0,1 M?</h3>
+              <p>
+                Con una bureta de 50 mL conviene gastar unos 25 mL (y no menos de 20 mL), así que se pesan alrededor de 0,51 g de biftalato de potasio (m = 0,1 mol/L × 0,025 L × 204,22 g/mol). Basta con pesar entre 0,45 y 0,55 g en balanza analítica y anotar la masa exacta con cuatro decimales.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>¿El factor de corrección cambia si trabajo con normalidad en vez de molaridad?</h3>
+              <p>
+                Para el NaOH, no: tiene un solo OH<sup>−</sup>, así que 0,1 M y 0,1 N son la misma concentración y el factor es idéntico. En general, el factor no depende de la unidad siempre que la concentración nominal y la real se expresen igual. De todos modos, la normalidad está en desuso: la IUPAC recomienda expresar la concentración en mol/L. Más detalle en <a href="normalidad-vs-molaridad.html">Normalidad vs. molaridad</a> y en la <a href="../../herramientas/calculadora-normalidad.html">calculadora de normalidad</a>.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>¿Qué hago si el factor sale fuera de 0,95–1,05?</h3>
+              <p>
+                Primero revisa los cálculos, la pureza y el secado del patrón, y la lectura de la bureta. Si todo está bien, la solución se preparó con una concentración muy distinta de la nominal. Puedes corregirla agregando NaOH concentrado o agua y volver a estandarizarla, o prepararla de nuevo desde el principio.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>¿Puedo estandarizar NaOH con HCl en lugar de biftalato?</h3>
+              <p>
+                Sí, pero solo si antes se estandarizó el HCl contra un patrón primario, por ejemplo, carbonato de sodio (ver <a href="como-preparar-hcl-1m-desde-hcl-37.html#estandarizar">cómo estandarizar el HCl</a>). En ese caso el HCl actúa como patrón secundario y la incertidumbre del resultado es mayor, porque se suman los errores de las dos titulaciones. Con el KHP la trazabilidad es directa y el cálculo, más simple.
+              </p>
+            </div>
+
+            <h2 id="fuentes-consultadas">Fuentes consultadas</h2>
+
+            <ul>
+              <li>Harris, D. C. (2016). <em>Análisis químico cuantitativo</em> (9.ª ed.). Reverté.</li>
+              <li>Skoog, D. A., West, D. M., Holler, F. J. y Crouch, S. R. (2014). <em>Fundamentos de química analítica</em> (9.ª ed.). Cengage Learning.</li>
+              <li>American Chemical Society. <em>Reagent Chemicals: Specifications and Procedures</em>, monografía de ftalato ácido de potasio (patrón acidimétrico).</li>
+              <li>IUPAC. <em>Compendium of Chemical Terminology</em> («Gold Book»), entradas <em>primary standard</em> y <em>normality</em>.</li>
+            </ul>
+
+          </div><!-- /post-contenido -->
+          <aside class="post-autor" aria-label="Sobre el autor">
+            <div class="autor-tarjeta">
+              <div>
+                <p class="autor-tarjeta__etiqueta">Sobre el autor</p>
+                <p class="autor-tarjeta__nombre">Sebastián Yedro</p>
+                <p class="autor-tarjeta__bio">Técnico Químico y analista de laboratorio en la industria aceitera. Escribe sobre los cálculos que usa en el día a día y arma las herramientas de QuimCalc.</p>
+                <div class="autor-acciones">
+                  <a href="https://www.linkedin.com/in/sebastian-yedro" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" style="vertical-align:-3px;margin-right:6px"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+                  <a href="/sobre-el-proyecto.html#sobre-mi">Más sobre mí →</a>
+                  <a href="/blog/index.html">Más artículos →</a>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="cta-herramienta">
+            <p class="cta-herramienta__texto">Con la calculadora de factor de corrección introduces hasta cinco réplicas, la pureza del patrón y el volumen del blanco, y obtienes el factor de cada réplica, la media y el CV (%). Incluye los pares más usados (NaOH con KHP, HCl con carbonato de sodio o bórax, EDTA con carbonato de calcio, tiosulfato con yodato…) con la masa molar y la estequiometría ya cargadas. Es gratis, no requiere registro y funciona desde el móvil o el celular.</p>
+            <a href="../../herramientas/factor-correccion-estandarizacion.html" class="btn btn--primario cta-herramienta__btn">Calcular el factor de corrección →</a>
+          </div>
+
+          <!-- Botones de compartir -->
+          <div class="compartir">
+            <p class="compartir__etiqueta">Compartir:</p>
+            <div class="compartir__botones">
+          
+              <a class="compartir__btn compartir__btn--fb"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Compartir en Facebook">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+                </svg>
+              </a>
+          
+              <a class="compartir__btn compartir__btn--x"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Compartir en X (Twitter)">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              </a>
+          
+              <a class="compartir__btn compartir__btn--li"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Compartir en LinkedIn">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+              </a>
+          
+              <a class="compartir__btn compartir__btn--wa"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Compartir por WhatsApp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+                </svg>
+              </a>
+          
+            </div>
+          </div>
+          <script>
+            // Rellena los links de compartir con la URL y título del post actual
+            (function () {
+              var url    = encodeURIComponent(window.location.href);
+              var titulo = encodeURIComponent(document.title);
+          
+              var mapa = {
+                'compartir__btn--fb': 'https://www.facebook.com/sharer/sharer.php?u=' + url,
+                'compartir__btn--x' : 'https://twitter.com/intent/tweet?url=' + url + '&text=' + titulo,
+                'compartir__btn--li': 'https://www.linkedin.com/sharing/share-offsite/?url=' + url,
+                'compartir__btn--wa': 'https://wa.me/?text=' + titulo + '%20' + url,
+              };
+          
+              Object.keys(mapa).forEach(function (clase) {
+                var btn = document.querySelector('.' + clase);
+                if (btn) btn.href = mapa[clase];
+              });
+            })();
+          </script>
+
+        </article>
+
+        <!-- ── SIDEBAR ──────────────────────────────────── -->
+        <aside class="post-sidebar" aria-label="Contenido relacionado">
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">En este artículo</p>
+            <ul class="toc-lista" role="list">
+              <li><a href="#factor-de-correccion">Qué es el factor de corrección</a></li>
+              <li><a href="#por-que-estandarizar">Por qué el NaOH no es patrón primario</a></li>
+              <li><a href="#patron-primario-khp">El biftalato de potasio (KHP)</a></li>
+              <li><a href="#formula">La fórmula del factor</a></li>
+              <li><a href="#cuanto-pesar">Cuánto biftalato pesar</a></li>
+              <li><a href="#procedimiento">Procedimiento paso a paso</a></li>
+              <li><a href="#ejemplo-resuelto">Ejemplo resuelto</a></li>
+              <li><a href="#errores-comunes">Errores comunes</a></li>
+              <li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li>
+              <li><a href="#fuentes-consultadas">Fuentes consultadas</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">Herramientas relacionadas</p>
+            <ul class="herramientas-relacionadas" role="list">
+              <li><a href="../../herramientas/factor-correccion-estandarizacion.html">→ Factor de corrección</a></li>
+              <li><a href="../../herramientas/calculadora-titulacion.html">→ Calculadora de titulación</a></li>
+              <li><a href="../../herramientas/tabla-indicadores.html">→ Tabla de indicadores</a></li>
+              <li><a href="../../herramientas/calculadora-normalidad.html">→ Calculadora de normalidad</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">También te puede interesar</p>
+            <ul class="herramientas-relacionadas" role="list">
+              <li><a href="errores-comunes-titulacion.html">→ Los 5 errores más comunes en titulaciones</a></li>
+              <li><a href="como-preparar-soluciones-estandar-correctamente.html">→ Cómo preparar una solución estándar</a></li>
+              <li><a href="dixon-o-grubbs-test-valores-anomalos.html">→ Dixon o Grubbs: valores anómalos</a></li>
+            </ul>
+          </div>
+
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="contenedor">
+      <div class="footer__grid">
+        <div class="footer__col footer__col--marca">
+          <a href="/" class="footer__logo">Quim<span>Calc</span></a>
+          <p class="footer__texto">Herramientas gratuitas para el laboratorio químico. Hecho por <a href="../../sobre-el-proyecto.html#sobre-mi">Sebastián Yedro</a>.</p>
+          <p class="footer__texto"><a href="https://www.linkedin.com/in/sebastian-yedro" target="_blank" rel="noopener">LinkedIn</a></p>
+        </div>
+        <nav class="footer__col" aria-label="Herramientas">
+          <p class="footer__titulo">Herramientas</p>
+          <ul class="footer__lista">
+            <li><a href="../../herramientas/tabla-indicadores.html">Tabla de indicadores</a></li>
+            <li><a href="../../herramientas/curva-calibracion.html">Curva de calibración</a></li>
+            <li><a href="../../herramientas/conversor-ppm-mgl.html">Conversor ppm ↔ mg/L</a></li>
+            <li><a href="../../herramientas/conversor-concentracion.html">Conversor de concentración</a></li>
+            <li><a href="../../herramientas/tabla-pka.html">Tabla de pKa</a></li>
+            <li><a href="/#herramientas">Ver las 27 herramientas</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Del blog">
+          <p class="footer__titulo">Del blog</p>
+          <ul class="footer__lista">
+            <li><a href="concentracion-porcentual-pp-pv-vv.html">Concentración porcentual</a></li>
+            <li><a href="normalidad-vs-molaridad.html">Normalidad vs. molaridad</a></li>
+            <li><a href="que-son-las-ppm-y-como-convertirlas.html">Qué son las ppm</a></li>
+            <li><a href="como-preparar-soluciones-estandar-correctamente.html">Preparar una solución estándar</a></li>
+            <li><a href="../index.html">Todos los artículos</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Proyecto">
+          <p class="footer__titulo">Proyecto</p>
+          <ul class="footer__lista">
+            <li><a href="../../sobre-el-proyecto.html">Sobre el proyecto</a></li>
+            <li><a href="../../contacto.html">Contacto</a></li>
+            <li><a href="../../politicas-de-privacidad.html">Privacidad</a></li>
+            <li><a href="../../terminos-de-uso.html">Términos de uso</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer__legal">© 2026 QuimCalc — Herramientas para laboratorio químico.</p>
+    </div>
+  </footer>
+
+  <!-- Vercel Speed Insights -->
+  <script type="module" src="../../js/init-speed-insights.js"></script>
+  <script src="../../js/pwa-register.js"></script>
+  <script src="../../js/compartir.js"></script>
+
+</body>
+</html>
