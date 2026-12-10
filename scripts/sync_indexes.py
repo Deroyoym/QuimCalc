@@ -129,33 +129,6 @@ def update_blog_index(posts, categorias):
     print(f'✓ blog/index.html  — {len(posts)} posts, sidebar de categorías regenerado')
 
 
-def update_cms(categorias):
-    """Regenera el <select> de categorías y el mapa COLORES del CMS
-       (admin/index.html) desde data/categorias.json — fuente única."""
-    path = os.path.join(SITE, 'admin', 'index.html')
-    content = read(path)
-
-    # <option> del selector de categoría
-    options = '\n'.join(
-        f'              <option value="{c["nombre"]}" data-color="{c["color"]}">{c["nombre"]}</option>'
-        for c in categorias
-    )
-    content = re.sub(
-        r'<select id="f-categoria">.*?</select>',
-        '<select id="f-categoria">\n' + options + '\n            </select>',
-        content,
-        flags=re.DOTALL,
-    )
-
-    # Objeto JS COLORES
-    colores = 'const COLORES = {\n' + '\n'.join(
-        f"  '{c['nombre']}': '{c['color']}'," for c in categorias
-    ) + '\n};'
-    content = re.sub(r'const COLORES = \{.*?\};', colores, content, flags=re.DOTALL)
-
-    write(path, content)
-    print(f'✓ admin/index.html — {len(categorias)} categorías (select + COLORES)')
-
 
 # ── 2. sitemap.xml ────────────────────────────────────────────────
 NOINDEX_RE = re.compile(r'<meta\s+name=["\']robots["\']\s+content=["\'][^"\']*noindex', re.I)
@@ -436,7 +409,6 @@ def main():
     posts.sort(key=lambda p: p.get('date_sort', ''), reverse=True)
 
     update_blog_index(posts, categorias)
-    update_cms(categorias)
     update_sitemap(posts, tools)
     update_hreflang()
     update_en_home(tools)
