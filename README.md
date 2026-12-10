@@ -116,7 +116,6 @@ QuimCalc/
     └── blog/
         ├── index.html
         └── posts/
-            ├── PLANTILLA-post.html
             ├── img/
             └── *.html
 ```
@@ -130,8 +129,8 @@ QuimCalc/
 ### Resumen — Post nuevo
 
 ```bash
-# 1. Crear el HTML del post desde la plantilla
-cp quimcalc/blog/posts/PLANTILLA-post.html quimcalc/blog/posts/nombre-del-articulo.html
+# 1. Crear el HTML del post a partir de un post reciente
+cp quimcalc/blog/posts/estandarizacion-naoh-factor-correccion.html quimcalc/blog/posts/nombre-del-articulo.html
 # Editar el archivo y completar el contenido
 
 # 2. Agregar la imagen (WebP, 600×200 px)

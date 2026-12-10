@@ -19,10 +19,10 @@ Paso a paso para agregar posts nuevos, herramientas nuevas y mantener el sitio a
 
 ### Paso 1 — Crear el archivo HTML del post
 
-Copiá la plantilla base y renombrala con el slug del artículo:
+Copiá un post reciente como base y renombralo con el slug del artículo (después reemplazá su contenido):
 
 ```bash
-cp quimcalc/blog/posts/PLANTILLA-post.html quimcalc/blog/posts/nombre-del-articulo.html
+cp quimcalc/blog/posts/estandarizacion-naoh-factor-correccion.html quimcalc/blog/posts/nombre-del-articulo.html
 ```
 
 **Convención del nombre de archivo:**
@@ -320,7 +320,6 @@ QuimCalc/
     ├── blog/
     │   ├── index.html      ← auto-actualizado por el script
     │   └── posts/
-    │       ├── PLANTILLA-post.html
     │       ├── img/        ← imágenes de posts (WebP, 600×200 px)
     │       └── *.html
     └── herramientas/
@@ -386,7 +385,7 @@ Otros eventos de GA4: `calcular` { herramienta, idioma } (js/medicion.js) e `ins
 ## Checklist rápido — Post nuevo
 
 ```
-[ ] cp PLANTILLA-post.html → nuevo-post.html
+[ ] copiar un post reciente → nuevo-post.html
 [ ] Completar <title>, <meta description>, canonical, JSON-LD
 [ ] Escribir el contenido del artículo
 [ ] Guardar imagen en blog/posts/img/nuevo-post.webp (600×200 px)
