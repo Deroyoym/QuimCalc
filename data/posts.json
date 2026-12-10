@@ -290,5 +290,21 @@
       "valor": "1:1000, no 1:30",
       "texto": "tres diluciones 1:10 seguidas"
     }
+  },
+  {
+    "slug": "estandarizacion-naoh-factor-correccion",
+    "title": "Estandarización de NaOH con biftalato: cómo calcular el factor de corrección",
+    "description": "Para estandarizar NaOH 0,1 M se pesan unos 0,51 g de biftalato. Fórmula del factor, 8 pasos, errores comunes y calculadora gratis.",
+    "category": "Análisis volumétrico",
+    "category_color": "#D97706",
+    "date": "Diciembre 2026",
+    "date_sort": "2026-12-10",
+    "minutes": 8,
+    "image": "img/estandarizacion-naoh-factor-correccion.webp",
+    "image_alt": "Bureta con solución de NaOH sobre un matraz Erlenmeyer con biftalato de potasio que muestra el primer rosa pálido de la fenolftaleína, junto a una balanza analítica en una mesa de laboratorio",
+    "og_highlight": {
+      "valor": "f = 0,9929",
+      "texto": "tu NaOH «0,1 M» tiene 0,09929 mol/L"
+    }
   }
 ]
