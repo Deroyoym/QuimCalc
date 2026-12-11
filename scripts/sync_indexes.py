@@ -152,6 +152,7 @@ def update_sitemap(posts, tools):
         ('https://quimcalc.com/', '1.0', 'weekly', today),
         ('https://quimcalc.com/blog/index.html', '0.8', 'weekly', today),
         ('https://quimcalc.com/sobre-el-proyecto.html', '0.5', 'monthly', today),
+        ('https://quimcalc.com/planillas.html', '0.6', 'monthly', today),
         ('https://quimcalc.com/contacto.html', '0.3', 'monthly', today),
         ('https://quimcalc.com/politicas-de-privacidad.html', '0.3', 'monthly', today),
         ('https://quimcalc.com/terminos-de-uso.html', '0.3', 'monthly', today),
