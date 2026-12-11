@@ -91,6 +91,11 @@
       "source": "/herramientas/:slug((?!js$|css$)[a-z0-9-]+){/}?",
       "destination": "/herramientas/:slug.html",
       "permanent": true
+    },
+    {
+      "source": "/planillas.html",
+      "destination": "/descargas.html",
+      "permanent": true
     }
   ]
 }

@@ -2137,6 +2137,67 @@ tr.oculta { display: none; }
   text-decoration: none;
 }
 
+/* ── Bloque «Planilla de Excel» (scripts/build_planillas.py) y página descargas.html ── */
+.bloque-planilla {
+  margin: var(--espacio-lg) 0;
+  padding: var(--espacio-lg);
+  background-color: var(--color-fondo-card);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+}
+
+.bloque-planilla__etiqueta {
+  margin: 0 0 var(--espacio-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+.bloque-planilla__texto {
+  margin: 0 0 var(--espacio-md);
+  color: var(--color-texto);
+}
+
+.bloque-planilla__btn {
+  width: auto;
+  text-decoration: none;
+}
+
+.bloque-planilla__btn:hover { text-decoration: none; }
+
+.bloque-planilla__mas {
+  display: inline-block;
+  margin-left: var(--espacio-md);
+  font-size: 0.9rem;
+}
+
+.lista-planillas {
+  display: grid;
+  gap: var(--espacio-lg);
+  margin: var(--espacio-lg) 0 var(--espacio-xl);
+}
+
+.lista-planillas .bloque-planilla { margin: 0; }
+
+.bloque-planilla__portada {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: var(--espacio-md);
+  border-radius: var(--radio-md);
+  border: 1px solid var(--color-borde);
+}
+
+.bloque-planilla__titulo {
+  margin: 0 0 var(--espacio-sm);
+}
+
+@media (min-width: 768px) {
+  .lista-planillas { grid-template-columns: repeat(2, 1fr); }
+}
+
 /* ── Copiar resultado: copiar el texto tal como se escribió ── */
 .copiando-sin-mayusculas,
 .copiando-sin-mayusculas * { text-transform: none !important; }
