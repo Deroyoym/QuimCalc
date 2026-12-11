@@ -382,13 +382,13 @@ Hoy lo usan: conversor ppm ↔ mg/L, molaridad, dilución desde reactivo comerci
 
 Otros eventos de GA4: `calcular` { herramienta, idioma } (js/medicion.js) e `instalar_app` { resultado } (tarjeta «Instalar» de js/pwa-register.js, que aparece después del primer cálculo).
 
-## 6c. Planillas de Excel (Gumroad)
+## 6c. Descargas: planillas de Excel (gratis y Gumroad)
 
-La página `planillas.html` presenta las planillas de Excel que se venden en Gumroad, y `scripts/build_planillas.py` agrega un bloque «Planilla de Excel» en los posts y herramientas relacionados (después del CTA final en los posts; antes de «Para profundizar» en las herramientas). El bloque va entre `<!-- planilla:inicio -->` y `<!-- planilla:fin -->`.
+La página `descargas.html` presenta la planilla gratis de curva de calibración (`descargas/curva-calibracion-quimcalc.xlsx`) y las planillas que se venden en Gumroad, y `scripts/build_planillas.py` agrega un bloque «Planilla de Excel» en los posts y herramientas relacionados (después del CTA final en los posts; antes de «Para profundizar» en las herramientas). El bloque va entre `<!-- planilla:inicio -->` y `<!-- planilla:fin -->`.
 
 - Para sumar una página o cambiar textos o precios: editar `PLANILLAS` y `PAGINAS` en el script y correr `python3 scripts/build_planillas.py --write`. Correrlo de nuevo no duplica nada.
-- Si cambia un precio en Gumroad, cambiarlo también en el script y en `planillas.html`.
-- Cada clic hacia Gumroad se mide en GA4 como `ver_planilla` { planilla, desde } (`js/planillas.js`). En Gumroad, las visitas que llegan desde el sitio aparecen con origen quimcalc.com.
+- Si cambia un precio en Gumroad, cambiarlo también en el script y en `descargas.html`.
+- Cada clic hacia Gumroad se mide en GA4 como `ver_planilla` { planilla, desde } (`js/planillas.js`; en `descargas.html` también la descarga gratis). `/planillas.html` redirige a `/descargas.html` (vercel.json). En Gumroad, las visitas que llegan desde el sitio aparecen con origen quimcalc.com.
 
 ## Checklist rápido — Post nuevo
 

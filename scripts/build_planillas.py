@@ -92,7 +92,7 @@ def bloque(ruta, clave):
         '  <p class="bloque-planilla__etiqueta">Planilla de Excel</p>',
         f'  <p class="bloque-planilla__texto">{p["texto"]} Sin macros.</p>',
         f'  <a href="{p["url"]}" class="btn btn--primario bloque-planilla__btn" target="_blank" rel="noopener">Ver la planilla ({p["precio"]}) →</a>',
-        f'  <a href="{rel("planillas.html")}" class="bloque-planilla__mas">Ver todas las planillas</a>',
+        f'  <a href="{rel("descargas.html")}" class="bloque-planilla__mas">Ver todas las descargas</a>',
         f'  <script src="{rel("js/planillas.js")}" defer></script>',
         '</aside>',
         '<!-- planilla:fin -->',

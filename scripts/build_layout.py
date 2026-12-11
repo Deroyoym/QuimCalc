@@ -150,13 +150,13 @@ def build_header(file_abs, pares=None):
     blog     = rel(d, 'blog/index.html')
     sobre    = rel(d, 'sobre-el-proyecto.html')
     contacto = rel(d, 'contacto.html')
-    planillas = rel(d, 'planillas.html')
+    descargas = rel(d, 'descargas.html')
 
     a_herr  = ' class="activo"' if in_herramientas else ''
     a_blog  = ' class="activo"' if in_blog else ''
     a_sobre = ' class="activo"' if rel_site == 'sobre-el-proyecto.html' else ''
     a_cont  = ' class="activo"' if rel_site == 'contacto.html' else ''
-    a_plan  = ' class="activo"' if rel_site == 'planillas.html' else ''
+    a_desc  = ' class="activo"' if rel_site == 'descargas.html' else ''
 
     return (
         '  <header class="header">\n'
@@ -166,7 +166,7 @@ def build_header(file_abs, pares=None):
         '        <nav class="header__nav" aria-label="Navegación principal">\n'
         f'          <a href="{herr}"{a_herr}>Herramientas</a>\n'
         f'          <a href="{blog}"{a_blog}>Blog</a>\n'
-        f'          <a href="{planillas}"{a_plan}>Planillas</a>\n'
+        f'          <a href="{descargas}"{a_desc}>Descargas</a>\n'
         f'          <a href="{sobre}"{a_sobre}>Sobre el proyecto</a>\n'
         f'          <a href="{contacto}"{a_cont}>Contacto</a>\n'
         + selector_idioma(file_abs, pares) +
@@ -190,7 +190,7 @@ def build_footer(file_abs):
     blog = [('Concentración porcentual', b('concentracion-porcentual-pp-pv-vv')), ('Normalidad vs. molaridad', b('normalidad-vs-molaridad')),
             ('Qué son las ppm', b('que-son-las-ppm-y-como-convertirlas')), ('Preparar una solución estándar', b('como-preparar-soluciones-estandar-correctamente')),
             ('Todos los artículos', rel(d, 'blog/index.html'))]
-    proyecto = [('Sobre el proyecto', rel(d, 'sobre-el-proyecto.html')), ('Planillas de Excel', rel(d, 'planillas.html')),
+    proyecto = [('Sobre el proyecto', rel(d, 'sobre-el-proyecto.html')), ('Descargas', rel(d, 'descargas.html')),
                 ('Contacto', rel(d, 'contacto.html')),
                 ('Privacidad', rel(d, 'politicas-de-privacidad.html')), ('Términos de uso', rel(d, 'terminos-de-uso.html'))]
     marca = ('          <a href="/" class="footer__logo">Quim<span>Calc</span></a>\n'

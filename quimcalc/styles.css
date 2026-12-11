@@ -2137,7 +2137,7 @@ tr.oculta { display: none; }
   text-decoration: none;
 }
 
-/* ── Bloque «Planilla de Excel» (scripts/build_planillas.py) y página planillas.html ── */
+/* ── Bloque «Planilla de Excel» (scripts/build_planillas.py) y página descargas.html ── */
 .bloque-planilla {
   margin: var(--espacio-lg) 0;
   padding: var(--espacio-lg);
@@ -2194,8 +2194,8 @@ tr.oculta { display: none; }
   margin: 0 0 var(--espacio-sm);
 }
 
-@media (min-width: 900px) {
-  .lista-planillas { grid-template-columns: repeat(3, 1fr); }
+@media (min-width: 768px) {
+  .lista-planillas { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* ── Copiar resultado: copiar el texto tal como se escribió ── */
