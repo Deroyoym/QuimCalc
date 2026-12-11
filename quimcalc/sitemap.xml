@@ -241,24 +241,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://quimcalc.com/blog/posts/diluciones-seriadas-como-calcularlas.html</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://quimcalc.com/blog/posts/concentracion-porcentual-pp-pv-vv.html</loc>
-    <lastmod>2026-11-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://quimcalc.com/blog/posts/como-calcular-el-ph.html</loc>
-    <lastmod>2026-10-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://quimcalc.com/blog/posts/formula-dilucion-c1v1-c2v2.html</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
@@ -279,12 +261,6 @@
   <url>
     <loc>https://quimcalc.com/blog/posts/que-son-las-ppm-y-como-convertirlas.html</loc>
     <lastmod>2026-07-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://quimcalc.com/blog/posts/calculo-karl-fischer-humedad-factor.html</loc>
-    <lastmod>2026-07-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -313,24 +289,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://quimcalc.com/blog/posts/que-es-el-limite-de-deteccion.html</loc>
-    <lastmod>2026-05-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://quimcalc.com/blog/posts/como-construir-curva-de-calibracion.html</loc>
-    <lastmod>2026-05-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://quimcalc.com/blog/posts/que-es-la-molaridad.html</loc>
-    <lastmod>2026-04-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://quimcalc.com/blog/posts/dureza-agua-gran-rosario.html</loc>
     <lastmod>2026-04-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -349,19 +307,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://quimcalc.com/blog/posts/que-es-el-pka-y-como-usar-buffers.html</loc>
-    <lastmod>2026-04-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://quimcalc.com/blog/posts/espectrofotometria-curva-calibracion.html</loc>
-    <lastmod>2026-04-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://quimcalc.com/blog/posts/incertidumbre-para-no-estadisticos.html</loc>
     <lastmod>2026-04-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

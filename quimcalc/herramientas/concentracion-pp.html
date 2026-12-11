@@ -60,7 +60,7 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "dateModified": "2026-10-16",
+    "dateModified": "2026-12-11",
     "name": "Calculadora de porcentaje p/p, p/v y v/v",
     "description": "Calcula el porcentaje p/p, p/v o v/v de una solución, o la cantidad de soluto o de solución necesaria para prepararla.",
     "applicationCategory": "EducationalApplication",
@@ -89,7 +89,7 @@
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "dateModified": "2026-10-16",
+    "dateModified": "2026-12-11",
     "mainEntity": [
       {
         "@type": "Question",
@@ -121,6 +121,30 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "Multiplica por 10, porque 1 % p/v es 1 g en 100 mL, o sea 10 g/L. Por ejemplo, una solución al 0,9 % p/v tiene 9 g/L."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Es lo mismo % p/p que % m/m?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sí. «Peso» y «masa» se usan como sinónimos en este contexto: ambas expresiones indican gramos de soluto por cada 100 g de solución (o disolución). En España y en muchos libros de texto se prefiere % m/m o «tanto por ciento en masa»; en las etiquetas de reactivos es habitual % p/p o «riqueza»."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cómo se pasa de % p/p a molaridad?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Se multiplica el porcentaje por la densidad de la solución (g/mL) y por 10 para obtener gramos por litro, y el resultado se divide por la masa molar. Para H₂SO₄ al 98 % p/p (ρ = 1,84 g/mL; Mm = 98,07 g/mol): 98 × 1,84 × 10 / 98,07 = 18,4 mol/L. Sin la densidad no se puede convertir."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué significa una solución «al 5 %» si no se indica el tipo?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Depende del contexto. En reactivos líquidos concentrados suele ser % p/p; en soluciones clínicas y biológicas, % p/v, y en alcoholes y bebidas, % v/v. Si la etiqueta no lo aclara, hay que consultar la ficha técnica o el certificado de análisis antes de hacer cualquier cálculo con ese valor."
         }
       }
     ]
@@ -280,48 +304,197 @@
 
       </div>
 
-      <section class="seccion-educativa" aria-labelledby="titulo-explicacion">
+      <section class="seccion-educativa" aria-labelledby="que-es">
 
-        <h2 id="titulo-explicacion">Porcentaje p/p, p/v y v/v: cuál usar</h2>
-        <p>
-          Los tres expresan cuánto soluto hay cada 100 partes de <em>solución total</em> (soluto + solvente); lo que cambia es si esas partes se miden en masa o en volumen.
-        </p>
-        <div class="tabla-wrapper">
-          <table class="tabla-referencia tabla-referencia--compacta">
-            <thead>
-              <tr><th scope="col">Tipo</th><th scope="col">Fórmula</th><th scope="col">Uso típico</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>% p/p (m/m)</td><td>g soluto / g solución × 100</td><td>Reactivos concentrados (H₂SO₄ 98 %, HCl 37 %), sólidos y pastas</td></tr>
-              <tr><td>% p/v (m/v)</td><td>g soluto / mL solución × 100</td><td>Soluciones preparadas en matraz aforado (suero 0,9 %)</td></tr>
-              <tr><td>% v/v</td><td>mL soluto / mL solución × 100</td><td>Mezclas de líquidos (alcohol 70 %, fases móviles)</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>
-          El <strong>% p/p</strong> no depende de la temperatura porque compara masas. El <strong>% p/v</strong> y el <strong>% v/v</strong> sí, porque el volumen cambia con la temperatura; por eso se enrasa a 20 °C.
-        </p>
+        <h2 id="que-es">¿Qué es la concentración porcentual?</h2>
 
-        <div class="ejemplo-bloque">
-          <strong>Ejemplo % p/p: agua salada al 5 %</strong>
-          <p>Queremos 500 g de solución al 5 % p/p.</p>
-          <p>Masa de sal = (5 × 500) / 100 = <strong>25 g de NaCl</strong>; masa de agua = 500 − 25 = <strong>475 g de agua</strong>.</p>
-          <p>Verificación: 25 / (25 + 475) × 100 = 5 % ✓</p>
-        </div>
+            <p>
+              La concentración porcentual indica cuánto soluto hay en 100 partes de solución: 100 g o 100 mL, según el tipo. Es la forma más intuitiva de expresar una concentración porque no requiere conocer la masa molar del soluto.
+            </p>
 
-        <div class="ejemplo-bloque">
-          <strong>Ejemplo % p/v: solución fisiológica al 0,9 %</strong>
-          <p>¿Cuánto NaCl hace falta para 250 mL al 0,9 % p/v?</p>
-          <p>Masa = 0,9 × 250 / 100 = <strong>2,25 g de NaCl</strong>, disueltos y llevados a 250 mL. Equivale a 9 g/L.</p>
-        </div>
+            <p>Antes de calcular, conviene tener claros tres términos:</p>
 
-        <div class="ejemplo-bloque">
-          <strong>Ejemplo % v/v: alcohol al 70 %</strong>
-          <p>¿Cuánto etanol absoluto necesitas para 500 mL de alcohol al 70 % v/v?</p>
-          <p>Volumen = 70 × 500 / 100 = <strong>350 mL de etanol</strong>, completando a 500 mL con agua. Se enrasa en vez de sumar 150 mL de agua, porque al mezclar etanol y agua el volumen se contrae.</p>
-        </div>
+            <ul>
+              <li><strong>Soluto:</strong> la sustancia que se disuelve (sal, azúcar, ácido, etanol).</li>
+              <li><strong>Solvente (disolvente):</strong> el medio en el que se disuelve, casi siempre agua.</li>
+              <li><strong>Solución:</strong> la mezcla final. Su masa es la suma de la masa de soluto y la de solvente (los volúmenes, en cambio, no siempre se suman).</li>
+            </ul>
 
-        <h2>Preguntas frecuentes</h2>
+            <h2 id="tipos">Tipos de concentración porcentual: % p/p, % p/v y % v/v</h2>
+
+            <div class="tabla-wrapper">
+              <table class="tabla-referencia">
+                <thead>
+                  <tr><th>Tipo</th><th>Otros nombres</th><th>Qué expresa</th><th>Uso típico</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>% p/p</td><td>% m/m, porcentaje en masa, tanto por ciento en masa, riqueza</td><td>gramos de soluto en 100 g de solución</td><td>ácidos y bases comerciales, aleaciones, alimentos</td></tr>
+                  <tr><td>% p/v</td><td>% m/v, porcentaje masa/volumen</td><td>gramos de soluto en 100 mL de solución</td><td>solución salina fisiológica, reactivos de laboratorio</td></tr>
+                  <tr><td>% v/v</td><td>porcentaje en volumen, % vol</td><td>mililitros de soluto en 100 mL de solución</td><td>alcoholes, bebidas, mezclas de solventes</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              «p» (peso) y «m» (masa) se usan como sinónimos. En rigor, lo que se mide es masa; por eso, en España y en muchos libros de texto, se prefiere % m/m. Aquí usamos % p/p, la forma habitual en las etiquetas de reactivos.
+            </p>
+
+            <h3>Porcentaje masa/masa (% p/p o % m/m)</h3>
+
+            <div class="post-formula" role="note" aria-label="Fórmula del porcentaje masa/masa">
+              % p/p = m<sub>soluto</sub> (g) / m<sub>solución</sub> (g) × 100
+            </div>
+
+            <p>
+              También se llama porcentaje en masa o tanto por ciento en masa; en las etiquetas de reactivos aparece como <em>riqueza</em>, y la IUPAC lo expresa como fracción másica (<em>w</em>). Como compara dos masas, no depende de la temperatura: solo cambia si la solución pierde algún componente, por ejemplo cuando el HCl concentrado libera gas. Por eso es la forma estándar para reactivos concentrados como el HCl al 37 % o el H<sub>2</sub>SO<sub>4</sub> al 98 %.
+            </p>
+
+            <h3>Porcentaje masa/volumen (% p/v o % m/v)</h3>
+
+            <div class="post-formula" role="note" aria-label="Fórmula del porcentaje masa/volumen">
+              % p/v = m<sub>soluto</sub> (g) / V<sub>solución</sub> (mL) × 100
+            </div>
+
+            <p>
+              El volumen es el de la solución final, una vez aforada (llevada a volumen), no el del agua agregada. Un dato útil: 1 % p/v equivale a 10 g/L. A partir de los g/L, el <a href="conversor-concentracion.html">conversor de concentración (g/L, mg/L y mol/L)</a> hace el resto.
+            </p>
+
+            <h3>Porcentaje volumen/volumen (% v/v)</h3>
+
+            <div class="post-formula" role="note" aria-label="Fórmula del porcentaje volumen/volumen">
+              % v/v = V<sub>soluto</sub> (mL) / V<sub>solución</sub> (mL) × 100
+            </div>
+
+            <p>
+              Se usa cuando soluto y solvente son líquidos. Atención: los volúmenes no siempre se suman. Al mezclar 50 mL de etanol con 50 mL de agua se obtienen unos 96 mL, no 100 mL. Por eso siempre se mide el soluto y se afora con solvente hasta el volumen final.
+            </p>
+
+            <p>
+              Si no quieres despejar a mano, calcula la masa de soluto, el volumen o el porcentaje con la calculadora de concentración en %.
+            </p>
+
+            <h2 id="convertir">Cómo pasar de % p/p a % p/v y a molaridad</h2>
+
+            <p>Para pasar de masa a volumen necesitas la densidad (ρ) de la solución, en g/mL:</p>
+
+            <div class="post-formula" role="note" aria-label="Conversión de porcentaje masa/masa a masa/volumen">
+              % p/v = % p/p × ρ (g/mL)
+            </div>
+
+            <p>
+              En soluciones acuosas diluidas la densidad es cercana a 1 g/mL y ambos valores casi coinciden. En reactivos concentrados la diferencia es grande: el HCl al 37 % p/p (ρ = 1,19 g/mL, según la etiqueta del lote) equivale a unos 44 % p/v.
+            </p>
+
+            <p>
+              Si además conoces la masa molar (M<sub>m</sub>, en g/mol; no confundir con la M de molaridad), puedes obtener la <a href="calculadora-molaridad.html">molaridad</a>:
+            </p>
+
+            <div class="post-formula" role="note" aria-label="Conversión de porcentaje masa/masa a molaridad">
+              C (mol/L) = % p/p × ρ (g/mL) × 10 / M<sub>m</sub> (g/mol)
+            </div>
+
+            <p>
+              % p/p × ρ da gramos de soluto por 100 mL de solución; el factor 10 los convierte en gramos por litro. La masa molar se obtiene con la <a href="masa-molar.html">calculadora de masa molar</a>, y el resultado se puede comprobar con la <a href="calculadora-molaridad.html">calculadora de molaridad</a>.
+            </p>
+
+            <p>
+              Para diluir un reactivo concentrado, la <a href="../blog/posts/formula-dilucion-c1v1-c2v2.html">fórmula de dilución C₁V₁ = C₂V₂</a> funciona con % p/v o mol/L, pero no directamente con el % p/p, que necesita la densidad. La <a href="diluciones-reactivo-comercial.html">calculadora de dilución desde reactivo comercial</a> hace esa conversión por ti.
+            </p>
+
+            <p>
+              Para concentraciones muy bajas resulta más práctico trabajar en ppm: 1 ppm equivale aproximadamente a 0,0001 % en soluciones acuosas diluidas. Más detalle en <a href="../blog/posts/que-son-las-ppm-y-como-convertirlas.html">qué son las ppm y cómo convertirlas</a>, o directamente con el <a href="conversor-ppm-mgl.html">conversor de ppm a mg/L</a>.
+            </p>
+
+            <h2 id="ejemplos">Ejemplos resueltos paso a paso</h2>
+
+            <h3>Ejemplo 1: % p/p de una solución de NaOH</h3>
+
+            <p>Se disuelven 25 g de NaOH en 225 g de agua. ¿Cuál es la concentración en % p/p?</p>
+
+            <ol>
+              <li>Calcula la masa de la solución: 25 g + 225 g = 250 g.</li>
+              <li>Aplica la fórmula: (25 g / 250 g) × 100.</li>
+              <li><strong>Resultado: 10 % p/p.</strong></li>
+            </ol>
+
+            <p>
+              Precaución: el NaOH absorbe la humedad del aire y su disolución libera mucho calor. Pésalo rápido, agrégalo al agua poco a poco y usa gafas y guantes.
+            </p>
+
+            <h3>Ejemplo 2: 500 mL de solución salina fisiológica (NaCl 0,9 % p/v)</h3>
+
+            <ol>
+              <li>Despeja la masa: m = (% p/v × V) / 100 = (0,9 × 500 mL) / 100.</li>
+              <li><strong>Resultado: 4,5 g de NaCl.</strong></li>
+              <li>Pesa 4,5 g, disuélvelos en unos 400 mL de agua destilada, trasvasa la solución a un matraz aforado de 500 mL y afora con agua destilada.</li>
+            </ol>
+
+            <p>
+              Comprobación: 4,5 g en 0,5 L son 9 g/L, que coincide con la regla 1 % p/v = 10 g/L.
+            </p>
+
+            <p>
+              Esta solución tiene la misma composición que el suero fisiológico, pero es para uso de laboratorio: no es estéril y no es apta para uso clínico ni para aplicar en los ojos.
+            </p>
+
+            <h3>Ejemplo 3: 250 mL de etanol al 70 % v/v</h3>
+
+            <ol>
+              <li>Volumen de etanol: (70 × 250 mL) / 100 = 175 mL.</li>
+              <li>Mide 175 mL de etanol absoluto, pásalos a un matraz aforado de 250 mL y agrega agua hasta poco antes del aforo.</li>
+              <li>Mezcla, deja que la solución vuelva a temperatura ambiente (unos 20 °C), porque la mezcla se calienta, y afora con agua.</li>
+            </ol>
+
+            <p>
+              <strong>No</strong> agregues simplemente 75 mL de agua: por la contracción de volumen, el total quedaría por debajo de 250 mL y la concentración sería algo mayor que 70 % v/v. Si usas etanol al 96 % v/v, el habitual en el laboratorio, necesitas 70 × 250 / 96 ≈ 182 mL.
+            </p>
+
+            <h3>Ejemplo 4: molaridad del ácido sulfúrico al 98 % p/p</h3>
+
+            <p>Datos de la etiqueta: 98 % p/p y densidad 1,84 g/mL. Masa molar del H<sub>2</sub>SO<sub>4</sub>: 98,07 g/mol.</p>
+
+            <ol>
+              <li>Pasa a % p/v: 98 × 1,84 = 180,3 % p/v, es decir, 180,3 g por 100 mL o 1803 g/L.</li>
+              <li>Divide por la masa molar: 1803 g/L ÷ 98,07 g/mol.</li>
+              <li><strong>Resultado: 18,4 mol/L.</strong></li>
+            </ol>
+
+            <p>
+              Un % p/v mayor que 100 no es un error: esta solución pesa 1,84 g por mililitro, así que 100 mL contienen más de 100 g de solución.
+            </p>
+
+            <p>
+              Con el mismo procedimiento, el HCl al 37 % p/p (ρ = 1,19 g/mL; M<sub>m</sub> = 36,46 g/mol) da 12,1 mol/L. Si necesitas diluirlo, sigue la guía <a href="../blog/posts/como-preparar-hcl-1m-desde-hcl-37.html">Cómo preparar HCl 1 M a partir de HCl al 37 %</a>.
+            </p>
+
+            <h2 id="errores-comunes">Errores comunes al calcular el porcentaje de una solución</h2>
+
+            <h3>1. Dividir por el solvente y no por la solución</h3>
+            <p>
+              El denominador es siempre la <strong>solución</strong>, no el solvente. Si disuelves 10 g de sal en 100 g de agua, la solución pesa 110 g y la concentración es 9,09 % p/p, no 10 %. Para obtener una solución al 10 % p/p necesitas 10 g de sal y 90 g de agua.
+            </p>
+
+            <h3>2. Sumar volúmenes en % v/v</h3>
+            <p>
+              Al mezclar algunos líquidos, como el etanol y el agua, el volumen final es menor que la suma de los volúmenes. Por eso se mide el soluto y se afora con solvente hasta el volumen final.
+            </p>
+
+            <h3>3. Ignorar la temperatura en % p/v y % v/v</h3>
+            <p>
+              El % p/p no cambia con la temperatura; el % p/v y el % v/v sí, porque el volumen se dilata o se contrae. Afora (enrasa) a unos 20 °C, la temperatura a la que suele estar calibrado el material volumétrico.
+            </p>
+
+            <h3>4. No indicar el tipo de porcentaje</h3>
+            <p>
+              «Al 5 %» sin aclarar puede ser p/p, p/v o v/v. Indica siempre el tipo en etiquetas, protocolos e informes.
+            </p>
+
+            <h3>5. No corregir por la pureza del reactivo</h3>
+            <p>
+              Si el reactivo sólido tiene una pureza menor que el 100 %, hay que corregir la masa. La calculadora <a href="solucion-desde-solido.html">Solución desde sólido con pureza</a> lo hace automáticamente. Para el procedimiento completo, repasa <a href="../blog/posts/como-preparar-soluciones-estandar-correctamente.html">cómo preparar soluciones estándar correctamente</a>.
+            </p>
+
+            <h2>Preguntas frecuentes</h2>
 
         <div class="faq-item">
           <h3>¿Qué diferencia hay entre % p/p, % p/v y % v/v?</h3>
@@ -351,19 +524,49 @@
           </p>
         </div>
 
-        <h2>Otras conversiones</h2>
+        <div class="faq-item">
+              <h3>¿Es lo mismo % p/p que % m/m?</h3>
+              <p>
+                Sí. «Peso» y «masa» se usan como sinónimos en este contexto: ambas expresiones indican gramos de soluto por cada 100 g de solución (o disolución). En España y en muchos libros de texto se prefiere % m/m o «tanto por ciento en masa»; en las etiquetas de reactivos es habitual % p/p o «riqueza».
+              </p>
+            </div>
+
+        <div class="faq-item">
+              <h3>¿Cómo se pasa de % p/p a molaridad?</h3>
+              <p>
+                Se multiplica el porcentaje por la densidad de la solución (g/mL) y por 10 para obtener gramos por litro, y el resultado se divide por la masa molar. Para H<sub>2</sub>SO<sub>4</sub> al 98 % p/p (ρ = 1,84 g/mL; M<sub>m</sub> = 98,07 g/mol): 98 × 1,84 × 10 / 98,07 = 18,4 mol/L. Sin la densidad no se puede convertir.
+              </p>
+            </div>
+
+        <div class="faq-item">
+              <h3>¿Qué significa una solución «al 5 %» si no se indica el tipo?</h3>
+              <p>
+                Depende del contexto. En reactivos líquidos concentrados suele ser % p/p; en soluciones clínicas y biológicas, % p/v, y en alcoholes y bebidas, % v/v. Si la etiqueta no lo aclara, hay que consultar la ficha técnica o el certificado de análisis antes de hacer cualquier cálculo con ese valor.
+              </p>
+            </div>
+
+        <h2 id="fuentes-consultadas">Fuentes consultadas</h2>
+
+            <ul>
+              <li>Skoog, D. A., West, D. M., Holler, F. J. y Crouch, S. R. (2014). <em>Fundamentos de química analítica</em> (9.ª ed.). Cengage Learning.</li>
+              <li>Harris, D. C. (2016). <em>Análisis químico cuantitativo</em> (9.ª ed.). Reverté.</li>
+              <li>Cohen, E. R. et al. (2007). <em>Quantities, Units and Symbols in Physical Chemistry</em> (IUPAC Green Book, 3.ª ed.). RSC Publishing. (Fracción másica y notación de concentraciones.)</li>
+              <li>Rumble, J. R. (ed.). <em>CRC Handbook of Chemistry and Physics</em> (103.ª ed.). CRC Press. (Densidades de soluciones acuosas de ácidos y de mezclas etanol-agua.)</li>
+            </ul>
+
+          <h2>Otras conversiones</h2>
         <ul class="otras-conversiones">
           <li><a href="conversor-ppm-mgl.html">Conversor de ppm a mg/L</a>: para concentraciones traza (ppm, ppb) corregidas por densidad.</li>
           <li><a href="conversor-concentracion.html">Conversor de concentración molar y másica</a>: para pasar entre mol/L, g/L, mg/L y mg/dL con la masa molar.</li>
           <li><a href="solucion-desde-solido.html">Preparar una solución desde un sólido</a>: para calcular cuánto pesar teniendo en cuenta la pureza del reactivo.</li>
         </ul>
 
+      
       </section>
 
       <div class="bloque-blog-relacionado bloque-profundizar">
         <p class="bloque-blog-relacionado__etiqueta">Para profundizar</p>
         <ul class="otras-conversiones">
-          <li><a href="../blog/posts/concentracion-porcentual-pp-pv-vv.html">Concentración porcentual: cómo calcular % p/p, % p/v y % v/v</a>: fórmulas, cómo pasar de porcentaje a molaridad con la densidad y cuatro ejemplos resueltos.</li>
           <li><a href="../blog/posts/como-preparar-soluciones-estandar-correctamente.html">Cómo preparar una solución estándar: 5 pasos y ejemplo resuelto</a>: pesada, aforo sin paralaje, almacenamiento y un ejemplo resuelto de cuánto pesar.</li>
         </ul>
       </div>
@@ -393,7 +596,7 @@
         <nav class="footer__col" aria-label="Del blog">
           <p class="footer__titulo">Del blog</p>
           <ul class="footer__lista">
-            <li><a href="../blog/posts/concentracion-porcentual-pp-pv-vv.html">Concentración porcentual</a></li>
+            <li><a href="../blog/posts/estandarizacion-naoh-factor-correccion.html">Estandarizar NaOH con biftalato</a></li>
             <li><a href="../blog/posts/normalidad-vs-molaridad.html">Normalidad vs. molaridad</a></li>
             <li><a href="../blog/posts/que-son-las-ppm-y-como-convertirlas.html">Qué son las ppm</a></li>
             <li><a href="../blog/posts/como-preparar-soluciones-estandar-correctamente.html">Preparar una solución estándar</a></li>

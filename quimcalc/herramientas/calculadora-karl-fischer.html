@@ -62,7 +62,7 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "dateModified": "2026-11-05",
+    "dateModified": "2026-12-11",
     "name": "Calculadora de Karl Fischer: factor del reactivo y % de humedad",
     "description": "Factor (título) del reactivo Karl Fischer con agua pura, tartrato sódico dihidratado o estándar líquido, y % de humedad por titulación volumétrica o coulométrica.",
     "url": "https://quimcalc.com/herramientas/calculadora-karl-fischer.html",
@@ -313,7 +313,25 @@
 
         <div class="seccion-educativa">
 
-          <h2 id="factor-reactivo">Cómo se calcula el factor del reactivo</h2>
+          <h2 id="el-principio-quimico-detras-de-karl-fischer">El principio químico detrás de Karl Fischer</h2>
+
+            <p>
+              El método Karl Fischer es el estándar analítico para medir agua en matrices industriales, desde muestras de la industria aceitera hasta productos farmacéuticos (Skoog et al., 9.ª ed.). A diferencia del secado en estufa, este método mide agua de forma selectiva mediante una reacción redox cuantitativa.
+            </p>
+
+            <p>
+              La reacción clásica utiliza un componente reactivo compuesto por yodo, dióxido de azufre, una base como la piridina o el imidazol, y un alcohol (IUPAC Compendium of Chemical Terminology). El yodo se reduce a yoduro en presencia de agua, transformando el dióxido de azufre.
+            </p>
+
+            <p>
+              En la titulación volumétrica, el yodo se añade de forma externa mediante una bureta automatizada. El punto final se detecta de forma <em>biamperométrica</em> midiendo la corriente necesaria para mantener una polarización constante entre dos electrodos de platino.
+            </p>
+
+            <p>
+              Cuando todo el contenido de H<sub>2</sub>O reacciona, un mínimo exceso de yodo libre genera un salto de corriente abrupto. Por eso, entender la estequiometría es vital para asegurar la trazabilidad del ensayo en tu rutina diaria.
+            </p>
+
+            <h2 id="factor-reactivo">Cómo se calcula el factor del reactivo</h2>
           <p>
             El factor (también llamado título o equivalente de agua) indica cuántos miligramos de agua reaccionan con cada mililitro de reactivo Karl Fischer. Se determina titulando una cantidad conocida de agua:
           </p>
@@ -339,10 +357,28 @@
           <div class="ejemplo-bloque">
             <p>Se titulan 150,0 mg de tartrato sódico dihidratado y se gastan 4,70 mL: F = 150,0 × 0,1566 / 4,70 = <strong>4,998 mg/mL</strong>.</p>
             <p>Con ese reactivo, 1,0000 g de muestra gastan 2,35 mL: % H<sub>2</sub>O = 2,35 × 4,998 / (10 × 1,0000) = <strong>1,175 %</strong> (11&#8239;745 mg/kg).</p>
-            <p>Para el principio químico del método y otro ejemplo con agua pura, consulta el <a href="../blog/posts/calculo-karl-fischer-humedad-factor.html">cálculo de Karl Fischer paso a paso</a>.</p>
+            <p>Para el principio químico del método y otro ejemplo con agua pura, consulta el cálculo de Karl Fischer paso a paso.</p>
           </div>
 
-          <h2 id="preguntas-frecuentes">Preguntas frecuentes</h2>
+          <h2 id="aplicacion-practica-en-la-industria">Aplicación práctica en la industria</h2>
+
+            <p>
+              En muchos laboratorios industriales, este método es indispensable para medir trazas de agua en aceites crudos de soja y subproductos de molienda. La presencia excesiva de humedad en oleaginosas acelera la hidrólisis ácida, deteriorando el valor comercial del aceite (según la práctica habitual en laboratorios de la industria aceitera).
+            </p>
+
+            <p>
+              También se aplica en el control de efluentes tratados, biocombustibles y solventes industriales donde el agua libre afecta el rendimiento del producto final. Un análisis rápido evita paradas de planta innecesarias y optimiza los procesos de refinación.
+            </p>
+
+            <p>
+              Mantener tus reactivos controlados asegura que las especificaciones técnicas cumplan con los contratos de exportación. Dicho esto, la precisión analítica depende tanto de la calibración del equipo como de la reproducibilidad de tus pesadas iniciales.
+            </p>
+
+            <p>
+              Para evaluar si las variaciones entre tus réplicas diarias se mantienen dentro de los límites aceptables del sistema de gestión, usa la <a href="estadistica-laboratorio.html">estadística básica para laboratorio</a> en QuimCalc.
+            </p>
+
+            <h2 id="preguntas-frecuentes">Preguntas frecuentes</h2>
 
           <div class="faq-item">
             <h3>¿Cómo se calcula el % de humedad por Karl Fischer?</h3>
@@ -369,7 +405,16 @@
             <p>El solvente de la celda y la humedad que entra al sistema también consumen reactivo. El blanco (en mL, volumétrico) o la deriva acumulada (en µg, coulométrico) se restan para que el resultado corresponda solo al agua de la muestra. Muchos coulómetros ya descuentan la deriva automáticamente: en ese caso no hay que restarla otra vez.</p>
           </div>
 
-        </div>
+        <h2 id="fuentes-consultadas">Fuentes consultadas</h2>
+
+            <ul>
+              <li>USP–NF ‹921› <em>Water Determination</em> y Farmacopea Europea 2.5.12 <em>Water: semi-micro determination</em> (estandarización del reactivo Karl Fischer).</li>
+              <li>IUPAC. <em>Compendium of Chemical Terminology</em> (Gold Book).</li>
+              <li>Skoog, D. A., West, D. M., Holler, F. J., &amp; Crouch, S. R. (2014). <em>Fundamentos de Química Analítica</em> (9.ª ed.). Cengage Learning.</li>
+            </ul>
+
+          
+      </div>
 
         <div class="bloque-blog-relacionado">
           <p class="bloque-blog-relacionado__etiqueta">Herramientas relacionadas</p>
@@ -383,7 +428,6 @@
         <div class="bloque-blog-relacionado bloque-profundizar">
           <p class="bloque-blog-relacionado__etiqueta">Para profundizar</p>
           <ul class="otras-conversiones">
-            <li><a href="../blog/posts/calculo-karl-fischer-humedad-factor.html">Cálculo de Karl Fischer: humedad y factor</a>: el principio del método, la estandarización y un ejemplo resuelto.</li>
             <li><a href="../blog/posts/como-armar-presupuesto-incertidumbre-volumetria.html">Cómo armar un presupuesto de incertidumbre en volumetría</a>: qué fuentes de error sumar en una titulación.</li>
           </ul>
         </div>
@@ -414,7 +458,7 @@
         <nav class="footer__col" aria-label="Del blog">
           <p class="footer__titulo">Del blog</p>
           <ul class="footer__lista">
-            <li><a href="../blog/posts/concentracion-porcentual-pp-pv-vv.html">Concentración porcentual</a></li>
+            <li><a href="../blog/posts/estandarizacion-naoh-factor-correccion.html">Estandarizar NaOH con biftalato</a></li>
             <li><a href="../blog/posts/normalidad-vs-molaridad.html">Normalidad vs. molaridad</a></li>
             <li><a href="../blog/posts/que-son-las-ppm-y-como-convertirlas.html">Qué son las ppm</a></li>
             <li><a href="../blog/posts/como-preparar-soluciones-estandar-correctamente.html">Preparar una solución estándar</a></li>

@@ -1,37 +1,5 @@
 [
   {
-    "slug": "concentracion-porcentual-pp-pv-vv",
-    "title": "Concentración porcentual: cómo calcular % p/p, % p/v y % v/v",
-    "description": "10 g de sal en 100 g de agua no es 10 %, sino 9,1 % p/p. Aprende a calcular % p/p, % p/v y % v/v con 4 ejemplos y calculadora gratis.",
-    "category": "Química básica",
-    "category_color": "#1A5C38",
-    "date": "Noviembre 2026",
-    "date_sort": "2026-11-05",
-    "minutes": 8,
-    "image": "img/concentracion-porcentual-pp-pv-vv.webp",
-    "image_alt": "Balanza analítica con cloruro de sodio pesado junto a un matraz aforado, una probeta con etanol y un frasco ámbar de reactivo sobre una mesa de laboratorio",
-    "og_highlight": {
-      "valor": "9,1 % p/p",
-      "texto": "10 g de sal en 100 g de agua"
-    }
-  },
-  {
-    "slug": "como-calcular-el-ph",
-    "title": "Cómo calcular el pH de ácidos y bases fuertes y débiles",
-    "description": "El ácido acético 0,1 M tiene pH 2,88, no 1,00. Aprende a calcular el pH de ácidos y bases débiles y fuertes con 4 ejemplos y compruébalo gratis.",
-    "category": "Química básica",
-    "category_color": "#1A5C38",
-    "date": "Octubre 2026",
-    "date_sort": "2026-10-24",
-    "minutes": 8,
-    "image": "img/como-calcular-el-ph.webp",
-    "image_alt": "pHmetro de sobremesa con el electrodo sumergido en un vaso de precipitados, junto a matraces aforados sobre una mesa de laboratorio",
-    "og_highlight": {
-      "valor": "pH 2,88",
-      "texto": "ácido acético 0,1 M"
-    }
-  },
-  {
     "slug": "formula-dilucion-c1v1-c2v2",
     "title": "Fórmula de dilución C₁V₁ = C₂V₂: qué es, cómo se usa y ejemplos",
     "description": "Para 100 mL de un estándar de 10 mg/L desde uno de 1000 mg/L se toma 1 mL. Fórmula C1V1 = C2V2, ejemplos y calculadora gratis.",
@@ -88,18 +56,6 @@
     "image_alt": "Matraz aforado de vidrio y pipeta automática en un laboratorio químico con iluminación suave."
   },
   {
-    "slug": "calculo-karl-fischer-humedad-factor",
-    "title": "Cálculo de Karl Fischer: Determinación de humedad y factor",
-    "description": "Aprende a calcular el factor de equivalencia en Karl Fischer y optimiza la determinación de humedad en tu laboratorio industrial con ejemplos prácticos.",
-    "category": "Laboratorio industrial",
-    "category_color": "#0369A1",
-    "date": "Julio 2026",
-    "date_sort": "2026-07-11",
-    "minutes": 6,
-    "image": "img/calculo-karl-fischer-humedad-factor.webp",
-    "image_alt": "Titulador automático Karl Fischer en un laboratorio químico con viales de muestra y reactivos."
-  },
-  {
     "slug": "dixon-o-grubbs-test-valores-anomalos",
     "title": "¿Dixon o Grubbs? Test para descartar valores anómalos",
     "description": "Aprende a elegir entre el test de Dixon y Grubbs para eliminar outliers en tu laboratorio según el tamaño de muestra y las normas ISO 5725.",
@@ -152,42 +108,6 @@
     }
   },
   {
-    "slug": "que-es-el-limite-de-deteccion",
-    "title": "¿Qué es el límite de detección y cómo se calcula?",
-    "description": "Guía práctica sobre LOD y LOQ en química analítica. Aprende qué significan, cómo diferenciarlos y cuáles son los 3 métodos estadísticos más utilizados para calcularlos con precisión en tu laboratorio.",
-    "category": "Normativa y calidad",
-    "category_color": "#DC2626",
-    "date": "Mayo 2026",
-    "date_sort": "2026-05-01",
-    "minutes": 8,
-    "image": "img/que-es-el-limite-de-deteccion.webp",
-    "image_alt": "Analista utilizando una pipeta para transferir una solución transparente a una cubeta de vidrio frente a un espectrofotómetro"
-  },
-  {
-    "slug": "como-construir-curva-de-calibracion",
-    "title": "Cómo construir una curva de calibración paso a paso",
-    "description": "Domina la preparación y el análisis de tus curvas de calibración. Una guía paso a paso para ingresar datos correctamente, evaluar el coeficiente de correlación (R²), interpolar muestras y asegurar la trazabilidad.",
-    "category": "Instrumentación",
-    "category_color": "#7C3AED",
-    "date": "Mayo 2026",
-    "date_sort": "2026-05-01",
-    "minutes": 10,
-    "image": "img/como-construir-curva-de-calibracion.webp",
-    "image_alt": "Fila de cinco cubetas de vidrio con soluciones en degradado desde transparente hasta azul intenso sobre una mesa de laboratorio"
-  },
-  {
-    "slug": "que-es-la-molaridad",
-    "title": "¿Qué es la molaridad y cómo se calcula?",
-    "description": "La molaridad es moles de soluto por litro (M = n/V). Aprende a calcular cuántos gramos pesar con 2 ejemplos resueltos y usa la calculadora gratis.",
-    "category": "Química básica",
-    "category_color": "#1A5C38",
-    "date": "Abril 2026",
-    "date_sort": "2026-04-01",
-    "minutes": 8,
-    "image": "img/post-molaridad.webp",
-    "image_alt": "Matraz aforado para preparar soluciones de concentración molar en laboratorio químico"
-  },
-  {
     "slug": "dureza-agua-gran-rosario",
     "title": "Dureza del agua en el Gran Rosario: ¿qué dicen los datos?",
     "description": "Análisis de los niveles de dureza típicos en la región, su impacto en calderas, intercambiadores y redes industriales, y qué establece el Código Alimentario Argentino.",
@@ -224,18 +144,6 @@
     "image_alt": "Material de vidrio de laboratorio para preparación de soluciones de distinta concentración"
   },
   {
-    "slug": "que-es-el-pka-y-como-usar-buffers",
-    "title": "¿Qué es el pKa y cómo se usa para preparar buffers?",
-    "description": "El pKa determina a qué pH un ácido está a la mitad de su disociación y cuándo es efectivo como buffer. Todo sobre Henderson-Hasselbalch con ejemplos resueltos paso a paso.",
-    "category": "Química básica",
-    "category_color": "#1A5C38",
-    "date": "Abril 2026",
-    "date_sort": "2026-04-01",
-    "minutes": 11,
-    "image": "img/pka-buffers.webp",
-    "image_alt": "Medidor de pH en solución buffer de laboratorio para análisis químico"
-  },
-  {
     "slug": "espectrofotometria-curva-calibracion",
     "title": "Espectrofotometría UV-Vis y curva de calibración: guía práctica",
     "description": "Ley de Beer-Lambert, cómo construir una curva de calibración correctamente, cómo interpretar el R² y calcular concentraciones de muestras desconocidas.",
@@ -246,18 +154,6 @@
     "minutes": 12,
     "image": "img/espectrofotometria-curva-calibracion.webp",
     "image_alt": "Espectrofotómetro UV-Vis para construcción de curva de calibración analítica"
-  },
-  {
-    "slug": "incertidumbre-para-no-estadisticos",
-    "title": "Incertidumbre de medición para no estadísticos: guía práctica",
-    "description": "Qué es la incertidumbre, por qué la exige ISO 17025, componentes Tipo A y Tipo B, incertidumbre combinada y expandida. Con un ejemplo completo resuelto paso a paso.",
-    "category": "Normativa y calidad",
-    "category_color": "#DC2626",
-    "date": "Abril 2026",
-    "date_sort": "2026-04-01",
-    "minutes": 14,
-    "image": "img/incertidumbre-para-no-estadisticos.webp",
-    "image_alt": "Balanza analítica de precisión para medición con incertidumbre en laboratorio ISO 17025"
   },
   {
     "slug": "reactivo-limitante-y-rendimiento",
@@ -273,22 +169,6 @@
     "og_highlight": {
       "valor": "0,0500 < 0,0799",
       "texto": "el HCl limita aunque tiene más moles"
-    }
-  },
-  {
-    "slug": "diluciones-seriadas-como-calcularlas",
-    "title": "Diluciones seriadas: qué son, cómo se calculan y ejemplos resueltos",
-    "description": "Tres diluciones 1:10 dan 1:1000, no 1:30. Aprende a calcular diluciones seriadas, UFC/mL y cuántos pasos necesitas, con 3 ejemplos y calculadora.",
-    "category": "Química básica",
-    "category_color": "#1A5C38",
-    "date": "Diciembre 2026",
-    "date_sort": "2026-12-03",
-    "minutes": 8,
-    "image": "img/diluciones-seriadas-como-calcularlas.webp",
-    "image_alt": "Gradilla con seis tubos de ensayo de una dilución seriada, con la solución cada vez más clara, junto a una micropipeta y placas de Petri con colonias sobre una mesa de laboratorio",
-    "og_highlight": {
-      "valor": "1:1000, no 1:30",
-      "texto": "tres diluciones 1:10 seguidas"
     }
   },
   {

@@ -27,17 +27,17 @@
   <!-- Google AdSense: solo la etiqueta del sitio, sin bloques de anuncios. Carga el banner de consentimiento certificado de Google -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>
 
-  <title>Calculadora de pH | QuimCalc</title>
-  <meta name="description" content="Calcula el pH de ácidos fuertes, bases fuertes, ácidos débiles y bases débiles. Herramienta online gratuita para laboratorio químico.">
+  <title>Calculadora de pH: ácidos y bases fuertes y débiles</title>
+  <meta name="description" content="Calcula el pH de ácidos y bases fuertes o débiles a partir de la concentración. Por qué el ácido acético 0,1 M da pH 2,88 y no 1, con ejemplos resueltos.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://quimcalc.com/herramientas/calculadora-ph.html">
-  <meta property="og:title" content="Calculadora de pH | QuimCalc">
-  <meta property="og:description" content="Calcula el pH de ácidos fuertes, bases fuertes, ácidos débiles y bases débiles. Herramienta online gratuita para laboratorio químico.">
+  <meta property="og:title" content="Calculadora de pH: ácidos y bases fuertes y débiles">
+  <meta property="og:description" content="Calcula el pH de ácidos y bases fuertes o débiles a partir de la concentración. Por qué el ácido acético 0,1 M da pH 2,88 y no 1, con ejemplos resueltos.">
   <meta property="og:image" content="https://quimcalc.com/assets/og-image.png">
   <meta property="og:site_name" content="QuimCalc">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Calculadora de pH | QuimCalc">
-  <meta name="twitter:description" content="Calcula el pH de ácidos fuertes, bases fuertes, ácidos débiles y bases débiles. Herramienta online gratuita para laboratorio químico.">
+  <meta name="twitter:title" content="Calculadora de pH: ácidos y bases fuertes y débiles">
+  <meta name="twitter:description" content="Calcula el pH de ácidos y bases fuertes o débiles a partir de la concentración. Por qué el ácido acético 0,1 M da pH 2,88 y no 1, con ejemplos resueltos.">
   <meta name="twitter:image" content="https://quimcalc.com/assets/og-image.png">
   <meta name="author" content="QuimCalc">
   <link rel="canonical" href="https://quimcalc.com/herramientas/calculadora-ph.html">
@@ -60,7 +60,7 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "dateModified": "2026-10-24",
+    "dateModified": "2026-12-11",
     "name": "Calculadora de pH",
     "description": "Calcula el pH de ácidos y bases fuertes o débiles a partir de la concentración.",
     "applicationCategory": "EducationalApplication",
@@ -68,9 +68,11 @@
     "inLanguage": "es",
     "isAccessibleForFree": true,
     "url": "https://quimcalc.com/herramientas/calculadora-ph.html",
-    "featureList": ["pH de ácidos y bases fuertes",
-               "pH de ácidos débiles con Ka",
-               "Conversión pH ↔ concentración de H⁺"],
+    "featureList": [
+      "pH de ácidos y bases fuertes",
+      "pH de ácidos débiles con Ka",
+      "Conversión pH ↔ concentración de H⁺"
+    ],
     "offers": {
       "@type": "Offer",
       "price": "0"
@@ -86,7 +88,7 @@
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "dateModified": "2026-10-24",
+    "dateModified": "2026-12-11",
     "mainEntity": [
       {
         "@type": "Question",
@@ -102,6 +104,46 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "Aunque teóricamente posible en soluciones muy concentradas, valores fuera del rango 0–14 generalmente indican que los datos ingresados tienen algún error. La calculadora avisa si esto ocurre."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cómo se calcula el pH de un ácido fuerte?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Se toma la concentración del ácido como concentración de H⁺ y se aplica pH = −log[H⁺]. Para HCl 0,0100 M, [H⁺] = 0,0100 mol/L y el pH es 2,00. La regla vale para ácidos monopróticos como HCl, HNO₃ o HClO₄ en concentraciones mayores de unos 10⁻⁶ M; por debajo, los H⁺ que aporta el agua dejan de ser despreciables."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Por qué el pH de un ácido débil no es −log C?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Porque un ácido débil solo se disocia en parte. Si se aplicara −log C al ácido acético 0,100 M saldría pH 1,00, pero solo se disocia alrededor del 1,3 % de las moléculas: [H⁺] ≈ 1,32 × 10⁻³ M y el pH real es 2,88."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cómo se calcula el pH de una base débil como el amoníaco?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Se usa Kb en lugar de Ka para obtener [OH⁻], después el pOH y por último pH = 14,00 − pOH (a 25 °C). Para NH₃ 0,10 M con Kb = 1,8 × 10⁻⁵, [OH⁻] ≈ 1,33 × 10⁻³ M, el pOH es 2,88 y el pH, 11,12. Si solo se conoce el Ka del ácido conjugado (NH₄⁺), Kb = Kw / Ka."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cuándo no se puede usar la aproximación [H⁺] = √(Ka·C)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Cuando la parte disociada supera el 5 % de la concentración inicial, lo que en la práctica ocurre si C/Ka es menor que unos 400. En ese caso se resuelve la ecuación cuadrática de la tabla ICE. Por ejemplo, el ácido acético 1,0 × 10⁻³ M se disocia un 12 % y su pH es 3,91, no 3,88."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué pH tiene el agua destilada?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "En teoría, 7,00 a 25 °C. En la práctica, el agua destilada expuesta al aire suele medir alrededor de 5,6, porque disuelve CO₂ y forma ácido carbónico. Por eso no sirve como referencia de pH 7 para calibrar un pHmetro: para eso se usan soluciones tampón certificadas."
         }
       }
     ]
@@ -256,34 +298,169 @@
       </div><!-- /calculadora -->
 
       <!-- ── SECCIÓN EDUCATIVA ──────────────────────────── -->
-      <section class="seccion-educativa" aria-labelledby="titulo-explicacion">
+      <section class="seccion-educativa" aria-labelledby="formula-ph-poh">
 
-        <h2 id="titulo-explicacion">¿Qué es el pH?</h2>
-        <p>
-          El pH es una escala logarítmica que mide la acidez o basicidad de una solución acuosa. Va de 0 a 14: valores menores a 7 indican soluciones ácidas, 7 es neutro (agua pura a 25°C) y valores mayores a 7 son básicos o alcalinos.
-        </p>
-        <p>
-          Matemáticamente, pH = -log₁₀[H⁺], donde [H⁺] es la concentración de iones hidrógeno en mol/L. Al ser logarítmica, cada unidad de pH representa una diferencia de 10 veces en la concentración de H⁺.
-        </p>
+        <h2 id="formula-ph-poh">Fórmula del pH y del pOH</h2>
 
-        <h2>Ácidos fuertes vs. ácidos débiles</h2>
-        <p>
-          Los <strong>ácidos fuertes</strong> (HCl, HNO₃, HClO₄) se disocian completamente en agua (el H₂SO₄ solo en su primera etapa; la segunda es parcial). Si la concentración es 0,1 M, entonces [H⁺] = 0,1 M y el cálculo es directo. Los <strong>ácidos débiles</strong> (ácido acético, HF) solo se disocian parcialmente, por eso necesitamos la constante de acidez Ka para estimar cuánto H⁺ se libera.
-        </p>
+            <p>
+              El pH mide la acidez de una solución (o disolución) acuosa. Se define como el logaritmo negativo de la actividad de los iones hidrógeno; en soluciones diluidas la actividad se aproxima a la <a href="calculadora-molaridad.html">concentración molar</a>, y así se trabaja en la práctica. El pOH se define igual con los iones hidróxido (OH<sup>−</sup>).
+            </p>
 
-        <div class="ejemplo-bloque">
-          <strong>Ejemplo: HCl 0,05 M (ácido fuerte)</strong>
-          <p>pH = -log(0,05) = <strong>1,30</strong></p>
-        </div>
+            <div class="post-formula" role="note" aria-label="Fórmulas del pH y del pOH">
+              pH = −log[H<sup>+</sup>]  ·  pOH = −log[OH<sup>−</sup>]
+              <br>
+              pH + pOH = pK<sub>w</sub> = 14,00 (a 25 °C)
+            </div>
 
-        <div class="ejemplo-bloque">
-          <strong>Ejemplo: Ácido acético 0,1 M (Ka = 1,8 × 10⁻⁵)</strong>
-          <p>pKa = -log(1,8 × 10⁻⁵) = 4,74</p>
-          <p>Solución exacta: [H⁺] = 1,33 × 10⁻³ M → pH = <strong>2,88</strong> (disociación 1,3 %)</p>
-          <p>Como la disociación es menor al 5 %, la aproximación pH = ½ × (pKa − log C) = ½ × (4,74 + 1) = 2,87 da casi lo mismo.</p>
-        </div>
+            <p>
+              La suma 14,00 solo vale a 25 °C: pK<sub>w</sub> cambia con la temperatura (14,94 a 0 °C, 13,62 a 37 °C). La diferencia entre actividad y concentración también existe: en HCl 0,010 M el pH medido con un pHmetro es ≈ 2,04, no 2,00. Para los cálculos de laboratorio habituales, la aproximación es suficiente.
+            </p>
 
-        <h2>Preguntas frecuentes</h2>
+            <h2 id="acidos-bases-fuertes">Cómo calcular el pH de un ácido o una base fuerte</h2>
+
+            <p>
+              Los ácidos fuertes monopróticos, como el HCl, el HNO<sub>3</sub> o el HClO<sub>4</sub>, se disocian por completo: [H<sup>+</sup>] = C. Con las bases fuertes (NaOH, KOH) ocurre lo mismo con [OH<sup>−</sup>]: se calcula el pOH y después el pH.
+            </p>
+
+            <p>
+              El ácido sulfúrico es una excepción: solo su primera disociación es completa; la segunda (HSO<sub>4</sub><sup>−</sup> ⇌ H<sup>+</sup> + SO<sub>4</sub><sup>2−</sup>) tiene K<sub>a</sub><sub>2</sub> ≈ 1,0 × 10<sup>−2</sup>. Por eso, en H<sub>2</sub>SO<sub>4</sub> 0,0100 M, [H<sup>+</sup>] queda entre C y 2C y el pH es 1,85, no 2,00 ni 1,70. Sobre ácidos con más de un protón, ver también las <a href="../blog/posts/normalidad-vs-molaridad.html">diferencias entre normalidad y molaridad</a>.
+            </p>
+
+            <p>
+              Esta regla deja de valer en soluciones muy diluidas (por debajo de ~10<sup>−6</sup> M), donde los H<sup>+</sup> que aporta el agua ya no son despreciables: HCl 1,0 × 10<sup>−8</sup> M tiene pH 6,98, no 8,00.
+            </p>
+
+            <h2 id="acidos-debiles">Cómo calcular el pH de un ácido débil: tabla ICE y K<sub>a</sub></h2>
+
+            <p>
+              Los ácidos débiles, como el ácido acético, solo se disocian en parte. La mayoría de los ácidos y bases orgánicos (ácidos carboxílicos, fenoles, aminas) son débiles. El equilibrio se describe con la constante de acidez K<sub>a</sub>, cuyos valores para los ácidos más comunes están en la <a href="tabla-pka.html">tabla de pKa y K<sub>a</sub></a>:
+            </p>
+
+            <div class="post-formula" role="note" aria-label="Equilibrio y constante de acidez">
+              CH<sub>3</sub>COOH(ac) ⇌ H<sup>+</sup>(ac) + CH<sub>3</sub>COO<sup>−</sup>(ac)
+              <br>
+              K<sub>a</sub> = [H<sup>+</sup>][CH<sub>3</sub>COO<sup>−</sup>] / [CH<sub>3</sub>COOH]
+            </div>
+
+            <p>
+              La tabla ICE (Inicial, Cambio, Equilibrio) ordena las concentraciones, llamando x a la parte que se disocia:
+            </p>
+
+            <div class="tabla-wrapper">
+              <table class="tabla-referencia tabla-referencia--compacta">
+                <thead>
+                  <tr><th></th><th>CH<sub>3</sub>COOH</th><th>H<sup>+</sup></th><th>CH<sub>3</sub>COO<sup>−</sup></th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Inicial</td><td>C</td><td>0</td><td>0</td></tr>
+                  <tr><td>Cambio</td><td>−x</td><td>+x</td><td>+x</td></tr>
+                  <tr><td>Equilibrio</td><td>C − x</td><td>x</td><td>x</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              Al sustituir en K<sub>a</sub> queda K<sub>a</sub> = x² / (C − x), una ecuación cuadrática cuya solución es:
+            </p>
+
+            <div class="post-formula" role="note" aria-label="Solución cuadrática y aproximación">
+              x = [H<sup>+</sup>] = (−K<sub>a</sub> + √(K<sub>a</sub>² + 4·K<sub>a</sub>·C)) / 2
+              <br>
+              Aproximación si x es pequeño frente a C: [H<sup>+</sup>] ≈ √(K<sub>a</sub>·C)
+            </div>
+
+            <p>
+              La aproximación es válida cuando la parte disociada es menor del 5 % de C, lo que en la práctica ocurre si C/K<sub>a</sub> es mayor que unos 400. Conviene comprobarlo siempre al final: % disociación = x / C × 100.
+            </p>
+
+            <h2 id="bases-debiles">pH de una base débil: el caso del amoníaco</h2>
+
+            <p>
+              Con una base débil el procedimiento es el mismo, pero con la constante de basicidad K<sub>b</sub> y [OH<sup>−</sup>]. Si solo se conoce el K<sub>a</sub> del ácido conjugado (por ejemplo, el del ion amonio, NH<sub>4</sub><sup>+</sup>), para un par conjugado se cumple K<sub>a</sub>·K<sub>b</sub> = K<sub>w</sub> (1,0 × 10<sup>−14</sup> a 25 °C).
+            </p>
+
+            <div class="post-formula" role="note" aria-label="Base débil">
+              NH<sub>3</sub>(ac) + H<sub>2</sub>O(l) ⇌ NH<sub>4</sub><sup>+</sup>(ac) + OH<sup>−</sup>(ac)
+              <br>
+              [OH<sup>−</sup>] ≈ √(K<sub>b</sub>·C)  →  pOH  →  pH = 14,00 − pOH
+            </div>
+
+            <h2 id="ejemplos-resueltos">Ejemplos resueltos</h2>
+
+            <div class="ejemplo-bloque">
+              <b>Ejemplo 1: HCl 0,0100 M (ácido fuerte)</b>
+              <p>[H<sup>+</sup>] = 0,0100 M → pH = −log(0,0100) = <b>2,00</b></p>
+            </div>
+
+            <div class="ejemplo-bloque">
+              <b>Ejemplo 2: NaOH 0,0100 M (base fuerte)</b>
+              <p>[OH<sup>−</sup>] = 0,0100 M → pOH = 2,00 → pH = 14,00 − 2,00 = <b>12,00</b></p>
+            </div>
+
+            <div class="ejemplo-bloque">
+              <b>Ejemplo 3: ácido acético 0,100 M (K<sub>a</sub> = 1,75 × 10<sup>−5</sup>, pK<sub>a</sub> = 4,756)</b>
+              <p>Aproximación: [H<sup>+</sup>] = √(1,75 × 10<sup>−5</sup> × 0,100) = 1,32 × 10<sup>−3</sup> M → pH = <b>2,88</b></p>
+              <p>Comprobación: 1,32 × 10<sup>−3</sup> / 0,100 × 100 = 1,3 %, menor del 5 %, así que la aproximación es válida. La ecuación cuadrática da el mismo pH, 2,88.</p>
+            </div>
+
+            <div class="ejemplo-bloque">
+              <b>Ejemplo 4: amoníaco 0,10 M (K<sub>b</sub> = 1,8 × 10<sup>−5</sup>)</b>
+              <p>Aproximación: [OH<sup>−</sup>] = √(1,8 × 10<sup>−5</sup> × 0,10) = 1,34 × 10<sup>−3</sup> M → pOH = 2,87 → pH = 11,13</p>
+              <p>Solución exacta: [OH<sup>−</sup>] = 1,33 × 10<sup>−3</sup> M → pOH = 2,88 → pH = <b>11,12</b>. La disociación es del 1,3 %, así que la diferencia es solo de redondeo.</p>
+            </div>
+
+            <p>
+              Los cuatro resultados se pueden comprobar con la calculadora de pH, que resuelve el equilibrio de forma exacta e indica el % de disociación.
+            </p>
+
+            <h2 id="cuando-falla-la-aproximacion">Cuándo falla la aproximación √(K<sub>a</sub>·C)</h2>
+
+            <p>
+              La aproximación falla cuando el ácido está poco concentrado o su K<sub>a</sub> es grande en relación con C. Por ejemplo, con ácido acético 1,0 × 10<sup>−3</sup> M:
+            </p>
+
+            <div class="ejemplo-bloque">
+              <b>Ácido acético 1,0 × 10<sup>−3</sup> M</b>
+              <p>Aproximación: [H<sup>+</sup>] = 1,32 × 10<sup>−4</sup> M → pH 3,88, pero eso supone un 13,2 % de disociación: más del 5 %, así que no vale.</p>
+              <p>Ecuación cuadrática: [H<sup>+</sup>] = 1,24 × 10<sup>−4</sup> M → pH = <b>3,91</b> (12,4 % de disociación).</p>
+            </div>
+
+            <p>
+              Lo mismo pasa con ácidos de K<sub>a</sub> mayor: el HF 0,10 M (pK<sub>a</sub> 3,17) se disocia un 7,9 % y su pH es 2,10. En soluciones extremadamente diluidas (≲ 10<sup>−6</sup> M) ni siquiera la cuadrática basta: hay que incluir en el balance los H<sup>+</sup> que aporta el agua.
+            </p>
+
+            <h2 id="errores-comunes">Errores comunes al calcular el pH</h2>
+
+            <h3>1. Aplicar −log C a un ácido débil</h3>
+            <p>
+              Para ácido acético 0,100 M daría pH 1,00 en lugar de 2,88: el ácido débil libera muchos menos H<sup>+</sup> que su concentración.
+            </p>
+
+            <h3>2. Olvidar pasar del pOH al pH</h3>
+            <p>
+              Con bases, la fórmula da el pOH. Informar 2,00 como pH de NaOH 0,0100 M es un error frecuente: el pH es 12,00.
+            </p>
+
+            <h3>3. Usar la aproximación sin comprobar el 5 %</h3>
+            <p>
+              El cálculo con √(K<sub>a</sub>·C) siempre da un número, aunque no sea válido. Hay que calcular el % de disociación al final y, si supera el 5 %, resolver la cuadrática.
+            </p>
+
+            <h3>4. Tratar el H<sub>2</sub>SO<sub>4</sub> como si liberara 2 H<sup>+</sup> por completo</h3>
+            <p>
+              Su segunda disociación es parcial: tomar [H<sup>+</sup>] = 2C subestima el pH (1,70 en lugar de 1,85 para 0,0100 M).
+            </p>
+
+            <h3>5. Usar pH + pOH = 14 a cualquier temperatura</h3>
+            <p>
+              A 37 °C, pK<sub>w</sub> = 13,62: el agua neutra tiene pH 6,81, no 7,00.
+            </p>
+
+            <p>
+              Si a un ácido débil se le añade su sal (la base conjugada), la solución pasa a ser un tampón (solución amortiguadora o buffer) y el pH se calcula con la ecuación de Henderson-Hasselbalch: ver <a href="calculadora-buffers.html">qué es el pKa y cómo usar buffers</a> o la <a href="calculadora-buffers.html">calculadora de buffers</a>.
+            </p>
+
+            <h2>Preguntas frecuentes</h2>
 
         <div class="faq-item">
           <h3>¿La calculadora usa la aproximación √(Ka·C) para ácidos débiles?</h3>
@@ -299,13 +476,57 @@
           </p>
         </div>
 
+        <div class="faq-item">
+              <h3>¿Cómo se calcula el pH de un ácido fuerte?</h3>
+              <p>
+                Se toma la concentración del ácido como concentración de H<sup>+</sup> y se aplica pH = −log[H<sup>+</sup>]. Para HCl 0,0100 M, [H<sup>+</sup>] = 0,0100 mol/L y el pH es 2,00. La regla vale para ácidos monopróticos como HCl, HNO<sub>3</sub> o HClO<sub>4</sub> en concentraciones mayores de unos 10<sup>−6</sup> M; por debajo, los H<sup>+</sup> que aporta el agua dejan de ser despreciables.
+              </p>
+            </div>
+
+        <div class="faq-item">
+              <h3>¿Por qué el pH de un ácido débil no es −log C?</h3>
+              <p>
+                Porque un ácido débil solo se disocia en parte. Si se aplicara −log C al ácido acético 0,100 M saldría pH 1,00, pero solo se disocia alrededor del 1,3 % de las moléculas: [H<sup>+</sup>] ≈ 1,32 × 10<sup>−3</sup> M y el pH real es 2,88.
+              </p>
+            </div>
+
+        <div class="faq-item">
+              <h3>¿Cómo se calcula el pH de una base débil como el amoníaco?</h3>
+              <p>
+                Se usa K<sub>b</sub> en lugar de K<sub>a</sub> para obtener [OH<sup>−</sup>], después el pOH y por último pH = 14,00 − pOH (a 25 °C). Para NH<sub>3</sub> 0,10 M con K<sub>b</sub> = 1,8 × 10<sup>−5</sup>, [OH<sup>−</sup>] ≈ 1,33 × 10<sup>−3</sup> M, el pOH es 2,88 y el pH, 11,12. Si solo se conoce el K<sub>a</sub> del ácido conjugado (NH<sub>4</sub><sup>+</sup>), K<sub>b</sub> = K<sub>w</sub> / K<sub>a</sub>.
+              </p>
+            </div>
+
+        <div class="faq-item">
+              <h3>¿Cuándo no se puede usar la aproximación [H<sup>+</sup>] = √(K<sub>a</sub>·C)?</h3>
+              <p>
+                Cuando la parte disociada supera el 5 % de la concentración inicial, lo que en la práctica ocurre si C/K<sub>a</sub> es menor que unos 400. En ese caso se resuelve la ecuación cuadrática de la tabla ICE. Por ejemplo, el ácido acético 1,0 × 10<sup>−3</sup> M se disocia un 12 % y su pH es 3,91, no 3,88.
+              </p>
+            </div>
+
+        <div class="faq-item">
+              <h3>¿Qué pH tiene el agua destilada?</h3>
+              <p>
+                En teoría, 7,00 a 25 °C. En la práctica, el agua destilada expuesta al aire suele medir alrededor de 5,6, porque disuelve CO<sub>2</sub> y forma ácido carbónico. Por eso no sirve como referencia de pH 7 para calibrar un pHmetro: para eso se usan soluciones tampón certificadas.
+              </p>
+            </div>
+
+        <h2 id="fuentes-consultadas">Fuentes consultadas</h2>
+
+            <ul>
+              <li>Skoog, D. A., West, D. M., Holler, F. J. y Crouch, S. R. (2014). <em>Fundamentos de química analítica</em> (9.ª ed.). Cengage Learning.</li>
+              <li>Harris, D. C. (2016). <em>Análisis químico cuantitativo</em> (9.ª ed.). Reverté.</li>
+              <li>Rumble, J. R. (ed.). <em>CRC Handbook of Chemistry and Physics</em> (103.ª ed.). CRC Press. (Constantes de disociación y producto iónico del agua en función de la temperatura.)</li>
+              <li>ISO 3696:1987. <em>Water for analytical laboratory use — Specification and test methods</em> (pH 5,0–7,5 para el agua de grado 3).</li>
+            </ul>
+
+          
       </section>
 
       <div class="bloque-blog-relacionado bloque-profundizar">
         <p class="bloque-blog-relacionado__etiqueta">Para profundizar</p>
         <ul class="otras-conversiones">
-          <li><a href="../blog/posts/como-calcular-el-ph.html">Cómo calcular el pH de ácidos y bases fuertes y débiles</a>: fórmulas, tabla ICE, criterio del 5 % y cuatro ejemplos resueltos (HCl, NaOH, ácido acético y amoníaco).</li>
-          <li><a href="../blog/posts/que-es-el-pka-y-como-usar-buffers.html">¿Qué es el pKa y cómo se usa para preparar buffers?</a>: El pKa determina a qué pH un ácido está a la mitad de su disociación y cuándo es efectivo como buffer. Todo sobre Henderson-Hasselbalch con ejemplos resueltos paso a paso.</li>
+          <li><a href="calculadora-buffers.html">¿Qué es el pKa y cómo se usa para preparar buffers?</a>: El pKa determina a qué pH un ácido está a la mitad de su disociación y cuándo es efectivo como buffer. Todo sobre Henderson-Hasselbalch con ejemplos resueltos paso a paso.</li>
         </ul>
       </div>
 
@@ -334,7 +555,7 @@
         <nav class="footer__col" aria-label="Del blog">
           <p class="footer__titulo">Del blog</p>
           <ul class="footer__lista">
-            <li><a href="../blog/posts/concentracion-porcentual-pp-pv-vv.html">Concentración porcentual</a></li>
+            <li><a href="../blog/posts/estandarizacion-naoh-factor-correccion.html">Estandarizar NaOH con biftalato</a></li>
             <li><a href="../blog/posts/normalidad-vs-molaridad.html">Normalidad vs. molaridad</a></li>
             <li><a href="../blog/posts/que-son-las-ppm-y-como-convertirlas.html">Qué son las ppm</a></li>
             <li><a href="../blog/posts/como-preparar-soluciones-estandar-correctamente.html">Preparar una solución estándar</a></li>

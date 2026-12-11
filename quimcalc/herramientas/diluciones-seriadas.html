@@ -61,7 +61,7 @@
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "dateModified": "2026-12-03",
+  "dateModified": "2026-12-11",
   "name": "Calculadora de Diluciones Seriadas",
   "description": "Calcula las concentraciones de cada paso en una dilución seriada de laboratorio.",
   "applicationCategory": "EducationalApplication",
@@ -69,9 +69,11 @@
   "inLanguage": "es",
   "isAccessibleForFree": true,
   "url": "https://quimcalc.com/herramientas/diluciones-seriadas.html",
-  "featureList": ["Calcula concentración en cada paso de la serie",
-               "Factor de dilución configurable",
-               "Muestra tabla de resultados completa"],
+  "featureList": [
+    "Calcula concentración en cada paso de la serie",
+    "Factor de dilución configurable",
+    "Muestra tabla de resultados completa"
+  ],
   "offers": {
     "@type": "Offer",
     "price": "0"
@@ -87,7 +89,7 @@
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "dateModified": "2026-12-03",
+    "dateModified": "2026-12-11",
     "mainEntity": [
       {
         "@type": "Question",
@@ -103,6 +105,46 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "Usa la fórmula: n = log(C₀/Cf) / log(factor). Por ejemplo, para ir de 1000 mg/L a 0,01 mg/L con factor 10: n = log(1000/0,01) / log(10) = log(100 000) / 1 = 5 pasos."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué diferencia hay entre una dilución simple y una seriada?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "En una dilución simple (o directa), la solución final se prepara en un solo paso a partir de la solución madre, con C₁V₁ = C₂V₂. En una dilución seriada, cada tubo se prepara a partir del anterior. Así se llega a diluciones de 1 en 10 000 o más con volúmenes cómodos de pipetear, como 1 mL en 9 mL."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cómo se calcula el factor de dilución total de una serie?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Se multiplican los factores de cada paso; nunca se suman. Si todos usan el mismo factor F, el total después de n pasos es Fⁿ: cuatro diluciones 1:10 dan 10⁴ = 10 000. Con factores distintos se multiplican uno a uno: una dilución 1:10 seguida de una 1:5 da un factor total de 50."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué significa 10⁻³ en una dilución?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Es la notación de microbiología para una dilución total de 1 en 1000: la muestra está diluida mil veces, es decir, la dilución es 1/F. En una serie decimal, cada tubo añade un orden de magnitud: 10⁻¹, 10⁻², 10⁻³… Para volver a la concentración original se multiplica por el factor, en este caso 1000."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cómo se calculan las UFC/mL a partir de una dilución seriada?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Se elige la placa con un número contable de colonias (30–300 según Standard Methods) y se multiplica el recuento por el factor de dilución total, dividido por el volumen sembrado. Con 156 colonias en 0,1 mL de la dilución 10⁻⁵: 156 × 10⁵ / 0,1 = 1,6 × 10⁸ UFC/mL. La ISO 7218 usa un promedio ponderado de dos diluciones."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cuándo conviene una dilución seriada y cuándo una directa?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Como regla práctica, conviene la seriada cuando el factor total supera unas 100 veces o cuando se necesitan varios niveles, como los patrones de una curva de calibración. Para un único patrón con un factor pequeño es mejor la dilución directa, porque cada paso adicional suma error de pipeteo y aforo."
         }
       }
     ]
@@ -285,26 +327,160 @@
       <div id="contenedor-tabla" role="region" aria-label="Tabla de diluciones seriadas"></div>
 
       <!-- ── SECCIÓN EDUCATIVA ──────────────────────────── -->
-      <section class="seccion-educativa" aria-labelledby="titulo-explicacion">
+      <section class="seccion-educativa" aria-labelledby="que-es">
 
-        <h2 id="titulo-explicacion">¿Qué son las diluciones seriadas?</h2>
+        <h2 id="que-es">Qué es una dilución seriada</h2>
+
+            <p>
+              Una dilución seriada es una secuencia de diluciones en la que cada tubo se prepara a partir del anterior, y no a partir de la solución madre como en una dilución simple (o directa) con la <a href="../blog/posts/formula-dilucion-c1v1-c2v2.html">fórmula de dilución C<sub>1</sub>V<sub>1</sub> = C<sub>2</sub>V<sub>2</sub></a>. Lo habitual es usar siempre el mismo factor (por ejemplo, 1:10), de modo que la concentración baja de forma geométrica: 1000, 100, 10, 1…
+            </p>
+
+            <p>
+              La ventaja es que, con volúmenes cómodos de pipetear (1 mL, 0,5 mL), se llega a diluciones de 1 en 10 000 o de 1 en un millón. La desventaja es que los errores se arrastran: si un paso sale mal, todos los siguientes heredan el error. Un sesgo en cada paso se acumula, y los errores aleatorios se combinan, así que conviene <a href="incertidumbre.html">estimar la incertidumbre de la serie</a> cuando el resultado es crítico.
+            </p>
         <p>
-          Una dilución seriada es una secuencia de diluciones en la que cada paso usa la solución resultante del paso anterior como punto de partida. El factor de dilución se aplica de forma acumulativa, lo que permite obtener concentraciones muy bajas a partir de una solución concentrada de manera reproducible. Es más exacto que una única dilución muy grande, que obligaría a medir volúmenes diminutos, aunque el error de cada paso se acumula a lo largo de la serie.
-        </p>
-
-        <div class="ejemplo-bloque">
-          <strong>Ejemplo: serie 1:10 con 5 pasos, volumen 10 mL, C₀ = 1000 mg/L</strong>
-          <p>Volumen de transferencia = 10 mL / 10 = 1 mL</p>
-          <p>Volumen de solvente = 10 − 1 = 9 mL</p>
-          <p>Tubo 1: 100 mg/L · Tubo 2: 10 mg/L · Tubo 3: 1 mg/L · Tubo 4: 0,1 mg/L · Tubo 5: 0,01 mg/L</p>
-        </div>
-
-        <h2 id="aplicaciones">Aplicaciones comunes</h2>
+              Un caso típico: necesitas un patrón (o estándar) de 0,1 mg/L y solo tienes una solución madre de 1000 mg/L. En un solo paso tendrías que tomar 10 µL y llevarlos a 100 mL, un volumen tan pequeño que el error relativo de pipeteo es mucho mayor. Lo práctico es repartir esa dilución de 1 en 10 000 en varios pasos pequeños: eso es una dilución seriada.
+            </p>
         <p>
-          Las diluciones seriadas se usan en microbiología para recuento de colonias (<a href="../blog/posts/diluciones-seriadas-como-calcularlas.html#ejemplo-ufc">UFC/mL</a>), en química analítica para preparar <a href="curva-calibracion.html">curvas de calibración</a>, en serología para titulación de anticuerpos, y en toxicología para preparar estándares de trabajo a partir de soluciones madre certificadas.
-        </p>
+              Las diluciones seriadas se usan a diario en el laboratorio. Sirven para preparar los patrones de una curva de calibración (o de calibrado), contar bacterias en agua o alimentos y determinar la concentración mínima inhibitoria (CMI) de un antimicrobiano, es decir, la menor concentración que impide su crecimiento. También sirven para bajar una muestra demasiado concentrada al rango de trabajo del equipo.
+            </p>
 
-        <h2>Preguntas frecuentes</h2>
+        <h2 id="factor-de-dilucion">Factor de dilución de cada paso</h2>
+
+            <p>El factor de dilución (F) indica cuántas veces se diluye la solución en un paso:</p>
+
+            <div class="post-formula" role="note" aria-label="Fórmula del factor de dilución">
+              F = V<sub>final</sub> / V<sub>alícuota</sub> = (V<sub>alícuota</sub> + V<sub>diluyente</sub>) / V<sub>alícuota</sub>
+            </div>
+
+            <p>
+              Por ejemplo, 1 mL de muestra en 9 mL de diluyente da un volumen final de 10 mL y F = 10. Se escribe 1:10, y la dilución es 1/F = 1/10, que en microbiología se escribe 10<sup>−1</sup>. La calculadora de diluciones seriadas da la alícuota y el diluyente de cada tubo a partir del factor y del volumen final.
+            </p>
+
+            <p>
+              Ojo con la notación. En microbiología y en diluciones de muestras, «1:10» suele significar 1 parte en 10 partes totales (1 + 9). En la preparación de reactivos, en cambio, es habitual la notación parte:parte: «HCl 1:1» o «1+1» quiere decir 1 volumen de ácido más 1 de agua. Si el procedimiento no lo aclara, revisa los volúmenes antes de calcular. Más detalle en <a href="../blog/posts/formula-dilucion-c1v1-c2v2.html#factor-de-dilucion">factor de dilución y notación 1:10</a>.
+            </p>
+
+            <h2 id="factor-total">Factor total y concentración de cada tubo</h2>
+
+            <p>En una serie, los factores de cada paso se multiplican. Si todos los pasos usan el mismo factor F, después de n pasos:</p>
+
+            <div class="post-formula" role="note" aria-label="Factor total y concentración del tubo n">
+              F<sub>total</sub> = F<sup>n</sup> &nbsp;&nbsp;&nbsp; C<sub>n</sub> = C<sub>0</sub> / F<sup>n</sup>
+            </div>
+
+            <p>
+              Con pasos distintos, los factores se multiplican uno a uno: una dilución 1:10 seguida de una 1:5 da un factor total de 50.
+            </p>
+
+            <p>
+              El factor no tiene unidades, así que la concentración de cada tubo queda en la misma unidad que la inicial. Vale directamente para unidades por volumen (mg/L, mol/L, µg/mL, % m/v). Con ppm o % en masa es una buena aproximación solo en soluciones acuosas diluidas (ver <a href="../blog/posts/que-son-las-ppm-y-como-convertirlas.html">qué son las ppm y cómo convertirlas a mg/L</a>); con soluciones concentradas, como los ácidos comerciales, hay que considerar la densidad.
+            </p>
+
+            <h2 id="cuantos-pasos">Cuántos pasos necesitas</h2>
+
+            <p>Si sabes de qué concentración partes (C<sub>0</sub>) y a cuál quieres llegar (C<sub>f</sub>), despeja n:</p>
+
+            <div class="post-formula" role="note" aria-label="Número de pasos de una dilución seriada">
+              n = log(C<sub>0</sub> / C<sub>f</sub>) / log F
+            </div>
+
+            <p>
+              Si n no es un número entero, redondea hacia arriba y comprueba que el último tubo quede en el rango que necesitas (o ajusta el factor de algún paso).
+            </p>
+
+            <h2 id="volumen-transferido">El volumen que se pierde en cada tubo</h2>
+
+            <p>
+              Cada tubo intermedio pierde la alícuota que transfieres al siguiente. Con 1 mL + 9 mL, en cada tubo quedan solo 9 mL. Si necesitas 10 mL de cada patrón, prepara la serie con más volumen y el mismo factor: por ejemplo, 2 mL en 18 mL de diluyente (20 mL, F = 10). Transfiere 2 mL al tubo siguiente y en cada uno te quedarán 18 mL.
+            </p>
+
+            <h2 id="ejemplos-resueltos">Ejemplos resueltos de diluciones seriadas</h2>
+
+            <h3 id="ejemplo-curva-calibracion">Ejemplo 1: serie de patrones para una curva de calibración</h3>
+
+            <p>Tienes una solución madre de 1000 mg/L y necesitas patrones de 100, 10, 1 y 0,1 mg/L. Cada patrón tiene un volumen final de 10 mL.</p>
+
+            <ol>
+              <li>Pasos necesarios: n = log(1000 ÷ 0,1) ÷ log 10 = 4.</li>
+              <li>Factor de cada paso: pasar de 1000 a 100 es dividir por 10, así que F = 10 (1:10).</li>
+              <li>Volúmenes: alícuota = 10 mL ÷ 10 = 1 mL. Diluyente = 10 − 1 = 9 mL.</li>
+              <li>Procedimiento: toma 1 mL de la solución madre y llévalo a 10 mL → patrón 1. Mezcla bien, toma 1 mL del patrón 1 y llévalo a 10 mL → patrón 2, y así hasta el patrón 4.</li>
+            </ol>
+
+            <div class="tabla-wrapper">
+              <table class="tabla-referencia">
+                <thead>
+                  <tr><th>Patrón</th><th>Factor total</th><th>Concentración (mg/L)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1</td><td>10</td><td>100</td></tr>
+                  <tr><td>2</td><td>100</td><td>10</td></tr>
+                  <tr><td>3</td><td>1000</td><td>1</td></tr>
+                  <tr><td>4</td><td>10 000</td><td>0,1</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              En química analítica, toma la alícuota con pipeta aforada y lleva a volumen en matraz aforado, con la matriz del método (por ejemplo, HNO<sub>3</sub> al 1 % para patrones de metales). La cuenta es la misma.
+            </p>
+
+            <p>
+              Para una curva de calibración real, conviene que los patrones queden repartidos dentro del rango lineal del método. Una serie 1:10 sirve para cubrir varios órdenes de magnitud; una 1:2, para puntos más próximos entre sí. Repasa <a href="curva-calibracion.html">cómo construir una curva de calibración paso a paso</a> y, con los patrones medidos, ajusta la recta con la <a href="curva-calibracion.html">calculadora de curva de calibración</a>.
+            </p>
+
+            <h3 id="ejemplo-ufc">Ejemplo 2: diluciones seriadas en microbiología, recuento en UFC/mL</h3>
+
+            <p>
+              El resultado de un recuento en placa se expresa en UFC/mL (unidades formadoras de colonias por mililitro). Se hace una serie decimal de un cultivo bacteriano en caldo: 1 mL de cultivo + 9 mL de diluyente (10<sup>−1</sup>), y así hasta 10<sup>−6</sup>. Se siembran 0,1 mL de las diluciones 10<sup>−4</sup>, 10<sup>−5</sup> y 10<sup>−6</sup> en placa. Tras la incubación se cuentan más de 300 colonias, 156 colonias y 14 colonias, respectivamente.
+            </p>
+
+            <ol>
+              <li>Placa a usar: la que cae en el rango contable. Para recuento en placa de agua, Standard Methods acepta entre 30 y 300 colonias; otras normas usan 25–250 o piden un mínimo de 10 colonias (ISO). Sigue el rango de tu norma. Según el criterio 30–300, la placa válida es la de 10<sup>−5</sup>, con 156 colonias.</li>
+              <li>Fórmula, con el factor de dilución total de la placa (F<sub>total</sub> = 10<sup>5</sup>, es decir, la inversa de la dilución 10<sup>−5</sup>):
+                <div class="post-formula" role="note" aria-label="Fórmula de UFC por mililitro">
+                  UFC/mL = colonias × F<sub>total</sub> / V<sub>sembrado</sub> (mL)
+                </div>
+              </li>
+              <li>Cálculo: 156 × 10<sup>5</sup> / 0,1 mL = 1,56 × 10<sup>8</sup> UFC/mL.</li>
+              <li>Resultado informado: <strong>1,6 × 10<sup>8</sup> UFC/mL</strong> (según ISO 7218 y Standard Methods, los recuentos se informan con dos cifras significativas).</li>
+            </ol>
+
+            <p>
+              La ISO 7218 combina los recuentos de dos diluciones consecutivas con un promedio ponderado. Con ese criterio también se retiene la placa 10<sup>−6</sup> (14 colonias): N = ΣC / (V × 1,1 × d) = (156 + 14) / (0,1 × 1,1 × 10<sup>−5</sup>) = <strong>1,5 × 10<sup>8</sup> UFC/mL</strong>, donde d es la dilución menor retenida y 1,1 corresponde a una placa por dilución en dos diluciones consecutivas. Si trabajas bajo esa norma, aplica su fórmula y sus límites vigentes.
+            </p>
+
+            <h3 id="ejemplo-diluciones-1-2">Ejemplo 3: ¿cuántos pasos 1:2 necesito?</h3>
+
+            <p>Para un ensayo de sensibilidad, partes de una solución de 1000 µg/mL y quieres llegar a 1 µg/mL o menos con diluciones 1:2 (a la mitad).</p>
+
+            <ol>
+              <li>Pasos: n = log(1000 ÷ 1) ÷ log 2 = 3 ÷ 0,301 = 9,97.</li>
+              <li>Redondea hacia arriba: <strong>10 pasos</strong>.</li>
+              <li>Comprobación: C<sub>10</sub> = 1000 ÷ 2<sup>10</sup> = 1000 ÷ 1024 = <strong>0,98 µg/mL</strong>, por debajo de 1 µg/mL.</li>
+            </ol>
+
+            <p>Con 9 pasos te quedarías en 1000 ÷ 512 = 1,95 µg/mL, todavía por encima del objetivo.</p>
+
+            <h2 id="errores-comunes">Errores comunes en las diluciones seriadas</h2>
+
+            <h3>1. Sumar los factores en lugar de multiplicarlos</h3>
+            <p>Tres pasos 1:10 dan 1:1000, no 1:30.</p>
+
+            <h3>2. Confundir 1:10 con 1 + 10</h3>
+            <p>1 mL en 10 mL de diluyente da F = 11, no 10. En una serie de diluciones, «1:10» es 1 parte en 10 totales.</p>
+
+            <h3>3. No mezclar antes de transferir</h3>
+            <p>La alícuota no es representativa y el error se arrastra a todos los tubos siguientes. Repasa cómo <a href="../blog/posts/como-preparar-soluciones-estandar-correctamente.html#homogeneizacion-y-almacenamiento">homogeneizar la solución antes de transferir</a>.</p>
+
+            <h3>4. Reutilizar la misma punta de pipeta</h3>
+            <p>El arrastre de la solución más concentrada contamina el tubo siguiente: cambia de punta en cada paso.</p>
+
+            <h3>5. Olvidar el volumen que se transfiere</h3>
+            <p>Los tubos intermedios quedan con menos volumen del que crees. Prepara la serie con volumen de sobra.</p>
+
+            <h2>Preguntas frecuentes</h2>
 
         <div class="faq-item">
           <h3>¿Por qué es importante que el volumen final sea siempre el mismo en cada tubo?</h3>
@@ -316,16 +492,60 @@
         <div class="faq-item">
           <h3>¿Cuántos pasos necesito para llegar a una concentración objetivo?</h3>
           <p>
-            Usa la fórmula: n = log(C₀/Cf) / log(factor). Por ejemplo, para ir de 1000 mg/L a 0,01 mg/L con factor 10: n = log(1000/0,01) / log(10) = log(100 000) / 1 = 5 pasos. Hay más casos, como una serie 1:2 que no da un número entero de pasos, en la <a href="../blog/posts/diluciones-seriadas-como-calcularlas.html#cuantos-pasos">guía de diluciones seriadas con ejemplos</a>.
+            Usa la fórmula: n = log(C₀/Cf) / log(factor). Por ejemplo, para ir de 1000 mg/L a 0,01 mg/L con factor 10: n = log(1000/0,01) / log(10) = log(100 000) / 1 = 5 pasos. Hay más casos, como una serie 1:2 que no da un número entero de pasos, en la <a href="#cuantos-pasos">guía de diluciones seriadas con ejemplos</a>.
           </p>
         </div>
 
+        <div class="faq-item">
+              <h3>¿Qué diferencia hay entre una dilución simple y una seriada?</h3>
+              <p>
+                En una dilución simple (o directa), la solución final se prepara en un solo paso a partir de la solución madre, con C<sub>1</sub>V<sub>1</sub> = C<sub>2</sub>V<sub>2</sub>. En una dilución seriada, cada tubo se prepara a partir del anterior. Así se llega a diluciones de 1 en 10 000 o más con volúmenes cómodos de pipetear, como 1 mL en 9 mL.
+              </p>
+            </div>
+
+        <div class="faq-item">
+              <h3>¿Cómo se calcula el factor de dilución total de una serie?</h3>
+              <p>
+                Se multiplican los factores de cada paso; nunca se suman. Si todos usan el mismo factor F, el total después de n pasos es F<sup>n</sup>: cuatro diluciones 1:10 dan 10<sup>4</sup> = 10 000. Con factores distintos se multiplican uno a uno: una dilución 1:10 seguida de una 1:5 da un factor total de 50.
+              </p>
+            </div>
+
+        <div class="faq-item">
+              <h3>¿Qué significa 10⁻³ en una dilución?</h3>
+              <p>
+                Es la notación de microbiología para una dilución total de 1 en 1000: la muestra está diluida mil veces, es decir, la dilución es 1/F. En una serie decimal, cada tubo añade un orden de magnitud: 10<sup>−1</sup>, 10<sup>−2</sup>, 10<sup>−3</sup>… Para volver a la concentración original se multiplica por el factor, en este caso 1000.
+              </p>
+            </div>
+
+        <div class="faq-item">
+              <h3>¿Cómo se calculan las UFC/mL a partir de una dilución seriada?</h3>
+              <p>
+                Se elige la placa con un número contable de colonias (30–300 según Standard Methods) y se multiplica el recuento por el factor de dilución total, dividido por el volumen sembrado. Con 156 colonias en 0,1 mL de la dilución 10<sup>−5</sup>: 156 × 10<sup>5</sup> / 0,1 = 1,6 × 10<sup>8</sup> UFC/mL. La ISO 7218 usa un promedio ponderado de dos diluciones.
+              </p>
+            </div>
+
+        <div class="faq-item">
+              <h3>¿Cuándo conviene una dilución seriada y cuándo una directa?</h3>
+              <p>
+                Como regla práctica, conviene la seriada cuando el factor total supera unas 100 veces o cuando se necesitan varios niveles, como los patrones de una curva de calibración. Para un único patrón con un factor pequeño es mejor la dilución directa, porque cada paso adicional suma error de pipeteo y aforo.
+              </p>
+            </div>
+
+        <h2 id="fuentes-consultadas">Fuentes consultadas</h2>
+
+            <ul>
+              <li>Harris, D. C. (2016). <em>Análisis químico cuantitativo</em> (9.ª ed.). Reverté.</li>
+              <li>Skoog, D. A., West, D. M., Holler, F. J. y Crouch, S. R. (2014). <em>Fundamentos de química analítica</em> (9.ª ed.). Cengage Learning.</li>
+              <li>APHA, AWWA y WEF. <em>Standard Methods for the Examination of Water and Wastewater</em>, método 9215 (recuento heterotrófico en placa).</li>
+              <li>ISO 7218. <em>Microbiology of the food chain — General requirements and guidance for microbiological examinations</em>. Organización Internacional de Normalización.</li>
+            </ul>
+
+          
       </section>
 
       <div class="bloque-blog-relacionado bloque-profundizar">
         <p class="bloque-blog-relacionado__etiqueta">Para profundizar</p>
         <ul class="otras-conversiones">
-          <li><a href="../blog/posts/diluciones-seriadas-como-calcularlas.html">Diluciones seriadas: qué son, cómo se calculan y ejemplos resueltos</a>: tres diluciones 1:10 dan 1:1000, no 1:30. Factor total, concentración de cada tubo, cuántos pasos necesitas y recuento en UFC/mL, con tres ejemplos resueltos.</li>
           <li><a href="../blog/posts/formula-dilucion-c1v1-c2v2.html">Fórmula de dilución C₁V₁ = C₂V₂</a>: para preparar una dilución en un solo paso.</li>
           <li><a href="../blog/posts/que-son-las-ppm-y-como-convertirlas.html">Qué son las PPM y cómo convertirlas a mg/L o g/L fácilmente</a>: Convierte ppm a mg/L y g/L sin errores: qué significan, la fórmula exacta y ejemplos de laboratorio resueltos paso a paso.</li>
         </ul>
@@ -356,7 +576,7 @@
         <nav class="footer__col" aria-label="Del blog">
           <p class="footer__titulo">Del blog</p>
           <ul class="footer__lista">
-            <li><a href="../blog/posts/concentracion-porcentual-pp-pv-vv.html">Concentración porcentual</a></li>
+            <li><a href="../blog/posts/estandarizacion-naoh-factor-correccion.html">Estandarizar NaOH con biftalato</a></li>
             <li><a href="../blog/posts/normalidad-vs-molaridad.html">Normalidad vs. molaridad</a></li>
             <li><a href="../blog/posts/que-son-las-ppm-y-como-convertirlas.html">Qué son las ppm</a></li>
             <li><a href="../blog/posts/como-preparar-soluciones-estandar-correctamente.html">Preparar una solución estándar</a></li>

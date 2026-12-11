@@ -52,6 +52,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../css/curva-paso-a-paso.css">
   <link rel="stylesheet" href="css/curva-calibracion.css">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
@@ -66,7 +67,7 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "dateModified": "2026-12-07",
+    "dateModified": "2026-12-11",
     "name": "Curva de calibrado (curva de calibración) online",
     "description": "Genera la regresión lineal y el gráfico de tu curva de calibración analítica.",
     "applicationCategory": "EducationalApplication",
@@ -97,7 +98,7 @@
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "dateModified": "2026-12-07",
+    "dateModified": "2026-12-11",
     "mainEntity": [
       {
         "@type": "Question",
@@ -129,6 +130,38 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "Primero mira la tabla de residuales: un punto con residual mucho mayor que el resto suele ser un error de preparación o de lectura. Si los residuales forman una curva (positivos en los extremos y negativos en el medio, o al revés), la relación no es lineal en ese rango y conviene acotar el rango o usar otro modelo. Revisa también que el instrumento esté estabilizado antes de leer."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Puedo interpolar si el resultado está fuera del rango?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Si la señal de la muestra corresponde a una concentración fuera del rango calibrado, el resultado es una extrapolación y no es válido analíticamente. La muestra tiene que diluirse (si está por encima) o reanalizar con mayor sensibilidad (si está por debajo del LOQ)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cada cuánto hay que construir una nueva curva?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Depende del método y del instrumento. En espectrofotometría UV-Vis suele construirse una curva por sesión de análisis. En cromatografía puede calibrarse diariamente o cada cierta cantidad de inyecciones, según lo que indique el procedimiento validado."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿El Excel sirve sin la herramienta de QuimCalc?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sí. Puedes escribir los datos directamente en las columnas B y C de la hoja PEGAR DATOS (desde la fila 12 en adelante) y la hoja ANÁLISIS va a calcular todo igual. La integración con el exportador de QuimCalc simplemente agiliza el proceso."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿El LOD y LOQ que calcula el Excel son los mismos que la calculadora de LOD/LOQ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sí, ambos usan el método IUPAC: LOD = 3,3 × Se / m y LOQ = 10 × Se / m, donde Se es el error estándar de la regresión y m es la pendiente. Si quieres usar otros métodos (señal/ruido o desviación estándar del blanco), usa la calculadora de LOD y LOQ independiente."
         }
       }
     ]
@@ -396,20 +429,274 @@
       </div><!-- /calibracion-layout -->
 
       <!-- ── SECCIÓN EDUCATIVA ──────────────────────────── -->
-      <section class="seccion-educativa" aria-labelledby="titulo-explicacion">
-
-        <h2 id="titulo-explicacion">¿Cómo usar esta herramienta?</h2>
-        <p>
-          Ingresa los datos de tus estándares de calibración: en X la concentración conocida, en Y la señal medida (absorbancia, área de pico, mV, etc.). Puedes agregar los puntos uno a uno. Con al menos 3 puntos la curva se calcula automáticamente.
-        </p>
-        <p>
-          Una vez calculada la curva, puedes ingresar la señal de una muestra desconocida en la sección de interpolación para obtener su concentración directamente desde la ecuación de la recta.
-        </p>
+      <section class="seccion-educativa" aria-labelledby="paso-a-paso">
 
         <h2>Recta de calibrado o curva de calibración: es lo mismo</h2>
         <p>
           Según el país cambia el nombre, no el procedimiento: en Latinoamérica se dice <strong>curva de calibración</strong> y en España, <strong>curva de calibrado</strong> o <strong>recta de calibrado</strong>. Se habla de «recta» porque, dentro del rango lineal, la relación entre concentración y señal es una línea recta del tipo y = m·x + b.
         </p>
+
+        <h2 id="paso-a-paso">Cómo construir la curva paso a paso</h2>
+        <p>Del armado de los estándares al informe, con la calculadora de arriba y la plantilla de Excel gratuita.</p>
+
+        <div class="descarga-card">
+              <div class="descarga-card__icono" aria-hidden="true">📊</div>
+              <div class="descarga-card__info">
+                <p class="descarga-card__titulo">Plantilla Excel — Curva de Calibración QuimCalc</p>
+                <p class="descarga-card__desc">
+                  Pega los datos exportados desde la herramienta con un Ctrl+V. Incluye regresión automática, interpolación, LOD y LOQ, y gráfico integrado.
+                </p>
+              </div>
+              <a href="../descargas/curva-calibracion-quimcalc.xlsx"
+                 download
+                 class="btn--descarga"
+                 aria-label="Descargar plantilla Excel de curva de calibración">
+                ⬇ Descargar Excel
+              </a>
+            </div>
+
+            <hr class="separador-pasos">
+
+            <!-- ── PASO 1 ──────────────────────────────── -->
+            <div class="paso">
+              <div class="paso__numero" aria-hidden="true">1</div>
+              <div class="paso__contenido">
+                <h3 class="paso__titulo" id="paso-1">Preparar los estándares de calibración</h3>
+                <p>
+                  Antes de abrir la herramienta, preparas tus soluciones estándar con concentraciones conocidas. Necesitas al menos <strong>5 puntos</strong> para una calibración válida —6 a 8 es lo ideal. Siempre incluye un blanco (concentración cero) como primer punto. Para pesar el patrón y aforar sin error, repasa <a href="../blog/posts/como-preparar-soluciones-estandar-correctamente.html">cómo preparar una solución estándar</a>.
+                </p>
+                <div class="dato-clave">
+                  El rango de la curva debe cubrir las concentraciones esperadas en las muestras reales. Si crees que tus muestras van a dar entre 2 y 8 mg/L, construye la curva entre 0 y 10 mg/L.
+                </div>
+                <ul>
+                  <li>Blanco: 0 mg/L</li>
+                  <li>Estándar 1: concentración baja (cerca del LOQ esperado)</li>
+                  <li>Estándares 2, 3, 4: concentraciones intermedias distribuidas de forma pareja</li>
+                  <li>Estándar 5 o más: concentración alta (límite superior del rango)</li>
+                </ul>
+                <p>
+                  Usa material volumétrico calibrado y soluciones madre trazables. La calidad de la curva depende 100% de la calidad de los estándares. Si los estándares cubren varios órdenes de magnitud, se pueden preparar con <a href="diluciones-seriadas.html">diluciones seriadas</a>.
+                </p>
+              </div>
+            </div>
+
+            <hr class="separador-pasos">
+
+            <!-- ── PASO 2 ──────────────────────────────── -->
+            <div class="paso">
+              <div class="paso__numero" aria-hidden="true">2</div>
+              <div class="paso__contenido">
+                <h3 class="paso__titulo" id="paso-2">Usar la calculadora de esta página</h3>
+                <p>
+                  Arriba están los dos campos de entrada (concentración y señal) y la tabla donde se van acumulando los puntos. Puedes etiquetar los ejes con las unidades de tu método.
+                </p>
+                <div class="captura-wrapper">
+                  <img
+                    src="../blog/posts/img/captura1.webp"
+                    alt="Vista general de la calculadora de curva de calibración en QuimCalc con los campos de entrada vacíos"
+                    class="captura-img"
+                    loading="lazy"
+                    width="1200"
+                    height="700"
+                  >
+                </div>
+              </div>
+            </div>
+
+            <hr class="separador-pasos">
+
+            <!-- ── PASO 3 ──────────────────────────────── -->
+            <div class="paso">
+              <div class="paso__numero" aria-hidden="true">3</div>
+              <div class="paso__contenido">
+                <h3 class="paso__titulo" id="paso-3">Ingresar los pares concentración / señal</h3>
+                <p>
+                  Ingresa cada par (concentración, señal) y haz clic en <strong>Agregar punto</strong> o presiona Enter. La herramienta calcula la curva automáticamente cuando tienes 3 o más puntos. Puedes eliminar un punto si lo cargaste mal con el botón ✕ de la tabla.
+                </p>
+
+                <div class="captura-wrapper">
+                  <img
+                    src="../blog/posts/img/Captura2.webp"
+                    alt="Tabla de la herramienta con los estándares de calibración cargados: concentración en la primera columna y señal en la segunda"
+                    class="captura-img"
+                    loading="lazy"
+                    width="1200"
+                    height="700"
+                  >
+                </div>
+
+                <div class="dato-clave">
+                  Si el primer punto (blanco) da una señal levemente distinta de cero, ingrésalo igual. La regresión lineal contempla la ordenada al origen y no necesita que pase por el (0,0).
+                </div>
+              </div>
+            </div>
+
+            <hr class="separador-pasos">
+
+            <!-- ── PASO 4 ──────────────────────────────── -->
+            <div class="paso">
+              <div class="paso__numero" aria-hidden="true">4</div>
+              <div class="paso__contenido">
+                <h3 class="paso__titulo" id="paso-4">Calcular y verificar la calidad del ajuste</h3>
+                <p>
+                  Haz clic en <strong>Calcular</strong>. La herramienta muestra la ecuación de la recta (y = mx + b), el coeficiente de determinación R² y el error estándar Se. El gráfico dibuja los puntos experimentales y la recta de regresión.
+                </p>
+
+                <div class="captura-wrapper">
+                  <img
+                    src="../blog/posts/img/Captura3.webp"
+                    alt="Bloque de resultados de la curva de calibración mostrando la ecuación de la recta, el R² resaltado en verde y el error estándar, junto al gráfico de dispersión con la línea de tendencia"
+                    class="captura-img"
+                    loading="lazy"
+                    width="1200"
+                    height="700"
+                  >
+                </div>
+
+                <p>Los criterios de aceptación para el R² en métodos cuantitativos son:</p>
+                <ul>
+                  <li><strong>R² ≥ 0,999</strong> — Excelente. Esperado en métodos acreditados ISO 17025</li>
+                  <li><strong>R² ≥ 0,995</strong> — Aceptable para métodos de rutina</li>
+                  <li><strong>R² &lt; 0,99</strong> — Revisar estándares, instrumento o procedimiento</li>
+                </ul>
+
+                <div class="ejemplo-bloque">
+                  <strong>Si el R² no es suficiente</strong>
+                  <p>Primero mira el gráfico: ¿hay un punto que se aleja visualmente de la recta? Si fue un error de preparación (lo sabes porque el dato quedó muy afuera), puedes eliminarlo y recalcular. Si todos los puntos parecen correctos, el método puede tener comportamiento no lineal en ese rango —prueba con un rango más angosto.</p>
+                </div>
+              </div>
+            </div>
+
+            <hr class="separador-pasos">
+
+            <!-- ── PASO 5 ──────────────────────────────── -->
+            <div class="paso">
+              <div class="paso__numero" aria-hidden="true">5</div>
+              <div class="paso__contenido">
+                <h3 class="paso__titulo" id="paso-5">Interpolar la concentración de tus muestras</h3>
+                <p>
+                  Una vez calculada la curva, usa la sección de <strong>interpolación</strong>: ingresa la señal medida de la muestra desconocida y la herramienta devuelve la concentración interpolada usando la fórmula:
+                </p>
+
+                <div class="post-formula" role="note" aria-label="Fórmula de interpolación">
+                  x = (y − b) / m
+                </div>
+                <div class="captura-wrapper">
+                  <img
+                    src="../blog/posts/img/Captura4.webp"
+                    alt="Sección de interpolación con la señal de una muestra desconocida ingresada y la concentración calculada como resultado"
+                    class="captura-img"
+                    loading="lazy"
+                    width="1200"
+                    height="700"
+                  >
+                </div>
+                <div class="dato-clave">
+                  Si la concentración calculada cae fuera del rango de la curva, no reportes ese valor. La muestra tiene que diluirse (si está por encima) o concentrarse (si está por debajo del LOQ) y analizarse de nuevo.
+                </div>
+              </div>
+            </div>
+
+            <hr class="separador-pasos">
+
+            <!-- ── PASO 6 ──────────────────────────────── -->
+            <div class="paso">
+              <div class="paso__numero" aria-hidden="true">6</div>
+              <div class="paso__contenido">
+                <h3 class="paso__titulo" id="paso-6">Exportar los resultados</h3>
+                <p>
+                  Haz clic en <strong>Exportar para informe</strong>. El texto con todos los datos y resultados de la regresión se copia automáticamente al portapapeles, listo para pegarlo en el Excel o en tu informe de laboratorio.
+                </p>
+                <div class="captura-wrapper">
+                  <img
+                    src="../blog/posts/img/Captura5.webp"
+                    alt="Botón Exportar para informe en la calculadora de QuimCalc con confirmación de texto copiado al portapapeles"
+                    class="captura-img"
+                    loading="lazy"
+                    width="1200"
+                    height="700"
+                  >
+                </div>
+                <p>El texto exportado tiene esta estructura (separado por tabulaciones):</p>
+
+                <div class="post-formula" role="note" aria-label="Estructura del texto exportado">
+                  CURVA DE CALIBRACIÓN — QuimCalc<br>
+                  Fecha: [fecha]<br>
+                  Eje X: [etiqueta]<br>
+                  Eje Y: [etiqueta]<br><br>
+                  DATOS EXPERIMENTALES<br>
+                  N°  Concentración  Señal<br>
+                  1   0              0,001<br>
+                  2   1              0,083<br>
+                  ...<br><br>
+                  RESULTADOS DE REGRESIÓN LINEAL<br>
+                  Ecuación: y = ...x + ...<br>
+                  Pendiente (m): ...<br>
+                  R²: ...<br>
+                  Se: ...
+                </div>
+              </div>
+            </div>
+
+            <hr class="separador-pasos">
+
+            <!-- ── PASO 7 ──────────────────────────────── -->
+            <div class="paso">
+              <div class="paso__numero" aria-hidden="true">7</div>
+              <div class="paso__contenido">
+                <h3 class="paso__titulo" id="paso-7">Pegar en la plantilla Excel de QuimCalc</h3>
+                <p>
+                  Abre el Excel que descargaste arriba. En la hoja <strong>PEGAR DATOS</strong>, lee las instrucciones de las primeras filas, haz clic en la celda <code>A5</code> y pega con <strong>Ctrl+V</strong>.
+                </p>
+                <div class="captura-wrapper">
+                  <img
+                    src="../blog/posts/img/Captura6.webp"
+                    alt="Hoja PEGAR DATOS del Excel de QuimCalc con los datos de calibración pegados desde el portapapeles"
+                    class="captura-img"
+                    loading="lazy"
+                    width="1200"
+                    height="700"
+                  >
+                </div>
+                <p>
+                  Pasa a la hoja <strong>ANÁLISIS</strong>. Vas a ver todos los resultados actualizados automáticamente: ecuación de la recta, R², pendiente, ordenada al origen, Se, LOD, LOQ y el gráfico de dispersión con línea de tendencia.
+                </p>
+                <div class="captura-wrapper">
+                  <img
+                    src="../blog/posts/img/Captura7.webp"
+                    alt="Hoja ANÁLISIS del Excel de QuimCalc con los resultados de regresión calculados automáticamente y el gráfico de la curva de calibración"
+                    class="captura-img"
+                    loading="lazy"
+                    width="1200"
+                    height="700"
+                  >
+                </div>
+                  <p class="captura__texto">Captura: hoja "ANÁLISIS" con todos los resultados calculados y el gráfico de la curva con la recta de regresión</p>
+                
+
+                <p>
+                  Para interpolar en el Excel, ingresa la señal de tu muestra en la celda azul de la sección <em>INTERPOLACIÓN</em> — la concentración se calcula automáticamente e indica si el valor está dentro del rango o si es una extrapolación.
+                </p>
+
+                <div class="descarga-card">
+                  <div class="descarga-card__icono" aria-hidden="true">📊</div>
+                  <div class="descarga-card__info">
+                    <p class="descarga-card__titulo">Plantilla Excel — Curva de Calibración QuimCalc</p>
+                    <p class="descarga-card__desc">Compatible con Excel 2016 o superior y LibreOffice Calc.</p>
+                  </div>
+                  <a href="../descargas/curva-calibracion-quimcalc.xlsx"
+                     download
+                     class="btn--descarga"
+                     aria-label="Descargar plantilla Excel de curva de calibración">
+                    ⬇ Descargar Excel
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <hr class="separador-pasos">
+
+            <!-- ── FAQ ────────────────────────────────── -->
 
         <h2>Qué te da la recta de calibrado</h2>
         <ul>
@@ -465,6 +752,26 @@
           </p>
         </div>
 
+        <div class="faq-item">
+              <h3>¿Puedo interpolar si el resultado está fuera del rango?</h3>
+              <p>No. Si la señal de la muestra corresponde a una concentración fuera del rango calibrado, el resultado es una extrapolación y no es válido analíticamente. La muestra tiene que diluirse (si está por encima) o reanalizar con mayor sensibilidad (si está por debajo del LOQ).</p>
+            </div>
+
+        <div class="faq-item">
+              <h3>¿Cada cuánto hay que construir una nueva curva?</h3>
+              <p>Depende del método y del instrumento. En espectrofotometría UV-Vis suele construirse una curva por sesión de análisis. En cromatografía puede calibrarse diariamente o cada cierta cantidad de inyecciones, según lo que indique el procedimiento validado.</p>
+            </div>
+
+        <div class="faq-item">
+              <h3>¿El Excel sirve sin la herramienta de QuimCalc?</h3>
+              <p>Sí. Puedes escribir los datos directamente en las columnas B y C de la hoja PEGAR DATOS (desde la fila 12 en adelante) y la hoja ANÁLISIS va a calcular todo igual. La integración con el exportador de QuimCalc simplemente agiliza el proceso.</p>
+            </div>
+
+        <div class="faq-item">
+              <h3>¿El LOD y LOQ que calcula el Excel son los mismos que la calculadora de LOD/LOQ?</h3>
+              <p>Sí, ambos usan el método IUPAC: LOD = 3,3 × Se / m y LOQ = 10 × Se / m, donde Se es el error estándar de la regresión y m es la pendiente. Si quieres usar otros métodos (señal/ruido o desviación estándar del blanco), usa la <a href="lod-loq.html">calculadora de LOD y LOQ</a> independiente.</p>
+            </div>
+
         <h2>Herramientas relacionadas</h2>
         <ul class="otras-conversiones">
           <li><a href="lod-loq.html">Calculadora de LOD y LOQ</a>: límites de detección y cuantificación con distintos criterios.</li>
@@ -472,15 +779,15 @@
           <li><a href="conversor-ppm-mgl.html">Conversor de ppm a mg/L</a>: para expresar los estándares en la unidad que pide tu método.</li>
         </ul>
 
+      
       </section>
 
       <div class="bloque-blog-relacionado bloque-profundizar">
         <p class="bloque-blog-relacionado__etiqueta">Para profundizar</p>
         <ul class="otras-conversiones">
-          <li><a href="../blog/posts/como-construir-curva-de-calibracion.html">Cómo construir una curva de calibración paso a paso</a>: Domina la preparación y el análisis de tus curvas de calibración. Una guía paso a paso para ingresar datos correctamente, evaluar el coeficiente de correlación (R²), interpolar muestras y asegurar la trazabilidad.</li>
           <li><a href="../blog/posts/como-preparar-soluciones-estandar-correctamente.html">Cómo preparar una solución estándar: 5 pasos y ejemplo resuelto</a>: pesada, aforo sin paralaje, almacenamiento y un ejemplo resuelto de cuánto pesar.</li>
           <li><a href="../blog/posts/espectrofotometria-curva-calibracion.html">Espectrofotometría UV-Vis y curva de calibración: guía práctica</a>: Ley de Beer-Lambert, cómo construir una curva de calibración correctamente, cómo interpretar el R² y calcular concentraciones de muestras desconocidas.</li>
-          <li><a href="../blog/posts/que-es-el-limite-de-deteccion.html">Qué es el límite de detección (LOD) y cómo se calcula</a>: cómo obtener el LOD y el LOQ a partir de la curva.</li>
+          <li><a href="lod-loq.html">Qué es el límite de detección (LOD) y cómo se calcula</a>: cómo obtener el LOD y el LOQ a partir de la curva.</li>
           <li><a href="../blog/posts/como-documentar-validacion-metodo-interno.html">Cómo documentar la validación de un método interno</a>: dónde entra la linealidad en el informe de validación.</li>
         </ul>
       </div>
@@ -510,7 +817,7 @@
         <nav class="footer__col" aria-label="Del blog">
           <p class="footer__titulo">Del blog</p>
           <ul class="footer__lista">
-            <li><a href="../blog/posts/concentracion-porcentual-pp-pv-vv.html">Concentración porcentual</a></li>
+            <li><a href="../blog/posts/estandarizacion-naoh-factor-correccion.html">Estandarizar NaOH con biftalato</a></li>
             <li><a href="../blog/posts/normalidad-vs-molaridad.html">Normalidad vs. molaridad</a></li>
             <li><a href="../blog/posts/que-son-las-ppm-y-como-convertirlas.html">Qué son las ppm</a></li>
             <li><a href="../blog/posts/como-preparar-soluciones-estandar-correctamente.html">Preparar una solución estándar</a></li>

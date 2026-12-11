@@ -52,9 +52,7 @@ PAGINAS = {
     'blog/posts/como-preparar-hcl-1m-desde-hcl-37.html': 'preparacion-de-soluciones',
     'blog/posts/estandarizacion-naoh-factor-correccion.html': 'preparacion-de-soluciones',
     'blog/posts/formula-dilucion-c1v1-c2v2.html': 'preparacion-de-soluciones',
-    'blog/posts/que-es-la-molaridad.html': 'preparacion-de-soluciones',
     'blog/posts/normalidad-vs-molaridad.html': 'preparacion-de-soluciones',
-    'blog/posts/diluciones-seriadas-como-calcularlas.html': 'preparacion-de-soluciones',
     'herramientas/calculadora-molaridad.html': 'preparacion-de-soluciones',
     'herramientas/calculadora-normalidad.html': 'preparacion-de-soluciones',
     'herramientas/calculadora-diluciones.html': 'preparacion-de-soluciones',
@@ -64,12 +62,10 @@ PAGINAS = {
     # Calibración de equipos
     'blog/posts/como-calibrar-material-de-vidrio-volumetrico.html': 'calibracion-de-equipos',
     'blog/posts/como-armar-presupuesto-incertidumbre-volumetria.html': 'calibracion-de-equipos',
-    'blog/posts/incertidumbre-para-no-estadisticos.html': 'calibracion-de-equipos',
     'herramientas/incertidumbre.html': 'calibracion-de-equipos',
     # Carta de control
     'blog/posts/dixon-o-grubbs-test-valores-anomalos.html': 'carta-de-control',
     'blog/posts/como-documentar-validacion-metodo-interno.html': 'carta-de-control',
-    'blog/posts/que-es-el-limite-de-deteccion.html': 'carta-de-control',
     'herramientas/estadistica-laboratorio.html': 'carta-de-control',
     'herramientas/recuperacion-error.html': 'carta-de-control',
     'herramientas/lod-loq.html': 'carta-de-control',

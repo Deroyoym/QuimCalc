@@ -65,7 +65,7 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "dateModified": "2026-10-16",
+    "dateModified": "2026-12-11",
     "name": "Calculadora de LOD y LOQ",
     "description": "Calcula el límite de detección y cuantificación por 3 métodos distintos.",
     "applicationCategory": "EducationalApplication",
@@ -73,9 +73,11 @@
     "inLanguage": "es",
     "isAccessibleForFree": true,
     "url": "https://quimcalc.com/herramientas/lod-loq.html",
-    "featureList": ["Método visual, 3σ y regresión",
-               "Calcula LOD y LOQ simultáneamente",
-               "Útil para validación de métodos analíticos"],
+    "featureList": [
+      "Método visual, 3σ y regresión",
+      "Calcula LOD y LOQ simultáneamente",
+      "Útil para validación de métodos analíticos"
+    ],
     "offers": {
       "@type": "Offer",
       "price": "0"
@@ -91,7 +93,7 @@
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "dateModified": "2026-10-16",
+    "dateModified": "2026-12-11",
     "mainEntity": [
       {
         "@type": "Question",
@@ -115,6 +117,22 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "Los cálculos son correctos y están basados en los métodos estadísticos estándar (ISO 11843, ICH Q2). El detalle del cálculo que genera la herramienta puede incluirse como anexo a los registros internos del laboratorio. Para informes de acreditación formales, el laboratorio debe validar los resultados según su propio procedimiento documentado y con los datos originales del instrumento."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué pasa si mido una muestra con concentración entre el LOD y el LOQ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Puedes indicar que el analito está presente, pero no puedes reportar un valor numérico confiable. En informes acreditados ese resultado se clasifica como \"trazas\" o \"detectado, no cuantificable\"."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿El LOD depende del instrumento o del método?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "De ambos. El instrumento determina el ruido de fondo, pero el método completo —preparación de muestra, diluciones, reactivos— también afecta la sensibilidad final. Por eso el LOD debe calcularse en las condiciones reales de trabajo, no en las del fabricante del equipo."
         }
       }
     ]
@@ -355,17 +373,98 @@
 
 
       <!-- ── SECCIÓN EDUCATIVA ──────────────────────────── -->
-      <section class="seccion-educativa" aria-labelledby="titulo-explicacion">
+      <section class="seccion-educativa" aria-labelledby="que-son">
 
-        <h2 id="titulo-explicacion">¿Qué son el LOD y el LOQ?</h2>
-        <p>
-          El <strong>Límite de Detección (LOD)</strong> es la concentración más baja de un analito que puede ser distinguida del ruido de fondo con una probabilidad de error definida (generalmente 5%). Por debajo del LOD, el instrumento "ve algo" pero no puede confirmar que es el analito.
-        </p>
-        <p>
-          El <strong>Límite de Cuantificación (LOQ)</strong> es la concentración más baja que puede medirse con una precisión y exactitud aceptable para los fines del análisis. Es siempre mayor que el LOD y marca el límite inferior del rango de trabajo del método.
-        </p>
+        <h2 id="que-son">¿Qué son el LOD y el LOQ?</h2>
 
-        <h2>¿Cuál método usar?</h2>
+            <p>
+              El <strong>LOD (Limit of Detection — límite de detección)</strong> es la concentración mínima de un analito que puede distinguirse con certeza estadística del ruido de fondo o del blanco. Es el punto a partir del cual el método "ve" que hay algo, aunque no pueda cuantificarlo de forma confiable.
+            </p>
+
+            <p>
+              El <strong>LOQ (Limit of Quantification — límite de cuantificación)</strong> es la concentración mínima que puede medirse con precisión y exactitud aceptables. Es siempre mayor que el LOD: si el LOD te indica que detectas algo, el LOQ te dice desde qué concentración puedes reportar un número válido con respaldo estadístico.
+            </p>
+
+            <div class="ejemplo-bloque">
+              <strong>Analogía práctica</strong>
+              <p>Imagina que estás escuchando una conversación en una habitación ruidosa. El LOD sería el momento en que empiezas a notar que alguien está hablando, aunque no entiendas qué dice. El LOQ sería el punto a partir del cual puedes entender y repetir exactamente lo que escuchaste.</p>
+            </div>
+
+            <h2 id="diferencia">¿Cuál es la diferencia entre LOD y LOQ?</h2>
+
+            <p>
+              La relación matemática entre ambos es directa: el LOQ es entre 3 y 4 veces mayor que el LOD. Esto se debe a los factores estadísticos que se aplican en cada caso.
+            </p>
+
+            <ul>
+              <li><strong>LOD:</strong> concentración donde la señal es 3,3 veces la desviación estándar del ruido de fondo</li>
+              <li><strong>LOQ:</strong> concentración donde la señal es 10 veces la desviación estándar del ruido de fondo</li>
+            </ul>
+
+            <p>
+              En la práctica, los resultados que están entre el LOD y el LOQ se reportan como "detectado pero no cuantificable". Los que están por debajo del LOD se reportan como "no detectado (&lt; LOD)". Solo los que superan el LOQ tienen un valor numérico reportable en un informe acreditado.
+            </p>
+
+            <h2 id="metodos">Los tres métodos de cálculo más usados</h2>
+
+            <p>
+              Existen varios enfoques para calcular el LOD y el LOQ. Los tres más usados en laboratorios analíticos son el método de señal/ruido, el método de la desviación estándar del blanco y el método de la curva de calibración.
+            </p>
+
+            <h3>Método 1: Señal/ruido (S/N)</h3>
+
+            <p>
+              Es el más intuitivo. Se mide la señal del analito y el ruido de fondo del instrumento, y se aplica una relación directa. Este método se usa principalmente en cromatografía (HPLC, GC) y espectrometría de masa.
+            </p>
+
+            <div class="post-formula" role="note" aria-label="Fórmula señal/ruido">
+              LOD  →  S/N = 3 : 1<br>
+              LOQ  →  S/N = 10 : 1
+            </div>
+
+            <p>
+              El ruido se mide en una zona de la línea de base donde no hay señal del analito. Si la señal de una muestra diluida es 3 veces el ruido, esa concentración es el LOD. Si es 10 veces, es el LOQ.
+            </p>
+
+            <h3>Método 2: Desviación estándar del blanco</h3>
+
+            <p>
+              Se preparan múltiples mediciones del blanco reactivo (sin analito, mínimo 7 a 10 repeticiones) y se calcula la desviación estándar. Este método es el recomendado por EURACHEM para métodos de rutina.
+            </p>
+
+            <div class="post-formula" role="note" aria-label="Fórmula desviación estándar del blanco">
+              LOD = ȳ<sub>blanco</sub> + 3 × s<sub>blanco</sub><br>
+              LOQ = ȳ<sub>blanco</sub> + 10 × s<sub>blanco</sub>
+            </div>
+
+            <p>
+              Donde <strong>ȳ<sub>blanco</sub></strong> es el promedio de las lecturas del blanco y <strong>s<sub>blanco</sub></strong> es su desviación estándar. Cuánto más estable sea el blanco, más bajo será el LOD resultante.
+            </p>
+
+            <h3>Método 3: Curva de calibración (IUPAC)</h3>
+
+            <p>
+              Es el método más completo y el preferido cuando ya se dispone de una curva de calibración construida. Aprovecha la pendiente de la recta de regresión para vincular el LOD directamente con el rendimiento del método.
+            </p>
+
+            <div class="post-formula" role="note" aria-label="Fórmula curva de calibración IUPAC">
+              LOD = 3,3 × (s / S)<br>
+              LOQ = 10 × (s / S)
+            </div>
+
+            <p>
+              Donde <strong>s</strong> es la desviación estándar de los residuos de la curva (o del blanco) y <strong>S</strong> es la pendiente de la recta de calibración. Una pendiente mayor indica mayor sensibilidad y resulta en un LOD más bajo.
+            </p>
+
+            <div class="ejemplo-bloque">
+              <strong>Ejemplo resuelto — Método de la curva de calibración</strong>
+              <p>Datos: pendiente de la curva S = 0,045 AU·L/mg; desviación estándar del blanco s = 0,0012 AU.</p>
+              <p>LOD = 3,3 × (0,0012 / 0,045) = 3,3 × 0,0267 = <strong>0,088 mg/L</strong></p>
+              <p>LOQ = 10 × (0,0012 / 0,045) = 10 × 0,0267 = <strong>0,267 mg/L</strong></p>
+              <p>Interpretación: el método detecta el analito desde 0,088 mg/L y puede cuantificarlo de forma confiable desde 0,267 mg/L.</p>
+            </div>
+
+            <h2>¿Cuál método usar?</h2>
 
         <div class="ejemplo-bloque">
           <strong>Método del blanco (ISO 11843 / IUPAC) — recomendado para la mayoría de los casos</strong>
@@ -395,7 +494,23 @@
           <p>Se usa mucho en HPLC, GC y técnicas de absorción atómica cuando el ruido de fondo es claramente medible en el cromatograma o espectro.</p>
         </div>
 
-        <h2>Preguntas frecuentes</h2>
+        <h2 id="practica">Cómo se usan en la práctica</h2>
+
+            <p>
+              Una vez calculados, el LOD y el LOQ definen el rango operativo de tu método analítico. Cualquier resultado por debajo del LOQ no debe reportarse como un número, independientemente de lo que muestre la pantalla del equipo.
+            </p>
+
+            <p>
+              En laboratorios acreditados bajo ISO 17025, los LOD y LOQ deben estar documentados en el procedimiento validado y verificados periódicamente. Si el laboratorio modifica alguna condición del método —reactivos, instrumento, operador— los límites deben recalcularse.
+            </p>
+
+            <ul>
+              <li>Resultado <strong>&lt; LOD</strong> → reportar como "No detectado (&lt; X mg/L)"</li>
+              <li>Resultado <strong>entre LOD y LOQ</strong> → reportar como "Detectado, no cuantificable"</li>
+              <li>Resultado <strong>&gt; LOQ</strong> → reportar el valor numérico con su incertidumbre asociada</li>
+            </ul>
+
+            <h2>Preguntas frecuentes</h2>
 
         <div class="faq-item">
           <h3>¿Por qué el LOQ es siempre mayor que el LOD?</h3>
@@ -418,6 +533,17 @@
           </p>
         </div>
 
+        <div class="faq-item">
+              <h3>¿Qué pasa si mido una muestra con concentración entre el LOD y el LOQ?</h3>
+              <p>Puedes indicar que el analito está presente, pero no puedes reportar un valor numérico confiable. En informes acreditados ese resultado se clasifica como "trazas" o "detectado, no cuantificable".</p>
+            </div>
+
+        <div class="faq-item">
+              <h3>¿El LOD depende del instrumento o del método?</h3>
+              <p>De ambos. El instrumento determina el ruido de fondo, pero el método completo —preparación de muestra, diluciones, reactivos— también afecta la sensibilidad final. Por eso el LOD debe calcularse en las condiciones reales de trabajo, no en las del fabricante del equipo.</p>
+            </div>
+
+        
       </section>
 
       <!-- planilla:inicio -->
@@ -433,8 +559,7 @@
       <div class="bloque-blog-relacionado bloque-profundizar">
         <p class="bloque-blog-relacionado__etiqueta">Para profundizar</p>
         <ul class="otras-conversiones">
-          <li><a href="../blog/posts/que-es-el-limite-de-deteccion.html">¿Qué es el límite de detección y cómo se calcula?</a>: Guía práctica sobre LOD y LOQ en química analítica. Aprende qué significan, cómo diferenciarlos y cuáles son los 3 métodos estadísticos más utilizados para calcularlos con precisión en tu laboratorio.</li>
-          <li><a href="../blog/posts/como-construir-curva-de-calibracion.html">Cómo construir una curva de calibración paso a paso</a>: Domina la preparación y el análisis de tus curvas de calibración. Una guía paso a paso para ingresar datos correctamente, evaluar el coeficiente de correlación (R²), interpolar muestras y asegurar la trazabilidad.</li>
+          <li><a href="curva-calibracion.html">Cómo construir una curva de calibración paso a paso</a>: Domina la preparación y el análisis de tus curvas de calibración. Una guía paso a paso para ingresar datos correctamente, evaluar el coeficiente de correlación (R²), interpolar muestras y asegurar la trazabilidad.</li>
         </ul>
       </div>
 
@@ -463,7 +588,7 @@
         <nav class="footer__col" aria-label="Del blog">
           <p class="footer__titulo">Del blog</p>
           <ul class="footer__lista">
-            <li><a href="../blog/posts/concentracion-porcentual-pp-pv-vv.html">Concentración porcentual</a></li>
+            <li><a href="../blog/posts/estandarizacion-naoh-factor-correccion.html">Estandarizar NaOH con biftalato</a></li>
             <li><a href="../blog/posts/normalidad-vs-molaridad.html">Normalidad vs. molaridad</a></li>
             <li><a href="../blog/posts/que-son-las-ppm-y-como-convertirlas.html">Qué son las ppm</a></li>
             <li><a href="../blog/posts/como-preparar-soluciones-estandar-correctamente.html">Preparar una solución estándar</a></li>
