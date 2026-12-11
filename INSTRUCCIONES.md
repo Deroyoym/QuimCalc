@@ -126,7 +126,7 @@ python scripts/sync_indexes.py
 
 Esto actualiza automáticamente:
 - ✅ `quimcalc/blog/index.html` — agrega la card del post nuevo
-- ✅ `quimcalc/sitemap.xml` — agrega la URL con fecha de hoy
+- ✅ `quimcalc/sitemap.xml` — agrega la URL (el `lastmod` es la fecha del último cambio real del contenido de cada página)
 - ✅ `quimcalc/sw.js` — incrementa la versión del caché
 
 ### Paso 5b — Generar la tarjeta para compartir (og:image)
@@ -229,14 +229,14 @@ python scripts/sync_indexes.py
 | Qué actualiza | Qué lee |
 |---|---|
 | `quimcalc/blog/index.html` (lista de posts + contadores de categorías) | `data/posts.json` |
-| `quimcalc/sitemap.xml` (todas las URLs con fecha de hoy) | `data/posts.json` + `data/tools.json` |
+| `quimcalc/sitemap.xml` (todas las URLs, cada una con la fecha del último cambio de su contenido) | `data/posts.json` + `data/tools.json` |
 | `quimcalc/sw.js` (PRECACHE_URLS + versión de caché) | `data/tools.json` |
 
 ### ¿Cuándo ejecutarlo?
 
 - Siempre que agregues un post nuevo
 - Siempre que agregues una herramienta nueva
-- Si querés refrescar las fechas del sitemap
+- Después de cambiar el contenido de una página, para que su fecha en el sitemap se actualice (correlo después del commit, o la página con cambios sin commitear sale con la fecha de hoy)
 
 ### Requisitos
 

@@ -7,7 +7,8 @@ data/posts.json y data/tools.json.
 
 Qué actualiza:
   - blog/index.html   → lista de posts + contadores de categorías en sidebar
-  - sitemap.xml       → todas las URLs con fecha de hoy
+  - sitemap.xml       → todas las URLs, con la fecha del último cambio real
+                        del contenido (<main>) de cada página, según git
   - sw.js             → PRECACHE_URLS + incrementa versión de caché
   - hreflang          → <link rel="alternate"> en cada par español ↔ inglés
   - en/index.html     → lista de herramientas traducidas (si existe)
@@ -23,6 +24,7 @@ Cuando agregar una entrada:
 import json
 import re
 import os
+import subprocess
 import sys
 from datetime import date
 from collections import Counter
@@ -143,11 +145,62 @@ def tiene_noindex(loc):
     return os.path.exists(path) and bool(NOINDEX_RE.search(read(path)))
 
 
+# ── lastmod real (fecha del último cambio del contenido) ──────────
+# Google ignora el lastmod de un sitemap si no refleja cambios reales.
+# Por eso no se usa "hoy" para todas las URLs: para cada página se busca
+# en git el último commit que cambió lo que está dentro de <main>. Los
+# cambios que tocan solo el <head> o el header/footer de todo el sitio
+# (build_layout.py, etiquetas, scripts) no cuentan como cambio de contenido.
+# Si la página tiene cambios sin commitear en <main>, o es nueva, va la
+# fecha de hoy. Si git no está disponible, también se usa la de hoy.
+
+_MAIN_RE = re.compile(r'<main\b.*?</main>', re.S)
+
+
+def _contenido(html):
+    m = _MAIN_RE.search(html)
+    return m.group(0) if m else html
+
+
+def _git(*args):
+    return subprocess.run(['git', '-C', ROOT, *args], capture_output=True,
+                          text=True, encoding='utf-8', check=True).stdout
+
+
+def fecha_contenido(loc, hoy):
+    ruta = loc.replace('https://quimcalc.com/', '', 1)
+    if ruta == '' or ruta.endswith('/'):
+        ruta += 'index.html'
+    path = os.path.join(SITE, ruta)
+    repo_rel = 'quimcalc/' + ruta
+    if not os.path.exists(path):
+        return hoy
+    actual = _contenido(read(path))
+    try:
+        log = _git('log', '--format=%H %cs', '--', repo_rel).split('\n')
+    except (OSError, subprocess.CalledProcessError):
+        return hoy
+    fecha = hoy
+    for linea in log:
+        if not linea.strip():
+            continue
+        sha, dia = linea.split()
+        try:
+            version = _contenido(_git('show', f'{sha}:{repo_rel}'))
+        except subprocess.CalledProcessError:
+            break
+        if version != actual:
+            break
+        fecha = dia
+    return fecha
+
+
 def update_sitemap(posts, tools):
     today = date.today().strftime('%Y-%m-%d')
 
-    # Cada URL lleva su propio lastmod. Los posts usan su date_sort
-    # (fecha de publicación) en vez de "hoy" uniforme.
+    # Cada URL lleva su propio lastmod: la fecha del último cambio real
+    # de su contenido (ver fecha_contenido). Los posts sin historial en git
+    # usan su date_sort (fecha de publicación).
     static = [
         ('https://quimcalc.com/', '1.0', 'weekly', today),
         ('https://quimcalc.com/blog/index.html', '0.8', 'weekly', today),
@@ -176,6 +229,9 @@ def update_sitemap(posts, tools):
                if loc in url_en]
 
     all_urls = static + tool_urls + post_urls + en_urls
+    fecha_post = {loc: lm for loc, _, _, lm in post_urls}
+    all_urls = [(loc, pr, fq, fecha_contenido(loc, fecha_post.get(loc, today)))
+                for loc, pr, fq, lm in all_urls]
 
     # Fuera del sitemap las páginas con <meta name="robots" content="noindex">
     # (privacidad y términos, en ambos idiomas): Search Console marca como
@@ -213,7 +269,7 @@ def update_sitemap(posts, tools):
     )
 
     write(os.path.join(SITE, 'sitemap.xml'), sitemap)
-    print(f'✓ sitemap.xml      — {len(all_urls)} URLs, lastmod={today}')
+    print(f'✓ sitemap.xml      — {len(all_urls)} URLs, lastmod del último cambio real de cada página')
 
 
 # ── 2b. hreflang en cada par español ↔ inglés ──────────────────────
