@@ -187,7 +187,7 @@ def build_footer(file_abs):
     herramientas = [('Tabla de indicadores', h('tabla-indicadores')), ('Curva de calibración', h('curva-calibracion')),
                     ('Conversor ppm ↔ mg/L', h('conversor-ppm-mgl')), ('Conversor de concentración', h('conversor-concentracion')),
                     ('Tabla de pKa', h('tabla-pka')), ('Ver las 27 herramientas', '/#herramientas')]
-    blog = [('Concentración porcentual', b('concentracion-porcentual-pp-pv-vv')), ('Normalidad vs. molaridad', b('normalidad-vs-molaridad')),
+    blog = [('Estandarizar NaOH con biftalato', b('estandarizacion-naoh-factor-correccion')), ('Normalidad vs. molaridad', b('normalidad-vs-molaridad')),
             ('Qué son las ppm', b('que-son-las-ppm-y-como-convertirlas')), ('Preparar una solución estándar', b('como-preparar-soluciones-estandar-correctamente')),
             ('Todos los artículos', rel(d, 'blog/index.html'))]
     proyecto = [('Sobre el proyecto', rel(d, 'sobre-el-proyecto.html')), ('Descargas', rel(d, 'descargas.html')),

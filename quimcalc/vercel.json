@@ -88,6 +88,96 @@
       "permanent": true
     },
     {
+      "source": "/blog/posts/diluciones-seriadas-como-calcularlas.html",
+      "destination": "/herramientas/diluciones-seriadas.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/posts/diluciones-seriadas-como-calcularlas",
+      "destination": "/herramientas/diluciones-seriadas.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/posts/concentracion-porcentual-pp-pv-vv.html",
+      "destination": "/herramientas/concentracion-pp.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/posts/concentracion-porcentual-pp-pv-vv",
+      "destination": "/herramientas/concentracion-pp.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/posts/como-calcular-el-ph.html",
+      "destination": "/herramientas/calculadora-ph.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/posts/como-calcular-el-ph",
+      "destination": "/herramientas/calculadora-ph.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/posts/que-es-el-limite-de-deteccion.html",
+      "destination": "/herramientas/lod-loq.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/posts/que-es-el-limite-de-deteccion",
+      "destination": "/herramientas/lod-loq.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/posts/como-construir-curva-de-calibracion.html",
+      "destination": "/herramientas/curva-calibracion.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/posts/como-construir-curva-de-calibracion",
+      "destination": "/herramientas/curva-calibracion.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/posts/que-es-la-molaridad.html",
+      "destination": "/herramientas/calculadora-molaridad.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/posts/que-es-la-molaridad",
+      "destination": "/herramientas/calculadora-molaridad.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/posts/que-es-el-pka-y-como-usar-buffers.html",
+      "destination": "/herramientas/calculadora-buffers.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/posts/que-es-el-pka-y-como-usar-buffers",
+      "destination": "/herramientas/calculadora-buffers.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/posts/calculo-karl-fischer-humedad-factor.html",
+      "destination": "/herramientas/calculadora-karl-fischer.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/posts/calculo-karl-fischer-humedad-factor",
+      "destination": "/herramientas/calculadora-karl-fischer.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/posts/incertidumbre-para-no-estadisticos.html",
+      "destination": "/herramientas/incertidumbre.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/posts/incertidumbre-para-no-estadisticos",
+      "destination": "/herramientas/incertidumbre.html",
+      "permanent": true
+    },
+    {
       "source": "/herramientas/:slug((?!js$|css$)[a-z0-9-]+){/}?",
       "destination": "/herramientas/:slug.html",
       "permanent": true
