@@ -138,6 +138,16 @@
       "permanent": true
     },
     {
+      "source": "/blog/posts/espectrofotometria-curva-calibracion.html",
+      "destination": "/blog/posts/ley-de-beer-lambert.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/posts/espectrofotometria-curva-calibracion",
+      "destination": "/blog/posts/ley-de-beer-lambert.html",
+      "permanent": true
+    },
+    {
       "source": "/blog/posts/que-es-la-molaridad.html",
       "destination": "/herramientas/calculadora-molaridad.html",
       "permanent": true

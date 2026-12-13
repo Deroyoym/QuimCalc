@@ -27,21 +27,21 @@
   <!-- Google AdSense: solo la etiqueta del sitio, sin bloques de anuncios. Carga el banner de consentimiento certificado de Google -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>
 
-  <title>Espectrofotometría UV-Vis y curva de calibración</title>
-  <meta name="description" content="Espectrofotometría UV-Vis explicada: ley de Beer-Lambert, cómo armar la curva de calibración y cómo interpretar el R² y la ecuación de la recta.">
+  <title>Ley de Beer-Lambert: fórmula y ejemplos resueltos | QuimCalc</title>
+  <meta name="description" content="A = ε·l·c explicada: absorbancia y transmitancia, cómo calcular una concentración con la absortividad molar y por qué la ley deja de cumplirse.">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://quimcalc.com/blog/posts/espectrofotometria-curva-calibracion.html">
-  <link rel="canonical" href="https://quimcalc.com/blog/posts/espectrofotometria-curva-calibracion.html" />
-  <meta property="og:title" content="Espectrofotometría UV-Vis y curva de calibración">
-  <meta property="og:description" content="Espectrofotometría UV-Vis explicada: ley de Beer-Lambert, cómo armar la curva de calibración y cómo interpretar el R² y la ecuación de la recta.">
+  <meta property="og:url" content="https://quimcalc.com/blog/posts/ley-de-beer-lambert.html">
+  <link rel="canonical" href="https://quimcalc.com/blog/posts/ley-de-beer-lambert.html" />
+  <meta property="og:title" content="Ley de Beer-Lambert: fórmula y ejemplos resueltos">
+  <meta property="og:description" content="A = ε·l·c explicada: absorbancia y transmitancia, cómo calcular una concentración con la absortividad molar y por qué la ley deja de cumplirse.">
   <meta property="og:image" content="https://quimcalc.com/blog/posts/img/og/espectrofotometria-curva-calibracion.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Espectrofotometría UV-Vis y curva de calibración: guía práctica — QuimCalc">
+  <meta property="og:image:alt" content="Ley de Beer-Lambert: fórmula, absorbancia y ejemplos resueltos — QuimCalc">
   <meta property="og:site_name" content="QuimCalc">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Espectrofotometría UV-Vis y curva de calibración">
-  <meta name="twitter:description" content="Espectrofotometría UV-Vis explicada: ley de Beer-Lambert, cómo armar la curva de calibración y cómo interpretar el R² y la ecuación de la recta.">
+  <meta name="twitter:title" content="Ley de Beer-Lambert: fórmula y ejemplos resueltos">
+  <meta name="twitter:description" content="A = ε·l·c explicada: absorbancia y transmitancia, cómo calcular una concentración con la absortividad molar y por qué la ley deja de cumplirse.">
   <meta name="twitter:image" content="https://quimcalc.com/blog/posts/img/og/espectrofotometria-curva-calibracion.jpg">
   <meta name="author" content="QuimCalc">
   <meta name="article:published_time" content="2026-04-03">
@@ -64,54 +64,78 @@
   {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Espectrofotometría UV-Vis y curva de calibración: guía práctica",
-    "description": "Guía práctica de espectrofotometría: ley de Beer-Lambert, cómo construir una curva de calibración, interpretar R² y calcular concentraciones de muestras desconocidas.",
+    "headline": "Ley de Beer-Lambert: fórmula, absorbancia y ejemplos resueltos",
+    "description": "A = ε·l·c explicada: absorbancia y transmitancia, cómo calcular una concentración con la absortividad molar y por qué la ley deja de cumplirse.",
     "datePublished": "2026-04-03",
-    "dateModified": "2026-12-07",
+    "dateModified": "2026-12-13",
     "author": {
       "@type": "Person",
       "@id": "https://quimcalc.com/sobre-el-proyecto.html#sobre-mi",
       "name": "Sebastián Yedro",
       "jobTitle": "Técnico Químico",
       "url": "https://quimcalc.com/sobre-el-proyecto.html#sobre-mi",
-      "sameAs": ["https://www.linkedin.com/in/sebastian-yedro"],
+      "sameAs": [
+        "https://www.linkedin.com/in/sebastian-yedro"
+      ],
       "image": "https://quimcalc.com/assets/autor-sebastian-yedro.webp"
     },
     "publisher": {
       "@type": "Organization",
       "name": "QuimCalc",
-      "url": "https://quimcalc.com"
-    }
+      "url": "https://quimcalc.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://quimcalc.com/assets/android-chrome-512x512.png"
+      }
+    },
+    "mainEntityOfPage": "https://quimcalc.com/blog/posts/ley-de-beer-lambert.html",
+    "inLanguage": "es"
   }
   </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "dateModified": "2026-12-07",
+    "dateModified": "2026-12-13",
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "¿Cuántos estándares necesito para una curva de calibración?",
+        "name": "¿Qué dice la ley de Beer-Lambert?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "El mínimo estadístico es 3 puntos para calcular una recta. En la práctica, los métodos normalizados (APHA, EPA, ISO) requieren entre 5 y 7 puntos incluyendo el blanco. Más puntos permiten detectar desviaciones de la linealidad y dan una estimación más confiable del error. Para métodos bajo ISO 17025, es habitual documentar el rango de trabajo con al menos 6 puntos."
+          "text": "Que la absorbancia de una solución es proporcional a la concentración de la especie que absorbe y al camino óptico: A = ε · l · c. La constante ε es la absortividad molar, propia de cada sustancia a cada longitud de onda. Se cumple bien en soluciones diluidas y con luz monocromática."
         }
       },
       {
         "@type": "Question",
-        "name": "¿Con qué frecuencia hay que recalibrar el instrumento?",
+        "name": "¿Cómo se pasa de transmitancia a absorbancia?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Depende del método y del uso. Para análisis de rutina, muchos laboratorios recalibran al inicio de cada jornada o cada vez que se cambia de lote de reactivos. Algunos métodos requieren verificar la curva con un estándar de control cada 10 o 20 muestras. El procedimiento de control de calidad del laboratorio debe definir la frecuencia de calibración y los criterios de aceptación del estándar de control."
+          "text": "Con A = −log₁₀ T si la transmitancia está como fracción, o con A = 2 − log₁₀(%T) si está en porcentaje. Por ejemplo, 40 %T equivale a A = 0,398. Al revés: %T = 100 · 10^(−A)."
         }
       },
       {
         "@type": "Question",
-        "name": "¿La curva de calibración debe pasar por el origen?",
+        "name": "¿Qué unidades tiene la absortividad molar?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No necesariamente. Si el blanco de la matriz tiene absorbancia distinta de cero (por color propio, reactivos, etc.), la ordenada al origen b será distinta de cero y eso es correcto. Lo importante es que la recta esté bien ajustada (R² alto) y que el blanco sea representativo de la matriz de las muestras. Forzar la recta a pasar por el origen cuando el blanco real no es cero introduce error sistemático."
+          "text": "L·mol⁻¹·cm⁻¹ (a veces escrito M⁻¹·cm⁻¹), porque la absorbancia es adimensional y se divide por una concentración en mol/L y un camino óptico en cm. Si la concentración está en g/L se usa la absortividad, en L·g⁻¹·cm⁻¹."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Absortividad molar y coeficiente de extinción molar son lo mismo?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sí. Son nombres distintos para la misma constante ε de la ley de Beer-Lambert. La IUPAC recomienda «coeficiente de absorción molar», pero en manuales y fichas técnicas siguen apareciendo los otros dos."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Hasta qué absorbancia se puede medir?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Depende del equipo, pero lo más seguro es trabajar entre 0,1 y 1,0. Muchos espectrofotómetros leen hasta 2 o 3, aunque por encima de 1,5 la luz parásita hace que la lectura quede baja. Si la muestra se pasa, conviene diluirla."
         }
       }
     ]
@@ -166,7 +190,7 @@
         <span aria-hidden="true">›</span>
         <a href="../index.html">Blog</a>
         <span aria-hidden="true">›</span>
-        <span>Espectrofotometría y curva de calibración</span>
+        <span>Ley de Beer-Lambert</span>
       </nav>
 
       <div class="post-layout">
@@ -178,10 +202,10 @@
               <span style="color: #7C3AED;">Instrumentación</span>
             </p>
             <h1 class="post-header__titulo">
-              Espectrofotometría UV-Vis y curva de calibración: guía práctica
+              Ley de Beer-Lambert: fórmula, absorbancia y ejemplos resueltos
             </h1>
             <p class="post-header__resumen">
-              La espectrofotometría UV-Vis es una de las técnicas analíticas más usadas en laboratorio. Su fundamento es la ley de Beer-Lambert, y su aplicación práctica depende de construir bien la curva de calibración. En esta guía explicamos los principios, el procedimiento paso a paso y cómo interpretar los resultados.
+              Qué mide cada término de A = ε·l·c, cómo pasar de transmitancia a absorbancia, tres ejemplos resueltos y por qué la recta se curva a concentraciones altas.
             </p>
             <div class="post-header__meta">
               <span class="post-header__meta-item post-header__autor">
@@ -189,179 +213,190 @@
               </span>
               <span class="post-header__meta-item">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                Abril 2026
+                Abril 2026 · actualizado en diciembre 2026
               </span>
               <span class="post-header__meta-item">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                12 min de lectura
+                9 min de lectura
               </span>
             </div>
           </header>
 
-          <div class="post-contenido">
-
-            <h2 id="principio">¿Cómo funciona la espectrofotometría?</h2>
+                    <div class="post-contenido">
 
             <p>
-              Un espectrofotómetro UV-Vis hace pasar un haz de luz monocromática (de longitud de onda específica) a través de la muestra y mide cuánta luz llega al detector. La diferencia entre la luz que entró y la que llegó al detector es la luz absorbida por el analito.
+              La ley de Beer-Lambert dice que la absorbancia de una solución es proporcional a la concentración del analito y al camino óptico: <strong>A = ε · l · c</strong>. Conociendo la absortividad molar (ε) y la longitud de la cubeta (l), una sola lectura de absorbancia da la concentración: c = A / (ε · l).
             </p>
 
             <p>
-              La <strong>absorbancia</strong> (A) es la medida de esa absorción, expresada en una escala logarítmica. El instrumento calcula:
+              Es la base de toda la espectrofotometría UV-Vis cuantitativa: el método del fósforo, el del nitrato, la cuantificación de proteínas o de NADH y los coeficientes de extinción K<sub>232</sub> y K<sub>270</sub> del aceite de oliva salen de esta misma ecuación. En esta guía vas a ver qué mide cada término, cómo pasar de transmitancia a absorbancia, tres ejemplos resueltos y por qué la ley deja de cumplirse a concentraciones altas.
+            </p>
+
+            <h2 id="absorbancia">Absorbancia y transmitancia</h2>
+
+            <p>
+              Un espectrofotómetro hace pasar luz de una longitud de onda (λ) por la muestra y compara la intensidad que entra en la cubeta (I<sub>0</sub>) con la que sale (I). De esa comparación salen dos magnitudes:
             </p>
 
             <div class="post-formula">
-              A = log₁₀ (I₀ / I)
+              T = I / I<sub>0</sub> &nbsp;&nbsp;·&nbsp;&nbsp; %T = 100 · I / I<sub>0</sub>
               <br>
-              I₀ = intensidad de la luz incidente &nbsp;·&nbsp; I = intensidad de la luz transmitida
+              A = log<sub>10</sub> (I<sub>0</sub> / I) = −log<sub>10</sub> T = 2 − log<sub>10</sub> (%T)
             </div>
 
             <p>
-              Cuando A = 0, toda la luz pasa (no hay absorción). Cuando A = 1, solo el 10% de la luz llega al detector. Cuando A = 2, solo el 1%. La escala es logarítmica porque así la absorbancia resulta proporcional a la concentración.
+              La <strong>transmitancia</strong> (T) es la fracción de luz que atraviesa la muestra. La <strong>absorbancia</strong> (A) es su logaritmo cambiado de signo, y es adimensional. Se usa la absorbancia y no la transmitancia porque es la que crece en línea recta con la concentración: si duplicas la concentración, la absorbancia se duplica, mientras que la transmitancia cae de forma exponencial.
             </p>
 
-            <h2 id="beer-lambert">La ley de Beer-Lambert</h2>
+            <div class="ejemplo-bloque">
+              <strong>Equivalencias que conviene tener a mano</strong>
+              <p>A = 0 → 100 %T (no se absorbe nada)</p>
+              <p>A = 0,301 → 50 %T</p>
+              <p>A = 1 → 10 %T (solo llega al detector el 10 % de la luz)</p>
+              <p>A = 2 → 1 %T</p>
+              <p>A = 3 → 0,1 %T</p>
+            </div>
 
-            <p>
-              La ley de Beer-Lambert establece que la absorbancia es proporcional a la concentración del analito y al camino óptico (longitud de la celda):
-            </p>
+            <h2 id="beer-lambert">La ley de Beer-Lambert: fórmula y unidades</h2>
 
             <div class="post-formula">
-              A = ε × l × c
+              A = ε · l · c
               <br>
               ε = absortividad molar (L·mol⁻¹·cm⁻¹) &nbsp;·&nbsp; l = camino óptico (cm) &nbsp;·&nbsp; c = concentración (mol/L)
             </div>
 
-            <p>
-              Esta proporcionalidad lineal entre A y c es la base de toda cuantificación por espectrofotometría. Si graficamos A vs. c para soluciones de concentración conocida, obtenemos una recta que pasa por el origen. Esa recta es la curva de calibración.
-            </p>
-
-            <h3>Cuándo la ley de Beer-Lambert no se cumple</h3>
-
-            <p>
-              La linealidad tiene límites. A concentraciones muy altas, la absorbancia deja de crecer proporcionalmente porque:
-            </p>
-
             <ul>
-              <li>Las moléculas del analito empiezan a interactuar entre sí, cambiando su comportamiento óptico</li>
-              <li>La luz dispersada por partículas en suspensión contribuye a la señal aparente</li>
-              <li>El instrumento pierde precisión a absorbancias muy altas (por encima de A ≈ 1.5–2.0)</li>
+              <li><strong>Absortividad molar (ε):</strong> cuánto absorbe una solución 1 mol/L en una cubeta de 1 cm. Depende de la sustancia, de la longitud de onda, del solvente (disolvente) y a veces del pH y la temperatura. También se la llama <strong>coeficiente de extinción molar</strong>; la IUPAC recomienda «coeficiente de absorción molar». Son tres nombres para el mismo número.</li>
+              <li><strong>Camino óptico (l):</strong> el espesor de solución que atraviesa la luz. La cubeta estándar mide 1,000 cm; también hay de 0,1, 0,5, 2, 5 y 10 cm.</li>
+              <li><strong>Concentración (c):</strong> en mol/L si usas ε. Si trabajas en g/L, la constante pasa a ser la <strong>absortividad</strong> <em>a</em> (L·g⁻¹·cm⁻¹), y se cumple ε = a · M, con M la masa molar (puedes sacarla con la <a href="../../herramientas/masa-molar.html">calculadora de masa molar</a>).</li>
             </ul>
 
             <p>
-              Por eso el rango de trabajo de una curva de calibración debe establecerse experimentalmente. No basta con asumir que Beer-Lambert aplica a cualquier concentración.
+              Las absorbancias son <strong>aditivas</strong>: si en la cubeta hay varias especies que absorben a la misma λ, la absorbancia medida es la suma de las de cada una (A = ε<sub>1</sub>·l·c<sub>1</sub> + ε<sub>2</sub>·l·c<sub>2</sub> + …). Por eso el blanco se prepara con todo menos el analito: al ponerlo en cero, el equipo descuenta lo que absorben la cubeta, el solvente y los reactivos.
             </p>
 
-            <h2 id="construccion">Cómo construir una curva de calibración correctamente</h2>
-
-            <h3>1. Preparar los estándares de calibración</h3>
+            <h3>Absorbancia específica (A<sup>1 %</sup><sub>1 cm</sub>)</h3>
 
             <p>
-              Los estándares son soluciones de concentración conocida del analito, preparadas en la misma matriz que las muestras (mismo solvente, mismo pH, mismos reactivos de color si aplica). Se preparan al menos 5 puntos distribuidos uniformemente en el rango de trabajo esperado, más el blanco (concentración = 0). La solución madre se prepara pesando el patrón y aforando con cuidado: ver <a href="como-preparar-soluciones-estandar-correctamente.html">cómo preparar una solución estándar</a>.
-            </p>
-
-            <div class="ejemplo-bloque">
-              <strong>Ejemplo: estándares de nitrato por método colorimétrico</strong>
-              <p>Rango de trabajo: 0 – 10 mg/L NO₃⁻-N</p>
-              <p>Estándares: 0 / 2 / 4 / 6 / 8 / 10 mg/L (6 puntos incluyendo el blanco)</p>
-              <p>Cada estándar se prepara por <a href="formula-dilucion-c1v1-c2v2.html">dilución (C<sub>1</sub>V<sub>1</sub> = C<sub>2</sub>V<sub>2</sub>)</a> de una solución madre de 1000 mg/L certificada</p>
-            </div>
-
-            <h3>2. Seleccionar la longitud de onda</h3>
-
-            <p>
-              La longitud de onda de trabajo (λ) es aquella a la que el analito absorbe máximamente. Se determina escaneando el espectro de absorción de una solución del analito y seleccionando el pico de máxima absorbancia (λ_max). Medir en λ_max maximiza la sensibilidad y minimiza las interferencias de otras especies que absorben a longitudes de onda distintas.
-            </p>
-
-            <h3>3. Medir la absorbancia de cada estándar</h3>
-
-            <p>
-              Se mide siempre partiendo del blanco (A = 0 de referencia) y avanzando de menor a mayor concentración. Entre mediciones de soluciones muy distintas conviene enjuagar la celda. Si el instrumento tiene celda de flujo, el enjuague es parte del protocolo automático.
-            </p>
-
-            <h3>4. Construir la recta de regresión lineal</h3>
-
-            <p>
-              Con los pares de datos (concentración, absorbancia) se calcula la regresión lineal por mínimos cuadrados:
+              En farmacopeas y en análisis de aceites y grasas no se usa ε sino la absorbancia de una solución al 1 % (1 g en 100 mL) en una cubeta de 1 cm, llamada absorbancia específica o coeficiente de extinción específico. Los K<sub>232</sub> y K<sub>270</sub> del aceite de oliva son eso: la absorbancia a 232 o 270 nm dividida por la concentración en g/100 mL y por el camino óptico en cm. La conversión es:
             </p>
 
             <div class="post-formula">
-              A = m × c + b
-              <br>
-              m = pendiente &nbsp;·&nbsp; b = ordenada al origen (idealmente ≈ 0)
+              ε = A<sup>1 %</sup><sub>1 cm</sub> · M / 10
             </div>
 
-            <p>
-              La pendiente m es el producto ε × l de Beer-Lambert: cuánto aumenta la absorbancia por cada unidad de concentración. La ordenada al origen b idealmente es cero (sin analito, sin absorción), pero en la práctica puede ser distinta de cero por el blanco de la matriz o ligeras derivas del instrumento.
-            </p>
-
-            <h2 id="r2">Interpretación del R²</h2>
-
-            <p>
-              El coeficiente de determinación R² indica qué fracción de la variabilidad de la absorbancia es explicada por los cambios de concentración. Un R² = 0.9998 significa que el 99.98% de la variación se debe a la concentración, y solo el 0.02% al ruido experimental.
-            </p>
+            <h2 id="ejemplos">Ejemplos resueltos</h2>
 
             <div class="ejemplo-bloque">
-              <strong>Criterios de aceptación habituales</strong>
-              <p>R² ≥ 0.9990 → Curva excelente. Aceptable para la mayoría de los métodos analíticos.</p>
-              <p>R² ≥ 0.9950 → Aceptable para métodos de rutina con menor exigencia.</p>
-              <p>R² &lt; 0.9950 → Revisar preparación de estándares, limpieza de celda, y estabilidad del instrumento.</p>
-            </div>
-
-            <p>
-              Un R² bajo no siempre indica un problema con el instrumento. Con frecuencia se debe a errores en la preparación de los estándares (diluciones mal hechas, material volumétrico sin calibrar) o a que el rango de trabajo incluye concentraciones donde la linealidad ya no se cumple.
-            </p>
-
-            <h2 id="calcular-concentracion">Cómo calcular la concentración de una muestra desconocida</h2>
-
-            <p>
-              Una vez obtenida la ecuación de la recta, la concentración de cualquier muestra se calcula despejando c:
-            </p>
-
-            <div class="post-formula">
-              c = (A_muestra − b) / m
+              <strong>1. Concentración a partir de la absorbancia (NADH a 340 nm)</strong>
+              <p>El NADH tiene ε = 6220 L·mol⁻¹·cm⁻¹ a 340 nm. Una muestra en cubeta de 1,000 cm da A = 0,311.</p>
+              <p>c = A / (ε · l) = 0,311 / (6220 × 1,000) = 5,00 × 10⁻⁵ mol/L = <strong>50,0 µmol/L</strong></p>
             </div>
 
             <div class="ejemplo-bloque">
-              <strong>Ejemplo completo: determinación de fósforo total</strong>
-              <p>Curva de calibración: A = 0.0521 × c + 0.0012 &nbsp;(R² = 0.9997)</p>
-              <p>Absorbancia de la muestra: A = 0.312</p>
-              <p>Concentración = (0.312 − 0.0012) / 0.0521 = <strong>5.96 mg/L P</strong></p>
-              <p>Como la muestra fue diluida 1:5 antes de medir: concentración real = 5.96 × 5 = <strong>29.8 mg/L P</strong></p>
+              <strong>2. Absortividad molar a partir de un estándar</strong>
+              <p>Una solución patrón de 2,00 × 10⁻⁵ mol/L da A = 0,480 en cubeta de 1,000 cm, a la λ de máxima absorción.</p>
+              <p>ε = A / (l · c) = 0,480 / (1,000 × 2,00 × 10⁻⁵) = <strong>2,40 × 10⁴ L·mol⁻¹·cm⁻¹</strong></p>
+              <p>Si esa misma solución se mide en una cubeta de 0,500 cm, la absorbancia baja a la mitad: A = 0,240.</p>
             </div>
 
-            <h2 id="errores">Errores comunes en espectrofotometría</h2>
+            <div class="ejemplo-bloque">
+              <strong>3. De transmitancia a absorbancia (y a concentración)</strong>
+              <p>Un equipo viejo informa 40,0 %T. A = 2 − log<sub>10</sub>(40,0) = 2 − 1,602 = <strong>0,398</strong></p>
+              <p>Con el ε del ejemplo 2 y cubeta de 1 cm: c = 0,398 / 24 000 = <strong>1,66 × 10⁻⁵ mol/L</strong></p>
+            </div>
+
+            <p>
+              ¿Por qué entonces se arma una curva de calibración si alcanza con ε? Porque el ε que figura en tablas se midió con otro equipo, otro ancho de banda y a veces otro solvente o pH. En los métodos colorimétricos, además, el color depende del reactivo, del tiempo y de la temperatura. Lo habitual es medir varios estándares en tus condiciones y usar la pendiente de la recta, que es ε · l: para eso está el <a href="../../herramientas/curva-calibracion.html">generador de curva de calibración</a>, que da la ecuación, el R² y la concentración de tus muestras.
+            </p>
+
+            <h2 id="desviaciones">Por qué la ley de Beer-Lambert deja de cumplirse</h2>
+
+            <p>
+              La ley es exacta solo bajo ciertas condiciones: luz monocromática, soluciones diluidas y una especie absorbente que no cambia. Cuando alguna falla, la recta A vs. c se curva, casi siempre hacia abajo (desviación negativa).
+            </p>
+
+            <h3>Desviaciones reales (de la propia solución)</h3>
+            <p>
+              A concentraciones altas, por encima de unos 0,01 mol/L, las moléculas del analito están tan cerca que se influyen entre sí y cambia su capacidad de absorber. También cambia el índice de refracción de la solución. No es un error del equipo: es un límite de la ley.
+            </p>
+
+            <h3>Desviaciones químicas</h3>
+            <p>
+              Si el analito participa en un equilibrio, al diluir cambia la proporción de las especies y cada una tiene su propio ε. Ejemplos típicos: el dicromato que pasa a cromato según el pH, los indicadores ácido-base (la forma ácida y la básica tienen colores distintos) o un ácido débil que se disocia más al diluirse. Se evita tamponando el pH o midiendo en un <strong>punto isosbéstico</strong>, la λ en la que las dos formas absorben igual.
+            </p>
+
+            <h3>Desviaciones instrumentales</h3>
+            <ul>
+              <li><strong>Luz no monocromática:</strong> el equipo deja pasar una banda de longitudes de onda, no una sola. Si ε cambia mucho dentro de esa banda, la recta se curva. Por eso se mide en el máximo de absorción (λ<sub>máx</sub>), donde el espectro es plano.</li>
+              <li><strong>Luz parásita:</strong> una pequeña fracción de luz llega al detector sin pasar por la muestra o con otra λ. A absorbancias altas, cuando pasa muy poca luz por la muestra, esa fracción pesa y la absorbancia leída queda por debajo de la real.</li>
+              <li><strong>Turbidez, burbujas o fluorescencia:</strong> la luz dispersada se lee como absorbancia, y la fluorescencia devuelve luz al detector. Filtra o centrifuga las muestras turbias.</li>
+            </ul>
+
+            <h2 id="rango">Rango de absorbancia útil</h2>
+
+            <p>
+              El error relativo en la concentración es mínimo hacia A ≈ 0,4 y se mantiene bajo entre <strong>0,1 y 1,0</strong>. Por debajo de 0,1 la diferencia con el blanco es pequeña y el ruido pesa; por encima de 1,5 llega tan poca luz que la luz parásita y el ruido del detector dominan. Si una muestra da más que el estándar más alto, diluye (por ejemplo con la <a href="../../herramientas/calculadora-diluciones.html">calculadora de diluciones C₁V₁ = C₂V₂</a>) y multiplica el resultado por el factor de dilución. Si da muy poco, usa una cubeta más larga.
+            </p>
+
+            <h2 id="medir">Cómo medir bien</h2>
 
             <ul>
-              <li><strong>Celda sucia o con burbujas:</strong> genera absorbancias erráticas y no reproducibles. La celda debe limpiarse entre muestras y secarse por fuera con papel óptico, no con papel común.</li>
-              <li><strong>Estándares preparados con agua de red:</strong> los minerales disueltos pueden interferir o reaccionar con el reactivo de color. Siempre usa agua destilada o desionizada.</li>
-              <li><strong>No esperar el tiempo de desarrollo del color:</strong> muchos métodos colorimétricos requieren un tiempo de reacción antes de leer. Medir antes de ese tiempo da absorbancias bajas y no reproducibles.</li>
-              <li><strong>Medir fuera del rango lineal:</strong> si la absorbancia supera 1.5, la muestra debe diluirse y volver a medir.</li>
-              <li><strong>No usar el blanco de la matriz:</strong> el blanco debe prepararse con los mismos reactivos que los estándares, excepto el analito. Usar agua pura como blanco cuando la matriz tiene color propio introduce error sistemático.</li>
+              <li><strong>Elige la cubeta según la λ:</strong> vidrio o plástico común sirven en el visible; por debajo de unos 340 nm hace falta cuarzo (o plástico especial para UV).</li>
+              <li><strong>Usa siempre la misma cara:</strong> la luz debe atravesar las caras transparentes, limpias y sin huellas. Seca por fuera con papel óptico.</li>
+              <li><strong>Pon en cero con el blanco correcto:</strong> mismos reactivos y misma matriz que las muestras, menos el analito.</li>
+              <li><strong>Respeta el tiempo de desarrollo del color</strong> en los métodos colorimétricos: leer antes o mucho después da absorbancias bajas o que derivan.</li>
+              <li><strong>Enjuaga la cubeta con la solución siguiente</strong> antes de llenarla, y mide de menor a mayor concentración.</li>
             </ul>
+
+            <p>
+              Los estándares tienen que estar bien preparados para que todo lo anterior sirva: repasa <a href="como-preparar-soluciones-estandar-correctamente.html">cómo preparar una solución estándar</a> y, si cubren varios órdenes de magnitud, las <a href="../../herramientas/diluciones-seriadas.html">diluciones seriadas</a>.
+            </p>
 
             <h2 id="faq">Preguntas frecuentes</h2>
 
             <div class="faq-item">
-              <h3>¿Cuántos estándares necesito para una curva de calibración?</h3>
+              <h3>¿Qué dice la ley de Beer-Lambert?</h3>
               <p>
-                El mínimo estadístico es 3 puntos para calcular una recta. En la práctica, los métodos normalizados (APHA, EPA, ISO) requieren entre 5 y 7 puntos incluyendo el blanco. Más puntos permiten detectar desviaciones de la linealidad y dan una estimación más confiable del error. Para métodos bajo ISO 17025, es habitual documentar el rango de trabajo con al menos 6 puntos.
+                Que la absorbancia de una solución es proporcional a la concentración de la especie que absorbe y al camino óptico: A = ε · l · c. La constante ε es la absortividad molar, propia de cada sustancia a cada longitud de onda. Se cumple bien en soluciones diluidas y con luz monocromática.
               </p>
             </div>
 
             <div class="faq-item">
-              <h3>¿Con qué frecuencia hay que recalibrar el instrumento?</h3>
+              <h3>¿Cómo se pasa de transmitancia a absorbancia?</h3>
               <p>
-                Depende del método y del uso. Para análisis de rutina, muchos laboratorios recalibran al inicio de cada jornada o cada vez que se cambia de lote de reactivos. Algunos métodos requieren verificar la curva con un estándar de control cada 10 o 20 muestras. El procedimiento de control de calidad del laboratorio debe definir la frecuencia de calibración y los criterios de aceptación del estándar de control.
+                Con A = −log<sub>10</sub> T si la transmitancia está como fracción, o con A = 2 − log<sub>10</sub>(%T) si está en porcentaje. Por ejemplo, 40 %T equivale a A = 0,398. Al revés: %T = 100 · 10<sup>−A</sup>.
               </p>
             </div>
 
             <div class="faq-item">
-              <h3>¿La curva de calibración debe pasar por el origen?</h3>
+              <h3>¿Qué unidades tiene la absortividad molar?</h3>
               <p>
-                No necesariamente. Si el blanco de la matriz tiene absorbancia distinta de cero (por color propio, reactivos, etc.), la ordenada al origen b será distinta de cero y eso es correcto. Lo importante es que la recta esté bien ajustada (R² alto) y que el blanco sea representativo de la matriz de las muestras. Forzar la recta a pasar por el origen cuando el blanco real no es cero introduce error sistemático.
+                L·mol⁻¹·cm⁻¹ (a veces escrito M⁻¹·cm⁻¹), porque la absorbancia es adimensional y se divide por una concentración en mol/L y un camino óptico en cm. Si la concentración está en g/L se usa la absortividad, en L·g⁻¹·cm⁻¹.
               </p>
             </div>
+
+            <div class="faq-item">
+              <h3>¿Absortividad molar y coeficiente de extinción molar son lo mismo?</h3>
+              <p>
+                Sí. Son nombres distintos para la misma constante ε de la ley de Beer-Lambert. La IUPAC recomienda «coeficiente de absorción molar», pero en manuales y fichas técnicas siguen apareciendo los otros dos.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>¿Hasta qué absorbancia se puede medir?</h3>
+              <p>
+                Depende del equipo, pero lo más seguro es trabajar entre 0,1 y 1,0. Muchos espectrofotómetros leen hasta 2 o 3, aunque por encima de 1,5 la luz parásita hace que la lectura quede baja. Si la muestra se pasa, conviene diluirla.
+              </p>
+            </div>
+
+            <h2 id="fuentes-consultadas">Fuentes consultadas</h2>
+            <ul>
+              <li>Harris, D. C. (2016). <em>Análisis químico cuantitativo</em> (9.ª ed.). Reverté.</li>
+              <li>Skoog, D. A., Holler, F. J. y Crouch, S. R. (2018). <em>Principios de análisis instrumental</em> (7.ª ed.). Cengage Learning.</li>
+              <li>IUPAC. <em>Compendium of Chemical Terminology</em> («Gold Book»): absorbance, molar absorption coefficient.</li>
+              <li>Consejo Oleícola Internacional. COI/T.20/Doc. n.º 19: análisis espectrofotométrico en el ultravioleta.</li>
+            </ul>
 
           </div>
           <aside class="post-autor" aria-label="Sobre el autor">
@@ -380,7 +415,7 @@
           </aside>
 
           <div class="cta-herramienta">
-            <p class="cta-herramienta__texto">Carga tus estándares y obtén la recta, el R² y la concentración de tus muestras.</p>
+            <p class="cta-herramienta__texto">¿Tienes varios estándares? Carga concentración y absorbancia y obtén la pendiente (ε·l), el R² y la concentración de tus muestras.</p>
             <a href="../../herramientas/curva-calibracion.html" class="btn btn--primario cta-herramienta__btn">Armar la curva de calibración →</a>
           </div>
 
@@ -451,13 +486,14 @@
           <div class="sidebar-card">
             <p class="sidebar-card__titulo">En este artículo</p>
             <ul class="toc-lista" role="list">
-              <li><a href="#principio">¿Cómo funciona?</a></li>
-              <li><a href="#beer-lambert">Ley de Beer-Lambert</a></li>
-              <li><a href="#construccion">Construcción de la curva</a></li>
-              <li><a href="#r2">Interpretación del R²</a></li>
-              <li><a href="#calcular-concentracion">Calcular concentración</a></li>
-              <li><a href="#errores">Errores comunes</a></li>
+              <li><a href="#absorbancia">Absorbancia y transmitancia</a></li>
+              <li><a href="#beer-lambert">Fórmula y unidades</a></li>
+              <li><a href="#ejemplos">Ejemplos resueltos</a></li>
+              <li><a href="#desviaciones">Por qué deja de cumplirse</a></li>
+              <li><a href="#rango">Rango de absorbancia útil</a></li>
+              <li><a href="#medir">Cómo medir bien</a></li>
               <li><a href="#faq">Preguntas frecuentes</a></li>
+              <li><a href="#fuentes-consultadas">Fuentes consultadas</a></li>
             </ul>
           </div>
 
@@ -465,17 +501,17 @@
             <p class="sidebar-card__titulo">Herramientas relacionadas</p>
             <ul class="herramientas-relacionadas" role="list">
               <li><a href="../../herramientas/curva-calibracion.html">→ Generador de curva de calibración</a></li>
-              <li><a href="../../herramientas/lod-loq.html">→ Calculadora de LOD y LOQ</a></li>
               <li><a href="../../herramientas/calculadora-diluciones.html">→ Diluciones C₁V₁ = C₂V₂</a></li>
-              <li><a href="../../herramientas/incertidumbre.html">→ Incertidumbre de medición</a></li>
+              <li><a href="../../herramientas/masa-molar.html">→ Masa molar</a></li>
+              <li><a href="../../herramientas/lod-loq.html">→ Calculadora de LOD y LOQ</a></li>
             </ul>
           </div>
 
           <div class="sidebar-card">
             <p class="sidebar-card__titulo">También te puede interesar</p>
             <ul class="herramientas-relacionadas" role="list">
-              <li><a href="../../herramientas/incertidumbre.html">→ Incertidumbre para no estadísticos</a></li>
-              <li><a href="errores-comunes-titulacion.html">→ Errores comunes en titulaciones</a></li>
+              <li><a href="como-preparar-soluciones-estandar-correctamente.html">→ Cómo preparar una solución estándar</a></li>
+              <li><a href="como-documentar-validacion-metodo-interno.html">→ Cómo documentar la validación de un método</a></li>
             </ul>
           </div>
 

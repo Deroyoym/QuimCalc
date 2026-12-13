@@ -93,8 +93,8 @@
   },
   {
     "slug": "como-preparar-soluciones-estandar-correctamente",
-    "title": "Cómo preparar una solución estándar: 5 pasos y ejemplo resuelto",
-    "description": "Para 250 mL de KHP 0,1000 M se pesan 5,106 g. Aprende a preparar una solución estándar en 5 pasos, sin error de paralaje, y calcula la masa gratis.",
+    "title": "Cómo preparar una solución estándar: 5 pasos y qué patrón usar",
+    "description": "Qué patrón primario usar para cada titulante, cómo secarlo y los 5 pasos para preparar una solución estándar: pesada, transferencia, aforo y almacenamiento.",
     "category": "Química básica",
     "category_color": "#1A5C38",
     "date": "Mayo 2026",
@@ -103,8 +103,8 @@
     "image": "img/como-preparar-soluciones-estandar-correctamente.webp",
     "image_alt": "Mano con guante azul sostiene una tarjeta blanca detrás del cuello de un matraz aforado de 100 mL para leer el menisco sobre la línea de aforo",
     "og_highlight": {
-      "valor": "5,106 g",
-      "texto": "de KHP para 250 mL 0,1000 M"
+      "valor": "10–15 veces",
+      "texto": "invertir el matraz después de aforar"
     }
   },
   {
@@ -144,16 +144,16 @@
     "image_alt": "Material de vidrio de laboratorio para preparación de soluciones de distinta concentración"
   },
   {
-    "slug": "espectrofotometria-curva-calibracion",
-    "title": "Espectrofotometría UV-Vis y curva de calibración: guía práctica",
-    "description": "Ley de Beer-Lambert, cómo construir una curva de calibración correctamente, cómo interpretar el R² y calcular concentraciones de muestras desconocidas.",
+    "slug": "ley-de-beer-lambert",
+    "title": "Ley de Beer-Lambert: fórmula, absorbancia y ejemplos resueltos",
+    "description": "A = ε·l·c paso a paso: absorbancia y transmitancia, absortividad molar, tres ejemplos resueltos y por qué la ley deja de cumplirse a concentraciones altas.",
     "category": "Instrumentación",
     "category_color": "#7C3AED",
     "date": "Abril 2026",
     "date_sort": "2026-04-01",
-    "minutes": 12,
+    "minutes": 9,
     "image": "img/espectrofotometria-curva-calibracion.webp",
-    "image_alt": "Espectrofotómetro UV-Vis para construcción de curva de calibración analítica"
+    "image_alt": "Espectrofotómetro UV-Vis sobre una mesada de laboratorio, junto a un Erlenmeyer y tubos de ensayo con solución verde"
   },
   {
     "slug": "reactivo-limitante-y-rendimiento",
