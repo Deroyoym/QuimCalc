@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Consent Mode v2: set before any Google tag (AdSense and gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // EEA, UK and Switzerland: denied until Google's consent banner grants it (AdSense > Privacy & messaging)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
+    // Rest of the world: denied until the visitor accepts our own notice (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+  <!-- Google AdSense: site tag only, no ad units. Loads Google's certified consent banner -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>
+
+  <title>How to Standardize NaOH with KHP (Worked Example) | QuimCalc</title>
+  <meta name="description" content="To standardize 0.1 M NaOH, weigh about 0.51 g of dried KHP. Correction factor formula, 8-step procedure, worked example with 3 replicates and pitfalls.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://quimcalc.com/en/blog/how-to-standardize-naoh-with-khp.html">
+  <meta property="og:title" content="How to Standardize NaOH with KHP (Worked Example) | QuimCalc">
+  <meta property="og:description" content="To standardize 0.1 M NaOH, weigh about 0.51 g of dried KHP. Correction factor formula, 8-step procedure, worked example with 3 replicates and pitfalls.">
+  <meta property="og:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta property="og:site_name" content="QuimCalc">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-12-17">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Standardize NaOH with KHP (Worked Example) | QuimCalc">
+  <meta name="twitter:description" content="To standardize 0.1 M NaOH, weigh about 0.51 g of dried KHP. Correction factor formula, 8-step procedure, worked example with 3 replicates and pitfalls.">
+  <meta name="twitter:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta name="author" content="QuimCalc">
+  <link rel="canonical" href="https://quimcalc.com/en/blog/how-to-standardize-naoh-with-khp.html">
+  <!-- hreflang -->
+  <!-- /hreflang -->
+
+  <link rel="preload" href="../../styles.css" as="style">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="manifest" href="../../assets/site.webmanifest">
+  <meta name="theme-color" content="#1C2E22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QuimCalc">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "How to Standardize NaOH with KHP and Calculate the Correction Factor",
+    "description": "To standardize 0.1 M NaOH, weigh about 0.51 g of dried KHP. Correction factor formula, 8-step procedure, worked example with 3 replicates and pitfalls.",
+    "image": "https://quimcalc.com/blog/posts/img/estandarizacion-naoh-factor-correccion.webp",
+    "datePublished": "2026-12-17",
+    "dateModified": "2026-12-17",
+    "author": {
+      "@type": "Person",
+      "name": "Sebasti\u00e1n Yedro",
+      "jobTitle": "Chemical technician",
+      "url": "https://quimcalc.com/en/about.html",
+      "sameAs": [
+        "https://www.linkedin.com/in/sebastian-yedro"
+      ],
+      "image": "https://quimcalc.com/assets/autor-sebastian-yedro.webp"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "QuimCalc",
+      "url": "https://quimcalc.com/en/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://quimcalc.com/assets/android-chrome-512x512.png"
+      }
+    },
+    "mainEntityOfPage": "https://quimcalc.com/en/blog/how-to-standardize-naoh-with-khp.html",
+    "inLanguage": "en"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "en",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the difference between standardization, titer and correction factor?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Standardization is the process: determining the exact concentration of a solution by titrating it against a primary standard. The result can be reported as the actual molarity or as a correction factor (actual/nominal). Many titrator manufacturers and pharmaceutical labs call that dimensionless factor the titer. In classical analytical chemistry, titer can also mean the mass of analyte equivalent to 1 mL of titrant, so check which meaning your method uses."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much KHP do you need to standardize 0.1 M NaOH?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "With a 50 mL burette you should use about 25 mL (and no less than 20 mL), so you weigh about 0.51 g of potassium hydrogen phthalate (m = 0.1 mol/L × 0.025 L × 204.22 g/mol). Anything between 0.45 and 0.55 g is fine, as long as you weigh it on an analytical balance and record the exact mass to four decimal places."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the correction factor change if I work with normality instead of molarity?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not for NaOH: it has a single OH⁻, so 0.1 M and 0.1 N are the same concentration and the factor is identical. In general, the factor does not depend on the unit as long as the nominal and actual concentrations are expressed the same way. Normality is considered obsolete anyway: IUPAC recommends expressing concentration in mol/L. More in normality vs molarity and the normality calculator."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What if the factor is outside 0.95–1.05?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "First check the calculations, the purity and drying of the standard, and the burette readings. If everything is right, the solution was prepared far from its nominal concentration. You can adjust it by adding concentrated NaOH or water and standardize it again, or prepare it again from scratch."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I standardize NaOH with HCl instead of KHP?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, but only if the HCl has first been standardized against a primary standard, for example sodium carbonate. The HCl then acts as a secondary standard and the uncertainty of the result is larger, because the errors of both titrations add up. With KHP the traceability is direct and the calculation simpler."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://quimcalc.com/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://quimcalc.com/en/blog/index.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Standardizing NaOH with KHP"
+      }
+    ]
+  }
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Internal traffic: if this browser is flagged (localStorage quimcalc_interno = 1), GA4 sends no data -->
+  <script>
+    try {
+      if (localStorage.getItem('quimcalc_interno') === '1') {
+        window['ga-disable-G-JPQ3QTH9BN'] = true;
+      }
+    } catch (e) {}
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: defaults are set at the top of <head>
+    gtag('js', new Date());
+    gtag('config', 'G-JPQ3QTH9BN');
+  </script>
+  <script src="../../js/consent-banner.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header"></header>
+
+  <main>
+    <div class="contenedor">
+
+      <nav class="breadcrumb breadcrumb--top" aria-label="Breadcrumb">
+        <a href="/en/">Home</a>
+        <span aria-hidden="true">›</span>
+        <a href="index.html">Blog</a>
+        <span aria-hidden="true">›</span>
+        <span>Standardizing NaOH with KHP</span>
+      </nav>
+
+      <div class="post-layout">
+
+        <!-- ARTICLE -->
+        <article>
+
+          <header class="post-header">
+            <p class="post-header__categoria">
+              <span style="color: #D97706;">Volumetric analysis</span>
+            </p>
+            <h1 class="post-header__titulo">
+              How to Standardize NaOH with KHP and Calculate the Correction Factor
+            </h1>
+            <p class="post-header__resumen">
+              What the correction factor is, why potassium hydrogen phthalate is the reference standard, how much to weigh, the 8-step procedure and a worked example with three replicates.
+            </p>
+            <div class="post-header__meta">
+              <span class="post-header__meta-item post-header__autor">
+                By <a href="../about.html" lang="es">Sebastián Yedro</a>
+              </span>
+              <span class="post-header__meta-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                December 2026
+              </span>
+              <span class="post-header__meta-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                10 min read
+              </span>
+            </div>
+          </header>
+
+          <figure class="post-figura">
+            <img src="../../blog/posts/img/estandarizacion-naoh-factor-correccion.webp"
+                 alt="Burette with NaOH solution over an Erlenmeyer flask of potassium hydrogen phthalate showing the first faint pink of phenolphthalein, next to an analytical balance on a lab bench"
+                 class="post-figura__img" width="1536" height="864" loading="eager">
+          </figure>
+
+          <div class="post-contenido">
+
+            <p>
+              To <strong>standardize NaOH with KHP</strong>, you titrate an accurately weighed portion of dried potassium hydrogen phthalate with the NaOH solution, using phenolphthalein, to the first faint pink. The mass and the volume used give the actual molarity, and the correction factor is f = C<sub>actual</sub> / C<sub>nominal</sub>.
+            </p>
+
+            <p>
+              If you make 0.1 M NaOH by weighing pellets, your solution is almost never 0.1000 mol/L. Solid sodium hydroxide absorbs water and carbon dioxide from the air, so not all of the mass you weigh is NaOH. That is why, before using the solution as a titrant, you have to standardize it and determine its <strong>correction factor</strong> (also called the titer or factor). You do it against a primary standard: a very pure, stable substance that can be weighed accurately.
+            </p>
+
+            <p>
+              This guide covers what the factor is, why potassium hydrogen phthalate (KHP, also sold as potassium acid phthalate or potassium biphthalate) is the standard of choice, how much to weigh, the procedure step by step and a worked example with three replicates.
+            </p>
+
+            <h2 id="correction-factor">What is the correction factor of a solution?</h2>
+
+            <p>The correction factor (<em>f</em>) is the number you multiply the nominal concentration of a solution by to get its actual concentration:</p>
+
+            <div class="post-formula" role="note" aria-label="Definition of the correction factor">
+              C<sub>actual</sub> = f × C<sub>nominal</sub>
+            </div>
+
+            <p>
+              A bottle labeled "0.1 M NaOH" with f = 0.9929 actually contains 0.09929 mol/L. A factor above 1 means the solution is more concentrated than intended; below 1, more dilute.
+            </p>
+
+            <p>
+              As a rule of thumb, a factor between <strong>0.95 and 1.05</strong> shows the solution was prepared correctly. Some internal procedures and pharmacopoeias ask for a narrower range, such as 0.970–1.030. The factor is reported to four decimal places, and you can get it directly with the <a href="../tools/titrant-standardization-calculator.html">titrant standardization calculator</a>.
+            </p>
+
+            <h2 id="why-standardize">Why NaOH is not a primary standard</h2>
+
+            <p>NaOH cannot be a primary standard for three reasons:</p>
+
+            <ol>
+              <li><strong>It is hygroscopic:</strong> it picks up moisture while you weigh it, so the mass on the balance includes water.</li>
+              <li><strong>It reacts with CO<sub>2</sub> from the air</strong> to form sodium carbonate: 2&nbsp;NaOH(s) + CO<sub>2</sub>(g) → Na<sub>2</sub>CO<sub>3</sub>(s) + H<sub>2</sub>O(l). Commercial pellets already contain some carbonate.</li>
+              <li><strong>Its concentration changes over time:</strong> a poorly capped solution keeps absorbing CO<sub>2</sub> and its effective concentration drops.</li>
+            </ol>
+
+            <p>
+              So you prepare a solution of <em>approximate</em> concentration and then determine its <em>exact</em> concentration by titrating a primary standard.
+            </p>
+
+            <p>
+              Carbonate also causes an error that depends on the indicator. With phenolphthalein, CO<sub>3</sub><sup>2−</sup> only goes to HCO<sub>3</sub><sup>−</sup>, consuming one H<sup>+</sup> for every two OH<sup>−</sup> lost to carbonation. If the solution is later used with an indicator that changes color in the acid range, such as methyl orange, the carbonate consumes two H<sup>+</sup> and the error changes. That is why you should standardize with the same indicator you will use the solution with. For accurate work, NaOH is prepared from a 50% (w/w) solution that has been allowed to settle or filtered, because Na<sub>2</sub>CO<sub>3</sub> is practically insoluble in it.
+            </p>
+
+            <h2 id="khp-primary-standard">The primary standard: potassium hydrogen phthalate (KHP)</h2>
+
+            <p>
+              Potassium hydrogen phthalate (KHC<sub>8</sub>H<sub>4</sub>O<sub>4</sub>, abbreviated <strong>KHP</strong>) is the reference primary standard for bases because:
+            </p>
+
+            <ul>
+              <li>it is available at very high purity (≥ 99.95% in primary standard grade, stated on the certificate of analysis), and as certified reference material such as NIST SRM 84;</li>
+              <li>it is stable, not hygroscopic and can be dried without decomposing (more in <a href="how-to-prepare-standard-solutions.html">how to prepare standard solutions</a>);</li>
+              <li>it has a high molar mass (<strong>204.22 g/mol</strong>), which reduces the relative weighing error;</li>
+              <li>it reacts with NaOH in a <strong>1:1</strong> ratio, through a single acidic proton:</li>
+            </ul>
+
+            <div class="post-formula" role="note" aria-label="Reaction of potassium hydrogen phthalate with sodium hydroxide">
+              KHC<sub>8</sub>H<sub>4</sub>O<sub>4</sub>(aq) + NaOH(aq) → KNaC<sub>8</sub>H<sub>4</sub>O<sub>4</sub>(aq) + H<sub>2</sub>O(l)
+            </div>
+
+            <p>
+              The equivalence point is slightly basic (around pH 9), so the right indicator is <strong>phenolphthalein</strong>, which turns from colorless to pink between pH 8.2 and 10. Methyl orange, with a transition range of pH 3.1–4.4, would give a far too early end point. You can look up other transition ranges in the <a href="../tools/acid-base-indicator-table.html">acid-base indicator chart</a>.
+            </p>
+
+            <h2 id="formula">The correction factor formula</h2>
+
+            <p>Because the ratio is 1:1, the moles of NaOH at the equivalence point equal the moles of KHP weighed:</p>
+
+            <div class="post-formula" role="note" aria-label="Formula for actual concentration and correction factor">
+              C<sub>actual</sub> (mol/L) = [m × (P/100) / M] / [(V − V<sub>blank</sub>) / 1000] &nbsp;&nbsp;&nbsp; f = C<sub>actual</sub> / C<sub>nominal</sub>
+            </div>
+
+            <p>where:</p>
+
+            <ul>
+              <li><em>m</em> = mass of KHP weighed (g)</li>
+              <li><em>P</em> = purity of the KHP (%), from the certificate</li>
+              <li><em>M</em> = molar mass of KHP = 204.22 g/mol</li>
+              <li><em>V</em> = volume of NaOH used (mL)</li>
+              <li><em>V<sub>blank</sub></em> = volume used to titrate the water and indicator alone (mL), if determined</li>
+            </ul>
+
+            <p>
+              For other titrant/standard pairs, multiply the moles of standard by r, the moles of titrant per mole of standard: 2 for HCl with sodium carbonate and 0.4 for KMnO<sub>4</sub> with sodium oxalate. The procedure is the same; the guide on <a href="how-to-prepare-1m-hcl-from-37-hcl.html">how to prepare 1 M HCl from 37% HCl</a> also covers standardizing HCl with sodium carbonate.
+            </p>
+
+            <h2 id="how-much-khp">How much KHP to weigh</h2>
+
+            <p>
+              Each titration should use at least 20 mL (40% to 90% of a 50 mL burette) so that the relative reading error stays small. For 0.1 M NaOH, aiming at about 25 mL:
+            </p>
+
+            <div class="post-formula" role="note" aria-label="Mass of KHP to weigh">
+              m = C × V × M = 0.1 mol/L × 0.025 L × 204.22 g/mol ≈ 0.51 g of KHP
+            </div>
+
+            <p>
+              Weigh between 0.45 and 0.55 g on an analytical balance (0.1 mg readability) and record the exact mass: it does not have to be exactly 0.5100 g, but you do need to know what you weighed.
+            </p>
+
+            <h2 id="procedure">How to standardize NaOH with KHP, step by step</h2>
+
+            <ol>
+              <li><strong>Dry the KHP</strong> in an oven at 110–120 °C for 1–2 h (do not exceed about 125 °C) and let it cool in a desiccator.</li>
+              <li><strong>Prepare the NaOH solution</strong> with water that has been boiled for about 5 minutes and cooled covered (CO<sub>2</sub>-free). Store it in a tightly capped polyethylene bottle: alkaline solutions slowly attack glass.</li>
+              <li><strong>Weigh three portions of KHP</strong> (≈ 0.51 g each) by difference (weighing the weighing bottle before and after transferring each portion), directly into three 250 mL Erlenmeyer flasks.</li>
+              <li><strong>Dissolve each portion</strong> in about 50 mL of CO<sub>2</sub>-free water and add 2–3 drops of phenolphthalein.</li>
+              <li><strong>Rinse the burette</strong> two or three times with the NaOH solution itself, fill it and set it to zero, with no bubbles in the tip.</li>
+              <li><strong>Titrate</strong> with constant swirling to the first faint pink that persists for at least 30 seconds. A deep pink means you overshot the end point.</li>
+              <li><strong>Run a blank</strong> (optional but recommended): titrate the same volume of CO<sub>2</sub>-free water (about 75 mL, the approximate final volume) with the same drops of phenolphthalein, and subtract that volume.</li>
+              <li><strong>Calculate the factor for each replicate</strong>, then the mean and the coefficient of variation (CV, or %RSD). Many procedures accept the result if the CV is ≤ 0.2%.</li>
+            </ol>
+
+            <h2 id="worked-example">Worked example: factor of 0.1 M NaOH with three replicates</h2>
+
+            <p>
+              <strong>Data:</strong> KHP purity 99.95% (M = 204.22 g/mol). Blank volume: 0.03 mL. Nominal NaOH concentration: 0.1 mol/L.
+            </p>
+
+            <div class="tabla-wrapper">
+              <table class="tabla-referencia">
+                <thead>
+                  <tr><th>Replicate</th><th>Mass of KHP (g)</th><th>Volume used (mL)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1</td><td>0.4987</td><td>24.62</td></tr>
+                  <tr><td>2</td><td>0.5214</td><td>25.71</td></tr>
+                  <tr><td>3</td><td>0.5093</td><td>25.15</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <ol>
+              <li><strong>Moles of KHP (replicate 1):</strong> n = m × (P/100) / M = 0.4987 × 0.9995 / 204.22 = <strong>0.0024408 mol</strong>.</li>
+              <li><strong>Net NaOH volume:</strong> V<sub>net</sub> = 24.62 − 0.03 = 24.59 mL = 0.02459 L.</li>
+              <li><strong>Actual concentration:</strong> since the ratio is 1:1, n(NaOH) = n(KHP), and C = 0.0024408 mol / 0.02459 L = <strong>0.09926 mol/L</strong>.</li>
+              <li><strong>Factor for replicate 1:</strong> f<sub>1</sub> = 0.09926 / 0.1 = <strong>0.9926</strong>.</li>
+              <li><strong>Repeat for the other replicates:</strong></li>
+            </ol>
+
+            <div class="tabla-wrapper">
+              <table class="tabla-referencia">
+                <thead>
+                  <tr><th>Replicate</th><th>n KHP (mol)</th><th>Net V (mL)</th><th>C actual (mol/L)</th><th>f</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1</td><td>0.0024408</td><td>24.59</td><td>0.09926</td><td>0.9926</td></tr>
+                  <tr><td>2</td><td>0.0025519</td><td>25.68</td><td>0.09937</td><td>0.9937</td></tr>
+                  <tr><td>3</td><td>0.0024926</td><td>25.12</td><td>0.09923</td><td>0.9923</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              <strong>Mean and CV:</strong> mean f = <strong>0.9929</strong> · standard deviation = 0.00075 · <strong>CV = 0.08%</strong>. The calculator shows f = 0.99285 (five significant figures) and M = 204.222 g/mol; rounded to four decimal places, the factor is the same: 0.9929.
+            </p>
+
+            <p>
+              <strong>Result:</strong> the "0.1 M" NaOH has a factor of <strong>0.9929</strong>, that is, an actual concentration of <strong>0.09929 mol/L</strong>. The CV is below 0.2%, so the replicates agree and the result is accepted. If one replicate had been far from the others, you could check it with the <a href="grubbs-vs-dixon-q-test.html">Grubbs or Dixon Q test</a> before discarding it.
+            </p>
+
+            <h3 id="vinegar-example">Applying the factor: a vinegar example</h3>
+
+            <p>Suppose you titrate 2.00 mL of vinegar and use 16.60 mL of that NaOH.</p>
+
+            <ul>
+              <li><strong>With the factor:</strong> n = 0.09929 × 0.01660 = 0.0016482 mol of acetic acid → 0.0016482 × 60.05 g/mol = 0.09898 g in 2.00 mL → <strong>4.95 g/100 mL</strong>.</li>
+              <li><strong>Without the factor</strong> (using 0.1000 M): <strong>4.98 g/100 mL</strong>.</li>
+            </ul>
+
+            <p>
+              The difference (about 0.7%, equal to 1/f − 1) looks small, but it is a systematic error: it affects <em>every</em> result obtained with that solution. You can do this calculation with the <a href="../tools/titration-calculator.html">titration calculator</a> using the corrected concentration.
+            </p>
+
+            <h2 id="common-mistakes">Common mistakes when standardizing NaOH</h2>
+
+            <h3>1. Not drying the KHP</h3>
+            <p>Moisture means you weigh less standard than you think: less NaOH is used than expected and the factor comes out <strong>high</strong>.</p>
+
+            <h3>2. Using water that contains CO<sub>2</sub></h3>
+            <p>Carbonic acid consumes NaOH and shifts the end point, so the factor comes out low.</p>
+
+            <h3>3. Overshooting the end point</h3>
+            <p>The pink should be faint. A bright magenta means excess titrant and a factor that is too low.</p>
+
+            <h3>4. Running a single titration</h3>
+            <p>Without replicates there is no way to catch a weighing or reading error.</p>
+
+            <h3>5. Ignoring the purity of the standard</h3>
+            <p>If you do not correct for purity, a 99.5% KHP already gives a 0.5% error.</p>
+
+            <h3>6. Not re-standardizing</h3>
+            <p>
+              NaOH changes over time. Stored in a tightly capped polyethylene bottle, ideally fitted with a soda lime guard tube to keep out CO<sub>2</sub>, the solution holds its concentration for several weeks. Even so, re-standardize it as your procedure requires (many labs do it weekly or monthly), before critical analyses and every time you prepare a new batch.
+            </p>
+
+            <p>More in <a href="common-titration-errors.html">5 common titration errors and how to avoid them</a>.</p>
+
+            <h2 id="faq">Frequently asked questions</h2>
+
+            <div class="faq-item">
+              <h3>What is the difference between standardization, titer and correction factor?</h3>
+              <p>
+                Standardization is the process: determining the exact concentration of a solution by titrating it against a primary standard. The result can be reported as the actual molarity or as a correction factor (actual/nominal). Many titrator manufacturers and pharmaceutical labs call that dimensionless factor the titer. In classical analytical chemistry, titer can also mean the mass of analyte equivalent to 1 mL of titrant, so check which meaning your method uses.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>How much KHP do you need to standardize 0.1 M NaOH?</h3>
+              <p>
+                With a 50 mL burette you should use about 25 mL (and no less than 20 mL), so you weigh about 0.51 g of potassium hydrogen phthalate (m = 0.1 mol/L × 0.025 L × 204.22 g/mol). Anything between 0.45 and 0.55 g is fine, as long as you weigh it on an analytical balance and record the exact mass to four decimal places.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>Does the correction factor change if I work with normality instead of molarity?</h3>
+              <p>
+                Not for NaOH: it has a single OH<sup>−</sup>, so 0.1 M and 0.1 N are the same concentration and the factor is identical. In general, the factor does not depend on the unit as long as the nominal and actual concentrations are expressed the same way. Normality is considered obsolete anyway: IUPAC recommends expressing concentration in mol/L. More in <a href="normality-vs-molarity.html">normality vs molarity</a> and the <a href="../tools/normality-calculator.html">normality calculator</a>.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>What if the factor is outside 0.95–1.05?</h3>
+              <p>
+                First check the calculations, the purity and drying of the standard, and the burette readings. If everything is right, the solution was prepared far from its nominal concentration. You can adjust it by adding concentrated NaOH or water and standardize it again, or prepare it again from scratch.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>Can I standardize NaOH with HCl instead of KHP?</h3>
+              <p>
+                Yes, but only if the HCl has first been standardized against a primary standard, for example sodium carbonate. The HCl then acts as a secondary standard and the uncertainty of the result is larger, because the errors of both titrations add up. With KHP the traceability is direct and the calculation simpler.
+              </p>
+            </div>
+
+            <h2 id="sources">Sources</h2>
+
+            <ul>
+              <li>Harris, D. C. (2016). <em>Quantitative Chemical Analysis</em> (9th ed.). W. H. Freeman.</li>
+              <li>Skoog, D. A., West, D. M., Holler, F. J. and Crouch, S. R. (2014). <em>Fundamentals of Analytical Chemistry</em> (9th ed.). Cengage Learning.</li>
+              <li>American Chemical Society. <em>Reagent Chemicals: Specifications and Procedures</em>, potassium acid phthalate (acidimetric standard) monograph.</li>
+              <li>IUPAC. <em>Compendium of Chemical Terminology</em> (the Gold Book), entries <em>primary standard</em> and <em>normality</em>.</li>
+            </ul>
+
+          </div><!-- /post-contenido -->
+
+          <aside class="post-autor" aria-label="About the author">
+            <div class="autor-tarjeta">
+              <div>
+                <p class="autor-tarjeta__etiqueta">About the author</p>
+                <p class="autor-tarjeta__nombre" lang="es">Sebastián Yedro</p>
+                <p class="autor-tarjeta__bio">Chemical technician and lab analyst in the edible oil industry. Writes about the calculations he uses every day in the lab.</p>
+                <div class="autor-acciones">
+                  <a href="https://www.linkedin.com/in/sebastian-yedro" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" style="vertical-align:-3px;margin-right:6px"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+                  <a href="../about.html">More about me →</a>
+                  <a href="index.html">More articles →</a>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="cta-herramienta">
+            <p class="cta-herramienta__texto">Enter up to five replicates, the purity of the standard and the blank volume, and get the factor of each replicate, the mean and the CV (%). The most common pairs (NaOH with KHP, HCl with sodium carbonate or borax, EDTA with calcium carbonate, thiosulfate with iodate) come with the molar mass and stoichiometry preloaded. Free, no sign-up, and it works on your phone.</p>
+            <a href="../tools/titrant-standardization-calculator.html" class="btn btn--primario cta-herramienta__btn">Calculate the correction factor →</a>
+          </div>
+
+          <!-- Share buttons -->
+          <div class="compartir">
+            <p class="compartir__etiqueta">Share:</p>
+            <div class="compartir__botones">
+              <a class="compartir__btn compartir__btn--fb"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on Facebook">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+                </svg>
+              </a>
+              <a class="compartir__btn compartir__btn--x"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on X (Twitter)">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              </a>
+              <a class="compartir__btn compartir__btn--li"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on LinkedIn">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+              </a>
+              <a class="compartir__btn compartir__btn--wa"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on WhatsApp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <script>
+            // Fills the share links with this post's English URL and title
+            (function () {
+              var url    = encodeURIComponent('https://quimcalc.com/en/blog/how-to-standardize-naoh-with-khp.html');
+              var titulo = encodeURIComponent('How to Standardize NaOH with KHP and Calculate the Correction Factor');
+
+              var mapa = {
+                'compartir__btn--fb': 'https://www.facebook.com/sharer/sharer.php?u=' + url,
+                'compartir__btn--x' : 'https://twitter.com/intent/tweet?url=' + url + '&text=' + titulo,
+                'compartir__btn--li': 'https://www.linkedin.com/sharing/share-offsite/?url=' + url,
+                'compartir__btn--wa': 'https://wa.me/?text=' + titulo + '%20' + url,
+              };
+
+              Object.keys(mapa).forEach(function (clase) {
+                var btn = document.querySelector('.' + clase);
+                if (btn) btn.href = mapa[clase];
+              });
+            })();
+          </script>
+
+        </article>
+
+        <!-- SIDEBAR -->
+        <aside class="post-sidebar" aria-label="Related content">
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">In this article</p>
+            <ul class="toc-lista" role="list">
+              <li><a href="#correction-factor">What is the correction factor?</a></li>
+              <li><a href="#why-standardize">Why NaOH is not a primary standard</a></li>
+              <li><a href="#khp-primary-standard">Potassium hydrogen phthalate (KHP)</a></li>
+              <li><a href="#formula">Correction factor formula</a></li>
+              <li><a href="#how-much-khp">How much KHP to weigh</a></li>
+              <li><a href="#procedure">Step-by-step procedure</a></li>
+              <li><a href="#worked-example">Worked example</a></li>
+              <li><a href="#common-mistakes">Common mistakes</a></li>
+              <li><a href="#faq">Frequently asked questions</a></li>
+              <li><a href="#sources">Sources</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">Related tools</p>
+            <ul class="herramientas-relacionadas" role="list">
+              <li><a href="../tools/titrant-standardization-calculator.html">→ Titrant standardization factor</a></li>
+              <li><a href="../tools/titration-calculator.html">→ Titration calculator</a></li>
+              <li><a href="../tools/acid-base-indicator-table.html">→ Acid-base indicator chart</a></li>
+              <li><a href="../tools/normality-calculator.html">→ Normality calculator</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">You may also like</p>
+            <ul class="herramientas-relacionadas" role="list">
+              <li><a href="common-titration-errors.html">→ 5 common titration errors</a></li>
+              <li><a href="how-to-prepare-standard-solutions.html">→ How to prepare standard solutions</a></li>
+              <li><a href="grubbs-vs-dixon-q-test.html">→ Grubbs vs Dixon Q test</a></li>
+            </ul>
+          </div>
+
+        </aside>
+
+      </div><!-- /post-layout -->
+    </div><!-- /contenedor -->
+  </main>
+
+  <footer class="footer"></footer>
+
+  <script src="../../js/pwa-register.js"></script>
+  <script src="../../js/compartir.js"></script>
+
+  <!-- Vercel Speed Insights -->
+  <script type="module" src="../../js/init-speed-insights.js"></script>
+
+</body>
+</html>

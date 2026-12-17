@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Consent Mode v2: set before any Google tag (AdSense and gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // EEA, UK and Switzerland: denied until Google's consent banner grants it (AdSense > Privacy & messaging)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
+    // Rest of the world: denied until the visitor accepts our own notice (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+  <!-- Google AdSense: site tag only, no ad units. Loads Google's certified consent banner -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>
+
+  <title>5 Common Titration Errors and How to Avoid Them | QuimCalc</title>
+  <meta name="description" content="Unstandardized titrant, burette parallax, the wrong indicator, an overshot end point: the systematic titration errors that bias results, and their fixes.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://quimcalc.com/en/blog/common-titration-errors.html">
+  <meta property="og:title" content="5 Common Titration Errors and How to Avoid Them | QuimCalc">
+  <meta property="og:description" content="Unstandardized titrant, burette parallax, the wrong indicator, an overshot end point: the systematic titration errors that bias results, and their fixes.">
+  <meta property="og:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta property="og:site_name" content="QuimCalc">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-12-17">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="5 Common Titration Errors and How to Avoid Them | QuimCalc">
+  <meta name="twitter:description" content="Unstandardized titrant, burette parallax, the wrong indicator, an overshot end point: the systematic titration errors that bias results, and their fixes.">
+  <meta name="twitter:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta name="author" content="QuimCalc">
+  <link rel="canonical" href="https://quimcalc.com/en/blog/common-titration-errors.html">
+  <!-- hreflang -->
+  <!-- /hreflang -->
+
+  <link rel="preload" href="../../styles.css" as="style">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="manifest" href="../../assets/site.webmanifest">
+  <meta name="theme-color" content="#1C2E22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QuimCalc">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "5 Common Titration Errors and How to Avoid Them",
+    "description": "Unstandardized titrant, burette parallax, the wrong indicator, an overshot end point: the systematic titration errors that bias results, and their fixes.",
+    "image": "https://quimcalc.com/blog/posts/img/titulacion.webp",
+    "datePublished": "2026-12-17",
+    "dateModified": "2026-12-17",
+    "author": {
+      "@type": "Person",
+      "name": "Sebasti\u00e1n Yedro",
+      "jobTitle": "Chemical technician",
+      "url": "https://quimcalc.com/en/about.html",
+      "sameAs": [
+        "https://www.linkedin.com/in/sebastian-yedro"
+      ],
+      "image": "https://quimcalc.com/assets/autor-sebastian-yedro.webp"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "QuimCalc",
+      "url": "https://quimcalc.com/en/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://quimcalc.com/assets/android-chrome-512x512.png"
+      }
+    },
+    "mainEntityOfPage": "https://quimcalc.com/en/blog/common-titration-errors.html",
+    "inLanguage": "en"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "en",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How many decimal places should I record for the titrant volume?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Two. A 50 mL Class A burette is graduated every 0.1 mL and has a tolerance of ±0.05 mL, so you estimate the second decimal between graduations (for example, 23.45 mL). Never round to one decimal place: you throw away information the calculation needs."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many replicates are enough?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For routine analysis, three replicates are enough if their coefficient of variation (CV, or %RSD) is below about 0.5%; for standardizing a titrant a stricter limit such as 0.2% is common. If one replicate is clearly off, check it with an outlier test before discarding it and run another. In ISO/IEC 17025 accredited methods, the acceptance criterion is the one set in the lab's procedure."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do my replicates agree with each other but the result is wrong?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "High precision with poor accuracy is the signature of a systematic error. If the three values are close together but far from the true value, check the titrant standardization, the indicator choice and amount, and the sample preparation. Precision shows that your technique is consistent; poor accuracy shows a constant bias somewhere in the procedure."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How often should I re-standardize the titrant?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It depends on the titrant. NaOH and sodium thiosulfate change relatively quickly and are usually re-standardized every one to two weeks, or before an important series of analyses. Dilute HCl is quite stable and can last months if tightly capped. KMnO₄ is often re-standardized before each use because it slowly decomposes. When in doubt, re-standardize: it costs far less than repeating a batch of analyses."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between the end point and the equivalence point?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The equivalence point is a theoretical value: the moment the titrant added exactly reacts with all the analyte. The end point is what you observe, usually an indicator color change. The small difference between them is the titration error, which you minimize by choosing an indicator that changes color on the steep part of the titration curve."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://quimcalc.com/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://quimcalc.com/en/blog/index.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Common titration errors"
+      }
+    ]
+  }
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Internal traffic: if this browser is flagged (localStorage quimcalc_interno = 1), GA4 sends no data -->
+  <script>
+    try {
+      if (localStorage.getItem('quimcalc_interno') === '1') {
+        window['ga-disable-G-JPQ3QTH9BN'] = true;
+      }
+    } catch (e) {}
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: defaults are set at the top of <head>
+    gtag('js', new Date());
+    gtag('config', 'G-JPQ3QTH9BN');
+  </script>
+  <script src="../../js/consent-banner.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header"></header>
+
+  <main>
+    <div class="contenedor">
+
+      <nav class="breadcrumb breadcrumb--top" aria-label="Breadcrumb">
+        <a href="/en/">Home</a>
+        <span aria-hidden="true">›</span>
+        <a href="index.html">Blog</a>
+        <span aria-hidden="true">›</span>
+        <span>Common titration errors</span>
+      </nav>
+
+      <div class="post-layout">
+
+        <!-- ARTICLE -->
+        <article>
+
+          <header class="post-header">
+            <p class="post-header__categoria">
+              <span style="color: #D97706;">Volumetric analysis</span>
+            </p>
+            <h1 class="post-header__titulo">
+              5 Common Titration Errors and How to Avoid Them
+            </h1>
+            <p class="post-header__resumen">
+              Titration is one of the most widely used lab techniques, and one of the most prone to systematic errors that go unnoticed. Here are the five mistakes that hurt accuracy the most, with their causes, effects and fixes.
+            </p>
+            <div class="post-header__meta">
+              <span class="post-header__meta-item post-header__autor">
+                By <a href="../about.html" lang="es">Sebastián Yedro</a>
+              </span>
+              <span class="post-header__meta-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                December 2026
+              </span>
+              <span class="post-header__meta-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                9 min read
+              </span>
+            </div>
+          </header>
+
+          <figure class="post-figura">
+            <img src="../../blog/posts/img/titulacion.webp"
+                 alt="Indicator color change in an acid-base titration"
+                 class="post-figura__img" width="1672" height="941" loading="eager">
+          </figure>
+
+          <div class="post-contenido">
+
+            <p>
+              The most common titration errors are an unstandardized titrant, misreading the burette, the wrong indicator (or too much of it), overshooting the end point and a badly prepared sample. Most of them are <strong>systematic errors</strong>: they push every result in the same direction, so good replicates will not reveal them.
+            </p>
+
+            <h2 id="introduction">Why titrations go wrong more often than you think</h2>
+
+            <p>
+              A titration looks simple: fill the burette, add titrant drop by drop and watch for the color change. Behind that simplicity there are several sources of error that can ruin a result without any warning. Random errors show up as scatter between replicates. Systematic errors do not: they bias every titration by the same amount, either high or low.
+            </p>
+
+            <p>
+              The five errors below are the ones that show up most often, both in quality control labs and in teaching labs. Some are about technique, some about preparation and one is about interpretation. Knowing them is the first step to avoiding them.
+            </p>
+
+            <h2 id="error-1">Error 1: Titrant not properly standardized</h2>
+
+            <p>
+              The titrant is the reference for the whole analysis. If its actual concentration does not match the nominal value on the label, every result is biased. This is the most serious error because it <strong>affects every titration silently</strong>.
+            </p>
+
+            <p>
+              It happens when you prepare, say, 0.1 M NaOH and assume it is exactly 0.1000 M without standardizing it against a primary standard. Solid NaOH absorbs water and CO<sub>2</sub> from the air, so its real concentration drifts. Potassium permanganate decomposes slowly, and EDTA solutions made with poor-quality water also change.
+            </p>
+
+            <div class="ejemplo-bloque">
+              <strong>How big is the impact?</strong>
+              <p>You prepare 0.1 M NaOH, but its actual concentration is 0.098 M (2% low). A sample that should need 10.00 mL will consume 10.20 mL. Every result is 2% off, in every run, with no warning sign.</p>
+              <p><strong>Fix:</strong> always standardize the titrant against a primary standard (potassium hydrogen phthalate, KHP, for bases; sodium carbonate for HCl; sodium oxalate for KMnO<sub>4</sub>; potassium iodate or dichromate for thiosulfate) and <a href="../tools/titrant-standardization-calculator.html">calculate the correction factor</a>.</p>
+            </div>
+
+            <h3>How to standardize correctly</h3>
+
+            <p>
+              Weigh the primary standard on an analytical balance, dissolve it in freshly boiled and cooled deionized water and titrate in triplicate. Average the three factors to get the actual concentration. If the CV between replicates is above 0.2% (a common guideline for titrant standardization; follow your own SOP), repeat the standardization. Write down the date and re-standardize if more than about two weeks have passed or the lab temperature has changed a lot. For weighing, drying the standard and making up to the mark, see <a href="how-to-prepare-standard-solutions.html">how to prepare standard solutions</a>; for NaOH, follow the <a href="how-to-standardize-naoh-with-khp.html">step-by-step guide to standardizing NaOH with KHP</a>.
+            </p>
+
+            <div class="post-formula" role="note" aria-label="Correction factor formula">
+              Correction factor (f) = actual concentration / nominal concentration<br>
+              Actual concentration (mol/L) = (mass of standard × purity/100 / M of standard) × r / titrant volume (L)<br>
+              r = mol of titrant per mol of standard (1 for NaOH with KHP; 2 for HCl with Na<sub>2</sub>CO<sub>3</sub>)
+            </div>
+
+            <h2 id="error-2">Error 2: Reading the burette incorrectly</h2>
+
+            <p>
+              The burette is the volumetric instrument that demands the most reading technique. Two mistakes are very common: reading the wrong edge of the meniscus and reading at an angle.
+            </p>
+
+            <p>
+              With clear aqueous solutions (NaOH, HCl, EDTA) the meniscus is concave and you read the bottom of the curve. With dark, opaque solutions such as KMnO<sub>4</sub> you cannot see the bottom, so you read the top edge. Mixing the two conventions, or reading the initial and final volumes differently, adds 0.05 to 0.1 mL per reading. A constant offset cancels when you subtract the initial reading from the final one; an inconsistent one does not.
+            </p>
+
+            <div class="ejemplo-bloque">
+              <strong>Parallax error</strong>
+              <p>If your eye is not level with the meniscus, parallax shifts the reading. Looking down from above gives a reading that is too low; looking up from below gives one that is too high.</p>
+              <p><strong>Fix:</strong> bring your eyes exactly level with the meniscus before every reading. Many burettes have a blue stripe on the back (Schellbach burettes) or you can hold a black-and-white reading card behind the tube to make the meniscus sharp.</p>
+            </div>
+
+            <h3>Other burette errors</h3>
+
+            <p>
+              Besides the meniscus and parallax, watch out for an air bubble in the tip (fill the tip before the first reading, or the bubble will leave during the titration and read as volume delivered), reading immediately after the end point instead of waiting a few seconds for the liquid on the walls to drain, and a dirty burette that leaves droplets on the glass. Check the burette calibration from time to time, as described in <a href="how-to-calibrate-volumetric-glassware.html">how to calibrate volumetric glassware</a>.
+            </p>
+
+            <h2 id="error-3">Error 3: Wrong indicator, or too much of it</h2>
+
+            <p>
+              The indicator tells you when to stop, but it only works if its transition range falls on the steep part of the titration curve, around the pH of the equivalence point. The wrong indicator makes you stop before or after the true equivalence point. To estimate that pH, use the <a href="../tools/ph-calculator.html">pH calculator</a> with the concentration of the salt formed at equivalence.
+            </p>
+
+            <p>
+              Two classic examples. Methyl orange (pH 3.1–4.4) for acetic acid with NaOH: the equivalence point is near pH 8.7, so the indicator changes color long before the acid is neutralized and the result comes out low. Phenolphthalein (pH 8.2–10.0) for ammonia with HCl: the equivalence point is near pH 5.3, so the pink disappears far too early. Strong acid with strong base is forgiving because the jump in pH is large; weak acids and weak bases are not.
+            </p>
+
+            <div class="post-formula" role="note" aria-label="Quick reference of common indicators">
+              Common indicators and their transition ranges:<br><br>
+              Methyl orange:      pH 3.1 – 4.4  (red → yellow-orange)<br>
+              Methyl red:         pH 4.4 – 6.2  (red → yellow)<br>
+              Bromothymol blue:   pH 6.0 – 7.6  (yellow → blue)<br>
+              Phenolphthalein:    pH 8.2 – 10.0 (colorless → pink)
+            </div>
+
+            <p>
+              The <a href="../tools/acid-base-indicator-table.html">acid-base indicator chart</a> lists more indicators with their color changes and the titrations each one suits.
+            </p>
+
+            <h3>Too much indicator is also a problem</h3>
+
+            <p>
+              Adding extra drops does not make the color change easier to see. Indicators are weak acids or bases themselves, so an excess consumes some titrant and introduces a systematic error. Two to three drops are usually enough for a 25–50 mL sample; use the amount your method specifies and keep it the same in every titration, including the blank.
+            </p>
+
+            <h2 id="error-4">Error 4: Missing the end point</h2>
+
+            <p>
+              The end point is where the indicator changes color; the equivalence point is where the titrant added exactly matches the analyte stoichiometrically. In a good titration they are very close, but the difference, called the <strong>titration error</strong> or indicator error, always exists.
+            </p>
+
+            <p>
+              The two most frequent end point mistakes are overshooting (adding titrant too fast near equivalence) and taking a temporary color for the permanent one.
+            </p>
+
+            <div class="ejemplo-bloque">
+              <strong>The half-drop technique</strong>
+              <p>When you get close to the end point (the color flashes and fades with each drop), stop adding whole drops. Open the stopcock just enough to form a partial drop on the tip, touch it to the inner wall of the Erlenmeyer flask and rinse it down with a little deionized water.</p>
+              <p>With this technique you can approach the equivalence point to about ±0.02 mL, the practical limit of a manual titration.</p>
+            </div>
+
+            <h3>A permanent color is the criterion</h3>
+
+            <p>
+              The end point is the first color that persists for at least 30 seconds with swirling. If it fades before then, you are not there yet. Learning to see the faint first pink of phenolphthalein against a white background takes practice; titrating a first rough sample to find the approximate volume helps a lot.
+            </p>
+
+            <h2 id="error-5">Error 5: Poor sample preparation</h2>
+
+            <p>
+              A sample that was prepared badly can ruin a perfectly executed titration. The usual problems are incomplete dissolution, interferences that were not removed and an inaccurately measured sample volume.
+            </p>
+
+            <p>
+              Incomplete dissolution happens with slow-dissolving solids (carbonates, some sulfates) or when the water is cold. If particles remain, part of the analyte never reaches the titrant and the result underestimates the true content.
+            </p>
+
+            <p>
+              Interferences are substances that react with the titrant besides the analyte. In water hardness titrations with EDTA, iron, copper and aluminum block Eriochrome Black T. In permanganate titrations, chloride can be oxidized and consume extra KMnO<sub>4</sub>.
+            </p>
+
+            <div class="ejemplo-bloque">
+              <strong>Sample preparation checklist</strong>
+              <p>✓ Weigh solid samples on an analytical balance with 0.1 mg readability</p>
+              <p>✓ Dissolve completely, with stirring and gentle heat if needed, until the solution is clear</p>
+              <p>✓ Transfer quantitatively to the volumetric flask (rinse the beaker three times)</p>
+              <p>✓ Make up to the mark with deionized water at room temperature</p>
+              <p>✓ Take the aliquot with a calibrated volumetric pipette, never with a graduated cylinder</p>
+            </div>
+
+            <h2 id="summary">Summary: the five errors at a glance</h2>
+
+            <p>
+              These five errors cover most of the problems seen in routine titrations. They are not independent: a poorly standardized titrant, a parallax error and too much indicator can add up to a bias of several percent, even if each source looks small on its own.
+            </p>
+
+            <ul>
+              <li><strong>Titrant not standardized:</strong> always standardize against a primary standard and apply the correction factor.</li>
+              <li><strong>Burette misread:</strong> eyes level with the meniscus, and the bottom of the meniscus for clear solutions.</li>
+              <li><strong>Wrong indicator or too much:</strong> match the transition range to the equivalence point pH and use the same few drops every time.</li>
+              <li><strong>End point missed:</strong> use the half-drop technique and wait 30 seconds before confirming the color.</li>
+              <li><strong>Poor sample preparation:</strong> complete dissolution, quantitative transfer and a volumetric pipette for the aliquot.</li>
+            </ul>
+
+            <p>
+              Even with all five under control, every titration still carries measurement uncertainty. The <a href="titration-uncertainty-budget-example.html">titration uncertainty budget example</a> shows how much each step contributes.
+            </p>
+
+            <h2 id="faq">Frequently asked questions</h2>
+
+            <div class="faq-item">
+              <h3>How many decimal places should I record for the titrant volume?</h3>
+              <p>Two. A 50 mL Class A burette is graduated every 0.1 mL and has a tolerance of ±0.05 mL, so you estimate the second decimal between graduations (for example, 23.45 mL). Never round to one decimal place: you throw away information the calculation needs.</p>
+            </div>
+
+            <div class="faq-item">
+              <h3>How many replicates are enough?</h3>
+              <p>For routine analysis, three replicates are enough if their coefficient of variation (CV, or %RSD) is below about 0.5%; for standardizing a titrant a stricter limit such as 0.2% is common. If one replicate is clearly off, check it with an outlier test before discarding it and run another. In ISO/IEC 17025 accredited methods, the acceptance criterion is the one set in the lab's procedure.</p>
+            </div>
+
+            <div class="faq-item">
+              <h3>Why do my replicates agree with each other but the result is wrong?</h3>
+              <p>High precision with poor accuracy is the signature of a systematic error. If the three values are close together but far from the true value, check the titrant standardization, the indicator choice and amount, and the sample preparation. Precision shows that your technique is consistent; poor accuracy shows a constant bias somewhere in the procedure.</p>
+            </div>
+
+            <div class="faq-item">
+              <h3>How often should I re-standardize the titrant?</h3>
+              <p>It depends on the titrant. NaOH and sodium thiosulfate change relatively quickly and are usually re-standardized every one to two weeks, or before an important series of analyses. Dilute HCl is quite stable and can last months if tightly capped. KMnO<sub>4</sub> is often re-standardized before each use because it slowly decomposes. When in doubt, re-standardize: it costs far less than repeating a batch of analyses.</p>
+            </div>
+
+            <div class="faq-item">
+              <h3>What is the difference between the end point and the equivalence point?</h3>
+              <p>The equivalence point is a theoretical value: the moment the titrant added exactly reacts with all the analyte. The end point is what you observe, usually an indicator color change. The small difference between them is the titration error, which you minimize by choosing an indicator that changes color on the steep part of the titration curve.</p>
+            </div>
+
+          </div><!-- /post-contenido -->
+
+          <aside class="post-autor" aria-label="About the author">
+            <div class="autor-tarjeta">
+              <div>
+                <p class="autor-tarjeta__etiqueta">About the author</p>
+                <p class="autor-tarjeta__nombre" lang="es">Sebastián Yedro</p>
+                <p class="autor-tarjeta__bio">Chemical technician and lab analyst in the edible oil industry. Writes about the calculations he uses every day in the lab.</p>
+                <div class="autor-acciones">
+                  <a href="https://www.linkedin.com/in/sebastian-yedro" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" style="vertical-align:-3px;margin-right:6px"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+                  <a href="../about.html">More about me →</a>
+                  <a href="index.html">More articles →</a>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="cta-herramienta">
+            <p class="cta-herramienta__texto">Turn the titrant volume into the concentration, mass or percentage of your analyte.</p>
+            <a href="../tools/titration-calculator.html" class="btn btn--primario cta-herramienta__btn">Open the titration calculator →</a>
+          </div>
+
+          <!-- Share buttons -->
+          <div class="compartir">
+            <p class="compartir__etiqueta">Share:</p>
+            <div class="compartir__botones">
+              <a class="compartir__btn compartir__btn--fb"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on Facebook">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+                </svg>
+              </a>
+              <a class="compartir__btn compartir__btn--x"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on X (Twitter)">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              </a>
+              <a class="compartir__btn compartir__btn--li"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on LinkedIn">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+              </a>
+              <a class="compartir__btn compartir__btn--wa"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on WhatsApp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <script>
+            // Fills the share links with this post's English URL and title
+            (function () {
+              var url    = encodeURIComponent('https://quimcalc.com/en/blog/common-titration-errors.html');
+              var titulo = encodeURIComponent('5 Common Titration Errors and How to Avoid Them');
+
+              var mapa = {
+                'compartir__btn--fb': 'https://www.facebook.com/sharer/sharer.php?u=' + url,
+                'compartir__btn--x' : 'https://twitter.com/intent/tweet?url=' + url + '&text=' + titulo,
+                'compartir__btn--li': 'https://www.linkedin.com/sharing/share-offsite/?url=' + url,
+                'compartir__btn--wa': 'https://wa.me/?text=' + titulo + '%20' + url,
+              };
+
+              Object.keys(mapa).forEach(function (clase) {
+                var btn = document.querySelector('.' + clase);
+                if (btn) btn.href = mapa[clase];
+              });
+            })();
+          </script>
+
+        </article>
+
+        <!-- SIDEBAR -->
+        <aside class="post-sidebar" aria-label="Related content">
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">In this article</p>
+            <ul class="toc-lista" role="list">
+              <li><a href="#introduction">Why titrations go wrong</a></li>
+              <li><a href="#error-1">Error 1: Titrant not standardized</a></li>
+              <li><a href="#error-2">Error 2: Burette misread</a></li>
+              <li><a href="#error-3">Error 3: Wrong indicator</a></li>
+              <li><a href="#error-4">Error 4: End point missed</a></li>
+              <li><a href="#error-5">Error 5: Poor sample preparation</a></li>
+              <li><a href="#summary">Summary</a></li>
+              <li><a href="#faq">Frequently asked questions</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">Related tools</p>
+            <ul class="herramientas-relacionadas" role="list">
+              <li><a href="../tools/titration-calculator.html">→ Titration calculator</a></li>
+              <li><a href="../tools/titrant-standardization-calculator.html">→ Titrant standardization factor</a></li>
+              <li><a href="../tools/acid-base-indicator-table.html">→ Acid-base indicator chart</a></li>
+              <li><a href="../tools/molarity-calculator.html">→ Molarity calculator</a></li>
+              <li><a href="../tools/ph-calculator.html">→ pH calculator</a></li>
+              <li><a href="../tools/measurement-uncertainty-calculator.html">→ Measurement uncertainty</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">You may also like</p>
+            <ul class="herramientas-relacionadas" role="list">
+              <li><a href="how-to-standardize-naoh-with-khp.html">→ How to standardize NaOH with KHP</a></li>
+              <li><a href="titration-uncertainty-budget-example.html">→ Titration uncertainty budget example</a></li>
+              <li><a href="normality-vs-molarity.html">→ Normality vs molarity</a></li>
+            </ul>
+          </div>
+
+        </aside>
+
+      </div><!-- /post-layout -->
+    </div><!-- /contenedor -->
+  </main>
+
+  <footer class="footer"></footer>
+
+  <script src="../../js/pwa-register.js"></script>
+  <script src="../../js/compartir.js"></script>
+
+  <!-- Vercel Speed Insights -->
+  <script type="module" src="../../js/init-speed-insights.js"></script>
+
+</body>
+</html>
