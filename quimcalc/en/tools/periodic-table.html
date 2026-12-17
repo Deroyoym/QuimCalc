@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Consent Mode v2: set before any Google tag (AdSense and gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // EEA, UK and Switzerland: denied until Google's consent banner grants it (AdSense > Privacy & messaging)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
+    // Rest of the world: denied until the visitor accepts our own notice (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+  <!-- Google AdSense: site tag only, no ad units. Loads Google's certified consent banner -->
+
+  <title>Interactive Periodic Table of the Elements | QuimCalc</title>
+  <meta name="description" content="Interactive periodic table of all 118 elements: atomic mass, electron configuration, electronegativity, oxidation states and isotopes. Free, no sign-up.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quimcalc.com/en/tools/periodic-table.html">
+  <meta property="og:title" content="Interactive Periodic Table of the Elements | QuimCalc">
+  <meta property="og:description" content="Interactive periodic table of all 118 elements: atomic mass, electron configuration, electronegativity, oxidation states and isotopes. Free, no sign-up.">
+  <meta property="og:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta property="og:site_name" content="QuimCalc">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Interactive Periodic Table of the Elements | QuimCalc">
+  <meta name="twitter:description" content="Interactive periodic table of all 118 elements: atomic mass, electron configuration, electronegativity, oxidation states and isotopes. Free, no sign-up.">
+  <meta name="twitter:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta name="author" content="QuimCalc">
+  <link rel="canonical" href="https://quimcalc.com/en/tools/periodic-table.html">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="es" href="https://quimcalc.com/herramientas/tabla-periodica.html">
+  <link rel="alternate" hreflang="en" href="https://quimcalc.com/en/tools/periodic-table.html">
+  <link rel="alternate" hreflang="x-default" href="https://quimcalc.com/herramientas/tabla-periodica.html">
+  <!-- /hreflang -->
+
+  <link rel="preload" href="../../styles.css" as="style">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../herramientas/css/tabla-periodica.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="manifest" href="../../assets/site.webmanifest">
+  <meta name="theme-color" content="#1C2E22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QuimCalc">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "dateModified": "2026-12-17",
+    "name": "Interactive Periodic Table",
+    "description": "Interactive periodic table with the atomic number, atomic mass, electron configuration, electronegativity, oxidation states, crystal structure and isotopes of every element.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "url": "https://quimcalc.com/en/tools/periodic-table.html",
+    "featureList": [
+      "All 118 elements",
+      "Atomic mass and atomic number",
+      "Electron configuration and oxidation states",
+      "Search by name, symbol or atomic number",
+      "Filter by element category"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0"
+    },
+    "provider": {
+      "@type": "Organization",
+      "name": "QuimCalc",
+      "url": "https://quimcalc.com/en/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://quimcalc.com/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://quimcalc.com/en/index.html#tools"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Interactive periodic table",
+        "item": "https://quimcalc.com/en/tools/periodic-table.html"
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+
+  <!-- Internal traffic: if this browser is flagged (localStorage quimcalc_interno = 1), GA4 sends no data -->
+  <script>
+    try {
+      if (localStorage.getItem('quimcalc_interno') === '1') {
+        window['ga-disable-G-JPQ3QTH9BN'] = true;
+      }
+    } catch (e) {}
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: defaults are set at the top of <head>
+    gtag('js', new Date());
+    gtag('config', 'G-JPQ3QTH9BN');
+  </script>
+  <script src="../../js/consent-banner.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header"></header>
+
+  <main>
+    <div class="contenedor">
+
+      <nav class="breadcrumb breadcrumb--top" aria-label="Breadcrumb">
+        <a href="/en/">Home</a>
+        <span aria-hidden="true">›</span>
+        <span>Interactive periodic table</span>
+      </nav>
+
+      <div class="pagina-herramienta__encabezado">
+        <h1 class="pagina-herramienta__titulo">Interactive Periodic Table</h1>
+        <p class="pagina-herramienta__descripcion">
+          All 118 elements with electron configuration, electronegativity, oxidation states, crystal structure and isotopes. Click any element, then flip the card to see every detail.
+        </p>
+      </div>
+
+      <div class="tp-busqueda">
+        <input
+          type="text"
+          id="tp-buscar"
+          class="tp-input"
+          placeholder="Search by name, symbol or atomic number…"
+          aria-label="Search for an element in the periodic table"
+          autocomplete="off"
+        >
+      </div>
+
+      <div class="tp-overflow">
+        <div class="tp-grilla" id="tp-grilla" role="group" aria-label="Periodic table of the elements (use Tab and the arrow keys to move around)"></div>
+      </div>
+
+      <div class="tp-leyenda" id="tp-leyenda" role="group" aria-label="Filter by element category"></div>
+
+      <div class="tp-instruccion" id="tp-instruccion">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <span>Select any element in the table to see its basic properties. Then click the card to flip it and see the electron configuration, electronegativity, crystal structure and isotopes.</span>
+      </div>
+
+      <div class="feature-zona" id="feature-zona">
+        <div
+          class="feature-card"
+          id="feature-card"
+          role="button"
+          aria-label="Element card: click to flip"
+          tabindex="0"
+        >
+          <div class="feature-frente" id="feature-frente"></div>
+          <div class="feature-dorso"  id="feature-dorso"></div>
+        </div>
+        <p class="flip-hint" id="flip-hint">Click the card to see the electron configuration and more details</p>
+      </div>
+
+      <div class="bloque-blog-relacionado bloque-profundizar">
+        <p class="bloque-blog-relacionado__etiqueta">Related tools</p>
+        <ul class="otras-conversiones">
+          <li><a href="molar-mass-calculator.html">Molar mass calculator</a>: add up the atomic masses of any formula, with the breakdown by element.</li>
+          <li><a href="molarity-calculator.html">Molarity calculator</a>: how many grams to weigh out for a solution, from the molar mass.</li>
+          <li><a href="percent-yield-calculator.html">Percent yield calculator</a>: go from grams to moles and find the limiting reagent.</li>
+        </ul>
+      </div>
+
+      <p class="ayuda">This periodic table is also available <a href="../../herramientas/tabla-periodica.html" hreflang="es" lang="es">in Spanish</a>.</p>
+
+    </div>
+  </main>
+
+  <footer class="footer"></footer>
+
+  <script src="../../herramientas/js/tabla-periodica.js"></script>
+  <script src="../../js/pwa-register.js"></script>
+  <script src="../../js/compartir.js"></script>
+  <script src="../../js/copiar-resultado.js"></script>
+
+  <script type="module" src="../../js/init-speed-insights.js"></script>
+
+</body>
+</html>

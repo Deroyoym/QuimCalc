@@ -1,5 +1,30 @@
-  // Coma decimal para todo lo que se muestra
-  function conComa(s) { return String(s).replace(/(\d)\.(\d)/g, '$1,$2'); }
+(function () {
+  /* Idioma de la página: la misma lógica sirve para /herramientas/ (es) y /en/tools/ (en) */
+  const EN = (document.documentElement.lang || '').slice(0, 2) === 'en';
+  const T = EN ? {
+    zAtomico: 'atomic number',
+    lantanidos: 'Lanthanides', actinidos: 'Actinides',
+    prehistorico: 'Ancient',
+    estado25: 'State at 25 °C', periodoGrupo: 'Period / Group', masaAtomica: 'Atomic mass',
+    electroneg: 'Electronegativity (Pauling)', propiedades: 'Element properties',
+    config: 'Electron configuration', oxidacion: 'Oxidation states', cristal: 'Crystal structure',
+    isotopos: 'Isotopes', descubrimiento: 'Discovered',
+    hintFrente: 'Click the card to see the electron configuration and more details',
+    hintDorso: 'Click to go back to the basic view',
+  } : {
+    zAtomico: 'número atómico',
+    lantanidos: 'Lantánidos', actinidos: 'Actínidos',
+    prehistorico: 'Prehistórico',
+    estado25: 'Estado a 25 °C', periodoGrupo: 'Período / Grupo', masaAtomica: 'Masa atómica',
+    electroneg: 'Electroneg. Pauling', propiedades: 'Propiedades del elemento',
+    config: 'Configuración electrónica', oxidacion: 'Estados de oxidación', cristal: 'Estructura cristalina',
+    isotopos: 'Isótopos', descubrimiento: 'Descubrimiento',
+    hintFrente: 'Haz clic en la tarjeta para ver la configuración electrónica y más detalles',
+    hintDorso: 'Haz clic para volver a la vista básica',
+  };
+
+  // Coma decimal para todo lo que se muestra (en inglés, punto decimal)
+  function conComa(s) { return EN ? String(s).replace(/(\d),(\d)/g, '$1.$2') : String(s).replace(/(\d)\.(\d)/g, '$1,$2'); }
 
   // ── CATEGORÍAS ──────────────────────────────────────────────
   // [clave, nombre, fondo, texto]
@@ -15,9 +40,27 @@
     ['lanthanide', 'Lantánido',              '#fca5a5', '#7f1d1d'],
     ['actinide',   'Actínido',               '#fecdd3', '#881337'],
   ];
+  if (EN) {
+    ['Alkali metal', 'Alkaline earth metal', 'Transition metal', 'Post-transition metal', 'Metalloid',
+     'Nonmetal', 'Halogen', 'Noble gas', 'Lanthanide', 'Actinide'].forEach((n, i) => { CAT[i][1] = n; });
+  }
 
   // ── ESTRUCTURAS CRISTALINAS ─────────────────────────────────
-  const CSTRUCT = {
+  const CSTRUCT = EN ? {
+    'CC':  'Body-centered cubic (BCC)',
+    'FCC': 'Face-centered cubic (FCC)',
+    'HCP': 'Hexagonal close-packed (HCP)',
+    'DIA': 'Diamond cubic',
+    'ORT': 'Orthorhombic',
+    'ROM': 'Rhombohedral',
+    'MON': 'Monoclinic',
+    'TET': 'Tetragonal',
+    'TRI': 'Trigonal',
+    'CUB': 'Simple cubic',
+    'CUBC': 'Complex cubic (α-Mn, 58 atoms per cell)',
+    'HEX': 'Hexagonal (molecular)',
+    '?':   '—',
+  } : {
     'CC':  'Cúbica CC (BCC)',
     'FCC': 'Cúbica FCC',
     'HCP': 'Hexagonal compacta',
@@ -34,7 +77,7 @@
   };
 
   // ── ESTADO FÍSICO ───────────────────────────────────────────
-  const ESTADO = { s: 'Sólido', l: 'Líquido', g: 'Gas' };
+  const ESTADO = EN ? { s: 'Solid', l: 'Liquid', g: 'Gas' } : { s: 'Sólido', l: 'Líquido', g: 'Gas' };
 
   // ── DATOS DE LOS 118 ELEMENTOS ─────────────────────────────
   // Índices: [0]num [1]sym [2]nombre [3]masa [4]catIdx [5]col [6]fila
@@ -160,6 +203,40 @@
     [118,'Og','Oganesón','(294)',7,18,7,'s',null,'—','[Rn] 5f¹⁴6d¹⁰7s²7p⁶','?',2002,'Radiactivo (²⁹⁴Og, t½ = 0.69 ms)'],
   ];
 
+  // ── NOMBRES EN INGLÉS (IUPAC), por número atómico ──────────
+  const NOMBRES_EN = [
+    'Hydrogen','Helium','Lithium','Beryllium','Boron','Carbon','Nitrogen','Oxygen',
+    'Fluorine','Neon','Sodium','Magnesium','Aluminium','Silicon','Phosphorus','Sulfur',
+    'Chlorine','Argon','Potassium','Calcium','Scandium','Titanium','Vanadium','Chromium',
+    'Manganese','Iron','Cobalt','Nickel','Copper','Zinc','Gallium','Germanium',
+    'Arsenic','Selenium','Bromine','Krypton','Rubidium','Strontium','Yttrium','Zirconium',
+    'Niobium','Molybdenum','Technetium','Ruthenium','Rhodium','Palladium','Silver','Cadmium',
+    'Indium','Tin','Antimony','Tellurium','Iodine','Xenon','Caesium','Barium',
+    'Lanthanum','Cerium','Praseodymium','Neodymium','Promethium','Samarium','Europium','Gadolinium',
+    'Terbium','Dysprosium','Holmium','Erbium','Thulium','Ytterbium','Lutetium','Hafnium',
+    'Tantalum','Tungsten','Rhenium','Osmium','Iridium','Platinum','Gold','Mercury',
+    'Thallium','Lead','Bismuth','Polonium','Astatine','Radon','Francium','Radium',
+    'Actinium','Thorium','Protactinium','Uranium','Neptunium','Plutonium','Americium','Curium',
+    'Berkelium','Californium','Einsteinium','Fermium','Mendelevium','Nobelium','Lawrencium','Rutherfordium',
+    'Dubnium','Seaborgium','Bohrium','Hassium','Meitnerium','Darmstadtium','Roentgenium','Copernicium',
+    'Nihonium','Flerovium','Moscovium','Livermorium','Tennessine','Oganesson',
+  ];
+  // Otras grafías que también encuentra el buscador en inglés
+  const ALIAS_EN = { 13: 'aluminum', 16: 'sulphur', 55: 'cesium', 74: 'wolfram' };
+
+  // Isótopos en inglés: «2 estables» → «2 stable», «a» (años) → «y», «Ma» → «Myr»
+  function isotoposEN(s) {
+    return s
+      .replace('Radiactivo, sin isótopos estables', 'Radioactive, no stable isotopes')
+      .replace(/(\d+) estables?/, '$1 stable')
+      .replace('Radiactivo', 'Radioactive')
+      .replace('radiactivo natural', 'naturally radioactive')
+      .replace('radiactivo', 'radioactive')
+      .replace(/ a\)/, ' y)').replace(/ Ma\)/, ' Myr)').replace(/ Ga\)/, ' Gyr)');
+  }
+
+  if (EN) EL.forEach(e => { e[2] = NOMBRES_EN[e[0] - 1]; e[13] = isotoposEN(e[13]); });
+
   // ── REFERENCIAS AL DOM ──────────────────────────────────────
   const grilla       = document.getElementById('tp-grilla');
   const leyendaEl    = document.getElementById('tp-leyenda');
@@ -185,7 +262,7 @@
     d.tabIndex = 0;
     d.dataset.col = col;
     d.dataset.fila = fila;
-    d.setAttribute('aria-label', `${name}, número atómico ${num}`);
+    d.setAttribute('aria-label', `${name}, ${T.zAtomico} ${num}`);
     d.title = `${name} (${sym})  Z = ${num}`;
     d.style.cssText = `grid-column:${col};grid-row:${fila};background:${CAT[ci][2]};color:${CAT[ci][3]}`;
     const disp = name.length > 9 ? name.slice(0, 8) + '…' : name;
@@ -222,7 +299,7 @@
   });
 
   // Etiquetas de series en las filas separadas
-  [['Lantánidos',1,9],['Actínidos',1,10]].forEach(([lbl,c,r]) => {
+  [[T.lantanidos,1,9],[T.actinidos,1,10]].forEach(([lbl,c,r]) => {
     const lb = document.createElement('div');
     lb.className = 'el-lbl';
     lb.style.cssText = `grid-column:${c}/span 2;grid-row:${r}`;
@@ -274,7 +351,8 @@
       const [num, sym, name, , ci] = e;
       const cel = cells[num];
       if (!cel) return;
-      const mq = !q || sym.toLowerCase().includes(q) || sinTildes(name.toLowerCase()).includes(q) || String(num).includes(q);
+      const alias = EN ? (ALIAS_EN[num] || '') : '';
+      const mq = !q || sym.toLowerCase().includes(q) || sinTildes(name.toLowerCase()).includes(q) || alias.includes(q) || String(num).includes(q);
       const mc = catActiva === null || ci === catActiva;
       cel.classList.toggle('dim', !(mq && mc));
     });
@@ -305,7 +383,7 @@
     const grupo   = (ci === 8 || ci === 9) ? '—' : col;
     const bg  = CAT[ci][2];
     const tx  = CAT[ci][3];
-    const yearStr = year === null ? 'Prehistórico' : String(year);
+    const yearStr = year === null ? T.prehistorico : String(year);
 
     // ── FRENTE: información básica ──────────────────────────
     featureFrente.innerHTML = `
@@ -321,19 +399,19 @@
         </div>
         <div class="feat-props-grid">
           <div class="feat-prop">
-            <span class="feat-prop-l">Estado a 25 °C</span>
+            <span class="feat-prop-l">${T.estado25}</span>
             <span class="feat-prop-v">${ESTADO[estado]}</span>
           </div>
           <div class="feat-prop">
-            <span class="feat-prop-l">Período / Grupo</span>
+            <span class="feat-prop-l">${T.periodoGrupo}</span>
             <span class="feat-prop-v">${periodo} / ${grupo}</span>
           </div>
           <div class="feat-prop">
-            <span class="feat-prop-l">Masa atómica</span>
+            <span class="feat-prop-l">${T.masaAtomica}</span>
             <span class="feat-prop-v">${conComa(masa)} u</span>
           </div>
           <div class="feat-prop">
-            <span class="feat-prop-l">Electroneg. Pauling</span>
+            <span class="feat-prop-l">${T.electroneg}</span>
             <span class="feat-prop-v">${en !== null ? conComa(en.toFixed(2)) : '—'}</span>
           </div>
         </div>
@@ -347,26 +425,26 @@
         <span class="dorso-nombre">${name}</span>
       </div>
       <div class="dorso-contenido">
-        <div class="dorso-titulo">Propiedades del elemento · ${CAT[ci][1]}</div>
+        <div class="dorso-titulo">${T.propiedades} · ${CAT[ci][1]}</div>
         <div class="dorso-props">
           <div class="dp-item" style="grid-column: 1 / span 2">
-            <span class="dp-label">Configuración electrónica</span>
+            <span class="dp-label">${T.config}</span>
             <span class="dp-val cfg">${cfg}</span>
           </div>
           <div class="dp-item">
-            <span class="dp-label">Estados de oxidación</span>
+            <span class="dp-label">${T.oxidacion}</span>
             <span class="dp-val">${ox}</span>
           </div>
           <div class="dp-item">
-            <span class="dp-label">Estructura cristalina</span>
+            <span class="dp-label">${T.cristal}</span>
             <span class="dp-val">${CSTRUCT[cristal] || '—'}</span>
           </div>
           <div class="dp-item">
-            <span class="dp-label">Isótopos</span>
+            <span class="dp-label">${T.isotopos}</span>
             <span class="dp-val">${conComa(isos)}</span>
           </div>
           <div class="dp-item">
-            <span class="dp-label">Descubrimiento</span>
+            <span class="dp-label">${T.descubrimiento}</span>
             <span class="dp-val">${yearStr}</span>
           </div>
         </div>
@@ -377,7 +455,7 @@
     featureCard.classList.remove('volteada');
     featureZona.classList.add('visible');
     instruccion.style.display = 'none';
-    flipHint.textContent = 'Haz clic en la tarjeta para ver la configuración electrónica y más detalles';
+    flipHint.textContent = T.hintFrente;
 
     // Scroll suave hacia la tarjeta
     setTimeout(() => {
@@ -389,9 +467,7 @@
   featureCard.addEventListener('click', () => {
     featureCard.classList.toggle('volteada');
     const volteada = featureCard.classList.contains('volteada');
-    flipHint.textContent = volteada
-      ? 'Haz clic para volver a la vista básica'
-      : 'Haz clic en la tarjeta para ver la configuración electrónica y más detalles';
+    flipHint.textContent = volteada ? T.hintDorso : T.hintFrente;
   });
 
   featureCard.addEventListener('keydown', ev => {
@@ -400,3 +476,4 @@
       featureCard.click();
     }
   });
+})();
