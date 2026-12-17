@@ -149,6 +149,10 @@
     "icon_svg": "<svg viewBox=\"0 0 24 24\"><path d=\"M8 3l-5 9h6l-1 9 10-12H12l2-6z\"/></svg>",
     "precache": true,
     "js": "titulacion.js",
+    "en": {
+      "slug": "titration-calculator",
+      "title": "Titration calculator"
+    },
     "categoria": "pH y volumetría"
   },
   {
@@ -164,6 +168,10 @@
     "icon_svg": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z\"/><path d=\"M12 6v6l4 2\"/></svg>",
     "precache": true,
     "js": "buffers.js",
+    "en": {
+      "slug": "buffer-calculator",
+      "title": "Buffer calculator (Henderson-Hasselbalch)"
+    },
     "categoria": "pH y volumetría",
     "nombre_portada": "Buffers — Henderson-Hasselbalch"
   },
@@ -173,6 +181,10 @@
     "icon_svg": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 14c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z\"/></svg>",
     "precache": true,
     "js": "dureza-agua.js",
+    "en": {
+      "slug": "water-hardness-calculator",
+      "title": "Water hardness calculator"
+    },
     "categoria": "Conversores"
   },
   {
@@ -181,6 +193,10 @@
     "icon_svg": "<svg viewBox=\"0 0 24 24\"><line x1=\"12\" y1=\"2\" x2=\"12\" y2=\"22\"/><path d=\"M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"/></svg>",
     "precache": true,
     "js": "calculadora-ph.js",
+    "en": {
+      "slug": "ph-calculator",
+      "title": "pH calculator"
+    },
     "categoria": "pH y volumetría"
   },
   {
@@ -237,6 +253,10 @@
     "title": "% Rendimiento",
     "icon_svg": "<svg viewBox=\"0 0 24 24\"><line x1=\"19\" y1=\"5\" x2=\"5\" y2=\"19\"/><circle cx=\"6.5\" cy=\"6.5\" r=\"2.5\"/><circle cx=\"17.5\" cy=\"17.5\" r=\"2.5\"/></svg>",
     "precache": false,
+    "en": {
+      "slug": "percent-yield-calculator",
+      "title": "Percent yield calculator"
+    },
     "categoria": "pH y volumetría"
   }
 ]

@@ -12,7 +12,45 @@
 
 document.addEventListener('DOMContentLoaded', function () {
 
-  function conComa(s) { return String(s).replace(/(\d)\.(\d)/g, '$1,$2'); }
+  /* Idioma de la página: la misma lógica sirve para /herramientas/ (es) y /en/tools/ (en) */
+  const EN = (document.documentElement.lang || '').slice(0, 2) === 'en';
+  const T = EN ? {
+    errPKa: 'Enter the pKa of the weak acid.',
+    errBase: 'Enter the concentration of the conjugate base [A⁻] (greater than zero).',
+    errAcido: 'Enter the concentration of the weak acid [HA] (greater than zero).',
+    errRango: ph => `The calculated pH (${ph}) is outside the 0–14 range. Check the data.`,
+    descPH: 'Buffer pH (Henderson-Hasselbalch)',
+    avisoExacto: ph => `⚠️ The Henderson-Hasselbalch equation is not valid with these data: the exact pH (charge balance, 25 °C) is ${ph}`,
+    avisoRelacion: '⚠️ The [A⁻]/[HA] ratio is outside 0.1–10: buffer capacity is low',
+    errPH: 'Enter a valid pH between 0 and 14.',
+    errBase2: 'Enter the concentration of the conjugate base [A⁻].',
+    errAcido2: 'Enter the concentration of the weak acid [HA].',
+    descPKa: 'pKa of the acid',
+    descRel: 'Ratio [conjugate base] / [weak acid]',
+    masBase: 'more base than acid',
+    masAcido: 'more acid than base',
+    avisoLejos: ' — ⚠️ the pH is more than 1 unit away from the pKa: choose an acid with a pKa closer to the target pH',
+    error: 'Error'
+  } : {
+    errPKa: 'Ingresa el pKa del ácido débil.',
+    errBase: 'Ingresa la concentración de la base conjugada [A⁻] (mayor a cero).',
+    errAcido: 'Ingresa la concentración del ácido débil [HA] (mayor a cero).',
+    errRango: ph => `El pH calculado (${ph}) está fuera del rango 0–14. Verifica los datos.`,
+    descPH: 'pH del buffer (Henderson-Hasselbalch)',
+    avisoExacto: ph => `⚠️ Henderson-Hasselbalch no es válida con estos datos: el pH exacto (balance de carga, 25 °C) es ${ph}`,
+    avisoRelacion: '⚠️ La relación [A⁻]/[HA] está fuera de 0,1–10: la capacidad amortiguadora es baja',
+    errPH: 'Ingresa un pH válido entre 0 y 14.',
+    errBase2: 'Ingresa la concentración de la base conjugada [A⁻].',
+    errAcido2: 'Ingresa la concentración del ácido débil [HA].',
+    descPKa: 'pKa del ácido',
+    descRel: 'Relación [base conjugada] / [ácido débil]',
+    masBase: 'más base que ácido',
+    masAcido: 'más ácido que base',
+    avisoLejos: ' — ⚠️ el pH está a más de 1 unidad del pKa: elige un ácido con pKa más cercano al pH buscado',
+    error: 'Error'
+  };
+
+  function conComa(s) { return EN ? String(s) : String(s).replace(/(\d)\.(\d)/g, '$1,$2'); }
 
   /* ── Referencias ────────────────────────────────────────── */
   const selectIncognita  = document.getElementById('incognita');
@@ -78,20 +116,20 @@ document.addEventListener('DOMContentLoaded', function () {
        pH = pKa + log([A⁻] / [HA])
        ──────────────────────────────────────────────────────── */
     if (incognita === 'ph') {
-      if (isNaN(pKa))           { mostrarError('Ingresa el pKa del ácido débil.'); return; }
-      if (isNaN(cBase) || cBase <= 0)  { mostrarError('Ingresa la concentración de la base conjugada [A⁻] (mayor a cero).'); return; }
-      if (isNaN(cAcido) || cAcido <= 0) { mostrarError('Ingresa la concentración del ácido débil [HA] (mayor a cero).'); return; }
+      if (isNaN(pKa))           { mostrarError(T.errPKa); return; }
+      if (isNaN(cBase) || cBase <= 0)  { mostrarError(T.errBase); return; }
+      if (isNaN(cAcido) || cAcido <= 0) { mostrarError(T.errAcido); return; }
 
       const relacion = cBase / cAcido;
       const logRel   = Math.log10(relacion);
       resultado      = pKa + logRel;
 
       if (resultado < 0 || resultado > 14) {
-        mostrarError(`El pH calculado (${resultado.toFixed(4)}) está fuera del rango 0–14. Verifica los datos.`);
+        mostrarError(T.errRango(resultado.toFixed(4)));
         return;
       }
 
-      descripcion = 'pH del buffer (Henderson-Hasselbalch)';
+      descripcion = T.descPH;
       formula     = `pH = ${pKa} + log(${cBase} / ${cAcido}) = ${pKa} + log(${relacion.toFixed(4)}) = ${pKa} + (${logRel.toFixed(4)})`;
 
       /* Control de validez: pH exacto por balance de carga (25 °C).
@@ -100,10 +138,10 @@ document.addEventListener('DOMContentLoaded', function () {
       const exacto = pHExacto(pKa, cAcido, cBase);
       const avisos = [];
       if (exacto !== null && Math.abs(exacto - resultado) > 0.05) {
-        avisos.push(`⚠️ Henderson-Hasselbalch no es válida con estos datos: el pH exacto (balance de carga, 25 °C) es ${exacto.toFixed(2)}`);
+        avisos.push(T.avisoExacto(exacto.toFixed(2)));
       }
       if (relacion < 0.1 || relacion > 10) {
-        avisos.push('⚠️ La relación [A⁻]/[HA] está fuera de 0,1–10: la capacidad amortiguadora es baja');
+        avisos.push(T.avisoRelacion);
       }
       if (avisos.length) descripcion += ' — ' + avisos.join(' · ');
       mostrarResultado(`pH = ${resultado.toFixed(2)}`, descripcion, formula);
@@ -113,13 +151,13 @@ document.addEventListener('DOMContentLoaded', function () {
        pKa = pH - log([A⁻] / [HA])
        ──────────────────────────────────────────────────────── */
     else if (incognita === 'pka') {
-      if (isNaN(pH) || pH < 0 || pH > 14) { mostrarError('Ingresa un pH válido entre 0 y 14.'); return; }
-      if (isNaN(cBase) || cBase <= 0)  { mostrarError('Ingresa la concentración de la base conjugada [A⁻].'); return; }
-      if (isNaN(cAcido) || cAcido <= 0) { mostrarError('Ingresa la concentración del ácido débil [HA].'); return; }
+      if (isNaN(pH) || pH < 0 || pH > 14) { mostrarError(T.errPH); return; }
+      if (isNaN(cBase) || cBase <= 0)  { mostrarError(T.errBase2); return; }
+      if (isNaN(cAcido) || cAcido <= 0) { mostrarError(T.errAcido2); return; }
 
       const relacion = cBase / cAcido;
       resultado      = pH - Math.log10(relacion);
-      descripcion    = 'pKa del ácido';
+      descripcion    = T.descPKa;
       formula        = `pKa = pH − log([A⁻]/[HA]) = ${pH} − log(${relacion.toFixed(4)})`;
       mostrarResultado(`pKa = ${resultado.toFixed(2)}`, descripcion, formula);
     }
@@ -129,24 +167,24 @@ document.addEventListener('DOMContentLoaded', function () {
        [A⁻]/[HA] = 10^(pH - pKa)
        ──────────────────────────────────────────────────────── */
     else if (incognita === 'relacion') {
-      if (isNaN(pH) || pH < 0 || pH > 14) { mostrarError('Ingresa un pH válido entre 0 y 14.'); return; }
-      if (isNaN(pKa)) { mostrarError('Ingresa el pKa del ácido débil.'); return; }
+      if (isNaN(pH) || pH < 0 || pH > 14) { mostrarError(T.errPH); return; }
+      if (isNaN(pKa)) { mostrarError(T.errPKa); return; }
 
       const exponente = pH - pKa;
       resultado       = Math.pow(10, exponente);
-      descripcion     = 'Relación [base conjugada] / [ácido débil]';
+      descripcion     = T.descRel;
       formula         = `[A⁻]/[HA] = 10^(pH − pKa) = 10^(${pH} − ${pKa}) = 10^${exponente.toFixed(4)}`;
 
       /* Expresamos la relación de forma legible */
       let relacionTexto;
       if (resultado >= 1) {
-        relacionTexto = `${resultado.toFixed(4)} : 1  (más base que ácido)`;
+        relacionTexto = `${resultado.toFixed(4)} : 1  (${T.masBase})`;
       } else {
-        relacionTexto = `1 : ${(1/resultado).toFixed(4)}  (más ácido que base)`;
+        relacionTexto = `1 : ${(1/resultado).toFixed(4)}  (${T.masAcido})`;
       }
 
       if (Math.abs(exponente) > 1) {
-        relacionTexto += ' — ⚠️ el pH está a más de 1 unidad del pKa: elige un ácido con pKa más cercano al pH buscado';
+        relacionTexto += T.avisoLejos;
       }
       mostrarResultado(`[A⁻]/[HA] = ${QCFormato.num(resultado, 4)}`, descripcion + ` — ${relacionTexto}`, formula);
     }
@@ -183,7 +221,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function mostrarError(mensaje) {
     mensaje = conComa(mensaje);
     bloqueResultado.classList.add('resultado--error');
-    etiquetaResultado.textContent = 'Error';
+    etiquetaResultado.textContent = T.error;
     valorResultado.textContent    = mensaje;
     formulaResultado.textContent  = '';
     bloqueResultado.classList.add('visible');
