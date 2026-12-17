@@ -13,7 +13,25 @@
 
 document.addEventListener('DOMContentLoaded', function () {
 
-  function conComa(s) { return String(s).replace(/(\d)\.(\d)/g, '$1,$2'); }
+  /* Idioma de la página: la misma lógica sirve para /herramientas/ (es) y /en/tools/ (en) */
+  const EN = (document.documentElement.lang || '').slice(0, 2) === 'en';
+  const T = EN ? {
+    error: 'Error',
+    errNumero: 'Enter a valid number.',
+    errIguales: 'Choose different units to convert from and to.',
+    errK: 'A Kelvin value cannot be negative (0 K is absolute zero).',
+    errC: 'A °C value cannot be below −273.15 (absolute zero).',
+    errF: 'A °F value cannot be below −459.67 (absolute zero).',
+  } : {
+    error: 'Error',
+    errNumero: 'Ingresa un valor numérico válido.',
+    errIguales: 'Elige unidades diferentes de origen y destino.',
+    errK: 'El valor en Kelvin no puede ser negativo (0 K es el cero absoluto).',
+    errC: 'El valor en °C no puede ser menor a −273,15 (cero absoluto).',
+    errF: 'El valor en °F no puede ser menor a −459,67 (cero absoluto).',
+  };
+
+  function conComa(s) { return EN ? String(s) : String(s).replace(/(\d)\.(\d)/g, '$1,$2'); }
 
   const inputValor      = document.getElementById('valor-temp');
   const selectDe        = document.getElementById('unidad-de');
@@ -46,31 +64,31 @@ document.addEventListener('DOMContentLoaded', function () {
     const a     = selectA.value;
 
     if (isNaN(valor)) {
-      mostrarError('Ingresa un valor numérico válido.');
+      mostrarError(T.errNumero);
       return;
     }
 
     /* Validamos que no sea la misma unidad */
     if (de === a) {
-      mostrarError('Elige unidades diferentes de origen y destino.');
+      mostrarError(T.errIguales);
       return;
     }
 
     /* Validamos que Kelvin no sea negativo (cero absoluto = 0 K) */
     if (de === 'K' && valor < 0) {
-      mostrarError('El valor en Kelvin no puede ser negativo (0 K es el cero absoluto).');
+      mostrarError(T.errK);
       return;
     }
 
     /* Validamos que la temperatura en °C no baje de -273.15 */
     if (de === 'C' && valor < -273.15) {
-      mostrarError('El valor en °C no puede ser menor a −273,15 (cero absoluto).');
+      mostrarError(T.errC);
       return;
     }
 
     /* En °F el cero absoluto es −459,67 */
     if (de === 'F' && valor < -459.67) {
-      mostrarError('El valor en °F no puede ser menor a −459,67 (cero absoluto).');
+      mostrarError(T.errF);
       return;
     }
 
@@ -138,7 +156,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function mostrarError(mensaje) {
     bloqueResultado.classList.add('resultado--error');
-    etiquetaResultado.textContent = 'Error';
+    etiquetaResultado.textContent = T.error;
     valorResultado.textContent    = mensaje;
     formulaResultado.textContent  = '';
     bloqueResultado.classList.add('visible');
