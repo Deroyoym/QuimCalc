@@ -300,11 +300,14 @@ document.addEventListener('DOMContentLoaded', function () {
     if (window.QCSiguientePaso) {
       QCSiguientePaso.mostrar([
         { titulo: 'Comparar el LOD y el LOQ con otros métodos', detalle: 'Blanco o señal/ruido; la pendiente y el Se de esta recta ya van cargados',
-          herramienta: 'lod-loq', params: { metodo: 'curva', pendiente: reg.m, 'se-regresion': reg.Se } },
+          herramienta: 'lod-loq', params: { metodo: 'curva', pendiente: reg.m, 'se-regresion': reg.Se },
+          en: { titulo: 'Compare LOD and LOQ with other methods', detalle: 'Blank or signal-to-noise; the slope and Se of this line are already filled in' } },
         { titulo: 'Preparar los patrones por diluciones seriadas', detalle: 'Tabla de volúmenes para cada tubo',
-          herramienta: 'diluciones-seriadas', params: {} },
+          herramienta: 'diluciones-seriadas', params: {},
+          en: { titulo: 'Prepare the standards by serial dilution', detalle: 'Volume table for each tube' } },
         { titulo: 'Verificar la exactitud con un ensayo de recuperación', detalle: '% de recuperación, sesgo y CV',
-          herramienta: 'recuperacion-error', params: {} }
+          herramienta: 'recuperacion-error', params: {},
+          en: { titulo: 'Check accuracy with a recovery test', detalle: '% recovery, bias and CV' } }
       ]);
     }
   }

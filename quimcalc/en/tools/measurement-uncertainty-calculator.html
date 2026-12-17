@@ -36,6 +36,7 @@
   <meta property="og:image" content="https://quimcalc.com/assets/og-image.png">
   <meta property="og:site_name" content="QuimCalc">
   <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Measurement Uncertainty Calculator (GUM Type A/B) | QuimCalc">
   <meta name="twitter:description" content="Free GUM uncertainty budget in your browser: Type A and B components, combined and expanded uncertainty (k = 2). No paid templates. For ISO/IEC 17025.">
@@ -126,6 +127,32 @@
   }
   </script>
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://quimcalc.com/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://quimcalc.com/en/index.html#tools"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Measurement Uncertainty",
+        "item": "https://quimcalc.com/en/tools/measurement-uncertainty-calculator.html"
+      }
+    ]
+  }
+  </script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
@@ -159,6 +186,7 @@
         <nav class="header__nav" aria-label="Main navigation">
           <a href="/en/#tools" class="activo">Tools</a>
           <a href="../blog/index.html">Blog</a>
+          <a href="../downloads.html">Downloads</a>
           <a href="../about.html">About</a>
           <a href="../contact.html">Contact</a>
           <a href="../../herramientas/incertidumbre.html" class="header__idioma" hreflang="es" lang="es" title="Versión en español">ES</a>
@@ -172,6 +200,8 @@
 
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/en/">Home</a>
+        <span aria-hidden="true">›</span>
+        <a href="/en/#tools">Tools</a>
         <span aria-hidden="true">›</span>
         <span>Measurement Uncertainty</span>
       </nav>
@@ -401,10 +431,20 @@
 
       </section>
 
+      <!-- planilla:inicio -->
+      <aside class="bloque-planilla" aria-label="Related Excel template" data-planilla="calibracion-de-equipos">
+        <p class="bloque-planilla__etiqueta">Excel template</p>
+        <p class="bloque-planilla__texto">Still tracking balances, pH meters and pipettes on paper? This template calculates the next due dates, checks pipettes gravimetrically and flags which equipment is overdue. No macros.</p>
+        <a href="https://yedro.gumroad.com/l/ldicea" class="btn btn--primario bloque-planilla__btn" target="_blank" rel="noopener">See the template (US$15) →</a>
+        <a href="../downloads.html" class="bloque-planilla__mas">See all downloads</a>
+        <script src="../../js/planillas.js" defer></script>
+      </aside>
+      <!-- planilla:fin -->
+
       <div class="bloque-blog-relacionado bloque-profundizar">
-        <p class="bloque-blog-relacionado__etiqueta">Related tools</p>
+        <p class="bloque-blog-relacionado__etiqueta">Further reading</p>
         <ul class="otras-conversiones">
-          <li><a href="lod-loq-calculator.html">LOD and LOQ Calculator</a>: limit of detection and limit of quantitation by three methods (blank, calibration curve and signal-to-noise), for method validation under ISO/IEC 17025.</li>
+          <li><a href="../blog/titration-uncertainty-budget-example.html">Titration uncertainty budget: a worked example (GUM)</a>: a full GUM uncertainty budget for standardizing 0.1 M NaOH with KHP: balance, purity, burette tolerance, temperature and repeatability, combined and expanded to k = 2.</li>
         </ul>
       </div>
 
@@ -445,6 +485,7 @@
           <p class="footer__titulo">Project</p>
           <ul class="footer__lista">
             <li><a href="../about.html">About</a></li>
+            <li><a href="../downloads.html">Downloads</a></li>
             <li><a href="../contact.html">Contact</a></li>
             <li><a href="../privacy.html">Privacy</a></li>
             <li><a href="../terms.html">Terms of use</a></li>
@@ -457,6 +498,7 @@
 
   <script src="../../js/medicion.js"></script>
   <script src="../../herramientas/js/incertidumbre.js"></script>
+  <script src="../../js/siguiente-paso.js"></script>
 
   <!-- Copy U, k and the level of confidence into the "How to report" card -->
   <script>

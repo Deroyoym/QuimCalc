@@ -36,6 +36,7 @@
   <meta property="og:image" content="https://quimcalc.com/assets/og-image.png">
   <meta property="og:site_name" content="QuimCalc">
   <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Dilution Calculator C1V1 = C2V2, with Examples | QuimCalc">
   <meta name="twitter:description" content="Free C1V1 = C2V2 dilution calculator: leave one field empty and it solves for the unknown, with the dilution factor and the diluent volume to add.">
@@ -65,7 +66,7 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
+    "@type": "SoftwareApplication",
     "dateModified": "2026-12-17",
     "name": "Dilution Calculator (C1V1 = C2V2)",
     "description": "Solve the dilution equation C1V1 = C2V2 for any one unknown: initial concentration, volume to take, final concentration or final volume.",
@@ -184,6 +185,7 @@
         <nav class="header__nav" aria-label="Main navigation">
           <a href="/en/#tools" class="activo">Tools</a>
           <a href="../blog/index.html">Blog</a>
+          <a href="../downloads.html">Downloads</a>
           <a href="../about.html">About</a>
           <a href="../contact.html">Contact</a>
           <a href="../../herramientas/calculadora-diluciones.html" class="header__idioma" hreflang="es" lang="es" title="Versión en español">ES</a>
@@ -333,6 +335,25 @@
         </ul>
       </div>
 
+      <!-- planilla:inicio -->
+      <aside class="bloque-planilla" aria-label="Related Excel template" data-planilla="preparacion-de-soluciones">
+        <p class="bloque-planilla__etiqueta">Excel template</p>
+        <p class="bloque-planilla__texto">Do you prepare solutions every week? This template calculates how much to weigh or measure, corrected for purity and density, keeps the factor of each standardization and builds the log and the bottle labels. No macros.</p>
+        <a href="https://yedro.gumroad.com/l/bgbccf" class="btn btn--primario bloque-planilla__btn" target="_blank" rel="noopener">See the template (US$12) →</a>
+        <a href="../downloads.html" class="bloque-planilla__mas">See all downloads</a>
+        <script src="../../js/planillas.js" defer></script>
+      </aside>
+      <!-- planilla:fin -->
+
+      <div class="bloque-blog-relacionado bloque-profundizar">
+        <p class="bloque-blog-relacionado__etiqueta">Further reading</p>
+        <ul class="otras-conversiones">
+          <li><a href="../blog/how-to-prepare-standard-solutions.html">How to Prepare a Standard Solution: 5 Steps and Which Primary Standard to Use</a>: the 5 steps to prepare an accurate standard solution, which primary standard goes with each titrant and how to dry it, and the common mistakes that bias a titration.</li>
+          <li><a href="molarity-calculator.html">Molarity Calculator: How Much to Weigh</a>: find how many grams to weigh for a molar solution, corrected for reagent purity.</li>
+          <li><a href="../blog/c1v1-c2v2-dilution-formula.html">C₁V₁ = C₂V₂ Dilution Formula: What It Means, How to Use It, and Examples</a>: how much stock solution to take for a dilution: the C₁V₁ = C₂V₂ formula, which units you can use, three worked examples, the dilution factor and the mistakes that throw results off.</li>
+        </ul>
+      </div>
+
       <p class="ayuda">This calculator is also available <a href="../../herramientas/calculadora-diluciones.html" hreflang="es" lang="es">in Spanish</a>.</p>
 
     </div>
@@ -370,6 +391,7 @@
           <p class="footer__titulo">Project</p>
           <ul class="footer__lista">
             <li><a href="../about.html">About</a></li>
+            <li><a href="../downloads.html">Downloads</a></li>
             <li><a href="../contact.html">Contact</a></li>
             <li><a href="../privacy.html">Privacy</a></li>
             <li><a href="../terms.html">Terms of use</a></li>
@@ -383,6 +405,7 @@
   <script src="../../js/formato-numero.js"></script>
   <script src="../../js/medicion.js"></script>
   <script src="../../herramientas/js/diluciones.js"></script>
+  <script src="../../js/siguiente-paso.js"></script>
   <script type="module" src="../../js/init-speed-insights.js"></script>
   <script src="../../js/pwa-register.js"></script>
   <script src="../../js/historial.js"></script>

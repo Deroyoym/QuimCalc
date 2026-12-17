@@ -20,12 +20,44 @@
 
    Los números viajan con punto decimal; en las páginas en español,
    entrada-decimal.js los muestra con coma.
+
+   En inglés: cada opción puede traer sus textos en `en: { titulo, detalle }`;
+   los slugs de herramientas y las URLs de artículos se escriben en español
+   y acá se cambian por su par en inglés (SLUG_EN y POST_EN). En GA4,
+   «desde» y «hacia» van siempre con el slug español, igual que en medicion.js.
    ============================================================ */
 (function () {
   'use strict';
 
   var EN = (document.documentElement.lang || '').slice(0, 2) === 'en';
-  var pagina = (location.pathname.split('/').pop() || '').replace('.html', '');
+
+  /* Pares español → inglés de las herramientas y artículos que se enlazan desde acá */
+  var SLUG_EN = {
+    'calculadora-diluciones': 'dilution-calculator',
+    'conversor-concentracion': 'concentration-converter',
+    'solucion-desde-solido': 'solution-from-solid-calculator',
+    'lod-loq': 'lod-loq-calculator',
+    'diluciones-seriadas': 'serial-dilution-calculator',
+    'recuperacion-error': 'recovery-bias-calculator',
+    'factor-correccion-estandarizacion': 'titrant-standardization-calculator',
+    'conversor-ppm-mgl': 'ppm-to-mg-l-converter',
+    'calculadora-molaridad': 'molarity-calculator',
+    'diluciones-reactivo-comercial': 'concentrated-acid-dilution-calculator',
+    'curva-calibracion': 'calibration-curve-calculator',
+    'calculadora-normalidad': 'normality-calculator'
+  };
+  var POST_EN = {
+    'que-son-las-ppm-y-como-convertirlas': 'what-is-ppm-and-how-to-convert-it',
+    'normalidad-vs-molaridad': 'normality-vs-molarity',
+    'como-preparar-soluciones-estandar-correctamente': 'how-to-prepare-standard-solutions',
+    'como-preparar-hcl-1m-desde-hcl-37': 'how-to-prepare-1m-hcl-from-37-hcl'
+  };
+  var SLUG_ES = {};
+  Object.keys(SLUG_EN).forEach(function (k) { SLUG_ES[SLUG_EN[k]] = k; });
+
+  var archivo = (location.pathname.split('/').pop() || '').replace('.html', '');
+  /* Slug español de esta página (para GA4 y los nombres del aviso) */
+  var pagina = SLUG_ES[archivo] || archivo;
 
   /* Nombres para el aviso «Traje los datos desde…» */
   var NOMBRES = {
@@ -34,6 +66,13 @@
     'diluciones-reactivo-comercial': 'la dilución desde reactivo comercial',
     'curva-calibracion': 'la curva de calibración',
     'calculadora-normalidad': 'la calculadora de normalidad'
+  };
+  var NOMBRES_EN = {
+    'conversor-ppm-mgl': 'the ppm ↔ mg/L converter',
+    'calculadora-molaridad': 'the molarity calculator',
+    'diluciones-reactivo-comercial': 'the concentrated acid dilution calculator',
+    'curva-calibracion': 'the calibration curve calculator',
+    'calculadora-normalidad': 'the normality calculator'
   };
 
   /* Número → texto corto para la URL (6 cifras significativas, sin ceros de más) */
@@ -63,6 +102,12 @@
       (EN ? 'What do you need next?' : '¿Y ahora qué necesitas?') + '</h2><ul class="siguiente-paso__lista">';
     opciones.forEach(function (o) {
       var href = o.url || '';
+      var titulo = (EN && o.en && o.en.titulo) || o.titulo;
+      var detalle = EN && o.en ? o.en.detalle : o.detalle;
+      if (EN && href) {
+        var post = href.replace(/^.*\//, '').replace('.html', '');
+        if (POST_EN[post]) href = '../blog/' + POST_EN[post] + '.html';
+      }
       if (o.herramienta) {
         var q = new URLSearchParams();
         Object.keys(o.params || {}).forEach(function (k) {
@@ -70,12 +115,12 @@
           if (v !== '') q.set(k, v);
         });
         q.set('desde', pagina);
-        href = o.herramienta + '.html?' + q.toString();
+        href = ((EN && SLUG_EN[o.herramienta]) || o.herramienta) + '.html?' + q.toString();
       }
-      var hacia = o.herramienta || href.replace(/^.*\//, '').replace('.html', '');
+      var hacia = o.herramienta || (o.url || href).replace(/^.*\//, '').replace('.html', '');
       html += '<li><a class="siguiente-paso__opcion" href="' + href + '" data-hacia="' + hacia + '">' +
-        '<span class="siguiente-paso__texto"><strong>' + o.titulo + '</strong>' +
-        (o.detalle ? '<span>' + o.detalle + '</span>' : '') + '</span>' +
+        '<span class="siguiente-paso__texto"><strong>' + titulo + '</strong>' +
+        (detalle ? '<span>' + detalle + '</span>' : '') + '</span>' +
         '<span class="siguiente-paso__flecha" aria-hidden="true">›</span></a></li>';
     });
     html += '</ul>';
@@ -118,7 +163,8 @@
       aviso.className = 'siguiente-paso__aviso';
       aviso.setAttribute('role', 'status');
       aviso.textContent = (EN ? 'We filled in the data you brought' : 'Completamos los datos que traes') +
-        (desde && NOMBRES[desde] && !EN ? ' desde ' + NOMBRES[desde] : '') +
+        (desde && !EN && NOMBRES[desde] ? ' desde ' + NOMBRES[desde] : '') +
+        (desde && EN && NOMBRES_EN[desde] ? ' from ' + NOMBRES_EN[desde] : '') +
         (EN ? '. Fill in the rest and calculate.' : '. Completa lo que falta y calcula.');
       calc.insertBefore(aviso, calc.firstChild);
       /* Foco en el primer campo vacío y visible */

@@ -35,6 +35,7 @@
   <meta property="og:image" content="https://quimcalc.com/assets/og-image.png">
   <meta property="og:site_name" content="QuimCalc">
   <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Standardization Factor Calculator: NaOH, HCl | QuimCalc">
   <meta name="twitter:description" content="Calculate the correction factor of NaOH, HCl, EDTA or thiosulfate from a primary standard (KHP, Na₂CO₃...). Up to 5 replicates, mean and CV %. Free.">
@@ -183,6 +184,7 @@
         <nav class="header__nav" aria-label="Main navigation">
           <a href="/en/#tools" class="activo">Tools</a>
           <a href="../blog/index.html">Blog</a>
+          <a href="../downloads.html">Downloads</a>
           <a href="../about.html">About</a>
           <a href="../contact.html">Contact</a>
           <a href="../../herramientas/factor-correccion-estandarizacion.html" class="header__idioma" hreflang="es" lang="es" title="Versión en español">ES</a>
@@ -341,13 +343,26 @@
           </ul>
         </div>
 
+      <!-- planilla:inicio -->
+      <aside class="bloque-planilla" aria-label="Related Excel template" data-planilla="preparacion-de-soluciones">
+        <p class="bloque-planilla__etiqueta">Excel template</p>
+        <p class="bloque-planilla__texto">Do you prepare solutions every week? This template calculates how much to weigh or measure, corrected for purity and density, keeps the factor of each standardization and builds the log and the bottle labels. No macros.</p>
+        <a href="https://yedro.gumroad.com/l/bgbccf" class="btn btn--primario bloque-planilla__btn" target="_blank" rel="noopener">See the template (US$12) →</a>
+        <a href="../downloads.html" class="bloque-planilla__mas">See all downloads</a>
+        <script src="../../js/planillas.js" defer></script>
+      </aside>
+      <!-- planilla:fin -->
+
         <div class="bloque-blog-relacionado bloque-profundizar">
-          <p class="bloque-blog-relacionado__etiqueta">Further reading (in Spanish)</p>
+          <p class="bloque-blog-relacionado__etiqueta">Further reading</p>
           <ul class="otras-conversiones">
-            <li><a href="../../blog/posts/errores-comunes-titulacion.html" hreflang="es">The 5 most common titration errors</a> (in Spanish): including not standardizing the titrant.</li>
-            <li><a href="../../blog/posts/como-preparar-hcl-1m-desde-hcl-37.html" hreflang="es">How to prepare and standardize 1 M HCl</a> (in Spanish): starting from 37 % reagent.</li>
-            <li><a href="../../blog/posts/como-preparar-soluciones-estandar-correctamente.html" hreflang="es">How to prepare standard solutions correctly</a> (in Spanish): weighing, making up to the mark and storage.</li>
-            <li><a href="../../blog/posts/como-armar-presupuesto-incertidumbre-volumetria.html" hreflang="es">How to build an uncertainty budget for titrations</a> (in Spanish): which error sources to combine.</li>
+            <li><a href="../blog/how-to-standardize-naoh-with-khp.html">How to Standardize NaOH with KHP and Calculate the Correction Factor</a>: to standardize 0.1 M NaOH you weigh about 0.51 g of KHP.</li>
+            <li><a href="../blog/common-titration-errors.html">5 Common Titration Errors and How to Avoid Them</a>: from titrant standardization to the end point: the five systematic errors that most often bias acid-base and redox titrations, with their causes, their effect on the result and how to fix each one.</li>
+            <li><a href="../blog/how-to-prepare-1m-hcl-from-37-hcl.html">How to Prepare 1 M HCl from 37% Concentrated HCl</a>: 37% HCl is about 12.1 M, so 1 L of 1 M HCl takes about 83 mL of concentrated acid.</li>
+            <li><a href="../blog/how-to-prepare-standard-solutions.html">How to Prepare a Standard Solution: 5 Steps and Which Primary Standard to Use</a>: the 5 steps to prepare an accurate standard solution, which primary standard goes with each titrant and how to dry it, and the common mistakes that bias a titration.</li>
+            <li><a href="../blog/titration-uncertainty-budget-example.html">Titration uncertainty budget: a worked example (GUM)</a>: a full GUM uncertainty budget for standardizing 0.1 M NaOH with KHP: balance, purity, burette tolerance, temperature and repeatability, combined and expanded to k = 2.</li>
+            <li><a href="../blog/grubbs-vs-dixon-q-test.html">Grubbs vs Dixon Q test: which outlier test should you use?</a>: dixon's Q test suits 3 to 7 results; Grubbs' test is the ISO 5725 choice from there on.</li>
+            <li><a href="karl-fischer-calculator.html">Karl Fischer Calculator: Reagent Titer and Water Content</a>: calculate the Karl Fischer titer with water, sodium tartrate or a standard, and % water by volumetric or coulometric KF, with CV %.</li>
           </ul>
         </div>
 
@@ -389,6 +404,7 @@
           <p class="footer__titulo">Project</p>
           <ul class="footer__lista">
             <li><a href="../about.html">About</a></li>
+            <li><a href="../downloads.html">Downloads</a></li>
             <li><a href="../contact.html">Contact</a></li>
             <li><a href="../privacy.html">Privacy</a></li>
             <li><a href="../terms.html">Terms of use</a></li>
@@ -401,6 +417,7 @@
 
   <script src="../../js/formato-numero.js"></script>
   <script src="../../herramientas/js/masas-atomicas.js"></script>
+  <script src="../../js/siguiente-paso.js"></script>
   <script src="../../js/medicion.js"></script>
   <script src="../../herramientas/js/factor-correccion-estandarizacion.js"></script>
   <script type="module" src="../../js/init-speed-insights.js"></script>

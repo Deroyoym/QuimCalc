@@ -108,11 +108,14 @@ document.addEventListener('DOMContentLoaded', function () {
       QCSiguientePaso.mostrar([
         { titulo: 'Ver los pasos de preparación', detalle: 'Con la corrección por pureza y cómo aforar',
           herramienta: 'solucion-desde-solido',
-          params: { 'c-deseada': molaridad, 'unidad-c': 'mol/L', 'v-final': volumen, 'unidad-v': unidad, 'masa-molar': pesoMolecular, pureza: pureza } },
+          params: { 'c-deseada': molaridad, 'unidad-c': 'mol/L', 'v-final': volumen, 'unidad-v': unidad, 'masa-molar': pesoMolecular, pureza: pureza },
+          en: { titulo: 'See the preparation steps', detalle: 'With the purity correction and how to make up to volume' } },
         { titulo: 'Diluir esta solución', detalle: 'Paso ' + conComa(QCFormato.num(molaridad, 6, true)) + ' mol/L a la calculadora C₁V₁ = C₂V₂',
-          herramienta: 'calculadora-diluciones', params: { c1: molaridad } },
+          herramienta: 'calculadora-diluciones', params: { c1: molaridad },
+          en: { titulo: 'Dilute this solution', detalle: 'Takes ' + QCFormato.num(molaridad, 6, true) + ' mol/L to the C₁V₁ = C₂V₂ calculator' } },
         { titulo: 'Cómo preparar una solución estándar', detalle: 'Artículo · pesada, aforo y un ejemplo resuelto',
-          url: '../blog/posts/como-preparar-soluciones-estandar-correctamente.html' }
+          url: '../blog/posts/como-preparar-soluciones-estandar-correctamente.html',
+          en: { titulo: 'How to prepare a standard solution', detalle: 'Article · weighing, making up to volume and a worked example' } }
       ]);
     }
   });

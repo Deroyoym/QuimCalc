@@ -97,11 +97,14 @@ document.addEventListener('DOMContentLoaded', function () {
       const mglTxt = conComa(formatear(mgl));
       QCSiguientePaso.mostrar([
         { titulo: 'Preparar este patrón diluyendo', detalle: 'Paso ' + mglTxt + ' mg/L a la calculadora C₁V₁ = C₂V₂',
-          herramienta: 'calculadora-diluciones', params: { c1: mgl } },
+          herramienta: 'calculadora-diluciones', params: { c1: mgl },
+          en: { titulo: 'Prepare this standard by dilution', detalle: 'Takes ' + mglTxt + ' mg/L to the C₁V₁ = C₂V₂ calculator' } },
         { titulo: 'Pasarlo a molaridad', detalle: 'Con la masa molar del soluto',
-          herramienta: 'conversor-concentracion', params: { valor: mgl, 'unidad-entrada': 'mg/L' } },
+          herramienta: 'conversor-concentracion', params: { valor: mgl, 'unidad-entrada': 'mg/L' },
+          en: { titulo: 'Convert it to molarity', detalle: 'Using the molar mass of the solute' } },
         { titulo: 'Entender cuándo ppm ≠ mg/L', detalle: 'Artículo · densidad, sólidos y gases',
-          url: '../blog/posts/que-son-las-ppm-y-como-convertirlas.html' }
+          url: '../blog/posts/que-son-las-ppm-y-como-convertirlas.html',
+          en: { titulo: 'When ppm ≠ mg/L', detalle: 'Article · density, solids and gases' } }
       ]);
     }
 
