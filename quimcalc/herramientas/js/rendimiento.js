@@ -11,7 +11,41 @@
 
 document.addEventListener('DOMContentLoaded', function () {
 
-  function conComa(s) { return String(s).replace(/(\d)\.(\d)/g, '$1,$2'); }
+  /* Idioma de la página: la misma lógica sirve para /herramientas/ (es) y /en/tools/ (en) */
+  const EN = (document.documentElement.lang || '').slice(0, 2) === 'en';
+  const T = EN ? {
+    obt: 'Actual yield', teo: 'Theoretical yield', rend: 'Percent yield',
+    errUno: 'Leave exactly one field empty to calculate the unknown.',
+    errFaltan: f => `Fill in all fields but one. Missing: ${f}.`,
+    errObt: 'The actual yield must be greater than zero.',
+    errTeo: 'The theoretical yield must be greater than zero.',
+    errRend: 'The percent yield must be between 0 and 100%.',
+    descRend: 'Percent yield',
+    aviso100: ' — ⚠️ above 100 %: the product is probably wet, impure or contains residual solvent. Check the drying and purity, and the theoretical yield too.',
+    fRend: '% yield',
+    descTeo: 'Theoretical yield',
+    fTeo: 'Theoretical yield',
+    descObt: 'Expected actual yield',
+    fObt: 'Actual yield',
+    error: 'Error'
+  } : {
+    obt: 'Masa obtenida', teo: 'Masa teórica', rend: '% Rendimiento',
+    errUno: 'Deja exactamente un campo vacío para calcular la incógnita.',
+    errFaltan: f => `Completa todos los campos menos uno. Faltan: ${f}.`,
+    errObt: 'La masa obtenida debe ser mayor a cero.',
+    errTeo: 'La masa teórica debe ser mayor a cero.',
+    errRend: 'El rendimiento debe estar entre 0 y 100%.',
+    descRend: '% de Rendimiento',
+    aviso100: ' — ⚠️ supera el 100 %: el producto probablemente está húmedo, impuro o con restos de solvente. Revisa el secado y la pureza, y también la masa teórica.',
+    fRend: '% Rend.',
+    descTeo: 'Masa teórica',
+    fTeo: 'Masa teórica',
+    descObt: 'Masa obtenida esperada',
+    fObt: 'Masa obtenida',
+    error: 'Error'
+  };
+
+  function conComa(s) { return EN ? String(s) : String(s).replace(/(\d)\.(\d)/g, '$1,$2'); }
 
   const inputObtenida  = document.getElementById('masa-obtenida');
   const inputTeorica   = document.getElementById('masa-teorica');
@@ -30,55 +64,55 @@ document.addEventListener('DOMContentLoaded', function () {
 
     /* Contamos cuántos campos están vacíos */
     const vacios = [
-      isNaN(mObt) ? 'Masa obtenida' : null,
-      isNaN(mTeo) ? 'Masa teórica'  : null,
-      isNaN(rend) ? '% Rendimiento' : null,
+      isNaN(mObt) ? T.obt  : null,
+      isNaN(mTeo) ? T.teo  : null,
+      isNaN(rend) ? T.rend : null,
     ].filter(Boolean);
 
     if (vacios.length === 0) {
-      mostrarError('Deja exactamente un campo vacío para calcular la incógnita.');
+      mostrarError(T.errUno);
       return;
     }
     if (vacios.length > 1) {
-      mostrarError(`Completa todos los campos menos uno. Faltan: ${vacios.join(', ')}.`);
+      mostrarError(T.errFaltan(vacios.join(', ')));
       return;
     }
 
     /* Validamos que los valores conocidos sean positivos */
-    if (!isNaN(mObt) && mObt <= 0) { mostrarError('La masa obtenida debe ser mayor a cero.'); return; }
-    if (!isNaN(mTeo) && mTeo <= 0) { mostrarError('La masa teórica debe ser mayor a cero.'); return; }
-    if (!isNaN(rend) && (rend <= 0 || rend > 100)) { mostrarError('El rendimiento debe estar entre 0 y 100%.'); return; }
+    if (!isNaN(mObt) && mObt <= 0) { mostrarError(T.errObt); return; }
+    if (!isNaN(mTeo) && mTeo <= 0) { mostrarError(T.errTeo); return; }
+    if (!isNaN(rend) && (rend <= 0 || rend > 100)) { mostrarError(T.errRend); return; }
 
     let resultado, descripcion, formula;
     const incognita = vacios[0];
 
     /* ── Calcular % de rendimiento ── */
-    if (incognita === '% Rendimiento') {
+    if (incognita === T.rend) {
       resultado   = (mObt / mTeo) * 100;
-      descripcion = '% de Rendimiento';
+      descripcion = T.descRend;
       /* Más del 100 % ocurre con producto húmedo o impuro: se muestra con aviso */
       if (mObt > mTeo) {
-        descripcion += ' — ⚠️ supera el 100 %: el producto probablemente está húmedo, impuro o con restos de solvente. Revisa el secado y la pureza, y también la masa teórica.';
+        descripcion += T.aviso100;
       }
-      formula     = `% Rend. = (${mObt} g / ${mTeo} g) × 100`;
+      formula     = `${T.fRend} = (${mObt} g / ${mTeo} g) × 100`;
     }
 
     /* ── Calcular masa teórica ── */
-    else if (incognita === 'Masa teórica') {
+    else if (incognita === T.teo) {
       resultado   = (mObt * 100) / rend;
-      descripcion = 'Masa teórica';
-      formula     = `Masa teórica = (${mObt} g × 100) / ${rend}%`;
+      descripcion = T.descTeo;
+      formula     = `${T.fTeo} = (${mObt} g × 100) / ${rend}%`;
     }
 
     /* ── Calcular masa obtenida ── */
-    else if (incognita === 'Masa obtenida') {
+    else if (incognita === T.obt) {
       resultado   = (mTeo * rend) / 100;
-      descripcion = 'Masa obtenida esperada';
-      formula     = `Masa obtenida = (${mTeo} g × ${rend}%) / 100`;
+      descripcion = T.descObt;
+      formula     = `${T.fObt} = (${mTeo} g × ${rend}%) / 100`;
     }
 
     /* Unidad según incógnita */
-    const unidad = incognita === '% Rendimiento' ? '%' : ' g';
+    const unidad = incognita === T.rend ? '%' : ' g';
     mostrarResultado(resultado.toFixed(4) + unidad, descripcion, formula);
   });
 
@@ -96,7 +130,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function mostrarError(mensaje) {
     bloqueResultado.classList.add('resultado--error');
-    etiquetaResultado.textContent = 'Error';
+    etiquetaResultado.textContent = T.error;
     valorResultado.textContent    = mensaje;
     formulaResultado.textContent  = '';
     bloqueResultado.classList.add('visible');

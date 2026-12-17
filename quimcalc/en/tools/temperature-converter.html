@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" data-herramienta="conversor-temperatura">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Consent Mode v2: set before any Google tag (AdSense and gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // EEA, UK and Switzerland: denied until Google's consent banner grants it (AdSense > Privacy & messaging)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
+    // Rest of the world: denied until the visitor accepts our own notice (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+  <!-- Google AdSense: site tag only, no ad units. Loads Google's certified consent banner -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>
+
+  <title>Temperature Converter: °C, °F and Kelvin | QuimCalc</title>
+  <meta name="description" content="Convert Celsius to Fahrenheit, Fahrenheit to Celsius and either one to Kelvin, with the formula shown. Lab reference points included. Free.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quimcalc.com/en/tools/temperature-converter.html">
+  <meta property="og:title" content="Temperature Converter: °C, °F and Kelvin | QuimCalc">
+  <meta property="og:description" content="Convert Celsius to Fahrenheit, Fahrenheit to Celsius and either one to Kelvin, with the formula shown. Lab reference points included. Free.">
+  <meta property="og:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta property="og:site_name" content="QuimCalc">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Temperature Converter: °C, °F and Kelvin | QuimCalc">
+  <meta name="twitter:description" content="Convert Celsius to Fahrenheit, Fahrenheit to Celsius and either one to Kelvin, with the formula shown. Lab reference points included. Free.">
+  <meta name="twitter:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta name="author" content="QuimCalc">
+  <link rel="canonical" href="https://quimcalc.com/en/tools/temperature-converter.html">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="es" href="https://quimcalc.com/herramientas/conversor-temperatura.html">
+  <link rel="alternate" hreflang="en" href="https://quimcalc.com/en/tools/temperature-converter.html">
+  <link rel="alternate" hreflang="x-default" href="https://quimcalc.com/herramientas/conversor-temperatura.html">
+  <!-- /hreflang -->
+
+  <link rel="preload" href="../../styles.css" as="style">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="manifest" href="../../assets/site.webmanifest">
+  <meta name="theme-color" content="#1C2E22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QuimCalc">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "dateModified": "2026-12-17",
+    "name": "Temperature Converter (°C / °F / K)",
+    "description": "Convert between Celsius, Fahrenheit and Kelvin instantly, with the formula used.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "url": "https://quimcalc.com/en/tools/temperature-converter.html",
+    "featureList": [
+      "Celsius to Fahrenheit and Kelvin",
+      "Fahrenheit to Celsius and Kelvin",
+      "Kelvin to Celsius and Fahrenheit",
+      "Absolute zero check"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0"
+    },
+    "provider": {
+      "@type": "Organization",
+      "name": "QuimCalc",
+      "url": "https://quimcalc.com/en/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "dateModified": "2026-12-17",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I convert Celsius to Fahrenheit?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Multiply by 9/5 (or 1.8) and add 32: °F = °C × 9/5 + 32. For example, 37 °C × 1.8 + 32 = 98.6 °F. To go back, subtract 32 and multiply by 5/9: °C = (°F − 32) × 5/9."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do scientists use kelvin instead of Celsius?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Because the Kelvin scale is absolute: 0 K is absolute zero, the lowest possible temperature. This matters in equations such as the ideal gas law (PV = nRT), where T must be in kelvin for the equation to be valid. At 0 °C you have to enter T = 273.15 K; entering 0 would give a meaningless result."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the only temperature that is the same in °C and °F?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "−40°. It is the only point where the two scales meet: −40 °C = −40 °F. You can check it with the formula: °F = (−40 × 9/5) + 32 = −72 + 32 = −40."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://quimcalc.com/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://quimcalc.com/en/index.html#tools"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Temperature converter",
+        "item": "https://quimcalc.com/en/tools/temperature-converter.html"
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Tráfico interno: si este navegador está marcado (localStorage quimcalc_interno = 1), GA4 no envía datos -->
+  <script>
+    try {
+      if (localStorage.getItem('quimcalc_interno') === '1') {
+        window['ga-disable-G-JPQ3QTH9BN'] = true;
+      }
+    } catch (e) {}
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: defaults are set at the top of <head>
+    gtag('js', new Date());
+    gtag('config', 'G-JPQ3QTH9BN');
+  </script>
+  <script src="../../js/consent-banner.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="contenedor">
+      <div class="header__inner">
+        <a href="/en/" class="header__logo">Quim<span>Calc</span></a>
+        <nav class="header__nav" aria-label="Main navigation">
+          <a href="/en/#tools" class="activo">Tools</a>
+          <a href="../about.html">About</a>
+          <a href="../contact.html">Contact</a>
+          <a href="../../herramientas/conversor-temperatura.html" class="header__idioma" hreflang="es" lang="es" title="Versión en español">ES</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="pagina-herramienta">
+    <div class="contenedor">
+
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/en/">Home</a>
+        <span aria-hidden="true">›</span>
+        <a href="/en/#tools">Tools</a>
+        <span aria-hidden="true">›</span>
+        <span>Temperature converter</span>
+      </nav>
+
+      <div class="pagina-herramienta__encabezado">
+        <h1 class="pagina-herramienta__titulo">Temperature Converter</h1>
+        <p class="pagina-herramienta__descripcion">
+          Convert between degrees Celsius (°C), degrees Fahrenheit (°F) and kelvin (K) instantly, with the formula used.
+        </p>
+      </div>
+
+      <div class="calculadora" role="region" aria-label="Temperature converter">
+
+        <div class="campo-grupo">
+          <label for="valor-temp">Temperature to convert</label>
+          <input
+            type="number"
+            id="valor-temp"
+            name="valor-temp"
+            placeholder="e.g. 100"
+            step="any"
+            aria-describedby="ayuda-temp"
+          >
+          <span class="ayuda" id="ayuda-temp">Enter the numeric temperature value</span>
+        </div>
+
+        <div class="campo-fila" style="align-items: flex-start;">
+          <div class="campo-grupo" style="flex:1;">
+            <label for="unidad-de">From</label>
+            <select id="unidad-de" name="unidad-de">
+              <option value="C">°C — Celsius</option>
+              <option value="F">°F — Fahrenheit</option>
+              <option value="K">K — Kelvin</option>
+            </select>
+          </div>
+          <div class="campo-grupo" style="flex:1;">
+            <label for="unidad-a">To</label>
+            <select id="unidad-a" name="unidad-a">
+              <option value="F">°F — Fahrenheit</option>
+              <option value="K">K — Kelvin</option>
+              <option value="C">°C — Celsius</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="btn-calcular" class="btn btn--primario" type="button">
+          Convert →
+        </button>
+
+        <div id="resultado" class="resultado" role="alert" aria-live="polite">
+          <p class="resultado__etiqueta" id="resultado-etiqueta">Result</p>
+          <p class="resultado__valor"    id="resultado-valor">—</p>
+          <p class="resultado__formula"  id="resultado-formula"></p>
+        </div>
+
+      </div>
+
+      <section class="seccion-educativa" aria-labelledby="titulo-tabla">
+
+        <h2 id="titulo-tabla">Common reference values</h2>
+
+        <div class="ejemplo-bloque">
+          <strong>Key reference points</strong>
+          <p>Absolute zero: −273.15 °C = −459.67 °F = 0 K</p>
+          <p>Freezing point of water: 0 °C = 32 °F = 273.15 K</p>
+          <p>Standard room temperature: 25 °C = 77 °F = 298.15 K</p>
+          <p>Boiling point of water (1 atm): 100 °C = 212 °F = 373.15 K</p>
+          <p>Autoclave sterilization: 121 °C = 249.8 °F = 394.15 K</p>
+        </div>
+
+        <h2 id="formulas">Temperature conversion formulas</h2>
+
+        <div class="ejemplo-bloque">
+          <p>°F = °C × 9/5 + 32</p>
+          <p>°C = (°F − 32) × 5/9</p>
+          <p>K = °C + 273.15</p>
+          <p>K = (°F − 32) × 5/9 + 273.15</p>
+        </div>
+
+        <h2 id="titulo-explicacion">When is each scale used?</h2>
+        <p>
+          <strong>Celsius (°C)</strong> is the everyday scale in most countries and the usual one in laboratory practice. The degree Celsius is an SI derived unit, the same size as the kelvin.
+        </p>
+        <p>
+          <strong>Kelvin (K)</strong> is the SI base unit of thermodynamic temperature. It is used in scientific calculations (ideal gases, thermodynamics, spectroscopy) because 0 K is absolute zero, which avoids negative values in the equations. It is written without a degree sign: 298.15 K, not 298.15 °K.
+        </p>
+        <p>
+          <strong>Fahrenheit (°F)</strong> is the everyday scale in the United States. In the lab it still shows up on the setpoints of some ovens, incubators, autoclaves and refrigerators, and in older US procedures and equipment specifications.
+        </p>
+
+        <h2>Frequently asked questions</h2>
+
+        <div class="faq-item">
+          <h3>How do I convert Celsius to Fahrenheit?</h3>
+          <p>
+            Multiply by 9/5 (or 1.8) and add 32: °F = °C × 9/5 + 32. For example, 37 °C × 1.8 + 32 = 98.6 °F. To go back, subtract 32 and multiply by 5/9: °C = (°F − 32) × 5/9.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Why do scientists use kelvin instead of Celsius?</h3>
+          <p>
+            Because the Kelvin scale is absolute: 0 K is absolute zero, the lowest possible temperature. This matters in equations such as the ideal gas law (PV = nRT), where T must be in kelvin for the equation to be valid. At 0 °C you have to enter T = 273.15 K; entering 0 would give a meaningless result.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>What is the only temperature that is the same in °C and °F?</h3>
+          <p>
+            −40°. It is the only point where the two scales meet: −40 °C = −40 °F. You can check it with the formula: °F = (−40 × 9/5) + 32 = −72 + 32 = −40.
+          </p>
+        </div>
+
+
+
+      </section>
+
+      <p class="ayuda">This tool is also available <a href="../../herramientas/conversor-temperatura.html" hreflang="es" lang="es">in Spanish</a>.</p>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="contenedor">
+      <div class="footer__grid">
+        <div class="footer__col footer__col--marca">
+          <a href="/en/" class="footer__logo">Quim<span>Calc</span></a>
+          <p class="footer__texto">Free calculators for the chemistry lab. Made by <a href="../about.html" lang="es">Sebastián Yedro</a>.</p>
+          <p class="footer__texto"><a href="https://www.linkedin.com/in/sebastian-yedro" target="_blank" rel="noopener">LinkedIn</a></p>
+        </div>
+        <nav class="footer__col" aria-label="Tools">
+          <p class="footer__titulo">Tools</p>
+          <ul class="footer__lista">
+            <li><a href="calibration-curve-calculator.html">Calibration curve</a></li>
+            <li><a href="lod-loq-calculator.html">LOD and LOQ</a></li>
+            <li><a href="concentrated-acid-dilution-calculator.html">Concentrated acid dilution</a></li>
+            <li><a href="karl-fischer-calculator.html">Karl Fischer</a></li>
+            <li><a href="/en/#tools">All tools</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Project">
+          <p class="footer__titulo">Project</p>
+          <ul class="footer__lista">
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy.html">Privacy</a></li>
+            <li><a href="../terms.html">Terms of use</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer__legal">© 2026 QuimCalc — Tools for the chemistry lab.</p>
+    </div>
+  </footer>
+
+  <script src="../../js/medicion.js"></script>
+  <script src="../../herramientas/js/temperatura.js"></script>
+
+  <script type="module" src="../../js/init-speed-insights.js"></script>
+  <script src="../../js/pwa-register.js"></script>
+  <script src="../../js/historial.js"></script>
+  <script src="../../js/compartir.js"></script>
+  <script src="../../js/copiar-resultado.js"></script>
+
+</body>
+</html>

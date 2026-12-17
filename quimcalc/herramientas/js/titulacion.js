@@ -17,7 +17,55 @@
 
 document.addEventListener('DOMContentLoaded', function () {
 
-  function conComa(s) { return String(s).replace(/(\d)\.(\d)/g, '$1,$2'); }
+  /* Idioma de la página: la misma lógica sirve para /herramientas/ (es) y /en/tools/ (en) */
+  const EN = (document.documentElement.lang || '').slice(0, 2) === 'en';
+  const T = EN ? {
+    lblVtit: 'Titrant volume used (mL)',
+    lblVtitCalc: 'Titrant volume to calculate — leave empty',
+    phCalc: 'Calculated automatically',
+    phVtit: 'e.g. 12.5',
+    errNtit: 'Enter the titrant normality (greater than zero).',
+    errVtit: 'Enter the titrant volume used.',
+    errVm: 'Enter the sample volume.',
+    descN: 'Analyte normality',
+    faltaVal: 'Analyte valence (n) missing',
+    faltaValTxt: 'Enter the valence to calculate the molarity, the mass and the %.',
+    tMolar: 'Analyte molar concentration',
+    tMasa: 'Analyte mass in the aliquot',
+    fMasa: 'mass = M × V(sample in L) × MW',
+    tMatraz: 'Check the flask volume',
+    tMatrazTxt: 'The flask volume cannot be smaller than the titrated aliquot.',
+    tPct: '% analyte in the sample',
+    errNtit2: 'Enter the titrant normality.',
+    errNan: 'Enter the analyte normality.',
+    descV: 'Expected titrant volume',
+    an: 'analyte', tit: 'titrant', val: 'valence',
+    error: 'Error'
+  } : {
+    lblVtit: 'Volumen de titulante gastado (mL)',
+    lblVtitCalc: 'Volumen de titulante a calcular — deja vacío',
+    phCalc: 'Se calculará automáticamente',
+    phVtit: 'Ej: 12,5',
+    errNtit: 'Ingresa la normalidad del titulante (mayor a cero).',
+    errVtit: 'Ingresa el volumen de titulante gastado.',
+    errVm: 'Ingresa el volumen de la muestra.',
+    descN: 'Normalidad del analito',
+    faltaVal: 'Falta la valencia del analito',
+    faltaValTxt: 'Completa la valencia para calcular la molaridad, la masa y el %.',
+    tMolar: 'Concentración molar del analito',
+    tMasa: 'Masa del analito en la alícuota',
+    fMasa: 'masa = M × V(muestra en L) × PM',
+    tMatraz: 'Revisa el volumen del matraz',
+    tMatrazTxt: 'El volumen del matraz no puede ser menor que el de la alícuota titulada.',
+    tPct: '% del analito en la muestra',
+    errNtit2: 'Ingresa la normalidad del titulante.',
+    errNan: 'Ingresa la normalidad del analito.',
+    descV: 'Volumen de titulante esperado',
+    an: 'analito', tit: 'titulante', val: 'valencia',
+    error: 'Error'
+  };
+
+  function conComa(s) { return EN ? String(s) : String(s).replace(/(\d)\.(\d)/g, '$1,$2'); }
 
   /* ── Referencias ────────────────────────────────────────── */
   const selectModo       = document.getElementById('modo');
@@ -38,6 +86,7 @@ document.addEventListener('DOMContentLoaded', function () {
   /* Campos opcionales que aparecen solo en modo 1 */
   const grupoOpcionales = document.getElementById('grupo-opcionales');
   const campoVtit       = document.getElementById('campo-vtit');
+  const campoNanalito   = document.getElementById('campo-nanalito');
 
   /* ── Cambio de modo ─────────────────────────────────────── */
   selectModo.addEventListener('change', function () {
@@ -46,19 +95,21 @@ document.addEventListener('DOMContentLoaded', function () {
     /* Modo 2: calcular V titulante → es la incógnita */
     campoVtit.querySelector('label').textContent =
       modo === 'conc'
-        ? 'Volumen de titulante gastado (mL)'
-        : 'Volumen de titulante a calcular — deja vacío';
+        ? T.lblVtit
+        : T.lblVtitCalc;
 
     if (modo === 'vtit') {
       inputVtit.value = '';
-      inputVtit.placeholder = 'Se calculará automáticamente';
+      inputVtit.placeholder = T.phCalc;
       inputVtit.readOnly = true;
       grupoOpcionales.hidden = true;
     } else {
-      inputVtit.placeholder = 'Ej: 12,5';
+      inputVtit.placeholder = T.phVtit;
       inputVtit.readOnly = false;
       grupoOpcionales.hidden = false;
     }
+    /* La normalidad conocida del analito solo se pide en el modo «volumen esperado» */
+    if (campoNanalito) campoNanalito.hidden = modo !== 'vtit';
     bloqueResultado.classList.remove('visible');
     contenedorExtra.innerHTML = '';
   });
@@ -76,16 +127,16 @@ document.addEventListener('DOMContentLoaded', function () {
        ──────────────────────────────────────────────────────── */
     if (modo === 'conc') {
 
-      if (isNaN(Ntit) || Ntit <= 0)    { mostrarError('Ingresa la normalidad del titulante (mayor a cero).'); return; }
-      if (isNaN(Vtit) || Vtit <= 0)    { mostrarError('Ingresa el volumen de titulante gastado.'); return; }
-      if (isNaN(Vmuestra) || Vmuestra <= 0) { mostrarError('Ingresa el volumen de la muestra.'); return; }
+      if (isNaN(Ntit) || Ntit <= 0)    { mostrarError(T.errNtit); return; }
+      if (isNaN(Vtit) || Vtit <= 0)    { mostrarError(T.errVtit); return; }
+      if (isNaN(Vmuestra) || Vmuestra <= 0) { mostrarError(T.errVm); return; }
 
       const Nanalito = (Ntit * Vtit) / Vmuestra;
-      const formula  = `N(analito) = (${Ntit} N × ${Vtit} mL) / ${Vmuestra} mL`;
+      const formula  = `N(${T.an}) = (${Ntit} N × ${Vtit} mL) / ${Vmuestra} mL`;
 
       mostrarResultado(
-        `N(analito) = ${QCFormato.num(Nanalito, 5)} N`,
-        'Normalidad del analito',
+        `N(${T.an}) = ${QCFormato.num(Nanalito, 5)} N`,
+        T.descN,
         formula
       );
 
@@ -99,9 +150,9 @@ document.addEventListener('DOMContentLoaded', function () {
       /* Datos opcionales cargados sin la valencia: avisar en lugar de ignorarlos */
       if ((isNaN(valencia) || valencia <= 0) && (!isNaN(PM) || !isNaN(masaMuestra))) {
         extras.push({
-          titulo: 'Falta la valencia del analito',
-          valor:  'Completa la valencia para calcular la molaridad, la masa y el %.',
-          formula: 'M = N / valencia',
+          titulo: T.faltaVal,
+          valor:  T.faltaValTxt,
+          formula: `M = N / ${T.val}`,
         });
       }
 
@@ -109,9 +160,9 @@ document.addEventListener('DOMContentLoaded', function () {
       if (!isNaN(valencia) && valencia > 0) {
         const Manalito = Nanalito / valencia;
         extras.push({
-          titulo: 'Concentración molar del analito',
-          valor:  `M(analito) = ${QCFormato.num(Manalito, 5)} mol/L`,
-          formula: `M = N / valencia = ${QCFormato.num(Nanalito, 5)} / ${valencia}`,
+          titulo: T.tMolar,
+          valor:  `M(${T.an}) = ${QCFormato.num(Manalito, 5)} mol/L`,
+          formula: `M = N / ${T.val} = ${QCFormato.num(Nanalito, 5)} / ${valencia}`,
         });
 
         /* Masa del analito en la muestra */
@@ -119,9 +170,9 @@ document.addEventListener('DOMContentLoaded', function () {
           /* V_muestra está en mL → lo convertimos a L */
           const masaAnalito = Manalito * (Vmuestra / 1000) * PM;
           extras.push({
-            titulo: 'Masa del analito en la alícuota',
+            titulo: T.tMasa,
             valor:  QCFormato.masa(masaAnalito, 5),
-            formula: `masa = M × V(muestra en L) × PM = ${QCFormato.num(Manalito, 5)} × ${Vmuestra/1000} × ${PM}`,
+            formula: `${T.fMasa} = ${QCFormato.num(Manalito, 5)} × ${Vmuestra/1000} × ${PM}`,
           });
 
           /* % del analito en muestra sólida */
@@ -130,15 +181,15 @@ document.addEventListener('DOMContentLoaded', function () {
             const usaMatraz  = !isNaN(vMatraz) && vMatraz > 0;
             if (usaMatraz && vMatraz < Vmuestra) {
               extras.push({
-                titulo: 'Revisa el volumen del matraz',
-                valor:  'El volumen del matraz no puede ser menor que el de la alícuota titulada.',
+                titulo: T.tMatraz,
+                valor:  T.tMatrazTxt,
                 formula: '',
               });
             } else {
               const factorAl   = usaMatraz ? vMatraz / Vmuestra : 1;
               const porcentaje = (masaAnalito * factorAl / masaMuestra) * 100;
               extras.push({
-                titulo: '% del analito en la muestra',
+                titulo: T.tPct,
                 valor:  `${QCFormato.num(porcentaje, 5)} %`,
                 formula: usaMatraz
                   ? `% = (${QCFormato.num(masaAnalito, 5)} g × ${vMatraz} mL / ${Vmuestra} mL) / ${masaMuestra} g × 100`
@@ -159,17 +210,17 @@ document.addEventListener('DOMContentLoaded', function () {
 
       const Nanalito = parseFloat(document.getElementById('n-analito-conocida').value);
 
-      if (isNaN(Ntit) || Ntit <= 0)       { mostrarError('Ingresa la normalidad del titulante.'); return; }
-      if (isNaN(Nanalito) || Nanalito <= 0) { mostrarError('Ingresa la normalidad del analito.'); return; }
-      if (isNaN(Vmuestra) || Vmuestra <= 0) { mostrarError('Ingresa el volumen de la muestra.'); return; }
+      if (isNaN(Ntit) || Ntit <= 0)       { mostrarError(T.errNtit2); return; }
+      if (isNaN(Nanalito) || Nanalito <= 0) { mostrarError(T.errNan); return; }
+      if (isNaN(Vmuestra) || Vmuestra <= 0) { mostrarError(T.errVm); return; }
 
       const VtitCalc = (Nanalito * Vmuestra) / Ntit;
       const formula  = `V(tit) = (${Nanalito} N × ${Vmuestra} mL) / ${Ntit} N`;
 
       inputVtit.value = Number(VtitCalc.toPrecision(5));   /* el campo decía «Se calculará automáticamente» */
       mostrarResultado(
-        `V(titulante) = ${QCFormato.num(VtitCalc, 5)} mL`,
-        'Volumen de titulante esperado',
+        `V(${T.tit}) = ${QCFormato.num(VtitCalc, 5)} mL`,
+        T.descV,
         formula
       );
     }
@@ -212,7 +263,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function mostrarError(mensaje) {
     bloqueResultado.classList.add('resultado--error');
-    etiquetaResultado.textContent = 'Error';
+    etiquetaResultado.textContent = T.error;
     valorResultado.textContent    = mensaje;
     formulaResultado.textContent  = '';
     bloqueResultado.classList.add('visible');

@@ -11,8 +11,30 @@
    ──────────────────────────────────────────────────────────── */
 document.addEventListener('DOMContentLoaded', function () {
 
-  /* Coma decimal para todo texto visible */
-  function conComa(s) { return String(s).replace(/(\d)\.(\d)/g, '$1,$2'); }
+  /* Idioma de la página: la misma lógica sirve para /herramientas/ (es) y /en/tools/ (en) */
+  const EN = (document.documentElement.lang || '').slice(0, 2) === 'en';
+  const T = EN ? {
+    campoMolaridad: 'Concentration (molarity)',
+    campoVolumen: 'Final volume',
+    campoPM: 'Molar mass',
+    campoPureza: 'Purity (greater than 0 and up to 100 %)',
+    revisa: 'Check the following fields: ',
+    masa: 'mass',
+    etiqueta: 'Mass of solute to weigh',
+    error: 'Error'
+  } : {
+    campoMolaridad: 'Concentración (Molaridad)',
+    campoVolumen: 'Volumen final',
+    campoPM: 'Peso Molecular',
+    campoPureza: 'Pureza (mayor que 0 y hasta 100 %)',
+    revisa: 'Revisa los siguientes campos: ',
+    masa: 'masa',
+    etiqueta: 'Masa de soluto necesaria',
+    error: 'Error'
+  };
+
+  /* Coma decimal para todo texto visible (en inglés, el número queda con punto) */
+  function conComa(s) { return EN ? String(s) : String(s).replace(/(\d)\.(\d)/g, '$1,$2'); }
 
   /* ── Referencias a los elementos del HTML ────────────────
      Guardamos cada elemento en una variable para no buscarlo
@@ -43,20 +65,20 @@ document.addEventListener('DOMContentLoaded', function () {
     const camposInvalidos = [];
 
     if (isNaN(molaridad) || molaridad <= 0)
-      camposInvalidos.push('Concentración (Molaridad)');
+      camposInvalidos.push(T.campoMolaridad);
 
     if (isNaN(volumen) || volumen <= 0)
-      camposInvalidos.push('Volumen final');
+      camposInvalidos.push(T.campoVolumen);
 
     if (isNaN(pesoMolecular) || pesoMolecular <= 0)
-      camposInvalidos.push('Peso Molecular');
+      camposInvalidos.push(T.campoPM);
 
     if (isNaN(pureza) || pureza <= 0 || pureza > 100)
-      camposInvalidos.push('Pureza (mayor que 0 y hasta 100 %)');
+      camposInvalidos.push(T.campoPureza);
 
     /* Si hay campos inválidos, mostramos el error y detenemos el cálculo */
     if (camposInvalidos.length > 0) {
-      mostrarError('Revisa los siguientes campos: ' + camposInvalidos.join(', ') + '.');
+      mostrarError(T.revisa + camposInvalidos.join(', ') + '.');
       return; /* "return" detiene la función aquí */
     }
 
@@ -79,7 +101,7 @@ document.addEventListener('DOMContentLoaded', function () {
        si la masa es chica (antes toFixed(4) mostraba «0,0000 g»).
        ──────────────────────────────────────────────────────── */
     const textoFormula =
-      `masa = (${molaridad} mol/L × ${volumenLitros} L × ${pesoMolecular} g/mol) / (${pureza}% / 100)`;
+      `${T.masa} = (${molaridad} mol/L × ${volumenLitros} L × ${pesoMolecular} g/mol) / (${pureza}% / 100)`;
 
     mostrarResultado(QCFormato.masa(masa), textoFormula);
     if (window.QCSiguientePaso) {
@@ -103,7 +125,7 @@ document.addEventListener('DOMContentLoaded', function () {
     /* Quitamos clase de error por si venía de antes */
     bloqueResultado.classList.remove('resultado--error');
 
-    etiquetaResultado.textContent  = 'Masa de soluto necesaria';
+    etiquetaResultado.textContent  = T.etiqueta;
     valorResultado.textContent     = valor;
     formulaResultado.textContent   = formula;
 
@@ -119,7 +141,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (window.QCSiguientePaso) QCSiguientePaso.ocultar();
     bloqueResultado.classList.add('resultado--error');
 
-    etiquetaResultado.textContent  = 'Error';
+    etiquetaResultado.textContent  = T.error;
     valorResultado.textContent     = mensaje;
     formulaResultado.textContent   = '';
 

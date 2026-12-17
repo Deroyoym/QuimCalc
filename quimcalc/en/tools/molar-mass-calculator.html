@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en" data-herramienta="masa-molar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Consent Mode v2: set before any Google tag (AdSense and gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // EEA, UK and Switzerland: denied until Google's consent banner grants it (AdSense > Privacy & messaging)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
+    // Rest of the world: denied until the visitor accepts our own notice (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+  <!-- Google AdSense: site tag only, no ad units. Loads Google's certified consent banner -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>
+
+  <title>Molar Mass Calculator (g/mol) with Breakdown | QuimCalc</title>
+  <meta name="description" content="Type a formula such as H₂SO₄, Ca(OH)₂ or CuSO₄·5H₂O and get the molar mass in g/mol with the mass percent of each element. Free, no sign-up.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quimcalc.com/en/tools/molar-mass-calculator.html">
+  <meta property="og:title" content="Molar Mass Calculator (g/mol) with Breakdown | QuimCalc">
+  <meta property="og:description" content="Type a formula such as H₂SO₄, Ca(OH)₂ or CuSO₄·5H₂O and get the molar mass in g/mol with the mass percent of each element. Free, no sign-up.">
+  <meta property="og:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta property="og:site_name" content="QuimCalc">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Molar Mass Calculator (g/mol) with Breakdown | QuimCalc">
+  <meta name="twitter:description" content="Type a formula such as H₂SO₄, Ca(OH)₂ or CuSO₄·5H₂O and get the molar mass in g/mol with the mass percent of each element. Free, no sign-up.">
+  <meta name="twitter:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta name="author" content="QuimCalc">
+  <link rel="canonical" href="https://quimcalc.com/en/tools/molar-mass-calculator.html">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="es" href="https://quimcalc.com/herramientas/masa-molar.html">
+  <link rel="alternate" hreflang="en" href="https://quimcalc.com/en/tools/molar-mass-calculator.html">
+  <link rel="alternate" hreflang="x-default" href="https://quimcalc.com/herramientas/masa-molar.html">
+  <!-- /hreflang -->
+
+  <link rel="preload" href="../../styles.css" as="style">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../herramientas/css/masa-molar.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="manifest" href="../../assets/site.webmanifest">
+  <meta name="theme-color" content="#1C2E22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QuimCalc">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "dateModified": "2026-12-17",
+    "name": "Molar Mass Calculator",
+    "description": "Calculate the molar mass of any compound by entering its chemical formula, with the contribution and mass percent of each element.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "url": "https://quimcalc.com/en/tools/molar-mass-calculator.html",
+    "featureList": [
+      "Chemical formula parser",
+      "Handles subscripts, parentheses, brackets and hydrates",
+      "Standard atomic weights (IUPAC/CIAAW) for all 118 elements",
+      "Mass percent of each element"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0"
+    },
+    "provider": {
+      "@type": "Organization",
+      "name": "QuimCalc",
+      "url": "https://quimcalc.com/en/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "dateModified": "2026-12-17",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I write a formula with parentheses?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use ordinary parentheses followed by the subscript. For example, calcium hydroxide, Ca(OH)₂, is written Ca(OH)2, and aluminum sulfate, Al₂(SO₄)₃, is written Al2(SO4)3. The calculator applies the multiplier automatically."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which elements are available?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "All 118 elements, with the standard atomic weights published by IUPAC (CIAAW, abridged values). For elements with no stable isotopes, the mass number of the reference isotope is used, as in most periodic tables. If you type a symbol that does not exist, the calculator tells you."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is molar mass the same as molecular weight?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In practice they are used as synonyms, but technically they are different. Molecular weight, or relative molecular mass (Mr), is dimensionless; the mass of one molecule is expressed in atomic mass units (u). Molar mass has units of g/mol. Numerically they match: water has Mr = 18.015, one molecule weighs 18.015 u and its molar mass is 18.015 g/mol."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://quimcalc.com/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://quimcalc.com/en/index.html#tools"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Molar mass calculator",
+        "item": "https://quimcalc.com/en/tools/molar-mass-calculator.html"
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Tráfico interno: si este navegador está marcado (localStorage quimcalc_interno = 1), GA4 no envía datos -->
+  <script>
+    try {
+      if (localStorage.getItem('quimcalc_interno') === '1') {
+        window['ga-disable-G-JPQ3QTH9BN'] = true;
+      }
+    } catch (e) {}
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: defaults are set at the top of <head>
+    gtag('js', new Date());
+    gtag('config', 'G-JPQ3QTH9BN');
+  </script>
+  <script src="../../js/consent-banner.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="contenedor">
+      <div class="header__inner">
+        <a href="/en/" class="header__logo">Quim<span>Calc</span></a>
+        <nav class="header__nav" aria-label="Main navigation">
+          <a href="/en/#tools" class="activo">Tools</a>
+          <a href="../about.html">About</a>
+          <a href="../contact.html">Contact</a>
+          <a href="../../herramientas/masa-molar.html" class="header__idioma" hreflang="es" lang="es" title="Versión en español">ES</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="pagina-herramienta">
+    <div class="contenedor">
+
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/en/">Home</a>
+        <span aria-hidden="true">›</span>
+        <a href="/en/#tools">Tools</a>
+        <span aria-hidden="true">›</span>
+        <span>Molar mass calculator</span>
+      </nav>
+
+      <div class="pagina-herramienta__encabezado">
+        <h1 class="pagina-herramienta__titulo">Molar Mass Calculator</h1>
+        <p class="pagina-herramienta__descripcion">
+          Enter a chemical formula and get its molar mass with a breakdown by element. Handles parentheses such as Ca(OH)₂ or Al₂(SO₄)₃, brackets and hydrates such as CuSO₄·5H₂O.
+        </p>
+      </div>
+
+      <div class="calculadora" role="region" aria-label="Molar mass calculator">
+
+        <div class="campo-grupo">
+          <label for="formula">Chemical formula</label>
+          <input
+            type="text"
+            id="formula"
+            name="formula"
+            placeholder="e.g. H2SO4"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-describedby="ayuda-formula"
+          >
+          <span class="ayuda" id="ayuda-formula">
+            Write the first letter of each element symbol in uppercase and the second in lowercase (Fe, Ca, Mg). Press Enter to calculate.
+          </span>
+        </div>
+
+        <!-- Shortcuts to common formulas -->
+        <div>
+          <p style="font-size:0.8rem; font-weight:600; color:var(--color-texto-suave); margin-bottom:var(--espacio-xs);">
+            COMMON FORMULAS — click to load:
+          </p>
+          <div class="ejemplos-formulas" role="list">
+            <button class="ejemplo-formula-btn" type="button" data-formula="H2O"       role="listitem">H₂O</button>
+            <button class="ejemplo-formula-btn" type="button" data-formula="NaCl"      role="listitem">NaCl</button>
+            <button class="ejemplo-formula-btn" type="button" data-formula="H2SO4"     role="listitem">H₂SO₄</button>
+            <button class="ejemplo-formula-btn" type="button" data-formula="HCl"       role="listitem">HCl</button>
+            <button class="ejemplo-formula-btn" type="button" data-formula="NaOH"      role="listitem">NaOH</button>
+            <button class="ejemplo-formula-btn" type="button" data-formula="Ca(OH)2"   role="listitem">Ca(OH)₂</button>
+            <button class="ejemplo-formula-btn" type="button" data-formula="CaCO3"     role="listitem">CaCO₃</button>
+            <button class="ejemplo-formula-btn" type="button" data-formula="Al2(SO4)3" role="listitem">Al₂(SO₄)₃</button>
+            <button class="ejemplo-formula-btn" type="button" data-formula="KMnO4"     role="listitem">KMnO₄</button>
+            <button class="ejemplo-formula-btn" type="button" data-formula="Na2CO3"    role="listitem">Na₂CO₃</button>
+            <button class="ejemplo-formula-btn" type="button" data-formula="FeCl3"     role="listitem">FeCl₃</button>
+            <button class="ejemplo-formula-btn" type="button" data-formula="C6H12O6"   role="listitem">C₆H₁₂O₆</button>
+          </div>
+        </div>
+
+        <button id="btn-calcular" class="btn btn--primario" type="button" style="margin-top:var(--espacio-lg);">
+          Calculate molar mass →
+        </button>
+
+        <div id="resultado" class="resultado" role="alert" aria-live="polite">
+          <p class="resultado__etiqueta" id="resultado-etiqueta">Result</p>
+          <p class="resultado__valor"    id="resultado-valor">—</p>
+          <p class="resultado__formula"  id="resultado-formula"></p>
+          <!-- Breakdown by element -->
+          <div id="resultado-desglose" style="margin-top: var(--espacio-sm); padding-top: var(--espacio-sm); border-top: 1px solid rgba(37,99,235,0.2); display:flex; flex-direction:column; gap:4px;"></div>
+        </div>
+
+      </div>
+
+      <section class="seccion-educativa" aria-labelledby="titulo-explicacion">
+
+        <h2 id="titulo-explicacion">What is molar mass?</h2>
+        <p>
+          Molar mass is the mass of one mole of a substance, expressed in grams per mole (g/mol). Numerically, it equals the atomic or molecular mass of the substance expressed in atomic mass units (u, also written Da).
+        </p>
+        <p>
+          It is essential in chemistry because it links the macroscopic scale (the grams you weigh on the balance) with the atomic scale (moles and molecules). The basic relationship is: <strong>moles = mass (g) / molar mass (g/mol)</strong>.
+        </p>
+
+        <div class="ejemplo-bloque">
+          <strong>Example: molar mass of sulfuric acid, H₂SO₄</strong>
+          <p>H: 2 × 1.008 = 2.016 g/mol</p>
+          <p>S: 1 × 32.06 = 32.06 g/mol</p>
+          <p>O: 4 × 15.999 = 63.996 g/mol</p>
+          <p><strong>Total: 98.072 g/mol</strong></p>
+        </div>
+
+        <h2>How to enter formulas</h2>
+        <ul>
+          <li><strong>Subscripts:</strong> type them as plain numbers after the symbol or the parenthesis: <code>H2SO4</code>, <code>Ca(OH)2</code>.</li>
+          <li><strong>Brackets:</strong> square brackets work like parentheses: <code>K4[Fe(CN)6]</code>.</li>
+          <li><strong>Hydrates:</strong> separate the water of crystallization with a dot or an asterisk: <code>CuSO4·5H2O</code> or <code>CuSO4*5H2O</code>.</li>
+          <li><strong>Coefficients:</strong> a leading number multiplies the whole formula: <code>2H2O</code>.</li>
+        </ul>
+
+        <h2>Frequently asked questions</h2>
+
+        <div class="faq-item">
+          <h3>How do I write a formula with parentheses?</h3>
+          <p>
+            Use ordinary parentheses followed by the subscript. For example, calcium hydroxide, Ca(OH)₂, is written <code>Ca(OH)2</code>, and aluminum sulfate, Al₂(SO₄)₃, is written <code>Al2(SO4)3</code>. The calculator applies the multiplier automatically.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Which elements are available?</h3>
+          <p>
+            All 118 elements, with the standard atomic weights published by IUPAC (CIAAW, abridged values). For elements with no stable isotopes, the mass number of the reference isotope is used, as in most periodic tables. If you type a symbol that does not exist, the calculator tells you.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Is molar mass the same as molecular weight?</h3>
+          <p>
+            In practice they are used as synonyms, but technically they are different. Molecular weight, or relative molecular mass (M<sub>r</sub>), is dimensionless; the mass of one molecule is expressed in atomic mass units (u). Molar mass has units of g/mol. Numerically they match: water has M<sub>r</sub> = 18.015, one molecule weighs 18.015 u and its molar mass is 18.015 g/mol.
+          </p>
+        </div>
+
+
+
+      </section>
+
+      <div class="bloque-blog-relacionado bloque-profundizar">
+        <p class="bloque-blog-relacionado__etiqueta">Next steps</p>
+        <ul class="otras-conversiones">
+          <li><a href="molarity-calculator.html">Molarity calculator</a>: use the molar mass to find how many grams to weigh for a solution of a given molarity.</li>
+          <li><a href="percent-yield-calculator.html">Percent yield calculator</a>: with the molar masses of reactants and products, find the theoretical yield and the percent yield of a reaction.</li>
+        </ul>
+      </div>
+
+      <p class="ayuda">This tool is also available <a href="../../herramientas/masa-molar.html" hreflang="es" lang="es">in Spanish</a>.</p>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="contenedor">
+      <div class="footer__grid">
+        <div class="footer__col footer__col--marca">
+          <a href="/en/" class="footer__logo">Quim<span>Calc</span></a>
+          <p class="footer__texto">Free calculators for the chemistry lab. Made by <a href="../about.html" lang="es">Sebastián Yedro</a>.</p>
+          <p class="footer__texto"><a href="https://www.linkedin.com/in/sebastian-yedro" target="_blank" rel="noopener">LinkedIn</a></p>
+        </div>
+        <nav class="footer__col" aria-label="Tools">
+          <p class="footer__titulo">Tools</p>
+          <ul class="footer__lista">
+            <li><a href="calibration-curve-calculator.html">Calibration curve</a></li>
+            <li><a href="lod-loq-calculator.html">LOD and LOQ</a></li>
+            <li><a href="concentrated-acid-dilution-calculator.html">Concentrated acid dilution</a></li>
+            <li><a href="karl-fischer-calculator.html">Karl Fischer</a></li>
+            <li><a href="/en/#tools">All tools</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Project">
+          <p class="footer__titulo">Project</p>
+          <ul class="footer__lista">
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy.html">Privacy</a></li>
+            <li><a href="../terms.html">Terms of use</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer__legal">© 2026 QuimCalc — Tools for the chemistry lab.</p>
+    </div>
+  </footer>
+
+  <script src="../../herramientas/js/masas-atomicas.js"></script>
+  <script src="../../js/medicion.js"></script>
+  <script src="../../herramientas/js/masa-molar.js"></script>
+
+  <!-- Inline script for the example formula buttons -->
+  <script>
+    document.querySelectorAll('.ejemplo-formula-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.getElementById('formula').value = btn.dataset.formula;
+        document.getElementById('formula').focus();
+        /* Calculate right away on click */
+        document.getElementById('btn-calcular').click();
+      });
+    });
+  </script>
+
+  <script type="module" src="../../js/init-speed-insights.js"></script>
+  <script src="../../js/pwa-register.js"></script>
+  <script src="../../js/historial.js"></script>
+  <script src="../../js/compartir.js"></script>
+  <script src="../../js/copiar-resultado.js"></script>
+
+</body>
+</html>

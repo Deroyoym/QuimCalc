@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en" data-herramienta="calculadora-buffers">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Consent Mode v2: set before any Google tag (AdSense and gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // EEA, UK and Switzerland: denied until Google's consent banner grants it (AdSense > Privacy & messaging)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
+    // Rest of the world: denied until the visitor accepts our own notice (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+  <!-- Google AdSense: site tag only, no ad units. Loads Google's certified consent banner -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>
+
+  <title>Henderson-Hasselbalch Calculator: Buffer pH | QuimCalc</title>
+  <meta name="description" content="Calculate buffer pH with the Henderson-Hasselbalch equation, or the base/acid ratio for a target pH. Warns you when the equation fails. Free.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quimcalc.com/en/tools/buffer-calculator.html">
+  <meta property="og:title" content="Henderson-Hasselbalch Calculator: Buffer pH | QuimCalc">
+  <meta property="og:description" content="Calculate buffer pH with the Henderson-Hasselbalch equation, or the base/acid ratio for a target pH. Warns you when the equation fails. Free.">
+  <meta property="og:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta property="og:site_name" content="QuimCalc">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Henderson-Hasselbalch Calculator: Buffer pH | QuimCalc">
+  <meta name="twitter:description" content="Calculate buffer pH with the Henderson-Hasselbalch equation, or the base/acid ratio for a target pH. Warns you when the equation fails. Free.">
+  <meta name="twitter:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta name="author" content="QuimCalc">
+  <link rel="canonical" href="https://quimcalc.com/en/tools/buffer-calculator.html">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="es" href="https://quimcalc.com/herramientas/calculadora-buffers.html">
+  <link rel="alternate" hreflang="en" href="https://quimcalc.com/en/tools/buffer-calculator.html">
+  <link rel="alternate" hreflang="x-default" href="https://quimcalc.com/herramientas/calculadora-buffers.html">
+  <!-- /hreflang -->
+
+  <link rel="preload" href="../../styles.css" as="style">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../herramientas/css/calculadora-buffers.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="manifest" href="../../assets/site.webmanifest">
+  <meta name="theme-color" content="#1C2E22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QuimCalc">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "dateModified": "2026-12-17",
+    "name": "Buffer Calculator — Henderson-Hasselbalch",
+    "description": "Calculate the pH of buffer solutions with the Henderson-Hasselbalch equation, the [A⁻]/[HA] ratio for a target pH, or the pKa of the system.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "url": "https://quimcalc.com/en/tools/buffer-calculator.html",
+    "featureList": [
+      "Buffer pH from pKa and concentrations",
+      "[A⁻]/[HA] ratio for a target pH",
+      "pKa from pH and composition",
+      "Exact pH check (charge balance) when Henderson-Hasselbalch is not valid"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "provider": {
+      "@type": "Organization",
+      "name": "QuimCalc",
+      "url": "https://quimcalc.com/en/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "dateModified": "2026-12-17",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What pH range does a buffer work in?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A buffer is effective when the pH is within ±1 unit of the pKa of the acid. Outside that range, its capacity to neutralize added acid or base drops significantly. That is why the H₂PO₄⁻/HPO₄²⁻ pair (pKa = 7.20) is ideal for a pH 7.2 buffer."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use any weak acid to make a buffer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Technically yes, but in practice you choose the acid whose pKa is closest to the target pH. For biological or analytical use, also prefer acids that are not toxic, do not interfere with the reaction you are studying, and are stable at the working temperature."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can a buffer be prepared with any [A⁻]/[HA] ratio?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Technically yes, but buffer capacity decreases as the ratio moves away from 1:1. A buffer is considered effective when the ratio is between 1:10 and 10:1, which corresponds to pH = pKa ± 1. Outside that range, the solution resists pH changes poorly."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the pKa change with temperature?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, and in some systems the change is significant. The pKa of Tris, for example, drops by about 0.03 units per °C. At 25 °C it is 8.06, but at 37 °C (body temperature) it is about 7.7. For buffers used at temperatures other than 25 °C, always check the pKa at the working temperature."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is buffer capacity?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It is the amount of strong acid or strong base a buffer can absorb with only a small change in pH. It is highest when pH = pKa and it grows with the total concentration of HA plus A⁻: doubling both concentrations roughly doubles the capacity without changing the pH."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use Henderson-Hasselbalch for strong acids?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The equation assumes that the acid dissociates partly and reaches an equilibrium. Strong acids dissociate completely, so there is no undissociated HA in solution and the equation does not apply. For strong acids, calculate the pH directly as pH = −log[H⁺]."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://quimcalc.com/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://quimcalc.com/en/index.html#tools"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Buffer calculator",
+        "item": "https://quimcalc.com/en/tools/buffer-calculator.html"
+      }
+    ]
+  }
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+
+  <!-- Internal traffic: if this browser is flagged (localStorage quimcalc_interno = 1), GA4 sends no data -->
+  <script>
+    try {
+      if (localStorage.getItem('quimcalc_interno') === '1') {
+        window['ga-disable-G-JPQ3QTH9BN'] = true;
+      }
+    } catch (e) {}
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: defaults are set at the top of <head>
+    gtag('js', new Date());
+    gtag('config', 'G-JPQ3QTH9BN');
+  </script>
+  <script src="../../js/consent-banner.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="contenedor">
+      <div class="header__inner">
+        <a href="/en/" class="header__logo">Quim<span>Calc</span></a>
+        <nav class="header__nav" aria-label="Main navigation">
+          <a href="/en/#tools" class="activo">Tools</a>
+          <a href="../about.html">About</a>
+          <a href="../contact.html">Contact</a>
+          <a href="../../herramientas/calculadora-buffers.html" class="header__idioma" hreflang="es" lang="es" title="Versión en español">ES</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="pagina-herramienta">
+    <div class="contenedor">
+
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/en/">Home</a>
+        <span aria-hidden="true">›</span>
+        <a href="/en/#tools">Tools</a>
+        <span aria-hidden="true">›</span>
+        <span>Buffer calculator</span>
+      </nav>
+
+      <div class="pagina-herramienta__encabezado">
+        <h1 class="pagina-herramienta__titulo">Buffer Calculator (Henderson-Hasselbalch)</h1>
+        <p class="pagina-herramienta__descripcion">
+          Use the Henderson-Hasselbalch equation to calculate the pH of a buffer, the base/acid ratio you need for a target pH, or the pKa of the system.
+        </p>
+      </div>
+
+      <div class="calculadora" role="region" aria-label="Buffer calculator">
+
+        <div class="campo-grupo">
+          <label for="incognita">What do you want to calculate?</label>
+          <select id="incognita" name="incognita">
+            <option value="ph">Buffer pH</option>
+            <option value="relacion">[A⁻]/[HA] ratio for a target pH</option>
+            <option value="pka">pKa of the acid</option>
+          </select>
+        </div>
+
+        <div id="campo-ph" class="campo-grupo" hidden>
+          <label for="ph">Target pH</label>
+          <input type="number" id="ph" name="ph" placeholder="e.g. 4.76" min="0" max="14" step="any">
+          <span class="ayuda">The pH you want the buffer to have</span>
+        </div>
+
+        <div id="campo-pka" class="campo-grupo">
+          <label for="pka">pKa of the weak acid</label>
+          <input type="number" id="pka" name="pka" placeholder="e.g. 4.76 (acetic acid)" step="any"
+                 aria-describedby="ayuda-pka">
+          <span class="ayuda" id="ayuda-pka">If you do not know the pKa, see the reference table below</span>
+        </div>
+
+        <div id="campo-base" class="campo-grupo">
+          <label for="conc-base">Conjugate base concentration [A⁻] (mol/L)</label>
+          <input type="number" id="conc-base" name="conc-base" placeholder="e.g. 0.1" min="0" step="any"
+                 aria-describedby="ayuda-base">
+          <span class="ayuda" id="ayuda-base">e.g. sodium acetate (CH₃COONa) in an acetate buffer</span>
+        </div>
+
+        <div id="campo-acido" class="campo-grupo">
+          <label for="conc-acido">Weak acid concentration [HA] (mol/L)</label>
+          <input type="number" id="conc-acido" name="conc-acido" placeholder="e.g. 0.1" min="0" step="any"
+                 aria-describedby="ayuda-acido">
+          <span class="ayuda" id="ayuda-acido">e.g. acetic acid (CH₃COOH) in an acetate buffer</span>
+        </div>
+
+        <button id="btn-calcular" class="btn btn--primario" type="button">
+          Calculate →
+        </button>
+
+        <div id="resultado" class="resultado" role="alert" aria-live="polite">
+          <p class="resultado__etiqueta" id="resultado-etiqueta">Result</p>
+          <p class="resultado__valor"    id="resultado-valor">—</p>
+          <p class="resultado__formula"  id="resultado-formula"></p>
+        </div>
+
+      </div>
+
+      <section class="seccion-educativa" aria-labelledby="ka-pka">
+
+        <h2 id="ka-pka">Ka and pKa: what they measure</h2>
+
+        <p>
+          A weak acid HA dissolved in water does not dissociate completely. It reaches an equilibrium between the undissociated form (HA) and its conjugate base (A⁻):
+        </p>
+
+        <div class="post-formula">
+          HA + H₂O ⇌ H₃O⁺ + A⁻
+        </div>
+
+        <p>
+          The acid dissociation constant Ka quantifies that equilibrium (it is also what you need to <a href="ph-calculator.html">calculate the pH of a weak acid</a>). The larger the Ka, the more the acid dissociates and the stronger it is:
+        </p>
+
+        <div class="post-formula">
+          Ka = [H₃O⁺] × [A⁻] / [HA]
+        </div>
+
+        <p>
+          Ka values are usually very small numbers (10⁻⁵, 10⁻¹⁰), so we work with the negative logarithm, just like pH:
+        </p>
+
+        <div class="post-formula">
+          pKa = −log₁₀(Ka)
+        </div>
+
+        <p>
+          A <strong>low</strong> pKa means a stronger (more dissociated) acid. A <strong>high</strong> pKa means a weaker acid. Acetic acid has pKa = 4.76, phosphoric acid has pKa₁ = 2.15, and ammonium has pKa = 9.25.
+        </p>
+
+        <h2 id="meaning">What the pKa means in practice</h2>
+
+        <p>
+          The pKa has a concrete physical meaning: it is the pH at which the acid is exactly half dissociated, that is, when the concentration of the acid form (HA) equals that of the conjugate base (A⁻).
+        </p>
+
+        <p>
+          This follows directly from Henderson-Hasselbalch. When [A⁻] = [HA], the log of the ratio is zero and the pH equals the pKa:
+        </p>
+
+        <div class="post-formula">
+          pH = pKa + log([A⁻]/[HA])
+          <br>
+          If [A⁻] = [HA] → log(1) = 0 → pH = pKa
+        </div>
+
+        <p>
+          This point (pH = pKa) is also where <strong>buffer capacity is highest</strong>: the solution resists pH changes best right at that value.
+        </p>
+
+        <div class="ejemplo-bloque">
+          <strong>Quick example: acetic acid at different pH values</strong>
+          <p>pKa of acetic acid = 4.76</p>
+          <p>At pH 3.76 (1 unit below the pKa), the acid form CH₃COOH dominates. The [A⁻]/[HA] ratio is 0.1: 91 % acid and 9 % conjugate base.</p>
+          <p>At pH 4.76 (equal to the pKa): 50 % acid and 50 % conjugate base. Maximum buffer capacity.</p>
+          <p>At pH 5.76 (1 unit above the pKa), acetate CH₃COO⁻ dominates. The [A⁻]/[HA] ratio is 10: 9 % acid and 91 % conjugate base.</p>
+        </div>
+
+        <h2 id="henderson-hasselbalch">The Henderson-Hasselbalch equation</h2>
+
+        <p>
+          The Henderson-Hasselbalch equation relates the pH of a buffer to the pKa of the weak acid and the ratio between the concentrations of the conjugate base and the acid:
+        </p>
+
+        <div class="post-formula">
+          pH = pKa + log ( [A⁻] / [HA] )
+        </div>
+
+        <p>
+          It simplifies the exact equilibrium. It works when both species are concentrated enough that their own dissociation and the dissociation of water do not change [A⁻] and [HA] appreciably, which is the case for almost every buffer prepared in the lab.
+        </p>
+
+        <p>
+          With this equation you can solve three kinds of problems:
+        </p>
+
+        <ul>
+          <li><strong>Calculate the pH</strong> of a buffer from its composition</li>
+          <li><strong>Calculate the [A⁻]/[HA] ratio</strong> needed for a target pH</li>
+          <li><strong>Calculate the pKa</strong> of the system from the pH and the composition</li>
+        </ul>
+
+        <h2 id="when-it-fails">When Henderson-Hasselbalch fails</h2>
+
+        <p>
+          The equation assumes that [A⁻] and [HA] in solution are the amounts you added. That stops being true in very dilute buffers (around 10⁻³ M or less) and with acids whose pKa is far from 7, where the acid's own dissociation or the hydrolysis of the base shifts the concentrations. For example, a 1 × 10⁻⁴ M acetic acid / 1 × 10⁻⁴ M acetate mixture does not have pH 4.76: the exact pH is 4.88. When this happens, the calculator shows a warning with the exact pH from the charge balance at 25 °C.
+        </p>
+
+        <h2 id="choosing-the-acid">How to choose the right weak acid for a buffer</h2>
+
+        <p>
+          The basic rule is simple: the pKa of the weak acid should be as close as possible to the target pH. A buffer works within about ±1 pH unit of the pKa. Outside that range, its capacity to neutralize added acid or base drops sharply.
+        </p>
+
+        <div class="ejemplo-bloque">
+          <strong>Practical guide to choosing the buffer system</strong>
+          <p>Target pH 3.5 – 5.5 → acetic acid / acetate (pKa = 4.76)</p>
+          <p>Target pH 6.2 – 8.2 → dihydrogen phosphate / hydrogen phosphate (pKa = 7.20)</p>
+          <p>Target pH 7.1 – 9.1 → Tris (pKa = 8.06)</p>
+          <p>Target pH 8.3 – 10.3 → ammonium / ammonia (pKa = 9.25)</p>
+          <p>Target pH 9.2 – 11.2 → borate (pKa = 9.24)</p>
+        </div>
+
+        <h2 id="pka-table">pKa values of common lab acids</h2>
+
+        <table class="tabla-pka" role="table">
+          <thead>
+            <tr>
+              <th scope="col">Weak acid</th>
+              <th scope="col">Acid / conjugate base pair</th>
+              <th scope="col">pKa</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Formic acid</td>         <td>HCOOH / HCOO⁻</td>        <td>3.75</td></tr>
+            <tr><td>Acetic acid</td>         <td>CH₃COOH / CH₃COO⁻</td>    <td>4.76</td></tr>
+            <tr><td>Succinic acid (pKa1)</td><td>H₂Succ / HSucc⁻</td>      <td>4.21</td></tr>
+            <tr><td>Succinic acid (pKa2)</td><td>HSucc⁻ / Succ²⁻</td>      <td>5.64</td></tr>
+            <tr><td>Phosphoric acid (pKa1)</td><td>H₃PO₄ / H₂PO₄⁻</td>    <td>2.15</td></tr>
+            <tr><td>Phosphoric acid (pKa2)</td><td>H₂PO₄⁻ / HPO₄²⁻</td>   <td>7.20</td></tr>
+            <tr><td>Phosphoric acid (pKa3)</td><td>HPO₄²⁻ / PO₄³⁻</td>    <td>12.35</td></tr>
+            <tr><td>Carbonic acid (pKa1)</td><td>H₂CO₃ / HCO₃⁻</td>       <td>6.35</td></tr>
+            <tr><td>Carbonic acid (pKa2)</td><td>HCO₃⁻ / CO₃²⁻</td>       <td>10.33</td></tr>
+            <tr><td>Tris</td>                <td>TrisH⁺ / Tris</td>         <td>8.06</td></tr>
+            <tr><td>Boric acid</td>          <td>B(OH)₃ / B(OH)₄⁻</td>      <td>9.24</td></tr>
+            <tr><td>Ammonia</td>             <td>NH₄⁺ / NH₃</td>            <td>9.25</td></tr>
+            <tr><td>Citric acid (pKa1)</td>  <td>H₃Cit / H₂Cit⁻</td>        <td>3.13</td></tr>
+            <tr><td>Citric acid (pKa2)</td>  <td>H₂Cit⁻ / HCit²⁻</td>       <td>4.76</td></tr>
+            <tr><td>Citric acid (pKa3)</td>  <td>HCit²⁻ / Cit³⁻</td>        <td>6.40</td></tr>
+          </tbody>
+        </table>
+
+        <p>
+          For more acids, see the <a href="pka-table.html">pKa table</a>.
+        </p>
+
+        <h2 id="how-to-prepare">How to prepare a buffer step by step</h2>
+
+        <p>
+          Say you need 500 mL of acetate buffer at pH 5.0 with a total concentration of 0.1 mol/L.
+        </p>
+
+        <p>
+          <strong>Step 1:</strong> check that the system fits. pH 5.0 is 0.24 units from the pKa of acetic acid (4.76), well inside the useful range.
+        </p>
+
+        <p>
+          <strong>Step 2:</strong> calculate the [A⁻]/[HA] ratio with Henderson-Hasselbalch:
+        </p>
+
+        <div class="post-formula">
+          5.0 = 4.76 + log([A⁻]/[HA])
+          <br>
+          log([A⁻]/[HA]) = 0.24
+          <br>
+          [A⁻]/[HA] = 10^0.24 = 1.74
+        </div>
+
+        <p>
+          <strong>Step 3:</strong> with a ratio of 1.74 and a total concentration of 0.1 mol/L, solve the system:
+        </p>
+
+        <div class="post-formula">
+          [A⁻] + [HA] = 0.1 mol/L
+          <br>
+          [A⁻] = 1.74 × [HA]
+          <br>
+          → [HA] = 0.1 / (1 + 1.74) = 0.0365 mol/L
+          <br>
+          → [A⁻] = 0.0635 mol/L
+        </div>
+
+        <p>
+          <strong>Step 4:</strong> calculate the amounts for 500 mL (0.5 L):
+        </p>
+
+        <div class="ejemplo-bloque">
+          <strong>Amounts for 500 mL of acetate buffer, pH 5.0, 0.1 mol/L</strong>
+          <p>Acetic acid (CH₃COOH, MW = 60.05 g/mol):</p>
+          <p>n = 0.0365 mol/L × 0.5 L = 0.01825 mol → mass = 0.01825 × 60.05 = <strong>1.096 g</strong> (about 1.04 mL of glacial acetic acid, density 1.049 g/mL)</p>
+          <p>Sodium acetate, anhydrous (CH₃COONa, MW = 82.03 g/mol):</p>
+          <p>n = 0.0635 mol/L × 0.5 L = 0.03175 mol → mass = 0.03175 × 82.03 = <strong>2.604 g</strong></p>
+          <p>Procedure: dissolve both in about 400 mL of deionized water, check the pH with a calibrated electrode, adjust if needed with a few drops of dilute HCl or NaOH, and make up to the mark in a 500 mL volumetric flask.</p>
+        </div>
+
+        <h2 id="check-the-ph">Why you should always check the pH with an electrode</h2>
+
+        <p>
+          Henderson-Hasselbalch is an approximation. Ionic strength, temperature, ion activity and impurities in the water can make the real pH differ from the calculated one by 0.05 to 0.1 units. For analytical work where pH matters, always check it with a calibrated electrode and adjust as needed.
+        </p>
+
+        <p>
+          The check does not make the calculation useless: the calculation gives you the approximate composition, and the electrode lets you fine-tune it. If you need to correct by more than 0.2 units, check the quality of the reagents and the electrode calibration.
+        </p>
+
+        <h2 id="faq">Frequently asked questions</h2>
+
+        <div class="faq-item">
+          <h3>What pH range does a buffer work in?</h3>
+          <p>
+            A buffer is effective when the pH is within ±1 unit of the pKa of the acid. Outside that range, its capacity to neutralize added acid or base drops significantly. That is why the H₂PO₄⁻/HPO₄²⁻ pair (pKa = 7.20) is ideal for a pH 7.2 buffer.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Can I use any weak acid to make a buffer?</h3>
+          <p>
+            Technically yes, but in practice you choose the acid whose pKa is closest to the target pH. For biological or analytical use, also prefer acids that are not toxic, do not interfere with the reaction you are studying, and are stable at the working temperature.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Can a buffer be prepared with any [A⁻]/[HA] ratio?</h3>
+          <p>
+            Technically yes, but buffer capacity decreases as the ratio moves away from 1:1. A buffer is considered effective when the ratio is between 1:10 and 10:1, which corresponds to pH = pKa ± 1. Outside that range, the solution resists pH changes poorly.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Does the pKa change with temperature?</h3>
+          <p>
+            Yes, and in some systems the change is significant. The pKa of Tris, for example, drops by about 0.03 units per °C. At 25 °C it is 8.06, but at 37 °C (body temperature) it is about 7.7. For buffers used at temperatures other than 25 °C, always check the pKa at the working temperature.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>What is buffer capacity?</h3>
+          <p>
+            It is the amount of strong acid or strong base a buffer can absorb with only a small change in pH. It is highest when pH = pKa and it grows with the total concentration of HA plus A⁻: doubling both concentrations roughly doubles the capacity without changing the pH.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Can I use Henderson-Hasselbalch for strong acids?</h3>
+          <p>
+            No. The equation assumes that the acid dissociates partly and reaches an equilibrium. Strong acids dissociate completely, so there is no undissociated HA in solution and the equation does not apply. For strong acids, calculate the pH directly as pH = −log[H⁺].
+          </p>
+        </div>
+
+      </section>
+
+      <div class="bloque-blog-relacionado">
+        <p class="bloque-blog-relacionado__etiqueta">Related tools</p>
+        <ul class="otras-conversiones">
+          <li><a href="ph-calculator.html">pH calculator</a>: pH of strong and weak acids and bases, with 4 worked examples.</li>
+          <li><a href="pka-table.html">pKa table</a>: Ka and pKa values to choose the buffer system.</li>
+          <li><a href="molarity-calculator.html">Molarity calculator</a>: grams to weigh for each buffer component.</li>
+        </ul>
+      </div>
+
+      <p class="ayuda">This calculator is also available <a href="../../herramientas/calculadora-buffers.html" hreflang="es" lang="es">in Spanish</a>.</p>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="contenedor">
+      <div class="footer__grid">
+        <div class="footer__col footer__col--marca">
+          <a href="/en/" class="footer__logo">Quim<span>Calc</span></a>
+          <p class="footer__texto">Free calculators for the chemistry lab. Made by <a href="../about.html" lang="es">Sebastián Yedro</a>.</p>
+          <p class="footer__texto"><a href="https://www.linkedin.com/in/sebastian-yedro" target="_blank" rel="noopener">LinkedIn</a></p>
+        </div>
+        <nav class="footer__col" aria-label="Tools">
+          <p class="footer__titulo">Tools</p>
+          <ul class="footer__lista">
+            <li><a href="calibration-curve-calculator.html">Calibration curve</a></li>
+            <li><a href="lod-loq-calculator.html">LOD and LOQ</a></li>
+            <li><a href="concentrated-acid-dilution-calculator.html">Concentrated acid dilution</a></li>
+            <li><a href="karl-fischer-calculator.html">Karl Fischer</a></li>
+            <li><a href="/en/#tools">All tools</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Project">
+          <p class="footer__titulo">Project</p>
+          <ul class="footer__lista">
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy.html">Privacy</a></li>
+            <li><a href="../terms.html">Terms of use</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer__legal">© 2026 QuimCalc — Tools for the chemistry lab.</p>
+    </div>
+  </footer>
+
+  <script src="../../js/formato-numero.js"></script>
+  <script src="../../js/medicion.js"></script>
+  <script src="../../herramientas/js/buffers.js"></script>
+
+  <script type="module" src="../../js/init-speed-insights.js"></script>
+  <script src="../../js/pwa-register.js"></script>
+  <script src="../../js/historial.js"></script>
+  <script src="../../js/compartir.js"></script>
+  <script src="../../js/copiar-resultado.js"></script>
+
+</body>
+</html>

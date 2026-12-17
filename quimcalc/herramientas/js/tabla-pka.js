@@ -13,9 +13,12 @@
     }
 
     function filtrar() {
-      var texto = normalizar(document.getElementById('buscador').value.trim())
-        /* La tabla usa coma decimal: aceptamos búsqueda con punto o con coma */
-        .replace(/(^|\d)\.(?=\d|$)/g, '$1,');
+      /* En /en/tools/ la tabla usa punto decimal; en español, coma */
+      var EN = (document.documentElement.lang || '').slice(0, 2) === 'en';
+      var texto = normalizar(document.getElementById('buscador').value.trim());
+      /* La tabla usa coma decimal: aceptamos búsqueda con punto o con coma
+         (en inglés, al revés: la coma entre dígitos pasa a punto) */
+      texto = EN ? texto.replace(/(\d),(?=\d)/g, '$1.') : texto.replace(/(^|\d)\.(?=\d|$)/g, '$1,');
       var cat   = document.getElementById('filtro-cat').value;
       var filas = document.querySelectorAll('#tabla-principal tbody tr:not(.fila-categoria)');
       var visibles = 0;

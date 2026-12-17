@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en" data-herramienta="diluciones-seriadas">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Consent Mode v2: set before any Google tag (AdSense and gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // EEA, UK and Switzerland: denied until Google's consent banner grants it (AdSense > Privacy & messaging)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
+    // Rest of the world: denied until the visitor accepts our own notice (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+  <!-- Google AdSense: site tag only, no ad units. Loads Google's certified consent banner -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>
+
+  <title>Serial Dilution Calculator: Tube-by-Tube Table | QuimCalc</title>
+  <meta name="description" content="Plan a serial dilution in seconds: transfer and diluent volume for each tube, cumulative dilution factor and final concentration. Free, no sign-up.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quimcalc.com/en/tools/serial-dilution-calculator.html">
+  <meta property="og:title" content="Serial Dilution Calculator: Tube-by-Tube Table | QuimCalc">
+  <meta property="og:description" content="Plan a serial dilution in seconds: transfer and diluent volume for each tube, cumulative dilution factor and final concentration. Free, no sign-up.">
+  <meta property="og:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta property="og:site_name" content="QuimCalc">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Serial Dilution Calculator: Tube-by-Tube Table | QuimCalc">
+  <meta name="twitter:description" content="Plan a serial dilution in seconds: transfer and diluent volume for each tube, cumulative dilution factor and final concentration. Free, no sign-up.">
+  <meta name="twitter:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta name="author" content="QuimCalc">
+  <link rel="canonical" href="https://quimcalc.com/en/tools/serial-dilution-calculator.html">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="es" href="https://quimcalc.com/herramientas/diluciones-seriadas.html">
+  <link rel="alternate" hreflang="en" href="https://quimcalc.com/en/tools/serial-dilution-calculator.html">
+  <link rel="alternate" hreflang="x-default" href="https://quimcalc.com/herramientas/diluciones-seriadas.html">
+  <!-- /hreflang -->
+
+  <link rel="preload" href="../../styles.css" as="style">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../herramientas/css/diluciones-seriadas.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="manifest" href="../../assets/site.webmanifest">
+  <meta name="theme-color" content="#1C2E22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QuimCalc">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "dateModified": "2026-12-17",
+    "name": "Serial Dilution Calculator",
+    "description": "Generate a serial dilution table with the concentration, cumulative dilution factor, transfer volume and diluent volume for every tube.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "url": "https://quimcalc.com/en/tools/serial-dilution-calculator.html",
+    "featureList": [
+      "Concentration of each tube",
+      "Cumulative dilution factor",
+      "Transfer and diluent volumes",
+      "Up to 20 dilution steps"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0"
+    },
+    "provider": {
+      "@type": "Organization",
+      "name": "QuimCalc",
+      "url": "https://quimcalc.com/en/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "dateModified": "2026-12-17",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why should the final volume be the same in every tube?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "So that the dilution factor stays constant between steps. If the final volume varies from tube to tube, the concentration does not drop evenly and the series is no longer logarithmic. Always use the same volume and the same calibrated pipette for the transfers."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many steps do I need to reach a target concentration?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use the formula n = log(C₀/Cf) / log(factor). For example, to go from 1000 mg/L to 0.01 mg/L with a factor of 10: n = log(1000/0.01) / log(10) = log(100,000) / 1 = 5 steps. More cases, such as a 1:2 series that does not give a whole number of steps, are in the serial dilution guide with examples above."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between a simple and a serial dilution?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In a simple (direct) dilution, the final solution is prepared in a single step from the stock solution, with C₁V₁ = C₂V₂. In a serial dilution, each tube is prepared from the previous one. That way you reach dilutions of 1 in 10,000 or more with volumes that are easy to pipette, such as 1 mL in 9 mL."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you calculate the total dilution factor of a series?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Multiply the factors of each step; never add them. If every step uses the same factor F, the total after n steps is Fⁿ: four 1:10 dilutions give 10⁴ = 10,000. With different factors, multiply them one by one: a 1:10 dilution followed by a 1:5 dilution gives a total factor of 50."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does 10⁻³ mean in a dilution?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It is the microbiology notation for a total dilution of 1 in 1000: the sample has been diluted a thousand times, so the dilution is 1/F. In a tenfold series, each tube adds one order of magnitude: 10⁻¹, 10⁻², 10⁻³… To get back to the original concentration, multiply by the factor, in this case 1000."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you calculate CFU/mL from a serial dilution?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Choose the plate with a countable number of colonies (30–300 according to Standard Methods) and multiply the count by the total dilution factor, divided by the volume plated. With 156 colonies in 0.1 mL of the 10⁻⁵ dilution: 156 × 10⁵ / 0.1 = 1.6 × 10⁸ CFU/mL. ISO 7218 uses a weighted mean of two dilutions."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When should I use a serial dilution and when a direct one?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "As a rule of thumb, use a serial dilution when the total factor is above about 100 or when you need several levels, such as the standards for a calibration curve. For a single standard with a small factor, a direct dilution is better, because each extra step adds pipetting and make-up error."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://quimcalc.com/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://quimcalc.com/en/index.html#tools"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Serial dilution calculator",
+        "item": "https://quimcalc.com/en/tools/serial-dilution-calculator.html"
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Internal traffic: if this browser is flagged (localStorage quimcalc_interno = 1), GA4 sends no data -->
+  <script>
+    try {
+      if (localStorage.getItem('quimcalc_interno') === '1') {
+        window['ga-disable-G-JPQ3QTH9BN'] = true;
+      }
+    } catch (e) {}
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: defaults are set at the top of <head>
+    gtag('js', new Date());
+    gtag('config', 'G-JPQ3QTH9BN');
+  </script>
+  <script src="../../js/consent-banner.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="contenedor">
+      <div class="header__inner">
+        <a href="/en/" class="header__logo">Quim<span>Calc</span></a>
+        <nav class="header__nav" aria-label="Main navigation">
+          <a href="/en/#tools" class="activo">Tools</a>
+          <a href="../about.html">About</a>
+          <a href="../contact.html">Contact</a>
+          <a href="../../herramientas/diluciones-seriadas.html" class="header__idioma" hreflang="es" lang="es" title="Versión en español">ES</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="pagina-herramienta">
+    <div class="contenedor">
+
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/en/">Home</a>
+        <span aria-hidden="true">›</span>
+        <a href="/en/#tools">Tools</a>
+        <span aria-hidden="true">›</span>
+        <span>Serial dilution calculator</span>
+      </nav>
+
+      <div class="pagina-herramienta__encabezado">
+        <h1 class="pagina-herramienta__titulo">Serial Dilution Calculator</h1>
+        <p class="pagina-herramienta__descripcion">
+          Enter the parameters of the series and get the full table with the concentration and volumes for every tube.
+        </p>
+      </div>
+
+      <div class="calculadora" role="region" aria-label="Serial dilution calculator">
+
+        <div class="campo-grupo">
+          <label for="conc-inicial">Initial concentration (stock solution)</label>
+          <div class="campo-fila">
+            <input
+              type="number"
+              id="conc-inicial"
+              name="conc-inicial"
+              placeholder="e.g. 1000"
+              min="0"
+              step="any"
+            >
+            <select id="unidad-conc" name="unidad-conc" aria-label="Concentration unit">
+              <option value="mg/L">mg/L</option>
+              <option value="ppm">ppm</option>
+              <option value="mol/L">mol/L</option>
+              <option value="µg/mL">µg/mL</option>
+              <option value="ng/mL">ng/mL</option>
+              <option value="%">%</option>
+            </select>
+          </div>
+          <span class="ayuda">Concentration of the starting solution before the first dilution</span>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="factor">Dilution factor</label>
+          <input
+            type="number"
+            id="factor"
+            name="factor"
+            placeholder="e.g. 10 (for 1:10 dilutions)"
+            min="2"
+            step="any"
+            aria-describedby="ayuda-factor"
+          >
+          <span class="ayuda" id="ayuda-factor">
+            Constant factor between steps: 10 for 1:10 · 5 for 1:5 · 2 for 1:2
+          </span>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="pasos">Number of dilutions (steps)</label>
+          <input
+            type="number"
+            id="pasos"
+            name="pasos"
+            placeholder="e.g. 5"
+            min="1"
+            max="20"
+            step="1"
+            aria-describedby="ayuda-pasos"
+          >
+          <span class="ayuda" id="ayuda-pasos">Up to 20 steps</span>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="vol-final">Final volume of each tube (mL)</label>
+          <input
+            type="number"
+            id="vol-final"
+            name="vol-final"
+            placeholder="e.g. 10"
+            min="0"
+            step="any"
+            aria-describedby="ayuda-vol"
+          >
+          <span class="ayuda" id="ayuda-vol">
+            Total volume in each tube after adding the aliquot and the diluent
+          </span>
+        </div>
+
+        <button id="btn-calcular" class="btn btn--primario" type="button">
+          Generate table →
+        </button>
+
+        <div id="resultado" class="resultado" role="alert" aria-live="polite">
+          <p class="resultado__etiqueta" id="resultado-etiqueta">Result</p>
+          <p class="resultado__valor"    id="resultado-valor">—</p>
+          <p class="resultado__formula"  id="resultado-formula"></p>
+        </div>
+
+      </div><!-- /calculadora -->
+
+      <!-- Table generated by JS -->
+      <div id="contenedor-tabla" role="region" aria-label="Serial dilution table"></div>
+
+      <section class="seccion-educativa" aria-labelledby="que-es">
+
+        <h2 id="que-es">What is a serial dilution?</h2>
+        <p>
+          A serial dilution is a sequence of dilutions in which each tube is prepared from the previous one, rather than from the stock solution as in a simple (direct) dilution with the <a href="dilution-calculator.html">dilution formula C<sub>1</sub>V<sub>1</sub> = C<sub>2</sub>V<sub>2</sub></a>. The same factor (for example, 1:10) is usually used at every step, so the concentration drops geometrically: 1000, 100, 10, 1…
+        </p>
+        <p>
+          The advantage is that, with volumes that are easy to pipette (1 mL, 0.5 mL), you can reach dilutions of 1 in 10,000 or 1 in a million. The drawback is that errors carry over: if one step goes wrong, every later tube inherits the error. A bias at each step accumulates and random errors combine, so it is worth <a href="measurement-uncertainty-calculator.html">estimating the uncertainty of the series</a> when the result is critical.
+        </p>
+        <p>
+          A typical case: you need a 0.1 mg/L standard and you only have a 1000 mg/L stock solution. In a single step you would have to take 10 µL and make it up to 100 mL, a volume so small that the relative pipetting error is much larger. The practical approach is to split that 1 in 10,000 dilution into several small steps: that is a serial dilution.
+        </p>
+        <p>
+          Serial dilutions are part of everyday lab work. They are used to prepare the standards for a calibration curve, to count bacteria in water or food, and to find the minimum inhibitory concentration (MIC) of an antimicrobial, that is, the lowest concentration that prevents growth. They are also used to bring a sample that is too concentrated into the working range of an instrument.
+        </p>
+
+        <h2 id="factor-de-dilucion">Dilution factor of each step</h2>
+        <p>The dilution factor (F) tells you how many times the solution is diluted in one step:</p>
+        <div class="post-formula" role="note" aria-label="Dilution factor formula">
+          F = V<sub>final</sub> / V<sub>aliquot</sub> = (V<sub>aliquot</sub> + V<sub>diluent</sub>) / V<sub>aliquot</sub>
+        </div>
+        <p>
+          For example, 1 mL of sample in 9 mL of diluent gives a final volume of 10 mL and F = 10. It is written 1:10, and the dilution is 1/F = 1/10, which microbiology writes as 10<sup>−1</sup>. The serial dilution calculator gives the aliquot and the diluent for each tube from the factor and the final volume.
+        </p>
+        <p>
+          Watch the notation. In microbiology and sample dilutions, "1:10" usually means 1 part in 10 parts total (1 + 9). In reagent preparation, however, part-to-part notation is common: "HCl 1:1" or "1+1" means 1 volume of acid plus 1 volume of water. If the procedure does not say which one it means, check the volumes before you calculate.
+        </p>
+
+        <h2 id="factor-total">Total factor and concentration of each tube</h2>
+        <p>In a series, the factors of each step multiply. If every step uses the same factor F, after n steps:</p>
+        <div class="post-formula" role="note" aria-label="Total factor and concentration of tube n">
+          F<sub>total</sub> = F<sup>n</sup> &nbsp;&nbsp;&nbsp; C<sub>n</sub> = C<sub>0</sub> / F<sup>n</sup>
+        </div>
+        <p>
+          With different steps, multiply the factors one by one: a 1:10 dilution followed by a 1:5 dilution gives a total factor of 50.
+        </p>
+        <p>
+          The factor has no units, so the concentration of each tube is in the same unit as the initial one. This holds directly for per-volume units (mg/L, mol/L, µg/mL, % w/v). With ppm or % by mass it is a good approximation only in dilute aqueous solutions (see the <a href="ppm-to-mg-l-converter.html">ppm to mg/L converter</a>); with concentrated solutions, such as commercial acids, you have to take the density into account.
+        </p>
+
+        <h2 id="cuantos-pasos">How many steps do you need?</h2>
+        <p>If you know the concentration you start from (C<sub>0</sub>) and the one you want to reach (C<sub>f</sub>), solve for n:</p>
+        <div class="post-formula" role="note" aria-label="Number of steps in a serial dilution">
+          n = log(C<sub>0</sub> / C<sub>f</sub>) / log F
+        </div>
+        <p>
+          If n is not a whole number, round up and check that the last tube falls in the range you need (or adjust the factor of one step).
+        </p>
+
+        <h2 id="volumen-transferido">The volume lost from each tube</h2>
+        <p>
+          Every intermediate tube loses the aliquot you transfer to the next one. With 1 mL + 9 mL, each tube is left with only 9 mL. If you need 10 mL of each standard, prepare the series with more volume and the same factor: for example, 2 mL in 18 mL of diluent (20 mL, F = 10). Transfer 2 mL to the next tube and each one keeps 18 mL.
+        </p>
+
+        <h2 id="ejemplos-resueltos">Serial dilution worked examples</h2>
+
+        <h3 id="ejemplo-curva-calibracion">Example 1: a series of standards for a calibration curve</h3>
+        <p>You have a 1000 mg/L stock solution and need standards of 100, 10, 1 and 0.1 mg/L, each with a final volume of 10 mL.</p>
+        <ol>
+          <li>Steps needed: n = log(1000 ÷ 0.1) ÷ log 10 = 4.</li>
+          <li>Factor of each step: going from 1000 to 100 means dividing by 10, so F = 10 (1:10).</li>
+          <li>Volumes: aliquot = 10 mL ÷ 10 = 1 mL. Diluent = 10 − 1 = 9 mL.</li>
+          <li>Procedure: take 1 mL of the stock solution and make it up to 10 mL → standard 1. Mix well, take 1 mL of standard 1 and make it up to 10 mL → standard 2, and so on up to standard 4.</li>
+        </ol>
+        <div class="tabla-wrapper">
+          <table class="tabla-referencia">
+            <thead>
+              <tr><th>Standard</th><th>Total factor</th><th>Concentration (mg/L)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>10</td><td>100</td></tr>
+              <tr><td>2</td><td>100</td><td>10</td></tr>
+              <tr><td>3</td><td>1,000</td><td>1</td></tr>
+              <tr><td>4</td><td>10,000</td><td>0.1</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          In analytical chemistry, take the aliquot with a volumetric pipette and make up to the mark in a volumetric flask, using the method matrix (for example, 1 % HNO<sub>3</sub> for metal standards). The calculation is the same.
+        </p>
+        <p>
+          For a real calibration curve, the standards should be spread across the linear range of the method. A 1:10 series covers several orders of magnitude; a 1:2 series gives points closer together. Once you have measured the standards, fit the line with the <a href="calibration-curve-calculator.html">calibration curve calculator</a>.
+        </p>
+
+        <h3 id="ejemplo-ufc">Example 2: serial dilutions in microbiology, plate count in CFU/mL</h3>
+        <p>
+          A plate count is reported in CFU/mL (colony-forming units per milliliter). A tenfold series is made from a bacterial broth culture: 1 mL of culture + 9 mL of diluent (10<sup>−1</sup>), and so on down to 10<sup>−6</sup>. Then 0.1 mL of the 10<sup>−4</sup>, 10<sup>−5</sup> and 10<sup>−6</sup> dilutions is spread on plates. After incubation you count more than 300 colonies, 156 colonies and 14 colonies, respectively.
+        </p>
+        <ol>
+          <li>Plate to use: the one in the countable range. For heterotrophic plate counts in water, Standard Methods accepts 30 to 300 colonies; other standards use 25–250 or set a minimum of 10 colonies (ISO). Follow the range in your standard. With the 30–300 criterion, the valid plate is the 10<sup>−5</sup> one, with 156 colonies.</li>
+          <li>Formula, with the total dilution factor of the plate (F<sub>total</sub> = 10<sup>5</sup>, the inverse of the 10<sup>−5</sup> dilution):
+            <div class="post-formula" role="note" aria-label="Colony-forming units per milliliter formula">
+              CFU/mL = colonies × F<sub>total</sub> / V<sub>plated</sub> (mL)
+            </div>
+          </li>
+          <li>Calculation: 156 × 10<sup>5</sup> / 0.1 mL = 1.56 × 10<sup>8</sup> CFU/mL.</li>
+          <li>Reported result: <strong>1.6 × 10<sup>8</sup> CFU/mL</strong> (ISO 7218 and Standard Methods report counts with two significant figures).</li>
+        </ol>
+        <p>
+          ISO 7218 combines the counts of two consecutive dilutions in a weighted mean. With that criterion the 10<sup>−6</sup> plate (14 colonies) is also kept: N = ΣC / (V × 1.1 × d) = (156 + 14) / (0.1 × 1.1 × 10<sup>−5</sup>) = <strong>1.5 × 10<sup>8</sup> CFU/mL</strong>, where d is the lowest dilution kept and 1.1 corresponds to one plate per dilution over two consecutive dilutions. If you work under that standard, apply its current formula and limits.
+        </p>
+
+        <h3 id="ejemplo-diluciones-1-2">Example 3: how many 1:2 steps do I need?</h3>
+        <p>For a sensitivity assay, you start from a 1000 µg/mL solution and want to reach 1 µg/mL or less with 1:2 (twofold) dilutions.</p>
+        <ol>
+          <li>Steps: n = log(1000 ÷ 1) ÷ log 2 = 3 ÷ 0.301 = 9.97.</li>
+          <li>Round up: <strong>10 steps</strong>.</li>
+          <li>Check: C<sub>10</sub> = 1000 ÷ 2<sup>10</sup> = 1000 ÷ 1024 = <strong>0.98 µg/mL</strong>, below 1 µg/mL.</li>
+        </ol>
+        <p>With 9 steps you would stop at 1000 ÷ 512 = 1.95 µg/mL, still above the target.</p>
+
+        <h2 id="errores-comunes">Common serial dilution mistakes</h2>
+
+        <h3>1. Adding the factors instead of multiplying them</h3>
+        <p>Three 1:10 steps give 1:1000, not 1:30.</p>
+
+        <h3>2. Confusing 1:10 with 1 + 10</h3>
+        <p>1 mL in 10 mL of diluent gives F = 11, not 10. In a dilution series, "1:10" means 1 part in 10 parts total.</p>
+
+        <h3>3. Not mixing before transferring</h3>
+        <p>The aliquot is not representative and the error carries over to every later tube. Mix each tube thoroughly (vortex or invert several times) before you take the next aliquot.</p>
+
+        <h3>4. Reusing the same pipette tip</h3>
+        <p>Carryover from the more concentrated solution contaminates the next tube: change the tip at every step.</p>
+
+        <h3>5. Forgetting the volume you transfer</h3>
+        <p>The intermediate tubes end up with less volume than you think. Prepare the series with volume to spare.</p>
+
+        <h2>Frequently asked questions</h2>
+
+        <div class="faq-item">
+          <h3>Why should the final volume be the same in every tube?</h3>
+          <p>So that the dilution factor stays constant between steps. If the final volume varies from tube to tube, the concentration does not drop evenly and the series is no longer logarithmic. Always use the same volume and the same calibrated pipette for the transfers.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>How many steps do I need to reach a target concentration?</h3>
+          <p>Use the formula n = log(C₀/Cf) / log(factor). For example, to go from 1000 mg/L to 0.01 mg/L with a factor of 10: n = log(1000/0.01) / log(10) = log(100,000) / 1 = 5 steps. More cases, such as a 1:2 series that does not give a whole number of steps, are in the <a href="#cuantos-pasos">serial dilution guide with examples</a> above.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>What is the difference between a simple and a serial dilution?</h3>
+          <p>In a simple (direct) dilution, the final solution is prepared in a single step from the stock solution, with C₁V₁ = C₂V₂. In a serial dilution, each tube is prepared from the previous one. That way you reach dilutions of 1 in 10,000 or more with volumes that are easy to pipette, such as 1 mL in 9 mL.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>How do you calculate the total dilution factor of a series?</h3>
+          <p>Multiply the factors of each step; never add them. If every step uses the same factor F, the total after n steps is Fⁿ: four 1:10 dilutions give 10⁴ = 10,000. With different factors, multiply them one by one: a 1:10 dilution followed by a 1:5 dilution gives a total factor of 50.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>What does 10⁻³ mean in a dilution?</h3>
+          <p>It is the microbiology notation for a total dilution of 1 in 1000: the sample has been diluted a thousand times, so the dilution is 1/F. In a tenfold series, each tube adds one order of magnitude: 10⁻¹, 10⁻², 10⁻³… To get back to the original concentration, multiply by the factor, in this case 1000.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>How do you calculate CFU/mL from a serial dilution?</h3>
+          <p>Choose the plate with a countable number of colonies (30–300 according to Standard Methods) and multiply the count by the total dilution factor, divided by the volume plated. With 156 colonies in 0.1 mL of the 10⁻⁵ dilution: 156 × 10⁵ / 0.1 = 1.6 × 10⁸ CFU/mL. ISO 7218 uses a weighted mean of two dilutions.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>When should I use a serial dilution and when a direct one?</h3>
+          <p>As a rule of thumb, use a serial dilution when the total factor is above about 100 or when you need several levels, such as the standards for a calibration curve. For a single standard with a small factor, a direct dilution is better, because each extra step adds pipetting and make-up error.</p>
+        </div>
+
+        <h2 id="fuentes-consultadas">References</h2>
+        <ul>
+          <li>Harris, D. C. (2016). <em>Quantitative Chemical Analysis</em> (9th ed.). W. H. Freeman.</li>
+          <li>Skoog, D. A., West, D. M., Holler, F. J. and Crouch, S. R. (2014). <em>Fundamentals of Analytical Chemistry</em> (9th ed.). Cengage Learning.</li>
+          <li>APHA, AWWA and WEF. <em>Standard Methods for the Examination of Water and Wastewater</em>, method 9215 (heterotrophic plate count).</li>
+          <li>ISO 7218. <em>Microbiology of the food chain — General requirements and guidance for microbiological examinations</em>. International Organization for Standardization.</li>
+        </ul>
+
+      </section>
+
+      <div class="bloque-blog-relacionado">
+        <p class="bloque-blog-relacionado__etiqueta">Related tools</p>
+        <ul class="otras-conversiones">
+          <li><a href="dilution-calculator.html">Dilution calculator (C₁V₁ = C₂V₂)</a>: to prepare a dilution in a single step.</li>
+          <li><a href="calibration-curve-calculator.html">Calibration curve calculator</a>: fit the line, R² and residuals once you have measured your standards.</li>
+          <li><a href="ppm-to-mg-l-converter.html">ppm to mg/L converter</a>: when your stock is labeled in ppm.</li>
+        </ul>
+      </div>
+
+      <p class="ayuda">This calculator is also available <a href="../../herramientas/diluciones-seriadas.html" hreflang="es" lang="es">in Spanish</a>.</p>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="contenedor">
+      <div class="footer__grid">
+        <div class="footer__col footer__col--marca">
+          <a href="/en/" class="footer__logo">Quim<span>Calc</span></a>
+          <p class="footer__texto">Free calculators for the chemistry lab. Made by <a href="../about.html" lang="es">Sebastián Yedro</a>.</p>
+          <p class="footer__texto"><a href="https://www.linkedin.com/in/sebastian-yedro" target="_blank" rel="noopener">LinkedIn</a></p>
+        </div>
+        <nav class="footer__col" aria-label="Tools">
+          <p class="footer__titulo">Tools</p>
+          <ul class="footer__lista">
+            <li><a href="calibration-curve-calculator.html">Calibration curve</a></li>
+            <li><a href="lod-loq-calculator.html">LOD and LOQ</a></li>
+            <li><a href="concentrated-acid-dilution-calculator.html">Concentrated acid dilution</a></li>
+            <li><a href="karl-fischer-calculator.html">Karl Fischer</a></li>
+            <li><a href="/en/#tools">All tools</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Project">
+          <p class="footer__titulo">Project</p>
+          <ul class="footer__lista">
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy.html">Privacy</a></li>
+            <li><a href="../terms.html">Terms of use</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer__legal">© 2026 QuimCalc — Tools for the chemistry lab.</p>
+    </div>
+  </footer>
+
+  <script src="../../js/formato-numero.js"></script>
+  <script src="../../js/medicion.js"></script>
+  <script src="../../herramientas/js/diluciones-serie.js"></script>
+  <script type="module" src="../../js/init-speed-insights.js"></script>
+  <script src="../../js/pwa-register.js"></script>
+  <script src="../../js/compartir.js"></script>
+  <script src="../../js/copiar-resultado.js"></script>
+</body>
+</html>

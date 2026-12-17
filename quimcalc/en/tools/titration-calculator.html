@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en" data-herramienta="calculadora-titulacion">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Consent Mode v2: set before any Google tag (AdSense and gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // EEA, UK and Switzerland: denied until Google's consent banner grants it (AdSense > Privacy & messaging)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
+    // Rest of the world: denied until the visitor accepts our own notice (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+  <!-- Google AdSense: site tag only, no ad units. Loads Google's certified consent banner -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>
+
+  <title>Titration Calculator: Concentration, Mass and % | QuimCalc</title>
+  <meta name="description" content="Find the analyte concentration from the titrant volume used (N₁V₁ = N₂V₂), plus the analyte mass and % in a solid sample. Step by step. Free.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quimcalc.com/en/tools/titration-calculator.html">
+  <meta property="og:title" content="Titration Calculator: Concentration, Mass and % | QuimCalc">
+  <meta property="og:description" content="Find the analyte concentration from the titrant volume used (N₁V₁ = N₂V₂), plus the analyte mass and % in a solid sample. Step by step. Free.">
+  <meta property="og:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta property="og:site_name" content="QuimCalc">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Titration Calculator: Concentration, Mass and % | QuimCalc">
+  <meta name="twitter:description" content="Find the analyte concentration from the titrant volume used (N₁V₁ = N₂V₂), plus the analyte mass and % in a solid sample. Step by step. Free.">
+  <meta name="twitter:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta name="author" content="QuimCalc">
+  <link rel="canonical" href="https://quimcalc.com/en/tools/titration-calculator.html">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="es" href="https://quimcalc.com/herramientas/calculadora-titulacion.html">
+  <link rel="alternate" hreflang="en" href="https://quimcalc.com/en/tools/titration-calculator.html">
+  <link rel="alternate" hreflang="x-default" href="https://quimcalc.com/herramientas/calculadora-titulacion.html">
+  <!-- /hreflang -->
+
+  <link rel="preload" href="../../styles.css" as="style">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../herramientas/css/calculadora-titulacion.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="manifest" href="../../assets/site.webmanifest">
+  <meta name="theme-color" content="#1C2E22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QuimCalc">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "dateModified": "2026-12-17",
+    "name": "Titration Calculator",
+    "description": "Calculate the analyte concentration or the expected titrant volume in acid-base, redox and precipitation titrations.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "url": "https://quimcalc.com/en/tools/titration-calculator.html",
+    "featureList": [
+      "Analyte normality from N₁V₁ = N₂V₂",
+      "Molarity, mass and % of the analyte in a solid sample",
+      "Aliquot correction when only part of the dissolved sample is titrated",
+      "Expected titrant volume for checking a method"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "provider": {
+      "@type": "Organization",
+      "name": "QuimCalc",
+      "url": "https://quimcalc.com/en/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "dateModified": "2026-12-17",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the difference between using normality and molarity in titrations?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In titrations, normality simplifies the calculation because N(titrant) × V(titrant) = N(analyte) × V(sample) always holds, whatever the stoichiometry of the reaction. With molarity, you have to adjust the equation for the reaction coefficients. That is why normality is still common in classical volumetric analysis, even though IUPAC recommends mol/L."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I know the normality of my titrant?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Normality = molarity × number of equivalents per mole. For HCl (1 acidic equivalent), 0.1 M = 0.1 N. For H₂SO₄ (2 equivalents), 0.1 M = 0.2 N. For KMnO₄ in acidic medium (5 electrons), 0.1 M = 0.5 N. Commercial volumetric solutions state their normality on the label. If you prepare the titrant yourself, find its actual concentration with the titrant standardization calculator; to convert molarity to normality with the factor of each reagent, use the normality calculator."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between the end point and the equivalence point?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The equivalence point is the theoretical point where the titrant has exactly reacted with all the analyte. The end point is what you actually observe: the indicator color change or the inflection on a potentiometric curve. A well-chosen indicator makes the difference between the two (the titration error) negligible."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://quimcalc.com/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://quimcalc.com/en/index.html#tools"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Titration calculator",
+        "item": "https://quimcalc.com/en/tools/titration-calculator.html"
+      }
+    ]
+  }
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+
+  <!-- Internal traffic: if this browser is flagged (localStorage quimcalc_interno = 1), GA4 sends no data -->
+  <script>
+    try {
+      if (localStorage.getItem('quimcalc_interno') === '1') {
+        window['ga-disable-G-JPQ3QTH9BN'] = true;
+      }
+    } catch (e) {}
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: defaults are set at the top of <head>
+    gtag('js', new Date());
+    gtag('config', 'G-JPQ3QTH9BN');
+  </script>
+  <script src="../../js/consent-banner.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="contenedor">
+      <div class="header__inner">
+        <a href="/en/" class="header__logo">Quim<span>Calc</span></a>
+        <nav class="header__nav" aria-label="Main navigation">
+          <a href="/en/#tools" class="activo">Tools</a>
+          <a href="../about.html">About</a>
+          <a href="../contact.html">Contact</a>
+          <a href="../../herramientas/calculadora-titulacion.html" class="header__idioma" hreflang="es" lang="es" title="Versión en español">ES</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="pagina-herramienta">
+    <div class="contenedor">
+
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/en/">Home</a>
+        <span aria-hidden="true">›</span>
+        <a href="/en/#tools">Tools</a>
+        <span aria-hidden="true">›</span>
+        <span>Titration calculator</span>
+      </nav>
+
+      <div class="pagina-herramienta__encabezado">
+        <h1 class="pagina-herramienta__titulo">Titration Calculator</h1>
+        <p class="pagina-herramienta__descripcion">
+          Calculate the analyte concentration from the titrant volume used. Optionally, also get the analyte mass and its percentage in a solid sample.
+        </p>
+      </div>
+
+      <div class="calculadora" role="region" aria-label="Titration calculator">
+
+        <div class="campo-grupo">
+          <label for="modo">What do you want to calculate?</label>
+          <select id="modo" name="modo">
+            <option value="conc">Analyte concentration (most common)</option>
+            <option value="vtit">Expected titrant volume (for checking)</option>
+          </select>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="n-titulante">Titrant normality (N)</label>
+          <input
+            type="number"
+            id="n-titulante"
+            name="n-titulante"
+            placeholder="e.g. 0.1"
+            min="0"
+            step="any"
+            aria-describedby="ayuda-ntit"
+          >
+          <span class="ayuda" id="ayuda-ntit">Titrant concentration in equivalents per liter</span>
+        </div>
+
+        <div id="campo-vtit" class="campo-grupo">
+          <label for="v-titulante">Titrant volume used (mL)</label>
+          <input
+            type="number"
+            id="v-titulante"
+            name="v-titulante"
+            placeholder="e.g. 12.5"
+            min="0"
+            step="any"
+          >
+        </div>
+
+        <div id="campo-nanalito" class="campo-grupo" hidden>
+          <label for="n-analito-conocida">Analyte normality (N)</label>
+          <input
+            type="number"
+            id="n-analito-conocida"
+            name="n-analito-conocida"
+            placeholder="e.g. 0.05"
+            min="0"
+            step="any"
+          >
+        </div>
+
+        <div class="campo-grupo">
+          <label for="v-muestra">Sample volume (mL)</label>
+          <input
+            type="number"
+            id="v-muestra"
+            name="v-muestra"
+            placeholder="e.g. 25"
+            min="0"
+            step="any"
+            aria-describedby="ayuda-vmuestra"
+          >
+          <span class="ayuda" id="ayuda-vmuestra">Aliquot taken for the titration</span>
+        </div>
+
+        <div id="grupo-opcionales" class="seccion-opcionales">
+          <p class="seccion-opcionales__titulo">Optional data — to calculate mass and percentage</p>
+
+          <div class="campo-grupo">
+            <label for="valencia-analito">Analyte valence (equivalents per mole, n)</label>
+            <input
+              type="number"
+              id="valencia-analito"
+              name="valencia-analito"
+              placeholder="e.g. 2 (for Ca²⁺)"
+              min="1"
+              step="1"
+              aria-describedby="ayuda-valencia"
+            >
+            <span class="ayuda" id="ayuda-valencia">Needed to convert normality to molar concentration</span>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="pm-analito">Molecular weight of the analyte (g/mol)</label>
+            <input
+              type="number"
+              id="pm-analito"
+              name="pm-analito"
+              placeholder="e.g. 100.09 (CaCO₃)"
+              min="0"
+              step="any"
+            >
+          </div>
+
+          <div class="campo-grupo">
+            <label for="masa-muestra">Mass of the solid sample (g)</label>
+            <input
+              type="number"
+              id="masa-muestra"
+              name="masa-muestra"
+              placeholder="e.g. 0.5 (solid samples only)"
+              min="0"
+              step="any"
+              aria-describedby="ayuda-masa"
+            >
+            <span class="ayuda" id="ayuda-masa">Only if you want the % of analyte in a solid sample</span>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="vol-matraz">Volume of the flask the sample was dissolved in (mL)</label>
+            <input
+              type="number"
+              id="vol-matraz"
+              name="vol-matraz"
+              placeholder="e.g. 250 (leave blank if you titrated the whole sample)"
+              min="0"
+              step="any"
+              aria-describedby="ayuda-matraz"
+            >
+            <span class="ayuda" id="ayuda-matraz">If you dissolved the solid in a volumetric flask and titrated only an aliquot, the % is corrected by the factor V(flask) / V(aliquot).</span>
+          </div>
+        </div>
+
+        <button id="btn-calcular" class="btn btn--primario" type="button">
+          Calculate →
+        </button>
+
+        <div id="resultado" class="resultado" role="alert" aria-live="polite">
+          <p class="resultado__etiqueta" id="resultado-etiqueta">Result</p>
+          <p class="resultado__valor"    id="resultado-valor">—</p>
+          <p class="resultado__formula"  id="resultado-formula"></p>
+          <div id="resultado-extra"></div>
+        </div>
+
+      </div>
+
+      <section class="seccion-educativa" aria-labelledby="how-it-works">
+
+        <h2 id="how-it-works">How the titration calculation works</h2>
+
+        <p>
+          At the equivalence point of a titration, the equivalents of titrant equal the equivalents of analyte. The basic equation is:
+        </p>
+
+        <div class="ejemplo-bloque">
+          <strong>Basic formula</strong>
+          <p>N(titrant) × V(titrant) = N(analyte) × V(sample)</p>
+          <p>Solving for the analyte: N(analyte) = (N(titrant) × V(titrant)) / V(sample)</p>
+        </div>
+
+        <p>
+          From the normality, the calculator can go further: the molar concentration (M = N / n), the analyte mass in the titrated aliquot (mass = M × V × MW) and, for a solid sample, the % of analyte. If you dissolved the solid in a volumetric flask and titrated only an aliquot, the % is multiplied by V(flask) / V(aliquot).
+        </p>
+
+        <div class="ejemplo-bloque">
+          <strong>Worked example: total acidity of vinegar</strong>
+          <p>Titrant: 0.1 N NaOH · Volume used: 18.50 mL · Sample: 10 mL · MW of acetic acid: 60.05 g/mol · n = 1</p>
+          <p>N(acid) = (0.1 × 18.50) / 10 = <strong>0.1850 N</strong></p>
+          <p>M(acid) = 0.1850 / 1 = <strong>0.1850 mol/L</strong></p>
+          <p>Mass in the aliquot = 0.1850 × 0.010 L × 60.05 = <strong>0.1111 g</strong></p>
+        </div>
+
+        <div class="ejemplo-bloque">
+          <strong>Worked example: % of analyte in a solid, with an aliquot</strong>
+          <p>10 g of sample dissolved and made up to 100 mL; a 10 mL aliquot needs 18.50 mL of 0.1 N NaOH (analyte: acetic acid, 60.05 g/mol, n = 1).</p>
+          <p>Mass in the aliquot = 0.1111 g → mass in the flask = 0.1111 × 100 / 10 = 1.111 g</p>
+          <p>% = 1.111 g / 10 g × 100 = <strong>11.11 %</strong></p>
+        </div>
+
+        <h2 id="faq">Frequently asked questions</h2>
+
+        <div class="faq-item">
+          <h3>What is the difference between using normality and molarity in titrations?</h3>
+          <p>
+            In titrations, normality simplifies the calculation because N(titrant) × V(titrant) = N(analyte) × V(sample) always holds, whatever the stoichiometry of the reaction. With molarity, you have to adjust the equation for the reaction coefficients. That is why normality is still common in classical volumetric analysis, even though IUPAC recommends mol/L.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>How do I know the normality of my titrant?</h3>
+          <p>
+            Normality = molarity × number of equivalents per mole. For HCl (1 acidic equivalent), 0.1 M = 0.1 N. For H₂SO₄ (2 equivalents), 0.1 M = 0.2 N. For KMnO₄ in acidic medium (5 electrons), 0.1 M = 0.5 N. Commercial volumetric solutions state their normality on the label. If you prepare the titrant yourself, find its actual concentration with the <a href="titrant-standardization-calculator.html">titrant standardization calculator</a>; to convert molarity to normality with the factor of each reagent, use the <a href="normality-calculator.html">normality calculator</a>.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>What is the difference between the end point and the equivalence point?</h3>
+          <p>
+            The equivalence point is the theoretical point where the titrant has exactly reacted with all the analyte. The end point is what you actually observe: the indicator color change or the inflection on a potentiometric curve. A well-chosen indicator makes the difference between the two (the titration error) negligible.
+          </p>
+        </div>
+
+      </section>
+
+      <div class="bloque-blog-relacionado">
+        <p class="bloque-blog-relacionado__etiqueta">Related tools</p>
+        <ul class="otras-conversiones">
+          <li><a href="titrant-standardization-calculator.html">Titrant standardization calculator</a>: find the actual concentration of the titrant before you use it.</li>
+          <li><a href="normality-calculator.html">Normality and equivalent weight calculator</a>: convert M to N with the equivalence factor of each reagent.</li>
+          <li><a href="karl-fischer-calculator.html">Karl Fischer calculator</a>: the titration specific to water content.</li>
+          <li><a href="acid-base-indicator-table.html">Acid-base indicator table</a>: which indicator to use for each titration.</li>
+        </ul>
+      </div>
+
+      <div class="bloque-blog-relacionado bloque-profundizar">
+        <p class="bloque-blog-relacionado__etiqueta">Further reading</p>
+        <ul class="otras-conversiones">
+          <li><a href="../../blog/posts/errores-comunes-titulacion.html" hreflang="es">The 5 most common titration errors</a> (in Spanish): from preparing the titrant to detecting the end point.</li>
+          <li><a href="../../blog/posts/como-armar-presupuesto-incertidumbre-volumetria.html" hreflang="es">Uncertainty budget for a titration</a> (in Spanish): a step-by-step GUM example.</li>
+        </ul>
+      </div>
+
+      <p class="ayuda">This calculator is also available <a href="../../herramientas/calculadora-titulacion.html" hreflang="es" lang="es">in Spanish</a>.</p>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="contenedor">
+      <div class="footer__grid">
+        <div class="footer__col footer__col--marca">
+          <a href="/en/" class="footer__logo">Quim<span>Calc</span></a>
+          <p class="footer__texto">Free calculators for the chemistry lab. Made by <a href="../about.html" lang="es">Sebastián Yedro</a>.</p>
+          <p class="footer__texto"><a href="https://www.linkedin.com/in/sebastian-yedro" target="_blank" rel="noopener">LinkedIn</a></p>
+        </div>
+        <nav class="footer__col" aria-label="Tools">
+          <p class="footer__titulo">Tools</p>
+          <ul class="footer__lista">
+            <li><a href="calibration-curve-calculator.html">Calibration curve</a></li>
+            <li><a href="lod-loq-calculator.html">LOD and LOQ</a></li>
+            <li><a href="concentrated-acid-dilution-calculator.html">Concentrated acid dilution</a></li>
+            <li><a href="karl-fischer-calculator.html">Karl Fischer</a></li>
+            <li><a href="/en/#tools">All tools</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Project">
+          <p class="footer__titulo">Project</p>
+          <ul class="footer__lista">
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy.html">Privacy</a></li>
+            <li><a href="../terms.html">Terms of use</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer__legal">© 2026 QuimCalc — Tools for the chemistry lab.</p>
+    </div>
+  </footer>
+
+  <script src="../../js/formato-numero.js"></script>
+  <script src="../../js/medicion.js"></script>
+  <script src="../../herramientas/js/titulacion.js"></script>
+  <script src="../../js/
+  <!-- Show or hide the known analyte normality field depending on the mode -->
+  <script>
+    document.getElementById('modo').addEventListener('change', function () {
+      const campoNanalito = document.getElementById('campo-nanalito');
+      campoNanalito.hidden = this.value !== 'vtit';
+    });
+  </script>"></script>
+
+  <script type="module" src="../../js/init-speed-insights.js"></script>
+  <script src="../../js/pwa-register.js"></script>
+  <script src="../../js/historial.js"></script>
+  <script src="../../js/compartir.js"></script>
+  <script src="../../js/copiar-resultado.js"></script>
+
+</body>
+</html>

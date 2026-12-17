@@ -14,7 +14,28 @@
 
 document.addEventListener('DOMContentLoaded', function () {
 
-  function conComa(s) { return String(s).replace(/(\d)\.(\d)/g, '$1,$2'); }
+  /* Idioma de la página: la misma lógica sirve para /herramientas/ (es) y /en/tools/ (en) */
+  const EN = (document.documentElement.lang || '').slice(0, 2) === 'en';
+  const T = EN ? {
+    errValor: 'Enter a valid number (zero or greater).',
+    errDensidad: 'Density must be a number greater than 0 (or leave it empty to use 1 g/mL).',
+    fPpmMgl: 'mg/L = ppm × density (g/mL)',
+    fMglPpm: 'ppm = mg/L ÷ density (g/mL)',
+    pctMv: '% w/v (g/100 mL)',
+    pctMm: '% w/w',
+    error: 'Error'
+  } : {
+    errValor: 'Ingresa un valor numérico válido (mayor o igual a cero).',
+    errDensidad: 'La densidad debe ser un número mayor que 0 (o déjala vacía para usar 1 g/mL).',
+    fPpmMgl: 'mg/L = ppm × densidad (g/mL)',
+    fMglPpm: 'ppm = mg/L ÷ densidad (g/mL)',
+    pctMv: '% m/v (g/100 mL)',
+    pctMm: '% m/m',
+    error: 'Error'
+  };
+
+  /* Coma decimal para todo texto visible (en inglés, el número queda con punto) */
+  function conComa(s) { return EN ? String(s) : String(s).replace(/(\d)\.(\d)/g, '$1,$2'); }
 
   /* ── Referencias a elementos del HTML ──────────────────── */
   const botonCalcular    = document.getElementById('btn-calcular');
@@ -47,7 +68,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (texto === '' || isNaN(valor) || valor < 0) {
       if (enVivo) return ocultar();
-      return mostrarError('Ingresa un valor numérico válido (mayor o igual a cero).');
+      return mostrarError(T.errValor);
     }
 
     /* Densidad: vacía → 1 g/mL (acuosa diluida); inválida o ≤ 0 → error */
@@ -56,18 +77,18 @@ document.addEventListener('DOMContentLoaded', function () {
       densidad = parseFloat(inputDensidad.value);
       if (isNaN(densidad) || densidad <= 0) {
         if (enVivo) return ocultar();
-        return mostrarError('La densidad debe ser un número mayor que 0 (o déjala vacía para usar 1 g/mL).');
+        return mostrarError(T.errDensidad);
       }
     }
 
     let ppm, mgl, res;
     if (dir === 'ppm-a-mgl') {
       ppm = valor; mgl = valor * densidad;
-      res = [formatear(mgl) + ' mg/L', 'mg/L = ppm × densidad (g/mL)',
+      res = [formatear(mgl) + ' mg/L', T.fPpmMgl,
              `${valor} ppm × ${densidad} g/mL = ${formatear(mgl)} mg/L`];
     } else {
       mgl = valor; ppm = valor / densidad;
-      res = [formatear(ppm) + ' ppm', 'ppm = mg/L ÷ densidad (g/mL)',
+      res = [formatear(ppm) + ' ppm', T.fMglPpm,
              `${valor} mg/L ÷ ${densidad} g/mL = ${formatear(ppm)} ppm`];
     }
     mostrarResultado(res[0], res[1], res[2], !enVivo);
@@ -113,9 +134,9 @@ document.addEventListener('DOMContentLoaded', function () {
       ['µg/mL',            mgl],          // 1 mg/L = 1 µg/mL
       ['mg/mL',            mgl / 1000],
       ['g/L',              mgl / 1000],
-      ['% m/v (g/100 mL)', mgl / 10000],
+      [T.pctMv,          mgl / 10000],
       ['ppm (mg/kg)',      ppm],
-      ['% m/m',            ppm / 10000],  // 1 % = 10 000 ppm
+      [T.pctMm,           ppm / 10000],  // 1 % = 10 000 ppm
       ['ppb (µg/kg)',      ppm * 1000],
     ];
     listaEquiv.innerHTML = filas.map(function (f) {
@@ -151,7 +172,7 @@ document.addEventListener('DOMContentLoaded', function () {
     ocultarEquivalencias();
     if (window.QCSiguientePaso) QCSiguientePaso.ocultar();
     bloqueResultado.classList.add('resultado--error');
-    etiquetaResultado.textContent = 'Error';
+    etiquetaResultado.textContent = T.error;
     valorResultado.textContent    = mensaje;
     formulaResultado.textContent  = '';
     bloqueResultado.classList.add('visible');

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en" data-herramienta="conversor-concentracion">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Consent Mode v2: set before any Google tag (AdSense and gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // EEA, UK and Switzerland: denied until Google's consent banner grants it (AdSense > Privacy & messaging)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
+    // Rest of the world: denied until the visitor accepts our own notice (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+  <!-- Google AdSense: site tag only, no ad units. Loads Google's certified consent banner -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>
+
+  <title>Concentration Converter: mol/L to g/L, mg/dL, ppm | QuimCalc</title>
+  <meta name="description" content="Convert mol/L to g/L, mg/L to mmol/L, mg/dL to g/L or ppb to mg/L, using the molar mass when needed. Also µg/mL and % w/v. Free, no sign-up.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quimcalc.com/en/tools/concentration-converter.html">
+  <meta property="og:title" content="Concentration Converter: mol/L to g/L, mg/dL, ppm | QuimCalc">
+  <meta property="og:description" content="Convert mol/L to g/L, mg/L to mmol/L, mg/dL to g/L or ppb to mg/L, using the molar mass when needed. Also µg/mL and % w/v. Free, no sign-up.">
+  <meta property="og:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta property="og:site_name" content="QuimCalc">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Concentration Converter: mol/L to g/L, mg/dL, ppm | QuimCalc">
+  <meta name="twitter:description" content="Convert mol/L to g/L, mg/L to mmol/L, mg/dL to g/L or ppb to mg/L, using the molar mass when needed. Also µg/mL and % w/v. Free, no sign-up.">
+  <meta name="twitter:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta name="author" content="QuimCalc">
+  <link rel="canonical" href="https://quimcalc.com/en/tools/concentration-converter.html">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="es" href="https://quimcalc.com/herramientas/conversor-concentracion.html">
+  <link rel="alternate" hreflang="en" href="https://quimcalc.com/en/tools/concentration-converter.html">
+  <link rel="alternate" hreflang="x-default" href="https://quimcalc.com/herramientas/conversor-concentracion.html">
+  <!-- /hreflang -->
+
+  <link rel="preload" href="../../styles.css" as="style">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../herramientas/css/conversor-concentracion.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="manifest" href="../../assets/site.webmanifest">
+  <meta name="theme-color" content="#1C2E22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QuimCalc">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "dateModified": "2026-12-17",
+    "name": "Molar and Mass Concentration Converter",
+    "description": "Convert between molar units (mol/L, mmol/L, µmol/L) and mass units (g/L, mg/L, µg/L, mg/dL, % w/v) using the molar mass; between mass units it is not needed.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "url": "https://quimcalc.com/en/tools/concentration-converter.html",
+    "featureList": [
+      "11 concentration units",
+      "Molar ↔ mass conversion",
+      "All equivalents at once"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0"
+    },
+    "provider": {
+      "@type": "Organization",
+      "name": "QuimCalc",
+      "url": "https://quimcalc.com/en/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "dateModified": "2026-12-17",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why does the converter ask for the molar mass?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Molar units (mol/L, mmol/L) express amount of substance, while mass units (g/L, mg/L) express mass. To go from one to the other you need to know how many grams one mole of the compound weighs. Without the molar mass, you can only convert within the same type of unit."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is mg/dL used in industrial analytical chemistry?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It is common in clinical chemistry (blood glucose, cholesterol, urea). Industrial and environmental chemistry use mg/L instead. The conversion is direct: 1 mg/dL = 10 mg/L."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://quimcalc.com/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://quimcalc.com/en/index.html#tools"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Concentration converter",
+        "item": "https://quimcalc.com/en/tools/concentration-converter.html"
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Tráfico interno: si este navegador está marcado (localStorage quimcalc_interno = 1), GA4 no envía datos -->
+  <script>
+    try {
+      if (localStorage.getItem('quimcalc_interno') === '1') {
+        window['ga-disable-G-JPQ3QTH9BN'] = true;
+      }
+    } catch (e) {}
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: defaults are set at the top of <head>
+    gtag('js', new Date());
+    gtag('config', 'G-JPQ3QTH9BN');
+  </script>
+  <script src="../../js/consent-banner.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="contenedor">
+      <div class="header__inner">
+        <a href="/en/" class="header__logo">Quim<span>Calc</span></a>
+        <nav class="header__nav" aria-label="Main navigation">
+          <a href="/en/#tools" class="activo">Tools</a>
+          <a href="../about.html">About</a>
+          <a href="../contact.html">Contact</a>
+          <a href="../../herramientas/conversor-concentracion.html" class="header__idioma" hreflang="es" lang="es" title="Versión en español">ES</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="pagina-herramienta">
+    <div class="contenedor">
+
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/en/">Home</a>
+        <span aria-hidden="true">›</span>
+        <a href="/en/#tools">Tools</a>
+        <span aria-hidden="true">›</span>
+        <span>Concentration converter</span>
+      </nav>
+
+      <div class="pagina-herramienta__encabezado">
+        <h1 class="pagina-herramienta__titulo">Concentration Converter: mol/L, g/L, mg/dL and More</h1>
+        <p class="pagina-herramienta__descripcion">
+          Convert mol/L to g/L, mg/L, mg/dL or mmol/L (and back) and see every unit at once. To cross between molar and mass units, enter the molar mass; between mass units it is not needed. Click any result to copy it.
+        </p>
+      </div>
+
+      <div class="calculadora">
+
+        <!-- Value and input unit -->
+        <div class="campo-grupo">
+          <label for="valor">Concentration to convert</label>
+          <div class="campo-fila">
+            <input type="number" id="valor" min="0" step="any"
+                   placeholder="e.g. 5.4" aria-required="true">
+            <select id="unidad-entrada" aria-label="Input unit" style="width:140px">
+              <option value="mol/L">mol/L</option>
+              <option value="mmol/L">mmol/L</option>
+              <option value="umol/L">µmol/L</option>
+              <option value="g/L">g/L</option>
+              <option value="mg/L">mg/L</option>
+              <option value="ug/L">µg/L</option>
+              <option value="mg/dL">mg/dL</option>
+              <option value="ugmL">µg/mL</option>
+              <option value="pct_mv">% w/v</option>
+              <option value="ppm">ppm (mg/L aq.)</option>
+              <option value="ppb">ppb (µg/L aq.)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Molar mass -->
+        <div class="campo-grupo">
+          <label for="masa-molar">
+            Molar mass (g/mol)
+            <span style="font-weight:400;color:var(--color-texto-suave)"> — needed to convert between molar and mass units</span>
+          </label>
+          <input type="number" id="masa-molar" min="0" step="0.01"
+                 placeholder="e.g. 58.44 (NaCl)">
+        </div>
+
+        <!-- Results grid -->
+        <div class="conv-grid" id="conv-grid" role="list" aria-label="Conversion results" aria-live="polite">
+          <!-- Generated by JS -->
+        </div>
+
+        <div class="resultado resultado--error" id="error-msg" role="alert" aria-live="polite" style="display:none;margin-top:var(--espacio-md)">
+          <p class="resultado__etiqueta">Error</p>
+          <p class="resultado__valor" id="error-texto"></p>
+        </div>
+
+      </div><!-- /calculadora -->
+
+      <section class="seccion-educativa" aria-labelledby="equivalencias">
+
+        <h2 id="equivalencias">Key equivalences</h2>
+
+        <div class="ejemplo-bloque">
+          <strong>Units that are equivalent in dilute aqueous solutions (ρ ≈ 1 g/mL)</strong>
+          <p><strong>1 µg/mL = 1 mg/L = 1 ppm</strong> (mass/volume)</p>
+          <p><strong>1 ng/mL = 1 µg/L = 1 ppb</strong> (mass/volume)</p>
+          <p>These equivalences hold exactly only when the density of the solution is 1 g/mL. In concentrated solutions the density can be 1.05–1.84 g/mL and the values diverge.</p>
+        </div>
+
+        <div class="ejemplo-bloque">
+          <strong>Converting % w/v ↔ g/L</strong>
+          <p>1 % w/v = 10 g/L (1 g per 100 mL × 10 = 10 g per 1000 mL)</p>
+          <p>Example: 5 % w/v glucose = 50 g/L</p>
+        </div>
+
+        <h2>How to convert mol/L to g/L</h2>
+
+        <p>
+          Multiply the molar concentration by the molar mass: <strong>g/L = mol/L × M<sub>m</sub> (g/mol)</strong>. To go the other way, divide: mol/L = g/L ÷ M<sub>m</sub>. For example, 0.1 mol/L NaCl (M<sub>m</sub> = 58.44 g/mol) is 5.844 g/L, or 5844 mg/L. If you do not know the molar mass, get it with the <a href="molar-mass-calculator.html">molar mass calculator</a>.
+        </p>
+
+        <h2>Frequently asked questions</h2>
+
+        <div class="faq-item">
+          <h3>Why does the converter ask for the molar mass?</h3>
+          <p>
+            Molar units (mol/L, mmol/L) express amount of substance, while mass units (g/L, mg/L) express mass. To go from one to the other you need to know how many grams one mole of the compound weighs. Without the molar mass, you can only convert within the same type of unit.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Is mg/dL used in industrial analytical chemistry?</h3>
+          <p>
+            It is common in clinical chemistry (blood glucose, cholesterol, urea). Industrial and environmental chemistry use mg/L instead. The conversion is direct: 1 mg/dL = 10 mg/L.
+          </p>
+        </div>
+
+        <h2>Other conversions</h2>
+        <ul class="otras-conversiones">
+          <li><a href="ppm-to-mg-l-converter.html">ppm to mg/L converter</a>: for trace concentrations when the density is not 1.</li>
+          <li><a href="percent-concentration-calculator.html">Percent concentration calculator (% w/w, % w/v, % v/v)</a>: to calculate or prepare percent solutions.</li>
+          <li><a href="molarity-calculator.html">Molarity calculator</a>: to find how many grams to weigh for a molar solution.</li>
+        </ul>
+
+      </section>
+
+      <p class="ayuda">This tool is also available <a href="../../herramientas/conversor-concentracion.html" hreflang="es" lang="es">in Spanish</a>.</p>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="contenedor">
+      <div class="footer__grid">
+        <div class="footer__col footer__col--marca">
+          <a href="/en/" class="footer__logo">Quim<span>Calc</span></a>
+          <p class="footer__texto">Free calculators for the chemistry lab. Made by <a href="../about.html" lang="es">Sebastián Yedro</a>.</p>
+          <p class="footer__texto"><a href="https://www.linkedin.com/in/sebastian-yedro" target="_blank" rel="noopener">LinkedIn</a></p>
+        </div>
+        <nav class="footer__col" aria-label="Tools">
+          <p class="footer__titulo">Tools</p>
+          <ul class="footer__lista">
+            <li><a href="calibration-curve-calculator.html">Calibration curve</a></li>
+            <li><a href="lod-loq-calculator.html">LOD and LOQ</a></li>
+            <li><a href="concentrated-acid-dilution-calculator.html">Concentrated acid dilution</a></li>
+            <li><a href="karl-fischer-calculator.html">Karl Fischer</a></li>
+            <li><a href="/en/#tools">All tools</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Project">
+          <p class="footer__titulo">Project</p>
+          <ul class="footer__lista">
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy.html">Privacy</a></li>
+            <li><a href="../terms.html">Terms of use</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer__legal">© 2026 QuimCalc — Tools for the chemistry lab.</p>
+    </div>
+  </footer>
+
+  <!-- Copy toast -->
+  <div class="copy-toast" id="copy-toast">✓ Copied to clipboard</div>
+
+  <script src="../../js/medicion.js"></script>
+  <script src="../../herramientas/js/conversor-concentracion.js"></script>
+
+  <script type="module" src="../../js/init-speed-insights.js"></script>
+  <script src="../../js/pwa-register.js"></script>
+  <script src="../../js/compartir.js"></script>
+  <script src="../../js/copiar-resultado.js"></script>
+
+</body>
+</html>

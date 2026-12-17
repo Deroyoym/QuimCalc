@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en" data-herramienta="solucion-desde-solido">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Consent Mode v2: set before any Google tag (AdSense and gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // EEA, UK and Switzerland: denied until Google's consent banner grants it (AdSense > Privacy & messaging)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
+    // Rest of the world: denied until the visitor accepts our own notice (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+  <!-- Google AdSense: site tag only, no ad units. Loads Google's certified consent banner -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>
+
+  <title>Solution Preparation Calculator (Solid, Purity) | QuimCalc</title>
+  <meta name="description" content="How much solid reagent to weigh for a solution in mol/L or g/L, corrected for purity (assay). Shows the pure-substance mass and step-by-step prep.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quimcalc.com/en/tools/solution-from-solid-calculator.html">
+  <meta property="og:title" content="Solution Preparation Calculator (Solid, Purity) | QuimCalc">
+  <meta property="og:description" content="How much solid reagent to weigh for a solution in mol/L or g/L, corrected for purity (assay). Shows the pure-substance mass and step-by-step prep.">
+  <meta property="og:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta property="og:site_name" content="QuimCalc">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Solution Preparation Calculator (Solid, Purity) | QuimCalc">
+  <meta name="twitter:description" content="How much solid reagent to weigh for a solution in mol/L or g/L, corrected for purity (assay). Shows the pure-substance mass and step-by-step prep.">
+  <meta name="twitter:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta name="author" content="QuimCalc">
+  <link rel="canonical" href="https://quimcalc.com/en/tools/solution-from-solid-calculator.html">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="es" href="https://quimcalc.com/herramientas/solucion-desde-solido.html">
+  <link rel="alternate" hreflang="en" href="https://quimcalc.com/en/tools/solution-from-solid-calculator.html">
+  <link rel="alternate" hreflang="x-default" href="https://quimcalc.com/herramientas/solucion-desde-solido.html">
+  <!-- /hreflang -->
+
+  <link rel="preload" href="../../styles.css" as="style">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../herramientas/css/solucion-desde-solido.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="manifest" href="../../assets/site.webmanifest">
+  <meta name="theme-color" content="#1C2E22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QuimCalc">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "dateModified": "2026-12-17",
+    "name": "Solution from a Solid Calculator with Purity",
+    "description": "Calculate the exact mass of a solid reagent to weigh, corrected for its purity, to prepare a solution of given concentration and volume.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "url": "https://quimcalc.com/en/tools/solution-from-solid-calculator.html",
+    "featureList": [
+      "Mass to weigh corrected for purity",
+      "Equivalent mass of pure substance",
+      "Concentration in mol/L or g/L",
+      "Step-by-step preparation"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0"
+    },
+    "provider": {
+      "@type": "Organization",
+      "name": "QuimCalc",
+      "url": "https://quimcalc.com/en/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "dateModified": "2026-12-17",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What happens if I don't correct for purity?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The actual concentration of the solution will be lower than the theoretical one. In volumetric analysis this introduces a systematic error into every result. In ISO/IEC 17025 method validation, preparing standards without a purity correction is a nonconformity."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use this tool if the concentration is in g/L?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. When you choose g/L as the unit, the molar mass is not needed: the tool calculates m = C × V / (P/100) directly. You only need the molar mass when the concentration is in mol/L."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between purity and assay?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Both give the same thing: the percentage of the reagent that is the substance of interest, as a mass fraction. Assay is the term printed on labels and certificates of analysis, and it is the usual word for liquids such as concentrated acids (% w/w). Purity is used more loosely, mostly for solids."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://quimcalc.com/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://quimcalc.com/en/index.html#tools"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Solution from a solid",
+        "item": "https://quimcalc.com/en/tools/solution-from-solid-calculator.html"
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Internal traffic: if this browser is flagged (localStorage quimcalc_interno = 1), GA4 sends no data -->
+  <script>
+    try {
+      if (localStorage.getItem('quimcalc_interno') === '1') {
+        window['ga-disable-G-JPQ3QTH9BN'] = true;
+      }
+    } catch (e) {}
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: defaults are set at the top of <head>
+    gtag('js', new Date());
+    gtag('config', 'G-JPQ3QTH9BN');
+  </script>
+  <script src="../../js/consent-banner.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="contenedor">
+      <div class="header__inner">
+        <a href="/en/" class="header__logo">Quim<span>Calc</span></a>
+        <nav class="header__nav" aria-label="Main navigation">
+          <a href="/en/#tools" class="activo">Tools</a>
+          <a href="../about.html">About</a>
+          <a href="../contact.html">Contact</a>
+          <a href="../../herramientas/solucion-desde-solido.html" class="header__idioma" hreflang="es" lang="es" title="Versión en español">ES</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="pagina-herramienta">
+    <div class="contenedor">
+
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/en/">Home</a>
+        <span aria-hidden="true">›</span>
+        <a href="/en/#tools">Tools</a>
+        <span aria-hidden="true">›</span>
+        <span>Solution from a solid</span>
+      </nav>
+
+      <div class="pagina-herramienta__encabezado">
+        <h1 class="pagina-herramienta__titulo">Solution Preparation Calculator: Solid Reagent with Purity</h1>
+        <p class="pagina-herramienta__descripcion">
+          Find the exact mass of a solid reagent to weigh, corrected for its purity. Essential whenever the reagent is not 100 % pure, which is almost always.
+        </p>
+      </div>
+
+      <div class="calculadora" role="form" aria-label="Solution from a solid with purity calculator">
+
+        <!-- Solution to prepare -->
+        <fieldset style="border:none;padding:0;margin:0 0 var(--espacio-lg);">
+          <legend class="rotulo-seccion rotulo-seccion--fuerte">
+            Solution to prepare
+          </legend>
+
+          <div class="campo-grupo">
+            <label for="c-deseada">Target concentration</label>
+            <div class="campo-fila">
+              <input type="number" id="c-deseada" min="0" step="any"
+                     placeholder="e.g. 0.1" aria-required="true">
+              <select id="unidad-c" aria-label="Concentration unit">
+                <option value="mol/L">mol/L</option>
+                <option value="g/L">g/L</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="v-final">Final volume</label>
+            <div class="campo-fila">
+              <input type="number" id="v-final" min="0" step="any"
+                     placeholder="e.g. 500" aria-required="true">
+              <select id="unidad-v" aria-label="Volume unit">
+                <option value="mL">mL</option>
+                <option value="L">L</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Solid reagent -->
+        <fieldset style="border:none;padding:0;margin:0 0 var(--espacio-lg);">
+          <legend class="rotulo-seccion rotulo-seccion--fuerte">
+            Solid reagent
+          </legend>
+
+          <div class="campo-grupo">
+            <label for="masa-molar">Molar mass (g/mol)</label>
+            <input type="number" id="masa-molar" min="0" step="0.01"
+                   placeholder="e.g. 58.44 (NaCl)" aria-required="true">
+            <span class="ayuda">Only needed when the concentration is in mol/L.</span>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="pureza">Reagent purity (%)</label>
+            <input type="number" id="pureza" min="0" max="100" step="0.1"
+                   placeholder="e.g. 99.5" value="99.5"
+                   aria-required="true">
+            <div class="pureza-bar-wrapper">
+              <div class="pureza-bar" id="pureza-bar" style="--pureza-pct:99.5%"></div>
+              <p class="pureza-label" id="pureza-label">Purity: 99.5 % — Impurities: 0.5 %</p>
+            </div>
+            <span class="ayuda">Listed as the assay on the certificate of analysis (CoA) or on the bottle label.</span>
+          </div>
+        </fieldset>
+
+        <button class="btn btn--primario" id="btn-calcular">Calculate</button>
+
+        <!-- Main result -->
+        <div class="resultado" id="resultado" role="status" aria-live="polite">
+          <p class="resultado__etiqueta">Mass of reagent to weigh</p>
+          <p class="resultado__valor" id="res-masa">— g</p>
+          <p class="resultado__formula" id="res-formula"></p>
+
+          <div class="resultados-grilla">
+            <div class="resultado-mini">
+              <p class="resultado-mini__etiqueta">Mass of pure substance</p>
+              <p class="resultado-mini__valor" id="res-masa-pura">—</p>
+            </div>
+            <div class="resultado-mini">
+              <p class="resultado-mini__etiqueta">Extra mass for impurities</p>
+              <p class="resultado-mini__valor" id="res-extra">—</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preparation steps -->
+        <div class="pasos-preparacion" id="pasos">
+          <p class="pasos-preparacion__titulo">Preparation steps</p>
+          <ol class="pasos-lista" id="lista-pasos"></ol>
+        </div>
+
+      </div><!-- /calculadora -->
+
+      <section class="seccion-educativa" aria-labelledby="titulo-pureza">
+
+        <h2 id="titulo-pureza">Why does purity change the mass to weigh?</h2>
+        <p>
+          An analytical reagent (AR or ACS grade) is usually 99 to 99.9 % pure, which means part of what you weigh is impurities. If you weigh exactly the theoretical mass without correcting for purity, you get fewer moles of active substance than you need, and the solution ends up more dilute than intended.
+        </p>
+        <p>
+          The correction is simple: divide the theoretical mass by the purity expressed as a fraction.
+        </p>
+
+        <div class="ejemplo-bloque">
+          <strong>Formula</strong>
+          <p>m<sub>reagent</sub> (g) = (C × V × M) / (P / 100)</p>
+          <p>Where C = concentration (mol/L), V = volume (L), M = molar mass (g/mol) and P = purity (%).</p>
+        </div>
+
+        <div class="ejemplo-bloque">
+          <strong>Worked example: 0.1 mol/L NaCl in 500 mL, purity 99.5 %</strong>
+          <p>Theoretical mass (100 % purity) = 0.1 × 0.5 × 58.44 = 2.922 g</p>
+          <p>Corrected mass = 2.922 / (99.5 / 100) = <strong>2.937 g</strong></p>
+          <p>The difference is only 15 mg, but in high-accuracy work it is critical.</p>
+        </div>
+
+        <h2>Frequently asked questions</h2>
+
+        <div class="faq-item">
+          <h3>What happens if I don't correct for purity?</h3>
+          <p>The actual concentration of the solution will be lower than the theoretical one. In volumetric analysis this introduces a systematic error into every result. In ISO/IEC 17025 method validation, preparing standards without a purity correction is a nonconformity.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Can I use this tool if the concentration is in g/L?</h3>
+          <p>Yes. When you choose g/L as the unit, the molar mass is not needed: the tool calculates m = C × V / (P/100) directly. You only need the molar mass when the concentration is in mol/L.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>What is the difference between purity and assay?</h3>
+          <p>Both give the same thing: the percentage of the reagent that is the substance of interest, as a mass fraction. Assay is the term printed on labels and certificates of analysis, and it is the usual word for liquids such as concentrated acids (% w/w). Purity is used more loosely, mostly for solids.</p>
+        </div>
+
+      </section>
+
+      <div class="bloque-blog-relacionado">
+        <p class="bloque-blog-relacionado__etiqueta">Related tools</p>
+        <a href="molarity-calculator.html" class="bloque-blog-relacionado__titulo">Molarity calculator</a>
+        <p class="bloque-blog-relacionado__descripcion">Quick version: concentration in mol/L, volume, molar mass and purity in a single-line result.</p>
+      </div>
+
+      <div class="bloque-blog-relacionado" style="margin-top:var(--espacio-md)">
+        <p class="bloque-blog-relacionado__etiqueta">Related tools</p>
+        <a href="concentrated-acid-dilution-calculator.html" class="bloque-blog-relacionado__titulo">Concentrated acid dilution (liquid reagents)</a>
+        <p class="bloque-blog-relacionado__descripcion">For liquid acids and bases that you dilute with water, use this calculator.</p>
+      </div>
+
+      <p class="ayuda">This calculator is also available <a href="../../herramientas/solucion-desde-solido.html" hreflang="es" lang="es">in Spanish</a>.</p>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="contenedor">
+      <div class="footer__grid">
+        <div class="footer__col footer__col--marca">
+          <a href="/en/" class="footer__logo">Quim<span>Calc</span></a>
+          <p class="footer__texto">Free calculators for the chemistry lab. Made by <a href="../about.html" lang="es">Sebastián Yedro</a>.</p>
+          <p class="footer__texto"><a href="https://www.linkedin.com/in/sebastian-yedro" target="_blank" rel="noopener">LinkedIn</a></p>
+        </div>
+        <nav class="footer__col" aria-label="Tools">
+          <p class="footer__titulo">Tools</p>
+          <ul class="footer__lista">
+            <li><a href="calibration-curve-calculator.html">Calibration curve</a></li>
+            <li><a href="lod-loq-calculator.html">LOD and LOQ</a></li>
+            <li><a href="concentrated-acid-dilution-calculator.html">Concentrated acid dilution</a></li>
+            <li><a href="karl-fischer-calculator.html">Karl Fischer</a></li>
+            <li><a href="/en/#tools">All tools</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Project">
+          <p class="footer__titulo">Project</p>
+          <ul class="footer__lista">
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy.html">Privacy</a></li>
+            <li><a href="../terms.html">Terms of use</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer__legal">© 2026 QuimCalc — Tools for the chemistry lab.</p>
+    </div>
+  </footer>
+
+  <script src="../../js/formato-numero.js"></script>
+  <script src="../../js/medicion.js"></script>
+  <script src="../../herramientas/js/solucion-desde-solido.js"></script>
+  <script type="module" src="../../js/init-speed-insights.js"></script>
+  <script src="../../js/pwa-register.js"></script>
+  <script src="../../js/compartir.js"></script>
+  <script src="../../js/copiar-resultado.js"></script>
+</body>
+</html>
