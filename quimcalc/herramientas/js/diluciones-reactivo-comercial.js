@@ -158,11 +158,14 @@
       if (window.QCSiguientePaso) {
         QCSiguientePaso.mostrar([
           { titulo: 'Estandarizar la solución', detalle: 'El ácido diluido no queda con concentración exacta: calcula su factor de corrección',
-            herramienta: 'factor-correccion-estandarizacion', params: { 'c-nominal': cFinalMolL } },
+            herramienta: 'factor-correccion-estandarizacion', params: { 'c-nominal': cFinalMolL },
+            en: { titulo: 'Standardize the solution', detalle: 'A diluted acid does not have an exact concentration: calculate its correction factor' } },
           { titulo: 'Preparar soluciones de trabajo', detalle: 'Diluir a partir de esta solución con C₁V₁ = C₂V₂',
-            herramienta: 'calculadora-diluciones', params: { c1: cFinalMolL } },
+            herramienta: 'calculadora-diluciones', params: { c1: cFinalMolL },
+            en: { titulo: 'Prepare working solutions', detalle: 'Dilute from this solution with C₁V₁ = C₂V₂' } },
           { titulo: 'Cómo preparar HCl 1 M desde HCl al 37 %', detalle: 'Artículo · ejemplo resuelto y seguridad',
-            url: '../blog/posts/como-preparar-hcl-1m-desde-hcl-37.html' }
+            url: '../blog/posts/como-preparar-hcl-1m-desde-hcl-37.html',
+            en: { titulo: 'How to prepare 1 M HCl from 37 % HCl', detalle: 'Article · worked example and safety' } }
         ]);
       }
 

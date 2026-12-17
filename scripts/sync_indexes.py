@@ -369,28 +369,25 @@ def update_hreflang():
 
 
 # ── 2c. Home en inglés: lista de herramientas traducidas ───────────
-def update_en_home(tools):
+def update_en_home(tools, posts=None):
+    """Portada en inglés: misma estructura que la española (buscador, más usadas,
+    categorías y artículos del blog), con los nombres y slugs en inglés."""
     path = os.path.join(SITE, 'en', 'index.html')
     if not os.path.exists(path):
         return
     content = read(path)
-    items = []
-    for t in tools:
-        en = t.get('en') or {}
-        if not en.get('slug') or not os.path.exists(os.path.join(SITE, 'en', 'tools', en['slug'] + '.html')):
-            continue
-        items.append(
-            f'          <a href="tools/{en["slug"]}.html" class="indice-item" role="listitem">\n'
-            f'            <div class="indice-item__icono" aria-hidden="true">\n'
-            f'              {t.get("icon_svg", "")}\n'
-            f'            </div>\n'
-            f'            <span class="indice-item__texto">{en.get("title", en["slug"])}</span>\n'
-            f'            <span class="indice-item__flecha" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>\n'
-            f'          </a>')
-    bloque = '<!-- EN_TOOLS -->\n' + '\n'.join(items) + '\n          <!-- /EN_TOOLS -->'
-    content = re.sub(r'<!-- EN_TOOLS -->.*?<!-- /EN_TOOLS -->', bloque, content, flags=re.S)
+    if '<!-- EN_TOOLS -->' in content:
+        content = re.sub(r'<!-- EN_TOOLS -->.*?<!-- /EN_TOOLS -->',
+                         lambda m: _portada_herramientas(tools, 'en', '<!-- EN_TOOLS -->', '<!-- /EN_TOOLS -->'),
+                         content, flags=re.S)
+    if posts is not None and '<!-- EN_BLOG -->' in content:
+        content = re.sub(r'<!-- EN_BLOG -->.*?<!-- /EN_BLOG -->',
+                         lambda m: _portada_blog(posts, 'en', '<!-- EN_BLOG -->', '<!-- /EN_BLOG -->'),
+                         content, flags=re.S)
     write(path, content)
-    print(f'✓ en/index.html    — {len(items)} herramienta(s) en inglés')
+    n = sum(1 for t in tools if (t.get('en') or {}).get('slug')
+            and os.path.exists(os.path.join(SITE, 'en', 'tools', t['en']['slug'] + '.html')))
+    print(f'✓ en/index.html    — {n} herramienta(s) en inglés en {len(CATEGORIAS)} categorías')
 
 
 # ── 2c. Portada en español: herramientas agrupadas, buscador y las más usadas ──
@@ -407,16 +404,41 @@ ORDEN_PORTADA = ['calculadora-molaridad', 'calculadora-normalidad', 'concentraci
                  'tabla-indicadores', 'tabla-pka', 'tabla-periodica', 'tabla-solubilidad']
 
 
-def update_es_home(tools):
-    path = os.path.join(SITE, 'index.html')
-    content = read(path)
-    if '<!-- ES_TOOLS -->' not in content:
-        return
+# Nombres de las categorías y textos de la portada en inglés
+CATEGORIAS_EN = {'Concentración y diluciones': 'Concentration and dilutions', 'Conversores': 'Converters',
+                 'pH y volumetría': 'pH and titration', 'Calidad y estadística': 'Quality and statistics',
+                 'Tablas de referencia': 'Reference tables'}
+# Artículos destacados en la portada (los mismos en los dos idiomas)
+HOME_BLOG = ['estandarizacion-naoh-factor-correccion', 'reactivo-limitante-y-rendimiento', 'normalidad-vs-molaridad']
+TEXTOS_PORTADA = {
+    'es': dict(buscar='Buscar una herramienta', placeholder='Buscar: molaridad, ppm, pH, titulación…',
+               vacio='No encontramos esa herramienta. <a href="contacto.html">Sugiérela</a>.',
+               mas='Las más usadas', dir='herramientas', aria='Las más usadas'),
+    'en': dict(buscar='Search for a tool', placeholder='Search: molarity, ppm, pH, titration…',
+               vacio='We could not find that tool. <a href="contact.html">Suggest it</a>.',
+               mas='Most used', dir='tools', aria='Most used'),
+}
+
+
+def _portada_herramientas(tools, lang, abre, cierra):
+    """Bloque de herramientas de la portada (buscador, más usadas y categorías) en el idioma pedido."""
+    T = TEXTOS_PORTADA[lang]
     por_slug = {t['slug']: t for t in tools}
-    nombre = lambda t: t.get('nombre_portada') or t['title']
+
+    def slug(t):
+        return t['slug'] if lang == 'es' else t['en']['slug']
+
+    def nombre(t):
+        return (t.get('nombre_portada') or t['title']) if lang == 'es' else t['en']['title']
+
+    def disponible(t):
+        if lang == 'es':
+            return True
+        en = t.get('en') or {}
+        return bool(en.get('slug')) and os.path.exists(os.path.join(SITE, 'en', 'tools', en['slug'] + '.html'))
 
     def item(t, ind):
-        return (f'{ind}<a href="herramientas/{t["slug"]}.html" class="indice-item" role="listitem">\n'
+        return (f'{ind}<a href="{T["dir"]}/{slug(t)}.html" class="indice-item" role="listitem">\n'
                 f'{ind}  <div class="indice-item__icono" aria-hidden="true">\n'
                 f'{ind}    {t.get("icon_svg", "")}\n'
                 f'{ind}  </div>\n'
@@ -424,29 +446,29 @@ def update_es_home(tools):
                 f'{ind}  <span class="indice-item__flecha" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>\n'
                 f'{ind}</a>')
 
-    partes = ['<!-- ES_TOOLS -->',
+    partes = [abre,
               '        <div class="buscador-herramientas">',
-              '          <label for="buscar-herramienta" class="sr-only">Buscar una herramienta</label>',
+              f'          <label for="buscar-herramienta" class="sr-only">{T["buscar"]}</label>',
               '          <input type="search" id="buscar-herramienta" class="buscador-herramientas__input" '
-              'placeholder="Buscar: molaridad, ppm, pH, titulación…" autocomplete="off">',
-              '          <p class="buscador-herramientas__vacio" id="buscar-sin-resultados" hidden>'
-              'No encontramos esa herramienta. <a href="contacto.html">Sugiérela</a>.</p>',
+              f'placeholder="{T["placeholder"]}" autocomplete="off">',
+              f'          <p class="buscador-herramientas__vacio" id="buscar-sin-resultados" hidden>{T["vacio"]}</p>',
               '        </div>',
-              '        <div class="mas-usadas" aria-label="Las más usadas">',
-              '          <span class="mas-usadas__titulo">Las más usadas:</span>']
-    for slug in MAS_USADAS:
-        t = por_slug.get(slug)
-        if t:
-            partes.append(f'          <a href="herramientas/{slug}.html" class="mas-usadas__chip">{nombre(t)}</a>')
+              f'        <div class="mas-usadas" aria-label="{T["aria"]}">',
+              f'          <span class="mas-usadas__titulo">{T["mas"]}:</span>']
+    for s_ in MAS_USADAS:
+        t = por_slug.get(s_)
+        if t and disponible(t):
+            partes.append(f'          <a href="{T["dir"]}/{slug(t)}.html" class="mas-usadas__chip">{nombre(t)}</a>')
     partes.append('        </div>')
     for cat in CATEGORIAS:
-        grupo = sorted((t for t in tools if t.get('categoria') == cat),
+        grupo = sorted((t for t in tools if t.get('categoria') == cat and disponible(t)),
                        key=lambda t: ORDEN_PORTADA.index(t['slug']) if t['slug'] in ORDEN_PORTADA else 999)
         if not grupo:
             continue
-        cid = re.sub(r'[^a-z]+', '-', cat.lower().translate(str.maketrans('áéíóúñ', 'aeioun'))).strip('-')
+        titulo = cat if lang == 'es' else CATEGORIAS_EN[cat]
+        cid = re.sub(r'[^a-z]+', '-', titulo.lower().translate(str.maketrans('áéíóúñ', 'aeioun'))).strip('-')
         partes.append(f'        <div class="categoria-herramientas" data-categoria="{cid}">')
-        partes.append(f'          <h3 class="categoria-herramientas__titulo" id="cat-{cid}">{cat}</h3>')
+        partes.append(f'          <h3 class="categoria-herramientas__titulo" id="cat-{cid}">{titulo}</h3>')
         partes.append(f'          <div class="indice-herramientas" role="list" aria-labelledby="cat-{cid}">')
         partes += [item(t, '            ') for t in grupo]
         partes.append('          </div>')
@@ -454,8 +476,70 @@ def update_es_home(tools):
     sin_cat = [t['slug'] for t in tools if t.get('categoria') not in CATEGORIAS]
     if sin_cat:
         print(f'  ⚠ herramientas sin categoría (no salen en la portada): {sin_cat}')
-    partes.append('        <!-- /ES_TOOLS -->')
-    content = re.sub(r'<!-- ES_TOOLS -->.*?<!-- /ES_TOOLS -->', '\n'.join(partes), content, flags=re.S)
+    partes.append('        ' + cierra)
+    return '\n'.join(partes)
+
+
+def _portada_blog(posts, lang, abre, cierra):
+    """Tarjetas de los artículos destacados (HOME_BLOG) en la portada del idioma pedido."""
+    cats = {c['nombre']: c for c in load('categorias.json')}
+    por_slug = {p['slug']: p for p in posts}
+    cal = ('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>'
+           '<line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>')
+    tarjetas = []
+    for s_ in HOME_BLOG:
+        p = por_slug.get(s_)
+        if not p:
+            continue
+        color = p.get('category_color') or cats.get(p['category'], {}).get('color', '')
+        if lang == 'es':
+            href, img = f'blog/posts/{p["slug"]}.html', f'blog/posts/{p["image"]}'
+            alt, cat, tit, desc = p['image_alt'], p['category'], p['title'], p['description']
+            meta = f'{p["date"]} · {p["minutes"]} min'
+        else:
+            en = p.get('en') or {}
+            if not en.get('slug') or not os.path.exists(os.path.join(SITE, 'en', 'blog', en['slug'] + '.html')):
+                continue
+            href, img = f'blog/{en["slug"]}.html', f'../blog/posts/{p["image"]}'
+            alt, tit, desc = en.get('image_alt', ''), en['title'], en.get('description', '')
+            cat = cats.get(p['category'], {}).get('en', p['category'])
+            meta = f'{en.get("date", p["date"])} · {en.get("minutes", p["minutes"])} min'
+        tarjetas.append(f'''          <a href="{href}" class="card-blog" role="listitem">
+            <div class="card-blog__categoria-barra" style="background-color:{color};"></div>
+            <img
+              src="{img}"
+              alt="{alt}"
+              class="card-blog__imagen"
+              loading="lazy"
+              width="600"
+              height="160"
+            >
+            <div class="card-blog__cuerpo">
+              <span class="card-blog__categoria" style="color:{color}">{cat}</span>
+              <h3 class="card-blog__titulo">{tit}</h3>
+              <p class="card-blog__resumen">{desc}</p>
+              <div class="card-blog__meta">
+                {cal}
+                <span> {meta}</span>
+              </div>
+            </div>
+          </a>''')
+    return (abre + '\n        <div class="grilla-blog" role="list">\n' + '\n'.join(tarjetas)
+            + '\n        </div>\n        ' + cierra)
+
+
+def update_es_home(tools, posts=None):
+    path = os.path.join(SITE, 'index.html')
+    content = read(path)
+    if '<!-- ES_TOOLS -->' not in content:
+        return
+    content = re.sub(r'<!-- ES_TOOLS -->.*?<!-- /ES_TOOLS -->',
+                     lambda m: _portada_herramientas(tools, 'es', '<!-- ES_TOOLS -->', '<!-- /ES_TOOLS -->'),
+                     content, flags=re.S)
+    if posts is not None and '<!-- ES_BLOG -->' in content:
+        content = re.sub(r'<!-- ES_BLOG -->.*?<!-- /ES_BLOG -->',
+                         lambda m: _portada_blog(posts, 'es', '<!-- ES_BLOG -->', '<!-- /ES_BLOG -->'),
+                         content, flags=re.S)
     write(path, content)
     print(f'✓ index.html       — {sum(1 for t in tools if t.get("categoria") in CATEGORIAS)} herramientas en {len(CATEGORIAS)} categorías')
 
@@ -527,8 +611,8 @@ def main():
     update_en_blog_index(posts, categorias)
     update_sitemap(posts, tools)
     update_hreflang()
-    update_en_home(tools)
-    update_es_home(tools)
+    update_en_home(tools, posts)
+    update_es_home(tools, posts)
     update_sw(tools)
 
     print('\nListo. Todos los índices sincronizados.')

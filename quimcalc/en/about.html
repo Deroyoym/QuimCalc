@@ -42,6 +42,7 @@
   <meta property="og:image" content="https://quimcalc.com/assets/og-image.png">
   <meta property="og:site_name" content="QuimCalc">
   <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="About QuimCalc | Free Chemistry Lab Calculators">
   <meta name="twitter:description" content="QuimCalc is a free suite of online calculators for analysts, technicians and students in analytical chemistry and quality control labs.">
@@ -84,6 +85,27 @@
     gtag('config', 'G-JPQ3QTH9BN');
   </script>
   <script src="../js/consent-banner.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "url": "https://quimcalc.com/en/about.html",
+    "inLanguage": "en",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Sebasti\u00e1n Yedro",
+      "jobTitle": "Chemical technician",
+      "description": "Laboratory analyst in the edible oil industry; has worked in quality control since 2019.",
+      "url": "https://quimcalc.com/en/about.html#about-me",
+      "sameAs": ["https://www.linkedin.com/in/sebastian-yedro"],
+      "image": "https://quimcalc.com/assets/autor-sebastian-yedro.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "AR"
+      }
+    }
+  }
+  </script>
 </head>
 
 <body>
@@ -95,6 +117,7 @@
         <nav class="header__nav" aria-label="Main navigation">
           <a href="/en/#tools">Tools</a>
           <a href="blog/index.html">Blog</a>
+          <a href="downloads.html">Downloads</a>
           <a href="about.html" class="activo">About</a>
           <a href="contact.html">Contact</a>
           <a href="../sobre-el-proyecto.html" class="header__idioma" hreflang="es" lang="es" title="Versión en español">ES</a>
@@ -120,25 +143,23 @@
       <section class="seccion-sobre" aria-labelledby="who-title">
         <h2 id="who-title">Who is it for?</h2>
         <p>
-          For <strong>laboratory analysts, technicians and students</strong> working in analytical chemistry, quality control, water and wastewater treatment and related fields.
+          For <strong>laboratory analysts, technicians and students</strong> working in analytical chemistry, quality control, water and wastewater treatment and related fields, in English and in Spanish.
         </p>
         <p>
-          Some calculations come up again and again in daily lab work: how much of this reagent do I need to weigh? What volume do I take for the dilution? Is this result an outlier? QuimCalc answers those questions in seconds, without opening a spreadsheet or digging through old notes for the formula.
+          Some calculations come up again and again in daily lab work: how much of this reagent do I need to weigh? What volume do I take for the dilution? How do I convert ppm to mg/L? QuimCalc answers those questions in seconds, without opening a spreadsheet or digging through old notes for the formula.
         </p>
       </section>
 
       <section class="seccion-sobre" aria-labelledby="principles-title">
         <h2 id="principles-title">Project principles</h2>
         <ul class="lista-principios">
-
           <li>
             <span class="lista-principios__icono" aria-hidden="true">⚡</span>
             <div class="lista-principios__texto">
               <strong>Genuinely fast</strong>
-              <p>The site loads quickly because it uses no frameworks or external libraries: plain HTML, CSS and JavaScript.</p>
+              <p>The site loads quickly because it uses no frameworks: plain HTML, CSS and JavaScript, with no dependencies slowing it down.</p>
             </div>
           </li>
-
           <li>
             <span class="lista-principios__icono" aria-hidden="true">💸</span>
             <div class="lista-principios__texto">
@@ -146,7 +167,6 @@
               <p>Every calculator is free and needs no sign-up. Open the page, enter your data and get the result instantly.</p>
             </div>
           </li>
-
           <li>
             <span class="lista-principios__icono" aria-hidden="true">🔒</span>
             <div class="lista-principios__texto">
@@ -154,15 +174,20 @@
               <p>All calculations run in your browser. The values you enter are never sent to a server. See the <a href="privacy.html">privacy policy</a>.</p>
             </div>
           </li>
-
+          <li>
+            <span class="lista-principios__icono" aria-hidden="true">🎯</span>
+            <div class="lista-principios__texto">
+              <strong>The tool comes first</strong>
+              <p>The layout puts the calculation first. No unnecessary forms or extra steps that interrupt your workflow.</p>
+            </div>
+          </li>
           <li>
             <span class="lista-principios__icono" aria-hidden="true">📱</span>
             <div class="lista-principios__texto">
               <strong>Works on any device</strong>
-              <p>The layout adapts to phones, tablets and desktops, so it is just as useful on the lab computer as on your phone on the plant floor. It also works offline once installed.</p>
+              <p>The layout adapts to phones, tablets and desktops, so it is just as useful on the lab computer as on your phone on the plant floor.</p>
             </div>
           </li>
-
           <li>
             <span class="lista-principios__icono" aria-hidden="true">📖</span>
             <div class="lista-principios__texto">
@@ -170,24 +195,73 @@
               <p>Each tool shows the formula it uses, a worked example and frequently asked questions. It is not just a calculator: it also explains the reasoning.</p>
             </div>
           </li>
-
         </ul>
       </section>
 
-      <section class="seccion-sobre" aria-labelledby="tools-about-title">
-        <h2 id="tools-about-title">Available in English</h2>
+      <section class="seccion-sobre" aria-labelledby="how-title">
+        <h2 id="how-title">How does it work?</h2>
         <p>
-          The English version focuses on <strong>method validation, quality control and volumetric analysis</strong>: calibration curves, detection and quantitation limits, measurement uncertainty, recovery and bias, outlier tests, dilution of concentrated acids, titrant standardization, Karl Fischer water content and normality. You can find them all on the <a href="/en/#tools">home page</a>.
-        </p>
-        <p>
-          More tools are being translated. The full suite, with 27 calculators and reference tables (molarity, titration, buffers, molar mass, periodic table, pKa table and more), is available <a href="/" hreflang="es">in Spanish</a>.
-        </p>
-        <p>
-          If you use QuimCalc and need a tool that is not available yet, you can suggest it on the <a href="contact.html">contact page</a>.
+          QuimCalc is a lightweight site: it needs no sign-up, calculations run in your browser without sending your data to any server and, once installed on your phone or computer, the main tools work offline.
         </p>
       </section>
 
-    </div>
+      <section class="seccion-sobre" aria-labelledby="tools-about-title">
+        <h2 id="tools-about-title">Available tools</h2>
+        <p>
+          QuimCalc has <strong>27 tools</strong>, all available in English and in Spanish, covering the most common calculations in analytical and industrial labs:
+        </p>
+        <div class="ejemplo-bloque">
+          <strong>Calculators</strong>
+          <p>⚗️ Molarity · Normality and equivalent weight · Dilutions · Serial dilutions · Concentrated acid dilution</p>
+          <p>🧪 pH · Buffers · Titration · Titrant standardization factor · Karl Fischer · Water hardness</p>
+          <p>⚖️ Molar mass · Percent concentration · Solution from a solid with purity</p>
+          <p>📈 Calibration curve · LOD/LOQ · Measurement uncertainty</p>
+          <p>✅ Percent yield · Recovery and bias · Outlier tests (Grubbs and Dixon) · Concentration converter · ppm↔mg/L converter · Temperature converter</p>
+        </div>
+        <div class="ejemplo-bloque">
+          <strong>Reference tables</strong>
+          <p>🗂️ Interactive periodic table · pKa table · Acid-base indicator table · Solubility table</p>
+        </div>
+        <p>
+          If you use QuimCalc in your work and need a tool that is not available, you can suggest it on the <a href="contact.html">contact page</a>.
+        </p>
+      </section>
+
+      <section class="seccion-sobre" aria-labelledby="blog-templates-title">
+        <h2 id="blog-templates-title">Blog and lab templates</h2>
+        <p>
+          The <a href="blog/index.html">blog</a> explains the concepts behind the tools with worked examples: solution preparation, titrations, method validation, uncertainty and more. It is published in Spanish, and most articles are also available in English.
+        </p>
+        <p>
+          The <a href="downloads.html">Downloads</a> page has Excel templates for everyday lab work, with no macros: a free calibration curve and five paid templates (control chart, solution preparation, equipment calibration, reagent inventory and fats and oils analysis), also sold together as a bundle. The calculators are still free.
+        </p>
+      </section>
+
+      <section class="seccion-sobre" id="about-me" aria-labelledby="about-me-title">
+        <h2 id="about-me-title">About me</h2>
+        <div class="autor-tarjeta">
+          <div class="autor-avatar" aria-hidden="true"><img src="/assets/autor-sebastian-yedro.webp" alt="" width="256" height="256" loading="lazy"></div>
+          <div>
+            <p class="autor-tarjeta__etiqueta">Who is behind it</p>
+            <p class="autor-tarjeta__nombre" lang="es">Sebastián Yedro</p>
+            <p class="autor-tarjeta__cargo">Chemical technician · Laboratory analyst in the edible oil industry</p>
+            <p class="autor-tarjeta__bio">
+              I have worked in quality control since 2019. Every QuimCalc tool started as one of my own spreadsheets, so I would not have to redo dilutions, correction factors or ppm conversions by hand. I tidied them up, added the formula and an example, and made them free for anyone who needs them.
+            </p>
+            <ul class="autor-chips" aria-label="About the author">
+                <li>Chemical technician</li>
+                <li>Industrial lab since 2019</li>
+                <li>Argentina</li>
+            </ul>
+            <div class="autor-acciones">
+              <a href="https://www.linkedin.com/in/sebastian-yedro" class="btn btn--primario" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" style="vertical-align:-3px;margin-right:6px"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>See my LinkedIn profile</a>
+              <a href="contact.html" class="btn btn--secundario-autor">Suggest a tool</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /contenedor -->
   </main>
 
   <footer class="footer">
@@ -222,6 +296,7 @@
           <p class="footer__titulo">Project</p>
           <ul class="footer__lista">
             <li><a href="about.html">About</a></li>
+            <li><a href="downloads.html">Downloads</a></li>
             <li><a href="contact.html">Contact</a></li>
             <li><a href="privacy.html">Privacy</a></li>
             <li><a href="terms.html">Terms of use</a></li>

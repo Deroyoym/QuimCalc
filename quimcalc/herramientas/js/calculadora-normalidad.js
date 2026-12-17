@@ -194,9 +194,11 @@ document.addEventListener('DOMContentLoaded', function () {
       if (window.QCSiguientePaso) {
         QCSiguientePaso.mostrar([
           { titulo: 'Diluir esta solución', detalle: 'C₁V₁ = C₂V₂ a partir de ' + F(c, 4) + (u === 'N' ? ' N' : ' M'),
-            herramienta: 'calculadora-diluciones', params: { c1: c } },
+            herramienta: 'calculadora-diluciones', params: { c1: c },
+            en: { titulo: 'Dilute this solution', detalle: 'C₁V₁ = C₂V₂ starting from ' + F(c, 4) + (u === 'N' ? ' N' : ' M') } },
           { titulo: 'Normalidad vs. molaridad', detalle: 'Artículo · cuándo conviene usar cada una',
-            url: '../blog/posts/normalidad-vs-molaridad.html' }
+            url: '../blog/posts/normalidad-vs-molaridad.html',
+            en: { titulo: 'Normality vs. molarity', detalle: 'Article · when to use each one' } }
         ]);
       }
     } else {

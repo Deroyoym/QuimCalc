@@ -70,9 +70,10 @@ def build_header_en(file_abs, pares):
     if os.path.exists(os.path.join(SITE, 'en/blog/index.html')):
         a_blog = ' class="activo"' if rel_site.startswith('en/blog/') else ''
         blog = f'          <a href="{rel(d, "en/blog/index.html")}"{a_blog}>Blog</a>\n'
-    # About y Contact solo si existen sus versiones en inglés
+    # Downloads, About y Contact solo si existen sus versiones en inglés
+    # (mismo orden que la nav en español: Descargas, Sobre el proyecto, Contacto)
     extra = ''
-    for ruta, texto in (('en/about.html', 'About'), ('en/contact.html', 'Contact')):
+    for ruta, texto in (('en/downloads.html', 'Downloads'), ('en/about.html', 'About'), ('en/contact.html', 'Contact')):
         if os.path.exists(os.path.join(SITE, ruta)):
             act = ' class="activo"' if rel_site == ruta else ''
             extra += f'          <a href="{rel(d, ruta)}"{act}>{texto}</a>\n'
@@ -120,6 +121,7 @@ def build_footer_en(file_abs):
     tools.append(('All tools', '/en/#tools'))
     proyecto = []
     if ex('en/about.html'): proyecto.append(('About', rel(d, 'en/about.html')))
+    if ex('en/downloads.html'): proyecto.append(('Downloads', rel(d, 'en/downloads.html')))
     if ex('en/contact.html'): proyecto.append(('Contact', rel(d, 'en/contact.html')))
     proyecto.append(('Privacy', rel(d, 'en/privacy.html')))
     proyecto.append(('Terms of use', rel(d, 'en/terms.html')) if ex('en/terms.html')

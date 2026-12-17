@@ -43,6 +43,11 @@
       "permanent": true
     },
     {
+      "source": "/en/downloads",
+      "destination": "/en/downloads.html",
+      "permanent": true
+    },
+    {
       "source": "/en/index.html",
       "destination": "/en/",
       "permanent": true
