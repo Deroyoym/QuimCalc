@@ -63,7 +63,7 @@ for p in todas:
         if h.startswith('http'):
             continue
         d = destino(p, h)
-        if d == 'blog/index.html':
+        if d in ('blog/index.html', 'en/blog/index.html'):
             a_blog += 1
         else:
             a_portada.append(f'{p} → {h}')

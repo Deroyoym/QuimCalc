@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Consent Mode v2: set before any Google tag (AdSense and gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // EEA, UK and Switzerland: denied until Google's consent banner grants it (AdSense > Privacy & messaging)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
+    // Rest of the world: denied until the visitor accepts our own notice (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+  <!-- Google AdSense: site tag only, no ad units. Loads Google's certified consent banner -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>
+
+  <title>Chemistry Lab Blog: Guides and Worked Examples | QuimCalc</title>
+  <meta name="description" content="Practical chemistry articles for lab analysts and students: solution prep, titration, method validation, uncertainty and lab statistics, with worked examples.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quimcalc.com/en/blog/index.html">
+  <link rel="canonical" href="https://quimcalc.com/en/blog/index.html">
+  <!-- hreflang -->
+  <!-- /hreflang -->
+  <meta property="og:title" content="Chemistry Lab Blog: Guides and Worked Examples | QuimCalc">
+  <meta property="og:description" content="Practical chemistry articles for lab analysts and students: solution prep, titration, method validation, uncertainty and lab statistics, with worked examples.">
+  <meta property="og:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta property="og:site_name" content="QuimCalc">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chemistry Lab Blog: Guides and Worked Examples | QuimCalc">
+  <meta name="twitter:description" content="Practical chemistry articles for lab analysts and students: solution prep, titration, method validation, uncertainty and lab statistics, with worked examples.">
+  <meta name="twitter:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta name="author" content="QuimCalc">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../blog/css/index.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="manifest" href="../../assets/site.webmanifest">
+  <meta name="theme-color" content="#1C2E22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QuimCalc">
+
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Internal traffic: if this browser is flagged (localStorage quimcalc_interno = 1), GA4 sends nothing -->
+  <script>
+    try {
+      if (localStorage.getItem('quimcalc_interno') === '1') {
+        window['ga-disable-G-JPQ3QTH9BN'] = true;
+      }
+    } catch (e) {}
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: defaults are set at the top of <head>
+    gtag('js', new Date());
+    gtag('config', 'G-JPQ3QTH9BN');
+  </script>
+  <script src="../../js/consent-banner.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="contenedor">
+      <div class="header__inner">
+        <a href="/en/" class="header__logo">Quim<span>Calc</span></a>
+        <nav class="header__nav" aria-label="Main navigation">
+          <a href="/en/#tools">Tools</a>
+          <a href="index.html" class="activo">Blog</a>
+          <a href="../about.html">About</a>
+          <a href="../contact.html">Contact</a>
+          <a href="../../blog/index.html" class="header__idioma" hreflang="es" lang="es" title="Versión en español">ES</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero del blog -->
+    <section class="hero hero--index hero--compacto">
+      <div class="contenedor">
+        <h1 class="hero__titulo">Blog</h1>
+        <p class="hero__subtitulo">
+          Practical guides on analytical chemistry, titration, method validation and lab statistics, with worked examples. For lab analysts, technicians and students.
+        </p>
+      </div>
+    </section>
+
+    <div class="contenedor">
+      <div class="blog-layout">
+
+        <!-- ── LISTA DE POSTS ──────────────────────────── -->
+        <section aria-label="Blog articles">
+          <div class="lista-posts">
+          </div>
+        </section>
+
+        <!-- ── SIDEBAR ──────────────────────────────────── -->
+        <aside class="blog-sidebar" aria-label="Blog sidebar">
+
+          <!-- Categories -->
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">Categories</p>
+            <ul class="categorias-lista" role="list">
+              <li>
+                <a href="#" data-categoria="">Todas <span class="count">14</span></a>
+              </li>
+              <li>
+                <a href="#" data-categoria="Química básica">Química básica <span class="count">6</span></a>
+              </li>
+              <li>
+                <a href="#" data-categoria="Agua y medio ambiente">Agua y medio ambiente <span class="count">1</span></a>
+              </li>
+              <li>
+                <a href="#" data-categoria="Análisis volumétrico">Análisis volumétrico <span class="count">2</span></a>
+              </li>
+              <li>
+                <a href="#" data-categoria="Instrumentación">Instrumentación <span class="count">1</span></a>
+              </li>
+              <li>
+                <a href="#" data-categoria="Laboratorio industrial">Laboratorio industrial <span class="count">0</span></a>
+              </li>
+              <li>
+                <a href="#" data-categoria="Normativa y calidad">Normativa y calidad <span class="count">4</span></a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Herramientas relacionadas -->
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">Lab tools</p>
+            <ul class="herramientas-relacionadas" role="list">
+              <li><a href="../tools/molarity-calculator.html">→ Molarity calculator</a></li>
+              <li><a href="../tools/dilution-calculator.html">→ Dilution calculator (C1V1 = C2V2)</a></li>
+              <li><a href="../tools/titration-calculator.html">→ Titration calculator</a></li>
+              <li><a href="../tools/calibration-curve-calculator.html">→ Calibration curve calculator</a></li>
+              <li><a href="../tools/lod-loq-calculator.html">→ LOD and LOQ calculator</a></li>
+              <li><a href="/en/#tools">→ All tools</a></li>
+            </ul>
+          </div>
+
+        </aside>
+
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="contenedor">
+      <div class="footer__grid">
+        <div class="footer__col footer__col--marca">
+          <a href="/en/" class="footer__logo">Quim<span>Calc</span></a>
+          <p class="footer__texto">Free calculators for the chemistry lab. Made by <a href="../about.html" lang="es">Sebastián Yedro</a>.</p>
+          <p class="footer__texto"><a href="https://www.linkedin.com/in/sebastian-yedro" target="_blank" rel="noopener">LinkedIn</a></p>
+        </div>
+        <nav class="footer__col" aria-label="Tools">
+          <p class="footer__titulo">Tools</p>
+          <ul class="footer__lista">
+            <li><a href="../tools/calibration-curve-calculator.html">Calibration curve</a></li>
+            <li><a href="../tools/lod-loq-calculator.html">LOD and LOQ</a></li>
+            <li><a href="../tools/concentrated-acid-dilution-calculator.html">Concentrated acid dilution</a></li>
+            <li><a href="../tools/karl-fischer-calculator.html">Karl Fischer</a></li>
+            <li><a href="/en/#tools">All tools</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="From the blog">
+          <p class="footer__titulo">From the blog</p>
+          <ul class="footer__lista">
+            <li><a href="how-to-standardize-naoh-with-khp.html">Standardize NaOH with KHP</a></li>
+            <li><a href="how-to-prepare-1m-hcl-from-37-hcl.html">1 M HCl from 37% HCl</a></li>
+            <li><a href="grubbs-vs-dixon-q-test.html">Grubbs vs Dixon Q test</a></li>
+            <li><a href="beer-lambert-law.html">Beer-Lambert law</a></li>
+            <li><a href="index.html">All articles</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Project">
+          <p class="footer__titulo">Project</p>
+          <ul class="footer__lista">
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy.html">Privacy</a></li>
+            <li><a href="../terms.html">Terms of use</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer__legal">© 2026 QuimCalc — Tools for the chemistry lab.</p>
+    </div>
+  </footer>
+
+  <!-- Vercel Speed Insights -->
+  <script type="module" src="../../js/init-speed-insights.js"></script>
+  <script src="../../js/pwa-register.js"></script>
+  <script defer src="../../js/animations.js"></script>
+  <script defer src="../../js/blog-filtro.js"></script>
+
+</body>
+</html>

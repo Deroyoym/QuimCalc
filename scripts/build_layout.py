@@ -129,7 +129,16 @@ def build_footer_en(file_abs):
              '          <p class="footer__texto">Free calculators for the chemistry lab. Made by '
              f'<a href="{about}" lang="es">Sebastián Yedro</a>.</p>\n'
              '          <p class="footer__texto"><a href="https://www.linkedin.com/in/sebastian-yedro" target="_blank" rel="noopener">LinkedIn</a></p>')
-    return _footer([('Tools', tools), ('Project', proyecto)], marca,
+    cols = [('Tools', tools)]
+    blog = [(t, rel(d, f'en/blog/{s}.html')) for t, s in [
+        ('Standardize NaOH with KHP', 'how-to-standardize-naoh-with-khp'), ('1 M HCl from 37% HCl', 'how-to-prepare-1m-hcl-from-37-hcl'),
+        ('Grubbs vs Dixon Q test', 'grubbs-vs-dixon-q-test'), ('Beer-Lambert law', 'beer-lambert-law')]
+        if ex(f'en/blog/{s}.html')]
+    if ex('en/blog/index.html'):
+        blog.append(('All articles', rel(d, 'en/blog/index.html')))
+        cols.append(('From the blog', blog))
+    cols.append(('Project', proyecto))
+    return _footer(cols, marca,
                    '© 2026 QuimCalc — Tools for the chemistry lab.', 'Footer links')
 
 
