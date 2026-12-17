@@ -651,12 +651,25 @@ const TABLAS = [
   ['tabla-pka', 'Buscar «H3PO4» (sin subíndices)', async p => { await p.fill('#buscador', 'H3PO4'); return (await p.textContent('#n-visibles')).trim() === '1'; }],
   ['tabla-pka', 'Buscar «acido acetico» (sin tildes)', async p => { await p.fill('#buscador', 'acido acetico'); return Number(await p.textContent('#n-visibles')) >= 1; }],
   ['tabla-pka', 'Buscar «amoniaco»', async p => { await p.fill('#buscador', 'amoniaco'); return (await p.textContent('#n-visibles')).trim() === '1'; }],
+  ['en/tools/pka-table', 'Search «H3PO4» (EN)', async p => { await p.fill('#buscador', 'H3PO4'); return (await p.textContent('#n-visibles')).trim() === '1'; }],
+  ['en/tools/pka-table', 'Search «acetic acid» (EN)', async p => { await p.fill('#buscador', 'acetic acid'); return Number(await p.textContent('#n-visibles')) >= 1; }],
+  ['en/tools/pka-table', 'Search «ammonia» (EN)', async p => { await p.fill('#buscador', 'ammonia'); return (await p.textContent('#n-visibles')).trim() === '1'; }],
+  ['en/tools/pka-table', 'Search «9.25» and «9,25»: decimal point (EN)', async p => {
+    await p.fill('#buscador', '9.25'); const a = (await p.textContent('#n-visibles')).trim();
+    await p.fill('#buscador', '9,25'); const b = (await p.textContent('#n-visibles')).trim();
+    return a === '1' && b === '1'; }],
   ['tabla-indicadores', 'Buscar «fenolftaleina» (sin tilde)', async p => {
     await p.fill('#buscador', 'fenolftaleina');
     return (await p.locator('#tabla-principal tbody tr:not(.oculta)').count()) >= 1 && await p.locator('#sin-resultados').isHidden(); }],
   ['tabla-indicadores', 'Sin resultados: aviso', async p => { await p.fill('#buscador', 'zzzz'); return p.locator('#sin-resultados').isVisible(); }],
   ['tabla-indicadores', 'Azul de bromofenol: ácido fuerte–base débil', async p =>
     (await p.locator('#tabla-principal tr', { hasText: 'Azul de bromofenol' }).textContent()).includes('ácido fuerte–base débil')],
+  ['en/tools/acid-base-indicator-table', 'Search «phenolphthalein» (EN)', async p => {
+    await p.fill('#buscador', 'phenolphthalein');
+    return (await p.locator('#tabla-principal tbody tr:not(.oculta)').count()) >= 1 && await p.locator('#sin-resultados').isHidden(); }],
+  ['en/tools/acid-base-indicator-table', 'No results: notice (EN)', async p => { await p.fill('#buscador', 'zzzz'); return p.locator('#sin-resultados').isVisible(); }],
+  ['en/tools/acid-base-indicator-table', 'Bromophenol blue: strong acid–weak base (EN)', async p =>
+    (await p.locator('#tabla-principal tr', { hasText: 'Bromophenol blue' }).textContent()).includes('Strong acid–weak base')],
   ['tabla-solubilidad', 'Ag⁺: hidróxido y cromato insolubles', async p => {
     const celdas = await p.locator('#cuerpo-tabla tr[data-cation^="plata"] td').allTextContents();
     return celdas[3].trim() === 'I' && celdas[8].trim() === 'I'; }],
@@ -669,12 +682,33 @@ const TABLAS = [
     const visibles = await p.locator('#cuerpo-tabla tr:not(.fila-oculta)').count();
     const atenuadas = await p.locator('#cuerpo-tabla tr:not(.fila-oculta) .pastilla.atenuada').count();
     return visibles === 1 && atenuadas > 0; }],
+  ['en/tools/solubility-table', 'Ag⁺: hydroxide and chromate insoluble (EN)', async p => {
+    const celdas = await p.locator('#cuerpo-tabla tr[data-cation^="silver"] td').allTextContents();
+    return celdas[3].trim() === 'I' && celdas[8].trim() === 'I'; }],
+  ['en/tools/solubility-table', 'CuI₂ and FeI₃ do not exist (EN)', async p => {
+    const cu = await p.locator('#cuerpo-tabla tr[data-cation^="copper"] td').allTextContents();
+    const fe = await p.locator('#cuerpo-tabla tr[data-cation^="iron fe3"] td').allTextContents();
+    return cu[9].trim() === '—' && fe[9].trim() === '—'; }],
+  ['en/tools/solubility-table', '«Highlight» works with the search box (EN)', async p => {
+    await p.fill('#buscador', 'silver'); await p.click('.filtro-btn[data-filtro="i"]');
+    const visibles = await p.locator('#cuerpo-tabla tr:not(.fila-oculta)').count();
+    const atenuadas = await p.locator('#cuerpo-tabla tr:not(.fila-oculta) .pastilla.atenuada').count();
+    return visibles === 1 && atenuadas > 0; }],
   ['tabla-periodica', 'Buscar «oxigeno» (sin tilde)', async p => {
     await p.fill('#tp-buscar, input[type="search"]', 'oxigeno');
     return (await p.locator('.el-cel:not(.dim)').count()) === 1; }],
   ['tabla-periodica', 'Teclado: Tab + flecha derecha va de H a He', async p => {
     await p.locator('.el-cel').first().focus(); await p.keyboard.press('ArrowRight');
     return (await p.evaluate(() => document.activeElement.getAttribute('aria-label'))).startsWith('Helio'); }],
+  ['en/tools/periodic-table', 'Search «oxygen» (EN)', async p => {
+    await p.fill('#tp-buscar', 'oxygen');
+    return (await p.locator('.el-cel:not(.dim)').count()) === 1; }],
+  ['en/tools/periodic-table', 'Search «aluminum» (US spelling) (EN)', async p => {
+    await p.fill('#tp-buscar', 'aluminum');
+    return (await p.locator('.el-cel:not(.dim)').count()) === 1; }],
+  ['en/tools/periodic-table', 'Keyboard: Tab + right arrow goes from H to He (EN)', async p => {
+    await p.locator('.el-cel').first().focus(); await p.keyboard.press('ArrowRight');
+    return (await p.evaluate(() => document.activeElement.getAttribute('aria-label'))).startsWith('Helium'); }],
 ];
 
 // ── Datos: tabla periódica vs masas atómicas ─────────────────
@@ -942,7 +976,7 @@ if ('interno'.includes(FILTRO) || FILTRO === '') {
 
 // 3. Tablas de referencia
 for (const [pag, nombre, prueba] of TABLAS.filter(t => t[0].includes(FILTRO))) {
-  const { page, errores } = await abrir(`herramientas/${pag}.html`);
+  const { page, errores } = await abrir(rutaDe(pag));
   try {
     const bien = await prueba(page);
     bien && !errores.length ? ok(`${pag} — ${nombre}`) : falla(`${pag} — ${nombre}`, errores.join(' | ') || 'no se cumple');

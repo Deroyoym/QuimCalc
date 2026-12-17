@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Consent Mode v2: set before any Google tag (AdSense and gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // EEA, UK and Switzerland: denied until Google's consent banner grants it (AdSense > Privacy & messaging)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
+    // Rest of the world: denied until the visitor accepts our own notice (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+  <!-- Google AdSense: site tag only, no ad units. Loads Google's certified consent banner -->
+
+  <title>Solubility Table and Solubility Rules for Salts | QuimCalc</title>
+  <meta name="description" content="Solubility table of common salts in water: chlorides, sulfates, carbonates, hydroxides, nitrates and more, marked soluble, insoluble or slightly soluble.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quimcalc.com/en/tools/solubility-table.html">
+  <meta property="og:title" content="Solubility Table and Solubility Rules for Salts | QuimCalc">
+  <meta property="og:description" content="Solubility table of common salts in water: chlorides, sulfates, carbonates, hydroxides, nitrates and more, marked soluble, insoluble or slightly soluble.">
+  <meta property="og:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta property="og:site_name" content="QuimCalc">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Solubility Table and Solubility Rules for Salts | QuimCalc">
+  <meta name="twitter:description" content="Solubility table of common salts in water: chlorides, sulfates, carbonates, hydroxides, nitrates and more, marked soluble, insoluble or slightly soluble.">
+  <meta name="twitter:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta name="author" content="QuimCalc">
+  <link rel="canonical" href="https://quimcalc.com/en/tools/solubility-table.html">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="es" href="https://quimcalc.com/herramientas/tabla-solubilidad.html">
+  <link rel="alternate" hreflang="en" href="https://quimcalc.com/en/tools/solubility-table.html">
+  <link rel="alternate" hreflang="x-default" href="https://quimcalc.com/herramientas/tabla-solubilidad.html">
+  <!-- /hreflang -->
+
+  <link rel="preload" href="../../styles.css" as="style">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../herramientas/css/tabla-solubilidad.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="manifest" href="../../assets/site.webmanifest">
+  <meta name="theme-color" content="#1C2E22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QuimCalc">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "dateModified": "2026-12-17",
+    "name": "Solubility table of inorganic salts",
+    "description": "Reference table of the water solubility of common inorganic salts: chlorides, sulfates, carbonates, hydroxides, nitrates, phosphates, sulfides, acetates, chromates and iodides.",
+    "keywords": [
+      "solubility",
+      "solubility rules",
+      "salts",
+      "analytical chemistry",
+      "inorganic chemistry",
+      "laboratory"
+    ],
+    "inLanguage": "en",
+    "url": "https://quimcalc.com/en/tools/solubility-table.html",
+    "creator": {
+      "@type": "Organization",
+      "name": "QuimCalc",
+      "url": "https://quimcalc.com/en/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://quimcalc.com/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://quimcalc.com/en/index.html#tools"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Solubility table",
+        "item": "https://quimcalc.com/en/tools/solubility-table.html"
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+
+  <!-- Internal traffic: if this browser is flagged (localStorage quimcalc_interno = 1), GA4 sends no data -->
+  <script>
+    try {
+      if (localStorage.getItem('quimcalc_interno') === '1') {
+        window['ga-disable-G-JPQ3QTH9BN'] = true;
+      }
+    } catch (e) {}
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: defaults are set at the top of <head>
+    gtag('js', new Date());
+    gtag('config', 'G-JPQ3QTH9BN');
+  </script>
+  <script src="../../js/consent-banner.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header"></header>
+
+  <main>
+    <div class="contenedor">
+
+      <nav class="breadcrumb breadcrumb--top" aria-label="Breadcrumb">
+        <a href="/en/">Home</a>
+        <span aria-hidden="true">›</span>
+        <span>Solubility table</span>
+      </nav>
+
+      <div class="pagina-herramienta__encabezado">
+        <h1 class="pagina-herramienta__titulo">Solubility Table of Salts</h1>
+        <p class="pagina-herramienta__descripcion">
+          Water solubility of common inorganic salts at room temperature (~25 °C).
+          A quick reference for qualitative analysis, solution preparation and predicting precipitates.
+        </p>
+      </div>
+
+      <div class="buscador-wrapper">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input
+          type="search"
+          id="buscador"
+          class="buscador-input"
+          placeholder="Search for a cation, e.g. calcium"
+          autocomplete="off"
+          aria-label="Search for a cation in the table"
+        >
+      </div>
+
+      <div class="filtro-barra" role="group" aria-label="Highlight by solubility">
+        <span class="filtro-barra__etiqueta">Highlight:</span>
+        <button class="filtro-btn activo" data-filtro="todos" aria-pressed="true">All</button>
+        <button class="filtro-btn" data-filtro="s" aria-pressed="false">Soluble (S)</button>
+        <button class="filtro-btn" data-filtro="i" aria-pressed="false">Insoluble (I)</button>
+        <button class="filtro-btn" data-filtro="lp" aria-pressed="false">Slightly soluble (SS)</button>
+      </div>
+
+      <div class="leyenda" role="note" aria-label="Table key">
+        <span class="leyenda__titulo">Key:</span>
+        <span class="leyenda__item"><span class="pastilla pastilla--s">S</span> Soluble (&gt;1 g/100 mL)</span>
+        <span class="leyenda__item"><span class="pastilla pastilla--i">I</span> Insoluble (&lt;0.1 g/100 mL)</span>
+        <span class="leyenda__item"><span class="pastilla pastilla--lp">SS</span> Slightly soluble</span>
+        <span class="leyenda__item"><span class="pastilla pastilla--d">—</span> Does not exist / decomposes</span>
+      </div>
+
+      <p class="scroll-hint" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        Swipe to see all the anions
+      </p>
+
+      <div class="tabla-wrapper" role="region" aria-label="Solubility table" tabindex="0">
+        <table class="tabla-solubilidad" id="tabla-sol">
+          <thead>
+            <tr>
+              <th scope="col" style="text-align:left; padding-left: 12px;">
+                Cation ↓ / Anion →
+              </th>
+              <th scope="col">Cl⁻<br><small>Chloride</small></th>
+              <th scope="col">SO₄²⁻<br><small>Sulfate</small></th>
+              <th scope="col">CO₃²⁻<br><small>Carbonate</small></th>
+              <th scope="col">OH⁻<br><small>Hydroxide</small></th>
+              <th scope="col">NO₃⁻<br><small>Nitrate</small></th>
+              <th scope="col">PO₄³⁻<br><small>Phosphate</small></th>
+              <th scope="col">S²⁻<br><small>Sulfide</small></th>
+              <th scope="col">CH₃COO⁻<br><small>Acetate</small></th>
+              <th scope="col">CrO₄²⁻<br><small>Chromate</small></th>
+              <th scope="col">I⁻<br><small>Iodide</small></th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-tabla">
+            <!--
+              One row per cation: cation + 10 values (same order as the header)
+              Values: s = soluble, i = insoluble, lp = slightly soluble (SS), d = does not exist
+              Same data as herramientas/tabla-solubilidad.html (CRC Handbook 103rd ed., Merck Index; reviewed 2026-11)
+            -->
+
+            <!-- Alkali metals -->
+            <tr data-cation="lithium li">
+              <th scope="row">Li⁺ <small class="el-nombre">Lithium</small></th>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--lp">SS</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+            </tr>
+
+            <tr data-cation="sodium na">
+              <th scope="row">Na⁺ <small class="el-nombre">Sodium</small></th>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+            </tr>
+
+            <tr data-cation="potassium k">
+              <th scope="row">K⁺ <small class="el-nombre">Potassium</small></th>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+            </tr>
+
+            <tr data-cation="ammonium nh4">
+              <th scope="row">NH₄⁺ <small class="el-nombre">Ammonium</small></th>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+            </tr>
+
+            <!-- Alkaline earth metals -->
+            <tr data-cation="magnesium mg">
+              <th scope="row">Mg²⁺ <small class="el-nombre">Magnesium</small></th>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--d">—</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+            </tr>
+
+            <tr data-cation="calcium ca">
+              <th scope="row">Ca²⁺ <small class="el-nombre">Calcium</small></th>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--lp">SS</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--lp">SS</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--d">—</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+            </tr>
+
+            <tr data-cation="barium ba">
+              <th scope="row">Ba²⁺ <small class="el-nombre">Barium</small></th>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+            </tr>
+
+            <!-- Transition metals and others -->
+            <tr data-cation="iron fe2 ferrous iron ii">
+              <th scope="row">Fe²⁺ <small class="el-nombre">Iron(II)</small></th>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--d">—</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+            </tr>
+
+            <tr data-cation="iron fe3 ferric iron iii">
+              <th scope="row">Fe³⁺ <small class="el-nombre">Iron(III)</small></th>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--d">—</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--d">—</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--d">—</span></td>
+            </tr>
+
+            <tr data-cation="copper cu2 cupric copper ii">
+              <th scope="row">Cu²⁺ <small class="el-nombre">Copper(II)</small></th>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--d">—</span></td>
+            </tr>
+
+            <tr data-cation="zinc zn">
+              <th scope="row">Zn²⁺ <small class="el-nombre">Zinc</small></th>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+            </tr>
+
+            <tr data-cation="lead pb">
+              <th scope="row">Pb²⁺ <small class="el-nombre">Lead</small></th>
+              <td><span class="pastilla pastilla--lp">SS</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+            </tr>
+
+            <tr data-cation="silver ag">
+              <th scope="row">Ag⁺ <small class="el-nombre">Silver</small></th>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--lp">SS</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+            </tr>
+
+            <tr data-cation="aluminum aluminium al">
+              <th scope="row">Al³⁺ <small class="el-nombre">Aluminum</small></th>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--d">—</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--d">—</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+            </tr>
+
+            <tr data-cation="manganese mn">
+              <th scope="row">Mn²⁺ <small class="el-nombre">Manganese</small></th>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+            </tr>
+
+            <tr data-cation="nickel ni">
+              <th scope="row">Ni²⁺ <small class="el-nombre">Nickel</small></th>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--lp">SS</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+            </tr>
+
+            <tr data-cation="mercury hg2 mercury ii mercuric">
+              <th scope="row">Hg²⁺ <small class="el-nombre">Mercury(II)</small></th>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--d">—</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+            </tr>
+
+            <tr data-cation="mercury hg22 mercury i mercurous">
+              <th scope="row">Hg₂²⁺ <small class="el-nombre">Mercury(I)</small></th>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--d">—</span></td>
+              <td><span class="pastilla pastilla--s">S</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--d">—</span></td>
+              <td><span class="pastilla pastilla--lp">SS</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+              <td><span class="pastilla pastilla--i">I</span></td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <div class="nota-tabla" role="note">
+        <strong>Classification criteria:</strong>
+        <strong>S</strong> (soluble) = &gt; 1 g per 100 mL at 25 °C ·
+        <strong>SS</strong> (slightly soluble) = 0.1–1 g/100 mL ·
+        <strong>I</strong> (insoluble) = &lt; 0.1 g/100 mL ·
+        <strong>—</strong> = the compound does not exist as a stable species in aqueous solution, or it hydrolyzes completely.<br>
+        <strong>Sources:</strong> CRC Handbook of Chemistry and Physics, 103rd ed.; Merck Index, 15th ed. AgOH does not exist as such: Ag₂O (insoluble) precipitates instead. CuI₂ and FeI₃ do not exist because Cu²⁺ and Fe³⁺ oxidize iodide (CuI and I₂ form). Magnesium and calcium sulfides hydrolyze.
+        Data are for ~25 °C and 1 atm. Solubility can change considerably with temperature and pH.
+      </div>
+
+      <div class="seccion-educativa">
+
+        <h2>How to use this table</h2>
+        <p>
+          Find the <strong>cation</strong> in the rows and the <strong>anion</strong> in the columns.
+          The cell where they meet tells you whether the salt of those two ions is soluble (S),
+          insoluble (I) or slightly soluble (SS) in water at room temperature.
+        </p>
+        <p>
+          For example, to know whether barium sulfate precipitates, find Ba²⁺ in the rows
+          and SO₄²⁻ in the columns: the cell reads <strong>I</strong> (insoluble).
+          That is why BaSO₄ is used as a weighing form in gravimetric analysis.
+        </p>
+
+        <h2>General solubility rules</h2>
+        <p>These rules cover most common cases:</p>
+        <ul>
+          <li><strong>Nitrates (NO₃⁻):</strong> all nitrates are soluble.</li>
+          <li><strong>Na⁺, K⁺ and NH₄⁺ salts:</strong> almost all are soluble.</li>
+          <li><strong>Chlorides (Cl⁻):</strong> soluble except AgCl, PbCl₂ and Hg₂Cl₂.</li>
+          <li><strong>Sulfates (SO₄²⁻):</strong> soluble except BaSO₄, PbSO₄ and CaSO₄ (SS).</li>
+          <li><strong>Hydroxides (OH⁻):</strong> insoluble except those of the alkali metals, Ba²⁺ and NH₄⁺; calcium hydroxide is slightly soluble. Silver does not form a stable AgOH: Ag₂O precipitates.</li>
+          <li><strong>Carbonates (CO₃²⁻) and phosphates (PO₄³⁻):</strong> insoluble except those of Na⁺, K⁺ and NH₄⁺.</li>
+          <li><strong>Sulfides (S²⁻):</strong> insoluble except those of the alkali metals, NH₄⁺ and Ba²⁺; Mg²⁺ and Ca²⁺ sulfides hydrolyze in water.</li>
+        </ul>
+
+        <h2>Uses in the laboratory</h2>
+        <p>
+          This table is essential for the <strong>qualitative analysis of cations and anions</strong>,
+          for predicting precipitates in double displacement reactions and for choosing
+          precipitating reagents in gravimetric methods.
+        </p>
+        <p>
+          It is also useful in industrial wastewater treatment: for example,
+          removing lead or mercury ions by precipitating them as insoluble sulfides.
+        </p>
+
+      </div>
+
+      <div class="bloque-blog-relacionado">
+        <p class="bloque-blog-relacionado__etiqueta">Related tools</p>
+        <a href="titration-calculator.html" class="bloque-blog-relacionado__titulo">→ Titration calculator</a>
+        <p class="bloque-blog-relacionado__descripcion">Work out the volume of titrant needed in precipitation or neutralization titrations.</p>
+      </div>
+
+      <div class="bloque-blog-relacionado bloque-profundizar">
+        <p class="bloque-blog-relacionado__etiqueta">Related tools</p>
+        <ul class="otras-conversiones">
+          <li><a href="water-hardness-calculator.html">Water hardness calculator</a>: express calcium and magnesium as mg/L CaCO₃, the poorly soluble salt behind scale in boilers and heat exchangers.</li>
+        </ul>
+      </div>
+
+      <p class="ayuda">This table is also available <a href="../../herramientas/tabla-solubilidad.html" hreflang="es" lang="es">in Spanish</a>.</p>
+
+    </div>
+  </main>
+
+  <footer class="footer"></footer>
+
+  <script type="module" src="../../js/init-speed-insights.js"></script>
+  <script src="../../js/pwa-register.js"></script>
+  <script src="../../js/compartir.js"></script>
+  <script src="../../js/copiar-resultado.js"></script>
+
+  <script src="../../herramientas/js/tabla-solubilidad.js"></script>
+
+</body>
+</html>
