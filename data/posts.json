@@ -129,7 +129,16 @@
     "date_sort": "2026-04-01",
     "minutes": 10,
     "image": "img/titulacion.webp",
-    "image_alt": "Indicador de pH en una titulación ácido-base"
+    "image_alt": "Indicador de pH en una titulación ácido-base",
+    "en": {
+      "slug": "common-titration-errors",
+      "title": "5 Common Titration Errors and How to Avoid Them",
+      "description": "From titrant standardization to the end point: the five systematic errors that most often bias acid-base and redox titrations, with their causes, their effect on the result and how to fix each one.",
+      "image_alt": "Indicator color change in an acid-base titration",
+      "minutes": 9,
+      "date": "December 2026",
+      "date_sort": "2026-12-17"
+    }
   },
   {
     "slug": "normalidad-vs-molaridad",
@@ -153,7 +162,16 @@
     "date_sort": "2026-04-01",
     "minutes": 9,
     "image": "img/espectrofotometria-curva-calibracion.webp",
-    "image_alt": "Espectrofotómetro UV-Vis sobre una mesada de laboratorio, junto a un Erlenmeyer y tubos de ensayo con solución verde"
+    "image_alt": "Espectrofotómetro UV-Vis sobre una mesada de laboratorio, junto a un Erlenmeyer y tubos de ensayo con solución verde",
+    "en": {
+      "slug": "beer-lambert-law",
+      "title": "Beer-Lambert Law: Formula, Absorbance and Worked Examples",
+      "description": "A = εlc step by step: absorbance and transmittance, molar absorptivity and its units, three worked examples and why the law stops holding at high concentrations.",
+      "image_alt": "UV-Vis spectrophotometer on a lab bench next to an Erlenmeyer flask and test tubes with a green solution",
+      "minutes": 7,
+      "date": "December 2026",
+      "date_sort": "2026-12-17"
+    }
   },
   {
     "slug": "reactivo-limitante-y-rendimiento",
@@ -169,6 +187,15 @@
     "og_highlight": {
       "valor": "0,0500 < 0,0799",
       "texto": "el HCl limita aunque tiene más moles"
+    },
+    "en": {
+      "slug": "limiting-reagent-and-percent-yield",
+      "title": "Limiting Reagent and Percent Yield: How to Calculate Them",
+      "description": "The limiting reagent is not always the one with fewer moles. Find it in 7 steps, calculate theoretical and percent yield, and check your result with the free calculator.",
+      "image_alt": "Analytical balance with weighed salicylic acid next to an Erlenmeyer flask and a Büchner funnel with filtered aspirin crystals",
+      "minutes": 8,
+      "date": "December 2026",
+      "date_sort": "2026-12-17"
     }
   },
   {
@@ -185,6 +212,15 @@
     "og_highlight": {
       "valor": "f = 0,9929",
       "texto": "tu NaOH «0,1 M» tiene 0,09929 mol/L"
+    },
+    "en": {
+      "slug": "how-to-standardize-naoh-with-khp",
+      "title": "How to Standardize NaOH with KHP and Calculate the Correction Factor",
+      "description": "To standardize 0.1 M NaOH you weigh about 0.51 g of KHP. Correction factor formula, 8-step procedure, a worked example with three replicates and the most common mistakes.",
+      "image_alt": "Burette with NaOH solution over an Erlenmeyer flask of potassium hydrogen phthalate showing the first faint pink of phenolphthalein, next to an analytical balance on a lab bench",
+      "minutes": 10,
+      "date": "December 2026",
+      "date_sort": "2026-12-17"
     }
   }
 ]
