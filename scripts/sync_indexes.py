@@ -131,6 +131,64 @@ def update_blog_index(posts, categorias):
     print(f'✓ blog/index.html  — {len(posts)} posts, sidebar de categorías regenerado')
 
 
+# ── 1b. en/blog/index.html (posts con versión en inglés) ──────────
+def build_post_card_en(p, cat_en, color):
+    en = p['en']
+    cat_style = f' style="color: {color};"' if color else ''
+    return f"""\
+            <article>
+              <a href="{en['slug']}.html" class="post-card" data-categoria="{cat_en}">
+                <img src="../../blog/posts/{p['image']}" alt="{en.get('image_alt', '')}" class="post-card__imagen" loading="lazy" width="600" height="200">
+                <span class="post-card__categoria"{cat_style}>{cat_en}</span>
+                <h2 class="post-card__titulo">{en['title']}</h2>
+                <p class="post-card__resumen">
+                  {en.get('description', '')}
+                </p>
+                <div class="post-card__meta">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  <span>{en.get('date', '')}</span>
+                  <span>·</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span>{en.get('minutes', p.get('minutes', ''))} min read</span>
+                </div>
+                <span class="post-card__leer-mas">Read article →</span>
+              </a>
+            </article>"""
+
+
+def update_en_blog_index(posts, categorias):
+    path = os.path.join(SITE, 'en', 'blog', 'index.html')
+    if not os.path.exists(path):
+        return
+    content = read(path)
+    cat_en = {c['nombre']: c.get('en', c['nombre']) for c in categorias}
+    color = {c['nombre']: c.get('color') for c in categorias}
+    en_posts = [p for p in posts if p.get('en', {}).get('slug')
+                and os.path.exists(os.path.join(SITE, 'en', 'blog', p['en']['slug'] + '.html'))]
+    # Más recientes primero según la fecha de publicación en inglés
+    en_posts.sort(key=lambda p: p['en'].get('date_sort', ''), reverse=True)
+    cards = '\n\n'.join(build_post_card_en(p, cat_en.get(p['category'], p['category']),
+                                            p.get('category_color') or color.get(p['category']))
+                         for p in en_posts)
+    content = re.sub(r'[ \t]*<div class="lista-posts">.*?</div>(?=\s*</section>)',
+                     '          <div class="lista-posts">\n\n' + cards + '\n\n          </div>',
+                     content, flags=re.DOTALL)
+    counts = Counter(cat_en.get(p['category'], p['category']) for p in en_posts)
+    items = ['              <li>\n'
+             f'                <a href="#" data-categoria="">All <span class="count">{len(en_posts)}</span></a>\n'
+             '              </li>']
+    for c in categorias:
+        n = c.get('en', c['nombre'])
+        if counts.get(n):
+            items.append('              <li>\n'
+                         f'                <a href="#" data-categoria="{n}">{n} <span class="count">{counts[n]}</span></a>\n'
+                         '              </li>')
+    content = re.sub(r'<ul class="categorias-lista".*?</ul>',
+                     '<ul class="categorias-lista" role="list">\n' + '\n'.join(items) + '\n            </ul>',
+                     content, flags=re.DOTALL)
+    write(path, content)
+    print(f'✓ en/blog/index.html — {len(en_posts)} posts en inglés')
+
 
 # ── 2. sitemap.xml ────────────────────────────────────────────────
 NOINDEX_RE = re.compile(r'<meta\s+name=["\']robots["\']\s+content=["\'][^"\']*noindex', re.I)
@@ -466,6 +524,7 @@ def main():
     posts.sort(key=lambda p: p.get('date_sort', ''), reverse=True)
 
     update_blog_index(posts, categorias)
+    update_en_blog_index(posts, categorias)
     update_sitemap(posts, tools)
     update_hreflang()
     update_en_home(tools)

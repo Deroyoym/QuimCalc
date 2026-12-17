@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Consent Mode v2: set before any Google tag (AdSense and gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // EEA, UK and Switzerland: denied until Google's consent banner grants it (AdSense > Privacy & messaging)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
+    // Rest of the world: denied until the visitor accepts our own notice (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+  <!-- Google AdSense: site tag only, no ad units. Loads Google's certified consent banner -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>
+
+  <title>Chemistry Lab Blog: Guides and Worked Examples | QuimCalc</title>
+  <meta name="description" content="Practical chemistry articles for lab analysts and students: solution prep, titration, method validation, uncertainty and lab statistics, with worked examples.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quimcalc.com/en/blog/index.html">
+  <link rel="canonical" href="https://quimcalc.com/en/blog/index.html">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="es" href="https://quimcalc.com/blog/index.html">
+  <link rel="alternate" hreflang="en" href="https://quimcalc.com/en/blog/index.html">
+  <link rel="alternate" hreflang="x-default" href="https://quimcalc.com/blog/index.html">
+  <!-- /hreflang -->
+  <meta property="og:title" content="Chemistry Lab Blog: Guides and Worked Examples | QuimCalc">
+  <meta property="og:description" content="Practical chemistry articles for lab analysts and students: solution prep, titration, method validation, uncertainty and lab statistics, with worked examples.">
+  <meta property="og:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta property="og:site_name" content="QuimCalc">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chemistry Lab Blog: Guides and Worked Examples | QuimCalc">
+  <meta name="twitter:description" content="Practical chemistry articles for lab analysts and students: solution prep, titration, method validation, uncertainty and lab statistics, with worked examples.">
+  <meta name="twitter:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta name="author" content="QuimCalc">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../blog/css/index.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="manifest" href="../../assets/site.webmanifest">
+  <meta name="theme-color" content="#1C2E22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QuimCalc">
+
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Internal traffic: if this browser is flagged (localStorage quimcalc_interno = 1), GA4 sends nothing -->
+  <script>
+    try {
+      if (localStorage.getItem('quimcalc_interno') === '1') {
+        window['ga-disable-G-JPQ3QTH9BN'] = true;
+      }
+    } catch (e) {}
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: defaults are set at the top of <head>
+    gtag('js', new Date());
+    gtag('config', 'G-JPQ3QTH9BN');
+  </script>
+  <script src="../../js/consent-banner.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="contenedor">
+      <div class="header__inner">
+        <a href="/en/" class="header__logo">Quim<span>Calc</span></a>
+        <nav class="header__nav" aria-label="Main navigation">
+          <a href="/en/#tools">Tools</a>
+          <a href="index.html" class="activo">Blog</a>
+          <a href="../about.html">About</a>
+          <a href="../contact.html">Contact</a>
+          <a href="../../blog/index.html" class="header__idioma" hreflang="es" lang="es" title="Versión en español">ES</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero del blog -->
+    <section class="hero hero--index hero--compacto">
+      <div class="contenedor">
+        <h1 class="hero__titulo">Blog</h1>
+        <p class="hero__subtitulo">
+          Practical guides on analytical chemistry, titration, method validation and lab statistics, with worked examples. For lab analysts, technicians and students.
+        </p>
+      </div>
+    </section>
+
+    <div class="contenedor">
+      <div class="blog-layout">
+
+        <!-- ── LISTA DE POSTS ──────────────────────────── -->
+        <section aria-label="Blog articles">
+          <div class="lista-posts">
+
+            <article>
+              <a href="how-to-standardize-naoh-with-khp.html" class="post-card" data-categoria="Volumetric analysis">
+                <img src="../../blog/posts/img/estandarizacion-naoh-factor-correccion.webp" alt="Burette with NaOH solution over an Erlenmeyer flask of potassium hydrogen phthalate showing the first faint pink of phenolphthalein, next to an analytical balance on a lab bench" class="post-card__imagen" loading="lazy" width="600" height="200">
+                <span class="post-card__categoria" style="color: #D97706;">Volumetric analysis</span>
+                <h2 class="post-card__titulo">How to Standardize NaOH with KHP and Calculate the Correction Factor</h2>
+                <p class="post-card__resumen">
+                  To standardize 0.1 M NaOH you weigh about 0.51 g of KHP. Correction factor formula, 8-step procedure, a worked example with three replicates and the most common mistakes.
+                </p>
+                <div class="post-card__meta">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  <span>December 2026</span>
+                  <span>·</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span>10 min read</span>
+                </div>
+                <span class="post-card__leer-mas">Read article →</span>
+              </a>
+            </article>
+
+            <article>
+              <a href="limiting-reagent-and-percent-yield.html" class="post-card" data-categoria="Basic chemistry">
+                <img src="../../blog/posts/img/reactivo-limitante-y-rendimiento.webp" alt="Analytical balance with weighed salicylic acid next to an Erlenmeyer flask and a Büchner funnel with filtered aspirin crystals" class="post-card__imagen" loading="lazy" width="600" height="200">
+                <span class="post-card__categoria" style="color: #1A5C38;">Basic chemistry</span>
+                <h2 class="post-card__titulo">Limiting Reagent and Percent Yield: How to Calculate Them</h2>
+                <p class="post-card__resumen">
+                  The limiting reagent is not always the one with fewer moles. Find it in 7 steps, calculate theoretical and percent yield, and check your result with the free calculator.
+                </p>
+                <div class="post-card__meta">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  <span>December 2026</span>
+                  <span>·</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span>8 min read</span>
+                </div>
+                <span class="post-card__leer-mas">Read article →</span>
+              </a>
+            </article>
+
+            <article>
+              <a href="c1v1-c2v2-dilution-formula.html" class="post-card" data-categoria="Basic chemistry">
+                <img src="../../blog/posts/img/formula-dilucion-c1v1-c2v2.webp" alt="A 10 mL volumetric pipette with a pipette bulb transferring solution into a volumetric flask on a lab bench" class="post-card__imagen" loading="lazy" width="600" height="200">
+                <span class="post-card__categoria" style="color: #1A5C38;">Basic chemistry</span>
+                <h2 class="post-card__titulo">C₁V₁ = C₂V₂ Dilution Formula: What It Means, How to Use It, and Examples</h2>
+                <p class="post-card__resumen">
+                  How much stock solution to take for a dilution: the C₁V₁ = C₂V₂ formula, which units you can use, three worked examples, the dilution factor and the mistakes that throw results off.
+                </p>
+                <div class="post-card__meta">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  <span>December 2026</span>
+                  <span>·</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span>7 min read</span>
+                </div>
+                <span class="post-card__leer-mas">Read article →</span>
+              </a>
+            </article>
+
+            <article>
+              <a href="how-to-prepare-1m-hcl-from-37-hcl.html" class="post-card" data-categoria="Basic chemistry">
+                <img src="../../blog/posts/img/como-preparar-hcl-1m-desde-hcl-37.webp" alt="Bottle of 37 % hydrochloric acid next to 250, 100 and 50 mL volumetric flasks, a beaker, pipettes, safety goggles and gloves" class="post-card__imagen" loading="lazy" width="600" height="200">
+                <span class="post-card__categoria" style="color: #1A5C38;">Basic chemistry</span>
+                <h2 class="post-card__titulo">How to Prepare 1 M HCl from 37% Concentrated HCl</h2>
+                <p class="post-card__resumen">
+                  37% HCl is about 12.1 M, so 1 L of 1 M HCl takes about 83 mL of concentrated acid. The formula, worked examples for HCl and H₂SO₄, a reagent table, safety steps and how to standardize the result.
+                </p>
+                <div class="post-card__meta">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  <span>December 2026</span>
+                  <span>·</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span>8 min read</span>
+                </div>
+                <span class="post-card__leer-mas">Read article →</span>
+              </a>
+            </article>
+
+            <article>
+              <a href="how-to-document-analytical-method-validation.html" class="post-card" data-categoria="Quality and standards">
+                <img src="../../blog/posts/img/como-documentar-validacion-metodo-interno.webp" alt="Printed method validation report on a clean lab bench next to volumetric glassware." class="post-card__imagen" loading="lazy" width="600" height="200">
+                <span class="post-card__categoria" style="color: #DC2626;">Quality and standards</span>
+                <h2 class="post-card__titulo">How to document analytical method validation: report structure and example</h2>
+                <p class="post-card__resumen">
+                  The eight sections a method validation report needs, which ICH Q2(R2) parameters to include, a worked spike recovery and bias example, and how to close with uncertainty and sign-off.
+                </p>
+                <div class="post-card__meta">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  <span>December 2026</span>
+                  <span>·</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span>6 min read</span>
+                </div>
+                <span class="post-card__leer-mas">Read article →</span>
+              </a>
+            </article>
+
+            <article>
+              <a href="what-is-ppm-and-how-to-convert-it.html" class="post-card" data-categoria="Basic chemistry">
+                <img src="../../blog/posts/img/que-son-las-ppm-y-como-convertirlas.webp" alt="Glass volumetric flask and an automatic pipette in a chemistry lab under soft lighting" class="post-card__imagen" loading="lazy" width="600" height="200">
+                <span class="post-card__categoria" style="color: #1A5C38;">Basic chemistry</span>
+                <h2 class="post-card__titulo">What Is ppm and How to Convert It to mg/L or g/L</h2>
+                <p class="post-card__resumen">
+                  In dilute water solutions 1 ppm = 1 mg/L. What ppm means, how to convert it to g/L, mg/kg and percent, when you need a density correction, and a worked lab example.
+                </p>
+                <div class="post-card__meta">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  <span>December 2026</span>
+                  <span>·</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span>5 min read</span>
+                </div>
+                <span class="post-card__leer-mas">Read article →</span>
+              </a>
+            </article>
+
+            <article>
+              <a href="grubbs-vs-dixon-q-test.html" class="post-card" data-categoria="Quality and standards">
+                <img src="../../blog/posts/img/dixon-o-grubbs-test-valores-anomalos.webp" alt="Statistical chart on a lab computer screen next to a rack of test tubes." class="post-card__imagen" loading="lazy" width="600" height="200">
+                <span class="post-card__categoria" style="color: #DC2626;">Quality and standards</span>
+                <h2 class="post-card__titulo">Grubbs vs Dixon Q test: which outlier test should you use?</h2>
+                <p class="post-card__resumen">
+                  Dixon's Q test suits 3 to 7 results; Grubbs' test is the ISO 5725 choice from there on. Formulas, critical value tables and one worked example run through both tests.
+                </p>
+                <div class="post-card__meta">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  <span>December 2026</span>
+                  <span>·</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span>7 min read</span>
+                </div>
+                <span class="post-card__leer-mas">Read article →</span>
+              </a>
+            </article>
+
+            <article>
+              <a href="titration-uncertainty-budget-example.html" class="post-card" data-categoria="Quality and standards">
+                <img src="../../blog/posts/img/como-armar-presupuesto-incertidumbre-volumetria.webp" alt="Graduated glass burette and analytical balance in a softly lit chemistry lab." class="post-card__imagen" loading="lazy" width="600" height="200">
+                <span class="post-card__categoria" style="color: #DC2626;">Quality and standards</span>
+                <h2 class="post-card__titulo">Titration uncertainty budget: a worked example (GUM)</h2>
+                <p class="post-card__resumen">
+                  A full GUM uncertainty budget for standardizing 0.1 M NaOH with KHP: balance, purity, burette tolerance, temperature and repeatability, combined and expanded to k = 2.
+                </p>
+                <div class="post-card__meta">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  <span>December 2026</span>
+                  <span>·</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span>7 min read</span>
+                </div>
+                <span class="post-card__leer-mas">Read article →</span>
+              </a>
+            </article>
+
+            <article>
+              <a href="how-to-calibrate-volumetric-glassware.html" class="post-card" data-categoria="Quality and standards">
+                <img src="../../blog/posts/img/como-calibrar-material-de-vidrio-volumetrico.webp" alt="Volumetric flask on the pan of an analytical balance during a gravimetric calibration check." class="post-card__imagen" loading="lazy" width="600" height="200">
+                <span class="post-card__categoria" style="color: #DC2626;">Quality and standards</span>
+                <h2 class="post-card__titulo">How to calibrate volumetric glassware by weighing (ISO 4787)</h2>
+                <p class="post-card__resumen">
+                  Flasks, pipettes and burettes drift out of tolerance with use. How to check them gravimetrically with the ISO 4787 Z factor, with a Z table and a worked 100 mL flask example.
+                </p>
+                <div class="post-card__meta">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  <span>December 2026</span>
+                  <span>·</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span>5 min read</span>
+                </div>
+                <span class="post-card__leer-mas">Read article →</span>
+              </a>
+            </article>
+
+            <article>
+              <a href="how-to-prepare-standard-solutions.html" class="post-card" data-categoria="Basic chemistry">
+                <img src="../../blog/posts/img/como-preparar-soluciones-estandar-correctamente.webp" alt="Gloved hand holding a white card behind the neck of a 100 mL volumetric flask to read the meniscus against the calibration mark" class="post-card__imagen" loading="lazy" width="600" height="200">
+                <span class="post-card__categoria" style="color: #1A5C38;">Basic chemistry</span>
+                <h2 class="post-card__titulo">How to Prepare a Standard Solution: 5 Steps and Which Primary Standard to Use</h2>
+                <p class="post-card__resumen">
+                  The 5 steps to prepare an accurate standard solution, which primary standard goes with each titrant and how to dry it, and the common mistakes that bias a titration.
+                </p>
+                <div class="post-card__meta">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  <span>December 2026</span>
+                  <span>·</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span>8 min read</span>
+                </div>
+                <span class="post-card__leer-mas">Read article →</span>
+              </a>
+            </article>
+
+            <article>
+              <a href="common-titration-errors.html" class="post-card" data-categoria="Volumetric analysis">
+                <img src="../../blog/posts/img/titulacion.webp" alt="Indicator color change in an acid-base titration" class="post-card__imagen" loading="lazy" width="600" height="200">
+                <span class="post-card__categoria" style="color: #D97706;">Volumetric analysis</span>
+                <h2 class="post-card__titulo">5 Common Titration Errors and How to Avoid Them</h2>
+                <p class="post-card__resumen">
+                  From titrant standardization to the end point: the five systematic errors that most often bias acid-base and redox titrations, with their causes, their effect on the result and how to fix each one.
+                </p>
+                <div class="post-card__meta">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  <span>December 2026</span>
+                  <span>·</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span>9 min read</span>
+                </div>
+                <span class="post-card__leer-mas">Read article →</span>
+              </a>
+            </article>
+
+            <article>
+              <a href="normality-vs-molarity.html" class="post-card" data-categoria="Basic chemistry">
+                <img src="../../blog/posts/img/molaridad-normalidad.webp" alt="Laboratory glassware for preparing solutions of different concentrations" class="post-card__imagen" loading="lazy" width="600" height="200">
+                <span class="post-card__categoria" style="color: #1A5C38;">Basic chemistry</span>
+                <h2 class="post-card__titulo">Normality vs Molarity: Differences, Formulas, and When to Use Each</h2>
+                <p class="post-card__resumen">
+                  Molarity counts moles per liter; normality counts equivalents. How they relate through the equivalence factor, when each unit is used, and worked examples with acids, bases and redox titrants.
+                </p>
+                <div class="post-card__meta">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  <span>December 2026</span>
+                  <span>·</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span>7 min read</span>
+                </div>
+                <span class="post-card__leer-mas">Read article →</span>
+              </a>
+            </article>
+
+            <article>
+              <a href="beer-lambert-law.html" class="post-card" data-categoria="Instrumentation">
+                <img src="../../blog/posts/img/espectrofotometria-curva-calibracion.webp" alt="UV-Vis spectrophotometer on a lab bench next to an Erlenmeyer flask and test tubes with a green solution" class="post-card__imagen" loading="lazy" width="600" height="200">
+                <span class="post-card__categoria" style="color: #7C3AED;">Instrumentation</span>
+                <h2 class="post-card__titulo">Beer-Lambert Law: Formula, Absorbance and Worked Examples</h2>
+                <p class="post-card__resumen">
+                  A = εlc step by step: absorbance and transmittance, molar absorptivity and its units, three worked examples and why the law stops holding at high concentrations.
+                </p>
+                <div class="post-card__meta">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  <span>December 2026</span>
+                  <span>·</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span>7 min read</span>
+                </div>
+                <span class="post-card__leer-mas">Read article →</span>
+              </a>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- ── SIDEBAR ──────────────────────────────────── -->
+        <aside class="blog-sidebar" aria-label="Blog sidebar">
+
+          <!-- Categories -->
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">Categories</p>
+            <ul class="categorias-lista" role="list">
+              <li>
+                <a href="#" data-categoria="">All <span class="count">13</span></a>
+              </li>
+              <li>
+                <a href="#" data-categoria="Basic chemistry">Basic chemistry <span class="count">6</span></a>
+              </li>
+              <li>
+                <a href="#" data-categoria="Volumetric analysis">Volumetric analysis <span class="count">2</span></a>
+              </li>
+              <li>
+                <a href="#" data-categoria="Instrumentation">Instrumentation <span class="count">1</span></a>
+              </li>
+              <li>
+                <a href="#" data-categoria="Quality and standards">Quality and standards <span class="count">4</span></a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Herramientas relacionadas -->
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">Lab tools</p>
+            <ul class="herramientas-relacionadas" role="list">
+              <li><a href="../tools/molarity-calculator.html">→ Molarity calculator</a></li>
+              <li><a href="../tools/dilution-calculator.html">→ Dilution calculator (C1V1 = C2V2)</a></li>
+              <li><a href="../tools/titration-calculator.html">→ Titration calculator</a></li>
+              <li><a href="../tools/calibration-curve-calculator.html">→ Calibration curve calculator</a></li>
+              <li><a href="../tools/lod-loq-calculator.html">→ LOD and LOQ calculator</a></li>
+              <li><a href="/en/#tools">→ All tools</a></li>
+            </ul>
+          </div>
+
+        </aside>
+
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="contenedor">
+      <div class="footer__grid">
+        <div class="footer__col footer__col--marca">
+          <a href="/en/" class="footer__logo">Quim<span>Calc</span></a>
+          <p class="footer__texto">Free calculators for the chemistry lab. Made by <a href="../about.html" lang="es">Sebastián Yedro</a>.</p>
+          <p class="footer__texto"><a href="https://www.linkedin.com/in/sebastian-yedro" target="_blank" rel="noopener">LinkedIn</a></p>
+        </div>
+        <nav class="footer__col" aria-label="Tools">
+          <p class="footer__titulo">Tools</p>
+          <ul class="footer__lista">
+            <li><a href="../tools/calibration-curve-calculator.html">Calibration curve</a></li>
+            <li><a href="../tools/lod-loq-calculator.html">LOD and LOQ</a></li>
+            <li><a href="../tools/concentrated-acid-dilution-calculator.html">Concentrated acid dilution</a></li>
+            <li><a href="../tools/karl-fischer-calculator.html">Karl Fischer</a></li>
+            <li><a href="/en/#tools">All tools</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="From the blog">
+          <p class="footer__titulo">From the blog</p>
+          <ul class="footer__lista">
+            <li><a href="how-to-standardize-naoh-with-khp.html">Standardize NaOH with KHP</a></li>
+            <li><a href="how-to-prepare-1m-hcl-from-37-hcl.html">1 M HCl from 37% HCl</a></li>
+            <li><a href="grubbs-vs-dixon-q-test.html">Grubbs vs Dixon Q test</a></li>
+            <li><a href="beer-lambert-law.html">Beer-Lambert law</a></li>
+            <li><a href="index.html">All articles</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Project">
+          <p class="footer__titulo">Project</p>
+          <ul class="footer__lista">
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy.html">Privacy</a></li>
+            <li><a href="../terms.html">Terms of use</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer__legal">© 2026 QuimCalc — Tools for the chemistry lab.</p>
+    </div>
+  </footer>
+
+  <!-- Vercel Speed Insights -->
+  <script type="module" src="../../js/init-speed-insights.js"></script>
+  <script src="../../js/pwa-register.js"></script>
+  <script defer src="../../js/animations.js"></script>
+  <script defer src="../../js/blog-filtro.js"></script>
+
+</body>
+</html>

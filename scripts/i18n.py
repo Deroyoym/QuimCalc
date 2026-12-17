@@ -12,6 +12,7 @@
 #   ES  /terminos-de-uso.html             ↔ EN  /en/terms.html
 #   ES  /sobre-el-proyecto.html           ↔ EN  /en/about.html
 #   ES  /contacto.html                    ↔ EN  /en/contact.html
+#   ES  /blog/index.html                  ↔ EN  /en/blog/index.html
 #   ES  /herramientas/<slug>.html         ↔ EN  /en/tools/<en.slug>.html
 #   ES  /blog/posts/<slug>.html           ↔ EN  /en/blog/<en.slug>.html
 #
@@ -35,6 +36,7 @@ FIJAS = {
     'terminos-de-uso.html': 'en/terms.html',
     'sobre-el-proyecto.html': 'en/about.html',
     'contacto.html': 'en/contact.html',
+    'blog/index.html': 'en/blog/index.html',
 }
 
 

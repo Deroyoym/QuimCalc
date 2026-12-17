@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Consent Mode v2: set before any Google tag (AdSense and gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // EEA, UK and Switzerland: denied until Google's consent banner grants it (AdSense > Privacy & messaging)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
+    // Rest of the world: denied until the visitor accepts our own notice (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+  <!-- Google AdSense: site tag only, no ad units. Loads Google's certified consent banner -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>
+
+  <title>Normality vs Molarity: Differences and Examples | QuimCalc</title>
+  <meta name="description" content="Normality vs molarity: how they differ, N = M × equivalence factor, when to use each, and worked examples with acids, bases and redox titrants.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://quimcalc.com/en/blog/normality-vs-molarity.html">
+  <meta property="og:title" content="Normality vs Molarity: Differences and Examples | QuimCalc">
+  <meta property="og:description" content="Normality vs molarity: how they differ, N = M × equivalence factor, when to use each, and worked examples with acids, bases and redox titrants.">
+  <meta property="og:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta property="og:site_name" content="QuimCalc">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Normality vs Molarity: Differences and Examples | QuimCalc">
+  <meta name="twitter:description" content="Normality vs molarity: how they differ, N = M × equivalence factor, when to use each, and worked examples with acids, bases and redox titrants.">
+  <meta name="twitter:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta name="author" content="QuimCalc">
+  <meta property="article:published_time" content="2026-12-17">
+  <link rel="canonical" href="https://quimcalc.com/en/blog/normality-vs-molarity.html">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="es" href="https://quimcalc.com/blog/posts/normalidad-vs-molaridad.html">
+  <link rel="alternate" hreflang="en" href="https://quimcalc.com/en/blog/normality-vs-molarity.html">
+  <link rel="alternate" hreflang="x-default" href="https://quimcalc.com/blog/posts/normalidad-vs-molaridad.html">
+  <!-- /hreflang -->
+
+  <link rel="preload" href="../../styles.css" as="style">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="manifest" href="../../assets/site.webmanifest">
+  <meta name="theme-color" content="#1C2E22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QuimCalc">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Normality vs Molarity: Differences, Formulas, and When to Use Each",
+    "description": "Normality vs molarity: how they differ, N = M × equivalence factor, when to use each, and worked examples with acids, bases and redox titrants.",
+    "image": "https://quimcalc.com/blog/posts/img/molaridad-normalidad.webp",
+    "datePublished": "2026-12-17",
+    "dateModified": "2026-12-17",
+    "author": {
+      "@type": "Person",
+      "name": "Sebasti\u00e1n Yedro",
+      "jobTitle": "Chemical technician",
+      "url": "https://quimcalc.com/en/about.html",
+      "sameAs": [
+        "https://www.linkedin.com/in/sebastian-yedro"
+      ],
+      "image": "https://quimcalc.com/assets/autor-sebastian-yedro.webp"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "QuimCalc",
+      "url": "https://quimcalc.com/en/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://quimcalc.com/assets/android-chrome-512x512.png"
+      }
+    },
+    "mainEntityOfPage": "https://quimcalc.com/en/blog/normality-vs-molarity.html",
+    "inLanguage": "en"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "dateModified": "2026-12-17",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is normality obsolete?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Partly. IUPAC no longer recommends normality, and modern ISO, EPA and Ph. Eur. methods express concentrations in mol/L because molarity does not depend on the reaction. Still, many classical methods use it: USP volumetric solutions are labeled in N (for example, 0.1 N sodium hydroxide VS) and alkalinity titrations in Standard Methods use 0.02 N sulfuric acid. A lab analyst needs to handle both units."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use M and N interchangeably when f = 1?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Numerically yes, because N = M × 1 = M. That is the case for HCl, NaOH, NaCl, Na₂S₂O₃ and many other monovalent compounds. It is still good practice to state the correct unit for the context so the report is unambiguous."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does KMnO₄ have a different equivalence factor in different media?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Because permanganate is reduced to different products depending on the pH. In acidic medium (Mn(VII) → Mn²⁺) it gains 5 electrons, so f = 5. In neutral or basic medium (Mn(VII) → MnO₂) it gains 3 electrons, so f = 3. The analytical method always specifies the reaction medium, and that sets the f to use."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is equivalent weight?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The equivalent weight is the mass of a substance that supplies or reacts with one equivalent: the molar mass divided by the equivalence factor. For H₂SO₄ in an acid-base titration it is 98.07 / 2 = 49.04 g/eq, so a 1 N solution contains 49.04 g per liter."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://quimcalc.com/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://quimcalc.com/en/blog/index.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Normality vs Molarity: Differences, Formulas, and When to Use Each",
+        "item": "https://quimcalc.com/en/blog/normality-vs-molarity.html"
+      }
+    ]
+  }
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Internal traffic: if this browser is flagged (localStorage quimcalc_interno = 1), GA4 sends no data -->
+  <script>
+    try {
+      if (localStorage.getItem('quimcalc_interno') === '1') {
+        window['ga-disable-G-JPQ3QTH9BN'] = true;
+      }
+    } catch (e) {}
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: defaults are set at the top of <head>
+    gtag('js', new Date());
+    gtag('config', 'G-JPQ3QTH9BN');
+  </script>
+  <script src="../../js/consent-banner.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="contenedor">
+      <div class="header__inner">
+        <a href="/en/" class="header__logo">Quim<span>Calc</span></a>
+        <nav class="header__nav" aria-label="Main navigation">
+          <a href="/en/#tools">Tools</a>
+          <a href="index.html" class="activo">Blog</a>
+          <a href="../about.html">About</a>
+          <a href="../contact.html">Contact</a>
+          <a href="../../blog/posts/normalidad-vs-molaridad.html" class="header__idioma" hreflang="es" lang="es" title="Versión en español">ES</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="contenedor">
+
+      <nav class="breadcrumb breadcrumb--top" aria-label="Breadcrumb">
+        <a href="/en/">Home</a>
+        <span aria-hidden="true">›</span>
+        <a href="index.html">Blog</a>
+        <span aria-hidden="true">›</span>
+        <span>Normality vs molarity</span>
+      </nav>
+
+      <div class="post-layout">
+
+        <!-- ── ARTICLE ─────────────────────────────────── -->
+        <article>
+
+          <header class="post-header">
+            <p class="post-header__categoria">
+              <span style="color: #1A5C38;">Basic chemistry</span>
+            </p>
+            <h1 class="post-header__titulo">
+              Normality vs Molarity: Differences, Formulas, and When to Use Each
+            </h1>
+            <p class="post-header__resumen">
+              Molarity and normality are the two concentration units you meet most often in analytical chemistry, and they are easy to mix up. This guide covers how they differ, the formulas, and the practical cases where each one is the better choice.
+            </p>
+            <div class="post-header__meta">
+              <span class="post-header__meta-item post-header__autor">
+                By <a href="../about.html" lang="es">Sebastián Yedro</a>
+              </span>
+              <span class="post-header__meta-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                December 2026
+              </span>
+              <span class="post-header__meta-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                7 min read
+              </span>
+            </div>
+          </header>
+
+          <figure class="post-figura">
+            <img src="../../blog/posts/img/molaridad-normalidad.webp"
+                 alt="Laboratory glassware for preparing solutions of different concentrations"
+                 class="post-figura__img" width="1774" height="887" loading="eager">
+          </figure>
+
+          <div class="post-contenido">
+
+            <p>
+              Molarity (M) counts moles of solute per liter of solution; normality (N) counts equivalents per liter, and the two are linked by N = M × f, where f is the number of equivalents per mole in a given reaction. For HCl, 1 M = 1 N; for H<sub>2</sub>SO<sub>4</sub> in an acid-base titration, 1 M = 2 N.
+            </p>
+
+            <h2 id="molarity">What is molarity?</h2>
+
+            <p>
+              <strong>Molarity</strong> (M) expresses how many moles of solute there are per liter of solution. It is the most widely used concentration unit in chemistry because it is tied directly to the SI amount of substance and it keeps stoichiometric calculations simple.
+            </p>
+
+            <div class="post-formula" role="note" aria-label="Molarity formula">
+              M = n / V(L)
+              <br>
+              n = moles of solute · V = volume of solution in liters
+            </div>
+
+            <p>
+              To calculate how much of a solid reagent to weigh, use the formula below or the <a href="../tools/molarity-calculator.html">molarity calculator</a>:
+            </p>
+
+            <div class="post-formula" role="note" aria-label="Mass to weigh">
+              mass (g) = M × V(L) × MW
+              <br>
+              MW = molar mass (g/mol)
+            </div>
+
+            <p>
+              Molarity does not depend on the chemical reaction the solute takes part in. A bottle of 1 M H<sub>2</sub>SO<sub>4</sub> is 1 M whether you use it to titrate a base, dissolve a metal or make a buffer.
+            </p>
+
+            <h2 id="normality">What is normality?</h2>
+
+            <p>
+              <strong>Normality</strong> (N) expresses how many <em>equivalents</em> of solute there are per liter of solution. An equivalent is the amount of substance that reacts with one mole of H<sup>+</sup> (in acid-base reactions), one mole of electrons (in redox reactions) or one mole of unit charge (in precipitation reactions).
+            </p>
+
+            <div class="post-formula" role="note" aria-label="Normality formula">
+              N = n<sub>eq</sub> / V(L) = M × f
+              <br>
+              f = equivalence factor (number of equivalents per mole)
+            </div>
+
+            <p>
+              Unlike molarity, normality <strong>depends on the reaction</strong>. The same compound can have different normalities depending on the process it takes part in. The <a href="../tools/normality-calculator.html">normality calculator</a> already includes the usual factor for 15 common reagents.
+            </p>
+
+            <h2 id="equivalence-factor">The equivalence factor: the key to everything</h2>
+
+            <p>
+              The equivalence factor (f) is the number of equivalents each mole of the compound supplies in a specific reaction. It is what converts molarity into normality: N = M × f. To find it, look at how many H<sup>+</sup>, electrons or charges the molecule exchanges in that reaction:
+            </p>
+
+            <ul>
+              <li><strong>Acids:</strong> f = number of H<sup>+</sup> it can donate (ionizable protons that react)</li>
+              <li><strong>Bases:</strong> f = number of OH<sup>−</sup> it can release (or H<sup>+</sup> it can accept)</li>
+              <li><strong>Oxidizing/reducing agents:</strong> f = number of electrons transferred per mole</li>
+              <li><strong>Salts in precipitation:</strong> f = total charge of the relevant cation or anion</li>
+            </ul>
+
+            <div class="ejemplo-bloque">
+              <strong>Common equivalence factors</strong>
+              <p>HCl → f = 1 (donates 1 H<sup>+</sup>) → 1 M = 1 N</p>
+              <p>H<sub>2</sub>SO<sub>4</sub> → f = 2 (donates 2 H<sup>+</sup>) → 1 M = 2 N</p>
+              <p>H<sub>3</sub>PO<sub>4</sub> → f = 1 or 2 in acid-base titrations (the third H<sup>+</sup> cannot be titrated in water); f = 3 only if all three react</p>
+              <p>NaOH → f = 1 (releases 1 OH<sup>−</sup>) → 1 M = 1 N</p>
+              <p>Ca(OH)<sub>2</sub> → f = 2 (releases 2 OH<sup>−</sup>) → 1 M = 2 N</p>
+              <p>KMnO<sub>4</sub> (acidic medium) → f = 5 (gains 5 e<sup>−</sup>) → 1 M = 5 N</p>
+              <p>K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> → f = 6 (gains 6 e<sup>−</sup>) → 1 M = 6 N</p>
+              <p>Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> → f = 1 (loses 1 e<sup>−</sup>) → 1 M = 1 N</p>
+            </div>
+
+            <h2 id="phosphoric-acid-example">The practical difference: an example with H<sub>3</sub>PO<sub>4</sub></h2>
+
+            <p>
+              Phosphoric acid (H<sub>3</sub>PO<sub>4</sub>) has three ionizable protons, but it does not always give them all up. Depending on the end point and the system, it behaves as a monoprotic, diprotic or triprotic acid:
+            </p>
+
+            <ul>
+              <li>Titrated to the first equivalence point (pH ≈ 4.7): f = 1 → N = M</li>
+              <li>Titrated to the second equivalence point (pH ≈ 9.7): f = 2 → N = 2M</li>
+              <li>The third H<sup>+</sup> (pK<sub>a3</sub> ≈ 12.35) is so weak that it gives no usable equivalence point in water; f = 3 only applies to reactions where all three react, such as the precipitation of Ag<sub>3</sub>PO<sub>4</sub> → N = 3M</li>
+            </ul>
+
+            <p>
+              A 0.1 M H<sub>3</sub>PO<sub>4</sub> solution is therefore 0.1 N, 0.2 N or 0.3 N depending on the reaction you use it in. Normality is not an absolute property of the compound but of the compound-and-reaction pair. The <a href="../tools/pka-table.html">pKa table</a> lists the dissociation constants of other polyprotic acids.
+            </p>
+
+            <h2 id="when-to-use">When to use molarity and when to use normality</h2>
+
+            <p>
+              <strong>Use molarity when:</strong>
+            </p>
+            <ul>
+              <li>You prepare standard solutions of known concentration (see <a href="how-to-prepare-standard-solutions.html">how to prepare a standard solution</a>)</li>
+              <li>You do stoichiometric calculations from the balanced chemical equation</li>
+              <li>You work with instrumental methods (spectrophotometry, chromatography)</li>
+              <li>The method states molarity (modern ISO, EPA, AOAC and Ph. Eur. methods)</li>
+            </ul>
+
+            <p>
+              <strong>Use normality when:</strong>
+            </p>
+            <ul>
+              <li>You run classical volumetric titrations (N<sub>1</sub>V<sub>1</sub> = N<sub>2</sub>V<sub>2</sub> simplifies the calculation)</li>
+              <li>The method is already written in N (many acidity, alkalinity and hardness methods, and USP volumetric solutions)</li>
+              <li>You compare the reacting capacity of different compounds in the same reaction</li>
+              <li>Your lab procedure requires it (older methods often use N)</li>
+            </ul>
+
+            <h2 id="titrations">The advantage of normality in titrations</h2>
+
+            <p>
+              At the equivalence point of a titration, the equivalents of titrant equal the equivalents of analyte:
+            </p>
+
+            <div class="post-formula" role="note" aria-label="Titration with normality">
+              N<sub>1</sub> × V<sub>1</sub> = N<sub>2</sub> × V<sub>2</sub>
+            </div>
+
+            <p>
+              This equation works for <em>any</em> reaction without knowing the stoichiometric coefficients. With molarity, you have to account for the coefficients yourself:
+            </p>
+
+            <div class="ejemplo-bloque">
+              <strong>Comparison: titrating NaOH with H<sub>2</sub>SO<sub>4</sub></strong>
+              <p><strong>With normality:</strong> N(H<sub>2</sub>SO<sub>4</sub>) × V(H<sub>2</sub>SO<sub>4</sub>) = N(NaOH) × V(NaOH)</p>
+              <p>If 20.0 mL of 0.0500 N H<sub>2</sub>SO<sub>4</sub> titrates 10.0 mL of NaOH:</p>
+              <p>N(NaOH) = (0.0500 × 20.0) / 10.0 = <strong>0.100 N</strong></p>
+              <p><strong>With molarity:</strong> the reaction is H<sub>2</sub>SO<sub>4</sub> + 2 NaOH → Na<sub>2</sub>SO<sub>4</sub> + 2 H<sub>2</sub>O, so M(NaOH) × V(NaOH) = 2 × M(H<sub>2</sub>SO<sub>4</sub>) × V(H<sub>2</sub>SO<sub>4</sub>). With 0.0250 M H<sub>2</sub>SO<sub>4</sub>: M(NaOH) = (2 × 0.0250 × 20.0) / 10.0 = <strong>0.100 M</strong></p>
+              <p>Normality builds the factor of 2 in automatically.</p>
+            </div>
+
+            <p>
+              To get the concentration of the sample from the titrant volume, the <a href="../tools/titration-calculator.html">titration calculator</a> handles both units, and the <a href="../tools/titrant-standardization-calculator.html">titrant standardization calculator</a> gives the correction factor of your titrant. Watch for the <a href="common-titration-errors.html">common titration errors</a> that bias the result.
+            </p>
+
+            <h2 id="conversion">Converting between molarity and normality</h2>
+
+            <p>
+              Once you know the equivalence factor, the conversion is direct:
+            </p>
+
+            <div class="post-formula" role="note" aria-label="Molarity and normality conversion">
+              N = M × f &nbsp;&nbsp;&nbsp;&nbsp; M = N / f
+            </div>
+
+            <div class="ejemplo-bloque">
+              <strong>Example 1: 0.5 M H<sub>2</sub>SO<sub>4</sub> → normality in an acid-base titration</strong>
+              <p>f = 2 (donates 2 H<sup>+</sup>)</p>
+              <p>N = 0.5 M × 2 = <strong>1.0 N</strong></p>
+            </div>
+
+            <div class="ejemplo-bloque">
+              <strong>Example 2: 0.02 N KMnO<sub>4</sub> in acidic medium → molarity</strong>
+              <p>f = 5 (Mn(VII) → Mn<sup>2+</sup>, gains 5 electrons)</p>
+              <p>M = 0.02 N / 5 = <strong>0.004 M</strong></p>
+            </div>
+
+            <div class="ejemplo-bloque">
+              <strong>Example 3: how much Na<sub>2</sub>CO<sub>3</sub> to weigh for 250.0 mL of 0.1000 N</strong>
+              <p>f = 2 (CO<sub>3</sub><sup>2−</sup> accepts 2 H<sup>+</sup> when titrated to CO<sub>2</sub>), so M = 0.1000 / 2 = 0.05000 M</p>
+              <p>mass = 0.05000 mol/L × 0.2500 L × 105.99 g/mol = <strong>1.325 g</strong></p>
+            </div>
+
+            <h2 id="faq">Frequently asked questions</h2>
+
+            <div class="faq-item">
+              <h3>Is normality obsolete?</h3>
+              <p>
+                Partly. IUPAC no longer recommends normality, and modern ISO, EPA and Ph. Eur. methods express concentrations in mol/L because molarity does not depend on the reaction. Still, many classical methods use it: USP volumetric solutions are labeled in N (for example, 0.1 N sodium hydroxide VS) and alkalinity titrations in Standard Methods use 0.02 N sulfuric acid. A lab analyst needs to handle both units.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>Can I use M and N interchangeably when f = 1?</h3>
+              <p>
+                Numerically yes, because N = M × 1 = M. That is the case for HCl, NaOH, NaCl, Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> and many other monovalent compounds. It is still good practice to state the correct unit for the context so the report is unambiguous.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>Why does KMnO<sub>4</sub> have a different equivalence factor in different media?</h3>
+              <p>
+                Because permanganate is reduced to different products depending on the pH. In acidic medium (Mn(VII) → Mn<sup>2+</sup>) it gains 5 electrons, so f = 5. In neutral or basic medium (Mn(VII) → MnO<sub>2</sub>) it gains 3 electrons, so f = 3. The analytical method always specifies the reaction medium, and that sets the f to use.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>What is equivalent weight?</h3>
+              <p>
+                The equivalent weight is the mass of a substance that supplies or reacts with one equivalent: the molar mass divided by the equivalence factor. For H<sub>2</sub>SO<sub>4</sub> in an acid-base titration it is 98.07 / 2 = 49.04 g/eq, so a 1 N solution contains 49.04 g per liter.
+              </p>
+            </div>
+
+            <h2 id="sources">Sources</h2>
+
+            <ul>
+              <li>Harris, D. C. (2016). <em>Quantitative Chemical Analysis</em> (9th ed.). W. H. Freeman.</li>
+              <li>IUPAC. (2007). <em>Quantities, Units and Symbols in Physical Chemistry</em> (3rd ed., the "Green Book"). RSC Publishing.</li>
+              <li>Skoog, D. A., West, D. M., Holler, F. J., and Crouch, S. R. (2014). <em>Fundamentals of Analytical Chemistry</em> (9th ed.). Brooks/Cole, Cengage Learning.</li>
+            </ul>
+
+          </div><!-- /post-contenido -->
+          <aside class="post-autor" aria-label="About the author">
+            <div class="autor-tarjeta">
+              <div>
+                <p class="autor-tarjeta__etiqueta">About the author</p>
+                <p class="autor-tarjeta__nombre" lang="es">Sebastián Yedro</p>
+                <p class="autor-tarjeta__bio">Chemical technician and lab analyst in the edible oil industry. Writes about the calculations he uses every day in the lab and builds the QuimCalc tools.</p>
+                <div class="autor-acciones">
+                  <a href="https://www.linkedin.com/in/sebastian-yedro" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" style="vertical-align:-3px;margin-right:6px"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+                  <a href="../about.html">More about me →</a>
+                  <a href="index.html">More articles →</a>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="cta-herramienta">
+            <p class="cta-herramienta__texto">Convert between normality and molarity with the equivalence factor of 15 common reagents, and find how much to weigh.</p>
+            <a href="../tools/normality-calculator.html" class="btn btn--primario cta-herramienta__btn">Open the normality calculator →</a>
+          </div>
+
+          <!-- Share buttons -->
+          <div class="compartir">
+            <p class="compartir__etiqueta">Share:</p>
+            <div class="compartir__botones">
+
+              <a class="compartir__btn compartir__btn--fb"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on Facebook">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+                </svg>
+              </a>
+
+              <a class="compartir__btn compartir__btn--x"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on X (Twitter)">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              </a>
+
+              <a class="compartir__btn compartir__btn--li"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on LinkedIn">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+              </a>
+
+              <a class="compartir__btn compartir__btn--wa"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on WhatsApp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+                </svg>
+              </a>
+
+            </div>
+          </div>
+          <script>
+            // Fills the share links with the canonical English URL and the post title
+            (function () {
+              var canon  = document.querySelector('link[rel="canonical"]');
+              var url    = encodeURIComponent(canon ? canon.href : window.location.href);
+              var titulo = encodeURIComponent(document.title);
+
+              var mapa = {
+                'compartir__btn--fb': 'https://www.facebook.com/sharer/sharer.php?u=' + url,
+                'compartir__btn--x' : 'https://twitter.com/intent/tweet?url=' + url + '&text=' + titulo,
+                'compartir__btn--li': 'https://www.linkedin.com/sharing/share-offsite/?url=' + url,
+                'compartir__btn--wa': 'https://wa.me/?text=' + titulo + '%20' + url,
+              };
+
+              Object.keys(mapa).forEach(function (clase) {
+                var btn = document.querySelector('.' + clase);
+                if (btn) btn.href = mapa[clase];
+              });
+            })();
+          </script>
+
+        </article>
+
+        <!-- ── SIDEBAR ──────────────────────────────────── -->
+        <aside class="post-sidebar" aria-label="Related content">
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">In this article</p>
+            <ul class="toc-lista" role="list">
+              <li><a href="#molarity">What is molarity?</a></li>
+              <li><a href="#normality">What is normality?</a></li>
+              <li><a href="#equivalence-factor">The equivalence factor</a></li>
+              <li><a href="#phosphoric-acid-example">Practical case: H₃PO₄</a></li>
+              <li><a href="#when-to-use">When to use each one</a></li>
+              <li><a href="#titrations">Normality in titrations</a></li>
+              <li><a href="#conversion">Converting M ↔ N</a></li>
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="#sources">Sources</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">Related tools</p>
+            <ul class="herramientas-relacionadas" role="list">
+              <li><a href="../tools/normality-calculator.html">→ Normality and equivalent weight</a></li>
+              <li><a href="../tools/titrant-standardization-calculator.html">→ Titrant standardization factor</a></li>
+              <li><a href="../tools/molarity-calculator.html">→ Molarity and mass</a></li>
+              <li><a href="../tools/dilution-calculator.html">→ Dilution C₁V₁ = C₂V₂</a></li>
+              <li><a href="../tools/titration-calculator.html">→ Titration</a></li>
+              <li><a href="../tools/molar-mass-calculator.html">→ Molar mass</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">You may also like</p>
+            <ul class="herramientas-relacionadas" role="list">
+              <li><a href="how-to-prepare-1m-hcl-from-37-hcl.html">→ How to prepare 1 M HCl from 37 % HCl</a></li>
+              <li><a href="common-titration-errors.html">→ Common titration errors</a></li>
+              <li><a href="how-to-prepare-standard-solutions.html">→ How to prepare a standard solution</a></li>
+            </ul>
+          </div>
+
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="contenedor">
+      <div class="footer__grid">
+        <div class="footer__col footer__col--marca">
+          <a href="/en/" class="footer__logo">Quim<span>Calc</span></a>
+          <p class="footer__texto">Free calculators for the chemistry lab. Made by <a href="../about.html" lang="es">Sebastián Yedro</a>.</p>
+          <p class="footer__texto"><a href="https://www.linkedin.com/in/sebastian-yedro" target="_blank" rel="noopener">LinkedIn</a></p>
+        </div>
+        <nav class="footer__col" aria-label="Tools">
+          <p class="footer__titulo">Tools</p>
+          <ul class="footer__lista">
+            <li><a href="../tools/calibration-curve-calculator.html">Calibration curve</a></li>
+            <li><a href="../tools/lod-loq-calculator.html">LOD and LOQ</a></li>
+            <li><a href="../tools/concentrated-acid-dilution-calculator.html">Concentrated acid dilution</a></li>
+            <li><a href="../tools/karl-fischer-calculator.html">Karl Fischer</a></li>
+            <li><a href="/en/#tools">All tools</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="From the blog">
+          <p class="footer__titulo">From the blog</p>
+          <ul class="footer__lista">
+            <li><a href="how-to-standardize-naoh-with-khp.html">Standardize NaOH with KHP</a></li>
+            <li><a href="how-to-prepare-1m-hcl-from-37-hcl.html">1 M HCl from 37% HCl</a></li>
+            <li><a href="grubbs-vs-dixon-q-test.html">Grubbs vs Dixon Q test</a></li>
+            <li><a href="beer-lambert-law.html">Beer-Lambert law</a></li>
+            <li><a href="index.html">All articles</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Project">
+          <p class="footer__titulo">Project</p>
+          <ul class="footer__lista">
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy.html">Privacy</a></li>
+            <li><a href="../terms.html">Terms of use</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer__legal">© 2026 QuimCalc — Tools for the chemistry lab.</p>
+    </div>
+  </footer>
+
+  <!-- Vercel Speed Insights -->
+  <script type="module" src="../../js/init-speed-insights.js"></script>
+  <script src="../../js/pwa-register.js"></script>
+  <script src="../../js/compartir.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Consent Mode v2: set before any Google tag (AdSense and gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // EEA, UK and Switzerland: denied until Google's consent banner grants it (AdSense > Privacy & messaging)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
+    // Rest of the world: denied until the visitor accepts our own notice (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+  <!-- Google AdSense: site tag only, no ad units. Loads Google's certified consent banner -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>
+
+  <title>What Is ppm? How to Convert ppm to mg/L and g/L | QuimCalc</title>
+  <meta name="description" content="In dilute water solutions 1 ppm = 1 mg/L = 1 µg/mL. What ppm means, when that shortcut fails, the density formula and worked lab examples.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://quimcalc.com/en/blog/what-is-ppm-and-how-to-convert-it.html">
+  <meta property="og:title" content="What Is ppm? How to Convert ppm to mg/L and g/L | QuimCalc">
+  <meta property="og:description" content="In dilute water solutions 1 ppm = 1 mg/L = 1 µg/mL. What ppm means, when that shortcut fails, the density formula and worked lab examples.">
+  <meta property="og:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta property="og:site_name" content="QuimCalc">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What Is ppm? How to Convert ppm to mg/L and g/L | QuimCalc">
+  <meta name="twitter:description" content="In dilute water solutions 1 ppm = 1 mg/L = 1 µg/mL. What ppm means, when that shortcut fails, the density formula and worked lab examples.">
+  <meta name="twitter:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta name="author" content="QuimCalc">
+  <meta property="article:published_time" content="2026-12-17">
+  <link rel="canonical" href="https://quimcalc.com/en/blog/what-is-ppm-and-how-to-convert-it.html">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="es" href="https://quimcalc.com/blog/posts/que-son-las-ppm-y-como-convertirlas.html">
+  <link rel="alternate" hreflang="en" href="https://quimcalc.com/en/blog/what-is-ppm-and-how-to-convert-it.html">
+  <link rel="alternate" hreflang="x-default" href="https://quimcalc.com/blog/posts/que-son-las-ppm-y-como-convertirlas.html">
+  <!-- /hreflang -->
+
+  <link rel="preload" href="../../styles.css" as="style">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="manifest" href="../../assets/site.webmanifest">
+  <meta name="theme-color" content="#1C2E22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QuimCalc">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "What Is ppm and How to Convert It to mg/L or g/L",
+    "description": "In dilute water solutions 1 ppm = 1 mg/L = 1 µg/mL. What ppm means, when that shortcut fails, the density formula and worked lab examples.",
+    "image": "https://quimcalc.com/blog/posts/img/\u0071ue-son-l\u0061s-ppm-y-como-convertirlas.webp",
+    "datePublished": "2026-12-17",
+    "dateModified": "2026-12-17",
+    "author": {
+      "@type": "Person",
+      "name": "Sebasti\u00e1n Yedro",
+      "jobTitle": "Chemical technician",
+      "url": "https://quimcalc.com/en/about.html",
+      "sameAs": [
+        "https://www.linkedin.com/in/sebastian-yedro"
+      ],
+      "image": "https://quimcalc.com/assets/autor-sebastian-yedro.webp"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "QuimCalc",
+      "url": "https://quimcalc.com/en/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://quimcalc.com/assets/android-chrome-512x512.png"
+      }
+    },
+    "mainEntityOfPage": "https://quimcalc.com/en/blog/what-is-ppm-and-how-to-convert-it.html",
+    "inLanguage": "en"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "dateModified": "2026-12-17",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can I use 1 ppm = 1 mg/L for any liquid?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It only holds for very dilute aqueous solutions, where the density is close to 1 g/mL. When the density moves away from that value (concentrated acids, syrups, brines or heavy organic solvents), use the general relationship: ppm (w/w) = concentration in mg/L ÷ density in g/mL. Note that you divide by the density, not multiply: if the solution is denser than water, one liter weighs more than one kilogram, so the same mg/L represents fewer ppm by mass. In water the density is ≈ 1, dividing by 1 changes nothing, and that is why 1 ppm = 1 mg/L."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between ppm by weight and ppm by volume?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For liquids and solids, ppm is understood as ppm by mass (w/w). In gas analysis and air quality, parts per million by volume (ppmv) is used instead, where the ratio is based on the volumes (or moles) of the gases involved. The two are not interchangeable without the molar mass of the gas."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I convert ppm to percent?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Percent is parts per hundred and ppm is parts per million, so they differ by a factor of 10,000. To go from ppm to %, divide by 10,000: a 5,000 ppm solution is 0.5 % w/w. In dilute water, where 1 mg/L ≈ 1 ppm, that 0.5 % also matches the % w/v value numerically. The percent concentration calculator covers w/w, w/v and v/v."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is ppm the same as mg/kg?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, by definition: 1 ppm by mass = 1 mg/kg = 1 µg/g. That is the unit used for solid samples such as soil, food or plant tissue, where there is no solution volume to refer to. For results on a dry-weight basis, state it explicitly (mg/kg dry weight)."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://quimcalc.com/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://quimcalc.com/en/blog/index.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "What Is ppm and How to Convert It to mg/L or g/L",
+        "item": "https://quimcalc.com/en/blog/what-is-ppm-and-how-to-convert-it.html"
+      }
+    ]
+  }
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Internal traffic: if this browser is flagged (localStorage quimcalc_interno = 1), GA4 sends no data -->
+  <script>
+    try {
+      if (localStorage.getItem('quimcalc_interno') === '1') {
+        window['ga-disable-G-JPQ3QTH9BN'] = true;
+      }
+    } catch (e) {}
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: defaults are set at the top of <head>
+    gtag('js', new Date());
+    gtag('config', 'G-JPQ3QTH9BN');
+  </script>
+  <script src="../../js/consent-banner.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="contenedor">
+      <div class="header__inner">
+        <a href="/en/" class="header__logo">Quim<span>Calc</span></a>
+        <nav class="header__nav" aria-label="Main navigation">
+          <a href="/en/#tools">Tools</a>
+          <a href="index.html" class="activo">Blog</a>
+          <a href="../about.html">About</a>
+          <a href="../contact.html">Contact</a>
+          <a href="../../blog/posts/que-son-las-ppm-y-como-convertirlas.html" class="header__idioma" hreflang="es" lang="es" title="Versión en español">ES</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="contenedor">
+
+      <nav class="breadcrumb breadcrumb--top" aria-label="Breadcrumb">
+        <a href="/en/">Home</a>
+        <span aria-hidden="true">›</span>
+        <a href="index.html">Blog</a>
+        <span aria-hidden="true">›</span>
+        <span>What is ppm</span>
+      </nav>
+
+      <div class="post-layout">
+
+        <!-- ── ARTICLE ─────────────────────────────────── -->
+        <article>
+
+          <header class="post-header">
+            <p class="post-header__categoria">
+              <span style="color: #1A5C38;">Basic chemistry</span>
+            </p>
+            <h1 class="post-header__titulo">
+              What Is ppm and How to Convert It to mg/L or g/L
+            </h1>
+            <p class="post-header__resumen">
+              ppm shows up every day in the lab, but it is a dimensionless ratio that you almost always have to turn into mg/L, g/L or mg/kg before it means anything in practice. Here is what it means, the key equivalence in aqueous solutions and the formulas to convert it without mistakes.
+            </p>
+            <div class="post-header__meta">
+              <span class="post-header__meta-item post-header__autor">
+                By <a href="../about.html" lang="es">Sebastián Yedro</a>
+              </span>
+              <span class="post-header__meta-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                December 2026
+              </span>
+              <span class="post-header__meta-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                5 min read
+              </span>
+            </div>
+          </header>
+
+          <figure class="post-figura">
+            <img src="../../blog/posts/img/que-son-las-ppm-y-como-convertirlas.webp"
+                 alt="Glass volumetric flask and an automatic pipette in a chemistry lab under soft lighting"
+                 class="post-figura__img" width="1200" height="896" loading="eager">
+          </figure>
+
+          <div class="post-contenido">
+
+            <p>
+              ppm (parts per million) is a ratio: one part of a substance per million parts of the sample. In dilute aqueous solutions <strong>1 ppm = 1 mg/L = 1 µg/mL</strong>, so 4.5 ppm of iron in water is 4.5 mg/L, or 0.0045 g/L. The shortcut only works when the density of the solution is close to 1 g/mL.
+            </p>
+
+            <h2 id="what-ppm-means">What "parts per million" (ppm) really means</h2>
+
+            <p>
+              You run into ppm every day in the lab, whether you are testing tap water or monitoring industrial wastewater. The unit expresses the concentration of a very dilute substance relative to a huge amount of mixture. Picture a million grains of sand with a single red one: that red grain is one part per million of the total.
+            </p>
+
+            <p>
+              ppm is a dimensionless concentration unit, like percent but for very dilute solutions (Skoog et al., 9th ed.). In chemistry it is a ratio of masses (or, for gases, of volumes). To make calculations useful at the bench, you almost always translate it into physical units such as <strong>mg/L</strong> or <strong>mg/kg</strong>. The <a href="../tools/ppm-to-mg-l-converter.html">ppm to mg/L converter</a> does these everyday conversions as you type.
+            </p>
+
+            <h2 id="is-1-ppm-1-mg-l">Is 1 ppm equal to 1 mg/L?</h2>
+
+            <p>
+              In water analysis and dilute aqueous solutions, the density of the solution is assumed to be practically the same as that of pure water, about 1 g/mL (0.998 g/mL at 20 °C, NIST Chemistry WebBook). One liter then weighs about one kilogram, or roughly one million milligrams, so one milligram of solute in that liter is about one millionth of the total mass:
+            </p>
+
+            <div class="post-formula" role="note" aria-label="ppm and mg/L equivalence">
+              1 ppm = 1 mg/L = 1 µg/mL
+            </div>
+
+            <div class="ejemplo-bloque">
+              <strong>Watch the density</strong>
+              <p>This equality only holds when the density of the solution is close to 1 g/mL. In concentrated acids, syrups, brines or heavy organic solvents it is no longer exact, and you have to correct for density (see <a href="#density-correction">the density correction</a> below).</p>
+            </div>
+
+            <p>
+              This equivalence is the basis for reporting parameters such as free chlorine in drinking water, heavy metals or total hardness, which is why the <a href="../tools/ppm-to-mg-l-converter.html">ppm converter</a> also accepts a density for the cases where it does not apply.
+            </p>
+
+            <h2 id="conversion-formulas">How to convert ppm to g/L and mg/kg</h2>
+
+            <p>
+              When you report results in SI units or prepare reagents from commercial standards, conversions are unavoidable. To go from ppm (read as mg/L) to g/L, divide by 1000, because one gram contains a thousand milligrams:
+            </p>
+
+            <div class="post-formula" role="note" aria-label="ppm to g/L formula">
+              Concentration in g/L = concentration in ppm / 1000
+            </div>
+
+            <div class="ejemplo-bloque">
+              <strong>Bench tip</strong>
+              <p>From ppm to g/L, divide by 1000 (move the decimal point three places to the left); from g/L back to ppm, multiply by 1000. It is a simple step, but it is exactly where an extra zero slips in. For ppb, multiply ppm by 1000: 0.005 ppm = 5 ppb = 5 µg/L.</p>
+            </div>
+
+            <p>
+              For solid samples, such as an agricultural soil tested for nutrients, the ratio is mass to mass and the equivalence is:
+            </p>
+
+            <div class="post-formula" role="note" aria-label="ppm and mg/kg equivalence">
+              1 ppm = 1 mg/kg = 1 µg/g
+            </div>
+
+            <p>
+              To prepare a ppm standard from a pure solid without slipping a decimal, the <a href="../tools/solution-from-solid-calculator.html">solution from a solid calculator</a> gives the mass to weigh, corrected for purity.
+            </p>
+
+            <h2 id="density-correction">When the density is not 1: the general formula</h2>
+
+            <p>
+              If you have a concentration in mg/L and the solution is noticeably denser or lighter than water, convert it to ppm by mass by dividing by the density:
+            </p>
+
+            <div class="post-formula" role="note" aria-label="ppm with density correction">
+              ppm (w/w) = mg/L ÷ d
+              <br>
+              where d = density of the solution in g/mL (numerically the same as kg/L)
+            </div>
+
+            <div class="ejemplo-bloque">
+              <strong>Example: sulfate in a brine</strong>
+              <p>A brine with a density of 1.20 g/mL contains 600 mg/L of sulfate.</p>
+              <p>ppm (w/w) = 600 mg/L ÷ 1.20 = <strong>500 ppm</strong></p>
+              <p>One liter of this brine weighs 1.20 kg, so 600 mg per liter is 500 mg per kilogram. Reporting it as 600 ppm would overstate the result by 20 %.</p>
+            </div>
+
+            <h2 id="worked-example">Worked example: iron in industrial wastewater</h2>
+
+            <p>
+              Say you are analyzing the effluent from a metal-finishing plant and the spectrophotometer reads <strong>4.5 ppm</strong> of iron (Fe) in the filtered water sample. The report form asks for the result in grams per liter (g/L).
+            </p>
+
+            <div class="ejemplo-bloque">
+              <strong>Solution</strong>
+              <p>Apply the aqueous equivalence: 4.5 ppm = 4.5 mg/L</p>
+              <p>Convert to g/L by dividing by 1000: 4.5 mg/L / 1000</p>
+              <p>Result: <strong>0.0045 g/L</strong> of iron</p>
+            </div>
+
+            <p>
+              If you also need a set of calibration standards for this analysis from a concentrated stock solution, the <a href="c1v1-c2v2-dilution-formula.html">C<sub>1</sub>V<sub>1</sub> = C<sub>2</sub>V<sub>2</sub> dilution formula</a> gives each volume, and the <a href="../tools/serial-dilution-calculator.html">serial dilution calculator</a> plans the whole series. To move between mol/L, g/L and mg/L, use the <a href="../tools/concentration-converter.html">concentration converter</a>.
+            </p>
+
+            <h2 id="faq">Frequently asked questions about ppm</h2>
+
+            <div class="faq-item">
+              <h3>Can I use 1 ppm = 1 mg/L for any liquid?</h3>
+              <p>
+                No. It only holds for very dilute aqueous solutions, where the density is close to 1 g/mL. When the density moves away from that value (concentrated acids, syrups, brines or heavy organic solvents), use the general relationship: ppm (w/w) = concentration in mg/L ÷ density in g/mL. Note that you <strong>divide by the density, not multiply</strong>: if the solution is denser than water, one liter weighs more than one kilogram, so the same mg/L represents fewer ppm by mass. In water the density is ≈ 1, dividing by 1 changes nothing, and that is why 1 ppm = 1 mg/L.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>What is the difference between ppm by weight and ppm by volume?</h3>
+              <p>
+                For liquids and solids, ppm is understood as ppm by mass (w/w). In gas analysis and air quality, parts per million by volume (ppmv) is used instead, where the ratio is based on the volumes (or moles) of the gases involved. The two are not interchangeable without the molar mass of the gas.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>How do I convert ppm to percent?</h3>
+              <p>
+                Percent is parts per hundred and ppm is parts per million, so they differ by a factor of 10,000. To go from ppm to %, divide by 10,000: a 5,000 ppm solution is 0.5 % w/w. In dilute water, where 1 mg/L ≈ 1 ppm, that 0.5 % also matches the % w/v value numerically. The <a href="../tools/percent-concentration-calculator.html">percent concentration calculator</a> covers w/w, w/v and v/v.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>Is ppm the same as mg/kg?</h3>
+              <p>
+                Yes, by definition: 1 ppm by mass = 1 mg/kg = 1 µg/g. That is the unit used for solid samples such as soil, food or plant tissue, where there is no solution volume to refer to. For results on a dry-weight basis, state it explicitly (mg/kg dry weight).
+              </p>
+            </div>
+
+            <h2 id="glossary">Quick glossary</h2>
+
+            <ul>
+              <li><strong>Dimensionless:</strong> a quantity with no physical units of its own; it expresses a pure ratio, like percent or ppm.</li>
+              <li><strong>Relative density (specific gravity):</strong> the density of a substance divided by the density of water; it tells you how many times heavier (or lighter) it is than H<sub>2</sub>O.</li>
+              <li><strong>Stock solution:</strong> a concentrated reference solution from which working standards or more dilute solutions are prepared by dilution.</li>
+              <li><strong>Effluent:</strong> wastewater discharged by a plant or process, subject to environmental monitoring before release.</li>
+            </ul>
+
+            <h2 id="sources">Sources</h2>
+
+            <ul>
+              <li>Skoog, D. A., West, D. M., Holler, F. J., and Crouch, S. R. (2014). <em>Fundamentals of Analytical Chemistry</em> (9th ed.). Brooks/Cole, Cengage Learning.</li>
+              <li>NIST. <em>NIST Chemistry WebBook, SRD 69</em>. National Institute of Standards and Technology.</li>
+            </ul>
+
+          </div><!-- /post-contenido -->
+          <aside class="post-autor" aria-label="About the author">
+            <div class="autor-tarjeta">
+              <div>
+                <p class="autor-tarjeta__etiqueta">About the author</p>
+                <p class="autor-tarjeta__nombre" lang="es">Sebastián Yedro</p>
+                <p class="autor-tarjeta__bio">Chemical technician and lab analyst in the edible oil industry. Writes about the calculations he uses every day in the lab and builds the QuimCalc tools.</p>
+                <div class="autor-acciones">
+                  <a href="https://www.linkedin.com/in/sebastian-yedro" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" style="vertical-align:-3px;margin-right:6px"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+                  <a href="../about.html">More about me →</a>
+                  <a href="index.html">More articles →</a>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="cta-herramienta">
+            <p class="cta-herramienta__texto">Convert ppm to mg/L with the density of your solution and also get %, mg/mL and ppb.</p>
+            <a href="../tools/ppm-to-mg-l-converter.html" class="btn btn--primario cta-herramienta__btn">Open the ppm ↔ mg/L converter →</a>
+          </div>
+
+          <!-- Share buttons -->
+          <div class="compartir">
+            <p class="compartir__etiqueta">Share:</p>
+            <div class="compartir__botones">
+
+              <a class="compartir__btn compartir__btn--fb"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on Facebook">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+                </svg>
+              </a>
+
+              <a class="compartir__btn compartir__btn--x"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on X (Twitter)">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              </a>
+
+              <a class="compartir__btn compartir__btn--li"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on LinkedIn">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+              </a>
+
+              <a class="compartir__btn compartir__btn--wa"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on WhatsApp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+                </svg>
+              </a>
+
+            </div>
+          </div>
+          <script>
+            // Fills the share links with the canonical English URL and the post title
+            (function () {
+              var canon  = document.querySelector('link[rel="canonical"]');
+              var url    = encodeURIComponent(canon ? canon.href : window.location.href);
+              var titulo = encodeURIComponent(document.title);
+
+              var mapa = {
+                'compartir__btn--fb': 'https://www.facebook.com/sharer/sharer.php?u=' + url,
+                'compartir__btn--x' : 'https://twitter.com/intent/tweet?url=' + url + '&text=' + titulo,
+                'compartir__btn--li': 'https://www.linkedin.com/sharing/share-offsite/?url=' + url,
+                'compartir__btn--wa': 'https://wa.me/?text=' + titulo + '%20' + url,
+              };
+
+              Object.keys(mapa).forEach(function (clase) {
+                var btn = document.querySelector('.' + clase);
+                if (btn) btn.href = mapa[clase];
+              });
+            })();
+          </script>
+
+        </article>
+
+        <!-- ── SIDEBAR ──────────────────────────────────── -->
+        <aside class="post-sidebar" aria-label="Related content">
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">In this article</p>
+            <ul class="toc-lista" role="list">
+              <li><a href="#what-ppm-means">What "parts per million" means</a></li>
+              <li><a href="#is-1-ppm-1-mg-l">Is 1 ppm equal to 1 mg/L?</a></li>
+              <li><a href="#conversion-formulas">Formulas: ppm to g/L and mg/kg</a></li>
+              <li><a href="#density-correction">Density correction</a></li>
+              <li><a href="#worked-example">Worked example: iron in wastewater</a></li>
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="#glossary">Quick glossary</a></li>
+              <li><a href="#sources">Sources</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">Related tools</p>
+            <ul class="herramientas-relacionadas" role="list">
+              <li><a href="../tools/ppm-to-mg-l-converter.html">→ ppm ↔ mg/L converter</a></li>
+              <li><a href="../tools/concentration-converter.html">→ Concentration converter</a></li>
+              <li><a href="../tools/solution-from-solid-calculator.html">→ Solution from a solid (with purity)</a></li>
+              <li><a href="../tools/serial-dilution-calculator.html">→ Serial dilution</a></li>
+              <li><a href="../tools/percent-concentration-calculator.html">→ Percent concentration</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">You may also like</p>
+            <ul class="herramientas-relacionadas" role="list">
+              <li><a href="c1v1-c2v2-dilution-formula.html">→ The C₁V₁ = C₂V₂ dilution formula</a></li>
+              <li><a href="normality-vs-molarity.html">→ Normality vs molarity</a></li>
+              <li><a href="how-to-prepare-standard-solutions.html">→ How to prepare a standard solution</a></li>
+            </ul>
+          </div>
+
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="contenedor">
+      <div class="footer__grid">
+        <div class="footer__col footer__col--marca">
+          <a href="/en/" class="footer__logo">Quim<span>Calc</span></a>
+          <p class="footer__texto">Free calculators for the chemistry lab. Made by <a href="../about.html" lang="es">Sebastián Yedro</a>.</p>
+          <p class="footer__texto"><a href="https://www.linkedin.com/in/sebastian-yedro" target="_blank" rel="noopener">LinkedIn</a></p>
+        </div>
+        <nav class="footer__col" aria-label="Tools">
+          <p class="footer__titulo">Tools</p>
+          <ul class="footer__lista">
+            <li><a href="../tools/calibration-curve-calculator.html">Calibration curve</a></li>
+            <li><a href="../tools/lod-loq-calculator.html">LOD and LOQ</a></li>
+            <li><a href="../tools/concentrated-acid-dilution-calculator.html">Concentrated acid dilution</a></li>
+            <li><a href="../tools/karl-fischer-calculator.html">Karl Fischer</a></li>
+            <li><a href="/en/#tools">All tools</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="From the blog">
+          <p class="footer__titulo">From the blog</p>
+          <ul class="footer__lista">
+            <li><a href="how-to-standardize-naoh-with-khp.html">Standardize NaOH with KHP</a></li>
+            <li><a href="how-to-prepare-1m-hcl-from-37-hcl.html">1 M HCl from 37% HCl</a></li>
+            <li><a href="grubbs-vs-dixon-q-test.html">Grubbs vs Dixon Q test</a></li>
+            <li><a href="beer-lambert-law.html">Beer-Lambert law</a></li>
+            <li><a href="index.html">All articles</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Project">
+          <p class="footer__titulo">Project</p>
+          <ul class="footer__lista">
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy.html">Privacy</a></li>
+            <li><a href="../terms.html">Terms of use</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer__legal">© 2026 QuimCalc — Tools for the chemistry lab.</p>
+    </div>
+  </footer>
+
+  <!-- Vercel Speed Insights -->
+  <script type="module" src="../../js/init-speed-insights.js"></script>
+  <script src="../../js/pwa-register.js"></script>
+  <script src="../../js/compartir.js"></script>
+
+</body>
+</html>

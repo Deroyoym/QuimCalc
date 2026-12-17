@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Consent Mode v2: set before any Google tag (AdSense and gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // EEA, UK and Switzerland: denied until Google's consent banner grants it (AdSense > Privacy & messaging)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
+    // Rest of the world: denied until the visitor accepts our own notice (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+  <!-- Google AdSense: site tag only, no ad units. Loads Google's certified consent banner -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>
+
+  <title>Limiting Reagent and Percent Yield, Step by Step | QuimCalc</title>
+  <meta name="description" content="The limiting reagent is not always the one with fewer moles. Find it in 7 steps, with two worked lab examples and a free percent yield calculator.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://quimcalc.com/en/blog/limiting-reagent-and-percent-yield.html">
+  <meta property="og:title" content="Limiting Reagent and Percent Yield, Step by Step | QuimCalc">
+  <meta property="og:description" content="The limiting reagent is not always the one with fewer moles. Find it in 7 steps, with two worked lab examples and a free percent yield calculator.">
+  <meta property="og:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta property="og:site_name" content="QuimCalc">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-12-17">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Limiting Reagent and Percent Yield, Step by Step | QuimCalc">
+  <meta name="twitter:description" content="The limiting reagent is not always the one with fewer moles. Find it in 7 steps, with two worked lab examples and a free percent yield calculator.">
+  <meta name="twitter:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta name="author" content="QuimCalc">
+  <link rel="canonical" href="https://quimcalc.com/en/blog/limiting-reagent-and-percent-yield.html">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="es" href="https://quimcalc.com/blog/posts/reactivo-limitante-y-rendimiento.html">
+  <link rel="alternate" hreflang="en" href="https://quimcalc.com/en/blog/limiting-reagent-and-percent-yield.html">
+  <link rel="alternate" hreflang="x-default" href="https://quimcalc.com/blog/posts/reactivo-limitante-y-rendimiento.html">
+  <!-- /hreflang -->
+
+  <link rel="preload" href="../../styles.css" as="style">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="manifest" href="../../assets/site.webmanifest">
+  <meta name="theme-color" content="#1C2E22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QuimCalc">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Limiting Reagent and Percent Yield: How to Calculate Them",
+    "description": "The limiting reagent is not always the one with fewer moles. Find it in 7 steps, with two worked lab examples and a free percent yield calculator.",
+    "image": "https://quimcalc.com/blog/posts/img/reactivo-limitante-y-rendimiento.webp",
+    "datePublished": "2026-12-17",
+    "dateModified": "2026-12-17",
+    "author": {
+      "@type": "Person",
+      "name": "Sebasti\u00e1n Yedro",
+      "jobTitle": "Chemical technician",
+      "url": "https://quimcalc.com/en/about.html",
+      "sameAs": [
+        "https://www.linkedin.com/in/sebastian-yedro"
+      ],
+      "image": "https://quimcalc.com/assets/autor-sebastian-yedro.webp"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "QuimCalc",
+      "url": "https://quimcalc.com/en/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://quimcalc.com/assets/android-chrome-512x512.png"
+      }
+    },
+    "mainEntityOfPage": "https://quimcalc.com/en/blog/limiting-reagent-and-percent-yield.html",
+    "inLanguage": "en"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "en",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do you find the limiting reagent?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Write the balanced equation, convert each reactant to moles and divide each value by its stoichiometric coefficient. The reactant with the smallest ratio is the limiting reagent. If all the coefficients are equal, comparing moles is enough. Never compare grams, because mass does not reflect the ratio in which substances react."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the limiting reagent always the one with the smallest mass or fewest moles?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. A substance with a low molar mass provides many moles in little mass, and the coefficients of the equation change the ratio needed. In CaCO₃ + 2 HCl, 0.100 mol of HCl is limiting against only 0.0799 mol of CaCO₃, because each mole of carbonate needs two moles of acid. Always compare moles divided by the coefficient."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you calculate theoretical and percent yield?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The theoretical yield comes from the limiting reagent: multiply its moles by the product/limiting reagent coefficient ratio and by the molar mass of the product. The percent yield is the actual mass divided by the theoretical mass, times 100. With 2.05 g actual and 2.609 g theoretical, the yield is 78.6%."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can percent yield be over 100%?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not with a pure product. A yield above 100% usually means the product was weighed wet or with solvent residues, contains impurities, or the theoretical yield was calculated from the wrong reactant. Dry to constant mass and check the stoichiometry before reporting the result."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you calculate how much excess reagent is left?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Calculate the moles of excess reagent consumed by the limiting reagent, using the coefficient ratio, and subtract them from the initial moles. Multiply the result by the molar mass to get grams. In the calcium carbonate example, 0.0500 mol of CaCO₃ (5.00 g) is consumed and about 3.00 g remain unreacted."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://quimcalc.com/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://quimcalc.com/en/blog/index.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Limiting reagent and percent yield"
+      }
+    ]
+  }
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Internal traffic: if this browser is flagged (localStorage quimcalc_interno = 1), GA4 sends no data -->
+  <script>
+    try {
+      if (localStorage.getItem('quimcalc_interno') === '1') {
+        window['ga-disable-G-JPQ3QTH9BN'] = true;
+      }
+    } catch (e) {}
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: defaults are set at the top of <head>
+    gtag('js', new Date());
+    gtag('config', 'G-JPQ3QTH9BN');
+  </script>
+  <script src="../../js/consent-banner.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="contenedor">
+      <div class="header__inner">
+        <a href="/en/" class="header__logo">Quim<span>Calc</span></a>
+        <nav class="header__nav" aria-label="Main navigation">
+          <a href="/en/#tools">Tools</a>
+          <a href="index.html" class="activo">Blog</a>
+          <a href="../about.html">About</a>
+          <a href="../contact.html">Contact</a>
+          <a href="../../blog/posts/reactivo-limitante-y-rendimiento.html" class="header__idioma" hreflang="es" lang="es" title="Versión en español">ES</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="contenedor">
+
+      <nav class="breadcrumb breadcrumb--top" aria-label="Breadcrumb">
+        <a href="/en/">Home</a>
+        <span aria-hidden="true">›</span>
+        <a href="index.html">Blog</a>
+        <span aria-hidden="true">›</span>
+        <span>Limiting reagent and percent yield</span>
+      </nav>
+
+      <div class="post-layout">
+
+        <!-- ARTICLE -->
+        <article>
+
+          <header class="post-header">
+            <p class="post-header__categoria">
+              <span style="color: #1A5C38;">General chemistry</span>
+            </p>
+            <h1 class="post-header__titulo">
+              Limiting Reagent and Percent Yield: How to Calculate Them
+            </h1>
+            <p class="post-header__resumen">
+              How to identify the limiting and excess reagents, how to calculate theoretical and percent yield, the most common mistakes and two worked lab examples: aspirin synthesis and calcium carbonate with hydrochloric acid.
+            </p>
+            <div class="post-header__meta">
+              <span class="post-header__meta-item post-header__autor">
+                By <a href="../about.html" lang="es">Sebastián Yedro</a>
+              </span>
+              <span class="post-header__meta-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                December 2026
+              </span>
+              <span class="post-header__meta-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                8 min read
+              </span>
+            </div>
+          </header>
+
+          <figure class="post-figura">
+            <img src="../../blog/posts/img/reactivo-limitante-y-rendimiento.webp"
+                 alt="Analytical balance with weighed salicylic acid next to an Erlenmeyer flask and a Büchner funnel with filtered aspirin crystals"
+                 class="post-figura__img" width="1536" height="864" loading="eager">
+          </figure>
+
+          <div class="post-contenido">
+
+            <p>
+              The <strong>limiting reagent</strong> is the reactant that runs out first and sets the maximum amount of product, the theoretical yield. To find it, convert each reactant to moles and divide by its coefficient in the balanced equation: the smallest ratio is the limiting reagent.
+            </p>
+
+            <p>
+              For example, if you mix 2.00 g of salicylic acid with 5.00 mL of acetic anhydride, you can get at most 2.61 g of aspirin. It does not matter how much anhydride is left over: the salicylic acid runs out first and the reaction stops.
+            </p>
+
+            <p>
+              In practice you never reach that maximum. Some product is lost during filtration and washing, or to side reactions. That is why you calculate the <strong>percent yield</strong>, which compares what you actually obtained with what you could have obtained. This guide shows how to calculate both, with two lab examples worked step by step.
+            </p>
+
+            <h2 id="what-is-the-limiting-reagent">What is the limiting reagent?</h2>
+
+            <p>
+              The limiting reagent (or limiting reactant) is the one that is used up first in a reaction and therefore determines the maximum amount of product. The <strong>excess reagent</strong> is the one left over when the reaction is complete.
+            </p>
+
+            <p>
+              A useful analogy: a sandwich needs 2 slices of bread and 1 slice of cheese. With 10 slices of bread and 3 slices of cheese you can only make 3 sandwiches. Cheese is the limiting reagent, and 4 slices of bread are left over.
+            </p>
+
+            <p>
+              Careful: the limiting reagent is <strong>not always the one with the smallest mass or the fewest moles</strong>. It depends on the ratio in which the substances react, that is, on the coefficients of the balanced equation.
+            </p>
+
+            <h2 id="theoretical-actual-percent-yield">Theoretical, actual and percent yield: formula</h2>
+
+            <ul>
+              <li><strong>Theoretical yield:</strong> the maximum mass of product that can form, calculated by stoichiometry from the limiting reagent.</li>
+              <li><strong>Actual yield:</strong> the mass of product you obtain in the lab, once dried and weighed.</li>
+              <li><strong>Percent yield:</strong> the fraction of the theoretical yield you actually obtained.</li>
+            </ul>
+
+            <div class="post-formula" role="note" aria-label="Percent yield formula">
+              % yield = actual yield / theoretical yield × 100
+            </div>
+
+            <p>
+              Once you have the theoretical mass, the <a href="../tools/percent-yield-calculator.html">percent yield calculator</a> gives the percentage instantly. What counts as a good yield depends on the reaction: in teaching labs for organic synthesis, 70 to 90% is usually a good result, and lower yields are normal in multistep reactions with several purification steps.
+            </p>
+
+            <h2 id="how-to-find-the-limiting-reagent">How to find the limiting reagent step by step</h2>
+
+            <ol>
+              <li><strong>Write and balance the equation.</strong> Without the right coefficients, everything that follows is wrong.</li>
+              <li><strong>Convert each reactant to moles.</strong> For solids, n = mass / molar mass. For solutions, n = M × V, with the volume in liters (the <a href="../tools/molarity-calculator.html">molarity calculator</a> does it for you). For pure liquids, first calculate the mass (mass = volume × density), then divide by the molar mass.</li>
+              <li><strong>Divide the moles of each reactant by its stoichiometric coefficient.</strong> The reactant with the smallest ratio is the limiting reagent.</li>
+              <li><strong>Calculate the moles of product from the limiting reagent</strong>, using the product/limiting reagent mole ratio.</li>
+              <li><strong>Convert to grams</strong> by multiplying by the molar mass of the product: that is the theoretical yield.</li>
+              <li><strong>Calculate the percent yield</strong> with the actual mass obtained.</li>
+            </ol>
+
+            <p>
+              For molar masses you can use the <a href="../tools/molar-mass-calculator.html">molar mass calculator</a>.
+            </p>
+
+            <h3>How to calculate the excess reagent left over</h3>
+
+            <p>
+              The seventh, optional step is to work out how much excess reagent remains: subtract the moles consumed by the limiting reagent (using the coefficient ratio) from the initial moles, then multiply by the molar mass to get grams.
+            </p>
+
+            <h2 id="aspirin-example">Worked example: limiting reagent in the aspirin synthesis</h2>
+
+            <p>
+              In a lab practical, 2.00 g of salicylic acid react with 5.00 mL of acetic anhydride (density 1.08 g/mL), with a few drops of concentrated H<sub>2</sub>SO<sub>4</sub> as catalyst, in a fume hood because acetic anhydride is corrosive and a lachrymator. After filtering and drying, 2.05 g of aspirin are obtained. Which reactant is limiting, and what is the percent yield?
+            </p>
+
+            <p><strong>Step 1. Balanced equation</strong></p>
+
+            <div class="post-formula" role="note" aria-label="Aspirin synthesis equation">
+              C<sub>7</sub>H<sub>6</sub>O<sub>3</sub>(s) + C<sub>4</sub>H<sub>6</sub>O<sub>3</sub>(l) → C<sub>9</sub>H<sub>8</sub>O<sub>4</sub>(s) + CH<sub>3</sub>COOH(l)
+            </div>
+
+            <p>
+              Salicylic acid + acetic anhydride → aspirin (acetylsalicylic acid) + acetic acid. The salicylic acid : acetic anhydride : aspirin ratio is 1 : 1 : 1.
+            </p>
+
+            <p><strong>Step 2. Moles of each reactant</strong></p>
+
+            <div class="tabla-wrapper">
+              <table class="tabla-referencia">
+                <thead>
+                  <tr><th>Reactant</th><th>Molar mass (g/mol)</th><th>Amount used</th><th>Moles</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Salicylic acid</td><td>138.12</td><td>2.00 g</td><td>2.00 / 138.12 = 0.01448 mol</td></tr>
+                  <tr><td>Acetic anhydride</td><td>102.09</td><td>5.00 mL × 1.08 g/mL = 5.40 g</td><td>5.40 / 102.09 = 0.05289 mol</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              Intermediate results keep one extra digit so that rounding errors do not build up; only the final result is rounded.
+            </p>
+
+            <p><strong>Step 3. Limiting reagent</strong></p>
+
+            <p>
+              Both coefficients are 1, so you can compare moles directly: 0.01448 &lt; 0.05289. <strong>Salicylic acid is the limiting reagent</strong> and acetic anhydride is in excess.
+            </p>
+
+            <p><strong>Steps 4 and 5. Theoretical yield</strong></p>
+
+            <p>
+              moles of aspirin = 0.01448 mol (1 : 1 ratio)<br>
+              theoretical mass = 0.01448 mol × 180.16 g/mol = 2.609 g ≈ <strong>2.61 g</strong>
+            </p>
+
+            <p><strong>Step 6. Percent yield</strong></p>
+
+            <p>
+              % yield = (2.05 g / 2.609 g) × 100 = <strong>78.6%</strong>
+            </p>
+
+            <p><strong>Step 7. Excess reagent left over</strong></p>
+
+            <p>
+              moles left = 0.05289 − 0.01448 = 0.03841 mol of anhydride<br>
+              mass left = 0.03841 mol × 102.09 g/mol = <strong>3.92 g unreacted</strong>
+            </p>
+
+            <p>
+              That is intended: acetic anhydride is used in excess to make the reaction faster and more complete. The excess also scavenges moisture and acts as the reaction medium.
+            </p>
+
+            <h2 id="calcium-carbonate-example">Example 2: when the limiting reagent has more moles</h2>
+
+            <p>
+              You add 50.0 mL of 2.00 M HCl to 8.00 g of calcium carbonate. From the mass loss you measure 1.98 g of CO<sub>2</sub> released. Which reactant is limiting, and what is the yield? (If you need to make the dilute acid first, see <a href="how-to-prepare-1m-hcl-from-37-hcl.html">how to prepare 1 M HCl from 37% HCl</a>.)
+            </p>
+
+            <p><strong>Step 1. Balanced equation</strong></p>
+
+            <div class="post-formula" role="note" aria-label="Calcium carbonate and hydrochloric acid equation">
+              CaCO<sub>3</sub>(s) + 2 HCl(aq) → CaCl<sub>2</sub>(aq) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)
+            </div>
+
+            <p><strong>Step 2. Moles of each reactant</strong></p>
+
+            <ul>
+              <li>CaCO<sub>3</sub>: 8.00 g / 100.09 g/mol = 0.0799 mol</li>
+              <li>HCl: 2.00 mol/L × 0.0500 L = 0.100 mol</li>
+            </ul>
+
+            <p>At first glance there is more HCl. But you still have to divide by the coefficients.</p>
+
+            <p><strong>Step 3. Divide by the coefficient</strong></p>
+
+            <ul>
+              <li>CaCO<sub>3</sub>: 0.0799 / 1 = 0.0799</li>
+              <li>HCl: 0.100 / 2 = 0.0500</li>
+            </ul>
+
+            <p>
+              The smallest ratio belongs to HCl: <strong>HCl is the limiting reagent</strong>, even though there are more moles of it. Using up all the CaCO<sub>3</sub> would take 0.160 mol of HCl, and there are only 0.100 mol.
+            </p>
+
+            <p><strong>Steps 4 and 5. Theoretical yield of CO<sub>2</sub></strong></p>
+
+            <p>
+              moles of CO<sub>2</sub> = 0.100 mol HCl × (1 mol CO<sub>2</sub> / 2 mol HCl) = 0.0500 mol<br>
+              theoretical mass = 0.0500 mol × 44.01 g/mol = <strong>2.20 g</strong>
+            </p>
+
+            <p><strong>Step 6. Percent yield</strong></p>
+
+            <p>
+              % yield = (1.98 g / 2.20 g) × 100 = <strong>90.0%</strong>
+            </p>
+
+            <p>
+              This reaction goes practically to completion, so the gap to 100% comes mostly from the measurement: some CO<sub>2</sub> stays dissolved in the solution, and the mass loss also includes a little water vapor.
+            </p>
+
+            <p><strong>Step 7. Excess CaCO<sub>3</sub></strong></p>
+
+            <p>
+              The reaction consumes 0.0500 mol of CaCO<sub>3</sub> (5.00 g), so about <strong>3.00 g of carbonate remain unreacted</strong> at the bottom of the beaker.
+            </p>
+
+            <h2 id="common-mistakes">Common mistakes</h2>
+
+            <h3>1. Comparing grams instead of moles</h3>
+            <p>
+              Mass says nothing about the ratio in which substances react. Always convert to moles.
+            </p>
+
+            <h3>2. Forgetting to divide by the coefficient</h3>
+            <p>
+              That is exactly what makes HCl the limiting reagent in example 2, even though it has more moles.
+            </p>
+
+            <h3>3. Using an unbalanced equation</h3>
+            <p>
+              One wrong coefficient changes the limiting reagent and the theoretical yield.
+            </p>
+
+            <h3>4. Not correcting for purity or concentration</h3>
+            <p>
+              If a reagent is 98% pure or comes as a solution, the real number of moles is lower than the one calculated from the total mass. Multiply the weighed mass by the purity as a decimal (0.95 for 95%) before converting to moles: 10.0 g of a 95% reagent contains 9.5 g of pure substance. For how purity is expressed, see the <a href="../tools/percent-concentration-calculator.html">percent concentration calculator (% w/w)</a>; the <a href="../tools/solution-from-solid-calculator.html">solution from solid calculator</a> applies the purity correction for you.
+            </p>
+
+            <h3>5. Weighing the product wet</h3>
+            <p>
+              A yield above 100% almost always means water or solvent trapped in the product, or a mistake in the theoretical calculation.
+            </p>
+
+            <h2 id="faq">Frequently asked questions</h2>
+
+            <div class="faq-item">
+              <h3>How do you find the limiting reagent?</h3>
+              <p>
+                Write the balanced equation, convert each reactant to moles and divide each value by its stoichiometric coefficient. The reactant with the smallest ratio is the limiting reagent. If all the coefficients are equal, comparing moles is enough. Never compare grams, because mass does not reflect the ratio in which substances react.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>Is the limiting reagent always the one with the smallest mass or fewest moles?</h3>
+              <p>
+                No. A substance with a low molar mass provides many moles in little mass, and the coefficients of the equation change the ratio needed. In CaCO<sub>3</sub> + 2 HCl, 0.100 mol of HCl is limiting against only 0.0799 mol of CaCO<sub>3</sub>, because each mole of carbonate needs two moles of acid. Always compare moles divided by the coefficient.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>How do you calculate theoretical and percent yield?</h3>
+              <p>
+                The theoretical yield comes from the limiting reagent: multiply its moles by the product/limiting reagent coefficient ratio and by the molar mass of the product. The percent yield is the actual mass divided by the theoretical mass, times 100. With 2.05 g actual and 2.609 g theoretical, the yield is 78.6%.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>Can percent yield be over 100%?</h3>
+              <p>
+                Not with a pure product. A yield above 100% usually means the product was weighed wet or with solvent residues, contains impurities, or the theoretical yield was calculated from the wrong reactant. Dry to constant mass and check the stoichiometry before reporting the result.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>How do you calculate how much excess reagent is left?</h3>
+              <p>
+                Calculate the moles of excess reagent consumed by the limiting reagent, using the coefficient ratio, and subtract them from the initial moles. Multiply the result by the molar mass to get grams. In the calcium carbonate example, 0.0500 mol of CaCO<sub>3</sub> (5.00 g) is consumed and about 3.00 g remain unreacted.
+              </p>
+            </div>
+
+            <h2 id="sources">Sources</h2>
+
+            <ul>
+              <li>Chang, R. and Goldsby, K. A. (2016). <em>Chemistry</em> (12th ed.). McGraw-Hill. (Limiting reagents and reaction yield.)</li>
+              <li>Petrucci, R. H., Herring, F. G., Madura, J. D. and Bissonnette, C. (2017). <em>General Chemistry: Principles and Modern Applications</em> (11th ed.). Pearson.</li>
+              <li>Prohaska, T. et al. (2022). Standard atomic weights of the elements 2021 (IUPAC Technical Report). <em>Pure and Applied Chemistry</em>, 94(5), 573–600.</li>
+              <li>Pavia, D. L., Lampman, G. M., Kriz, G. S. and Engel, R. G. <em>A Microscale Approach to Organic Laboratory Techniques</em> (6th ed.). Cengage Learning. (Synthesis of acetylsalicylic acid.)</li>
+            </ul>
+
+          </div><!-- /post-contenido -->
+
+          <aside class="post-autor" aria-label="About the author">
+            <div class="autor-tarjeta">
+              <div>
+                <p class="autor-tarjeta__etiqueta">About the author</p>
+                <p class="autor-tarjeta__nombre" lang="es">Sebastián Yedro</p>
+                <p class="autor-tarjeta__bio">Chemical technician and lab analyst in the edible oil industry. Writes about the calculations he uses every day in the lab.</p>
+                <div class="autor-acciones">
+                  <a href="https://www.linkedin.com/in/sebastian-yedro" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" style="vertical-align:-3px;margin-right:6px"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+                  <a href="../about.html">More about me →</a>
+                  <a href="index.html">More articles →</a>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="cta-herramienta">
+            <p class="cta-herramienta__texto">Once you have the theoretical mass from the limiting reagent, the calculator does the rest: fill in two of the three fields (actual yield, theoretical yield, percent yield) and leave blank the one you want. Free, no sign-up, and it works on your phone at the bench.</p>
+            <a href="../tools/percent-yield-calculator.html" class="btn btn--primario cta-herramienta__btn">Use the percent yield calculator →</a>
+          </div>
+
+          <!-- Share buttons -->
+          <div class="compartir">
+            <p class="compartir__etiqueta">Share:</p>
+            <div class="compartir__botones">
+              <a class="compartir__btn compartir__btn--fb"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on Facebook">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+                </svg>
+              </a>
+              <a class="compartir__btn compartir__btn--x"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on X (Twitter)">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              </a>
+              <a class="compartir__btn compartir__btn--li"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on LinkedIn">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+              </a>
+              <a class="compartir__btn compartir__btn--wa"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on WhatsApp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <script>
+            // Fills the share links with this post's English URL and title
+            (function () {
+              var url    = encodeURIComponent('https://quimcalc.com/en/blog/limiting-reagent-and-percent-yield.html');
+              var titulo = encodeURIComponent('Limiting Reagent and Percent Yield: How to Calculate Them');
+
+              var mapa = {
+                'compartir__btn--fb': 'https://www.facebook.com/sharer/sharer.php?u=' + url,
+                'compartir__btn--x' : 'https://twitter.com/intent/tweet?url=' + url + '&text=' + titulo,
+                'compartir__btn--li': 'https://www.linkedin.com/sharing/share-offsite/?url=' + url,
+                'compartir__btn--wa': 'https://wa.me/?text=' + titulo + '%20' + url,
+              };
+
+              Object.keys(mapa).forEach(function (clase) {
+                var btn = document.querySelector('.' + clase);
+                if (btn) btn.href = mapa[clase];
+              });
+            })();
+          </script>
+
+        </article>
+
+        <!-- SIDEBAR -->
+        <aside class="post-sidebar" aria-label="Related content">
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">In this article</p>
+            <ul class="toc-lista" role="list">
+              <li><a href="#what-is-the-limiting-reagent">What is the limiting reagent?</a></li>
+              <li><a href="#theoretical-actual-percent-yield">Theoretical, actual and percent yield</a></li>
+              <li><a href="#how-to-find-the-limiting-reagent">How to find the limiting reagent</a></li>
+              <li><a href="#aspirin-example">Example 1: aspirin synthesis</a></li>
+              <li><a href="#calcium-carbonate-example">Example 2: calcium carbonate and HCl</a></li>
+              <li><a href="#common-mistakes">Common mistakes</a></li>
+              <li><a href="#faq">Frequently asked questions</a></li>
+              <li><a href="#sources">Sources</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">Related tools</p>
+            <ul class="herramientas-relacionadas" role="list">
+              <li><a href="../tools/percent-yield-calculator.html">→ Percent yield calculator</a></li>
+              <li><a href="../tools/molar-mass-calculator.html">→ Molar mass calculator</a></li>
+              <li><a href="../tools/molarity-calculator.html">→ Molarity calculator</a></li>
+              <li><a href="../tools/solution-from-solid-calculator.html">→ Solution from solid, with purity</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">You may also like</p>
+            <ul class="herramientas-relacionadas" role="list">
+              <li><a href="how-to-prepare-1m-hcl-from-37-hcl.html">→ How to prepare 1 M HCl from 37% HCl</a></li>
+              <li><a href="how-to-prepare-standard-solutions.html">→ How to prepare standard solutions</a></li>
+            </ul>
+          </div>
+
+        </aside>
+
+      </div><!-- /post-layout -->
+    </div><!-- /contenedor -->
+  </main>
+
+  <footer class="footer">
+    <div class="contenedor">
+      <div class="footer__grid">
+        <div class="footer__col footer__col--marca">
+          <a href="/en/" class="footer__logo">Quim<span>Calc</span></a>
+          <p class="footer__texto">Free calculators for the chemistry lab. Made by <a href="../about.html" lang="es">Sebastián Yedro</a>.</p>
+          <p class="footer__texto"><a href="https://www.linkedin.com/in/sebastian-yedro" target="_blank" rel="noopener">LinkedIn</a></p>
+        </div>
+        <nav class="footer__col" aria-label="Tools">
+          <p class="footer__titulo">Tools</p>
+          <ul class="footer__lista">
+            <li><a href="../tools/calibration-curve-calculator.html">Calibration curve</a></li>
+            <li><a href="../tools/lod-loq-calculator.html">LOD and LOQ</a></li>
+            <li><a href="../tools/concentrated-acid-dilution-calculator.html">Concentrated acid dilution</a></li>
+            <li><a href="../tools/karl-fischer-calculator.html">Karl Fischer</a></li>
+            <li><a href="/en/#tools">All tools</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="From the blog">
+          <p class="footer__titulo">From the blog</p>
+          <ul class="footer__lista">
+            <li><a href="how-to-standardize-naoh-with-khp.html">Standardize NaOH with KHP</a></li>
+            <li><a href="how-to-prepare-1m-hcl-from-37-hcl.html">1 M HCl from 37% HCl</a></li>
+            <li><a href="grubbs-vs-dixon-q-test.html">Grubbs vs Dixon Q test</a></li>
+            <li><a href="beer-lambert-law.html">Beer-Lambert law</a></li>
+            <li><a href="index.html">All articles</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Project">
+          <p class="footer__titulo">Project</p>
+          <ul class="footer__lista">
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy.html">Privacy</a></li>
+            <li><a href="../terms.html">Terms of use</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer__legal">© 2026 QuimCalc — Tools for the chemistry lab.</p>
+    </div>
+  </footer>
+
+  <script src="../../js/pwa-register.js"></script>
+  <script src="../../js/compartir.js"></script>
+
+  <!-- Vercel Speed Insights -->
+  <script type="module" src="../../js/init-speed-insights.js"></script>
+
+</body>
+</html>

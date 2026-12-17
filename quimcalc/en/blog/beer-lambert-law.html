@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Consent Mode v2: set before any Google tag (AdSense and gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // EEA, UK and Switzerland: denied until Google's consent banner grants it (AdSense > Privacy & messaging)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
+    // Rest of the world: denied until the visitor accepts our own notice (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+  <!-- Google AdSense: site tag only, no ad units. Loads Google's certified consent banner -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>
+
+  <title>Beer-Lambert Law: Formula and Worked Examples | QuimCalc</title>
+  <meta name="description" content="A = εlc explained: absorbance vs transmittance, molar absorptivity and its units, three worked examples and why the law fails at high concentrations.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://quimcalc.com/en/blog/beer-lambert-law.html">
+  <meta property="og:title" content="Beer-Lambert Law: Formula and Worked Examples | QuimCalc">
+  <meta property="og:description" content="A = εlc explained: absorbance vs transmittance, molar absorptivity and its units, three worked examples and why the law fails at high concentrations.">
+  <meta property="og:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta property="og:site_name" content="QuimCalc">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-12-17">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Beer-Lambert Law: Formula and Worked Examples | QuimCalc">
+  <meta name="twitter:description" content="A = εlc explained: absorbance vs transmittance, molar absorptivity and its units, three worked examples and why the law fails at high concentrations.">
+  <meta name="twitter:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta name="author" content="QuimCalc">
+  <link rel="canonical" href="https://quimcalc.com/en/blog/beer-lambert-law.html">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="es" href="https://quimcalc.com/blog/posts/ley-de-beer-lambert.html">
+  <link rel="alternate" hreflang="en" href="https://quimcalc.com/en/blog/beer-lambert-law.html">
+  <link rel="alternate" hreflang="x-default" href="https://quimcalc.com/blog/posts/ley-de-beer-lambert.html">
+  <!-- /hreflang -->
+
+  <link rel="preload" href="../../styles.css" as="style">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="manifest" href="../../assets/site.webmanifest">
+  <meta name="theme-color" content="#1C2E22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QuimCalc">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Beer-Lambert Law: Formula, Absorbance and Worked Examples",
+    "description": "A = εlc explained: absorbance vs transmittance, molar absorptivity and its units, three worked examples and why the law fails at high concentrations.",
+    "image": "https://quimcalc.com/blog/posts/img/espectrofotometria-curva-calibracion.webp",
+    "datePublished": "2026-12-17",
+    "dateModified": "2026-12-17",
+    "author": {
+      "@type": "Person",
+      "name": "Sebasti\u00e1n Yedro",
+      "jobTitle": "Chemical technician",
+      "url": "https://quimcalc.com/en/about.html",
+      "sameAs": [
+        "https://www.linkedin.com/in/sebastian-yedro"
+      ],
+      "image": "https://quimcalc.com/assets/autor-sebastian-yedro.webp"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "QuimCalc",
+      "url": "https://quimcalc.com/en/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://quimcalc.com/assets/android-chrome-512x512.png"
+      }
+    },
+    "mainEntityOfPage": "https://quimcalc.com/en/blog/beer-lambert-law.html",
+    "inLanguage": "en"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "en",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What does the Beer-Lambert law state?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "That the absorbance of a solution is proportional to the concentration of the absorbing species and to the path length: A = ε · l · c. The constant ε is the molar absorptivity, specific to each substance at each wavelength. The law holds well for dilute solutions and monochromatic light."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you convert transmittance to absorbance?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use A = −log₁₀ T when the transmittance is a fraction, or A = 2 − log₁₀(%T) when it is a percentage. For example, 40 %T equals A = 0.398. The reverse is %T = 100 · 10^(−A)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are the units of molar absorptivity?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "L·mol⁻¹·cm⁻¹ (sometimes written M⁻¹·cm⁻¹), because absorbance has no units and is divided by a concentration in mol/L and a path length in cm. If the concentration is in g/L, you use the absorptivity instead, in L·g⁻¹·cm⁻¹."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are molar absorptivity and molar extinction coefficient the same thing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. They are different names for the same constant ε in the Beer-Lambert law. IUPAC recommends molar absorption coefficient, but manuals and data sheets still use the other two."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the maximum absorbance you can measure?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It depends on the instrument, but the safest range is 0.1 to 1.0. Many spectrophotometers read up to 2 or 3, but above about 1.5 stray light makes the reading come out low. If a sample is over range, dilute it."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://quimcalc.com/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://quimcalc.com/en/blog/index.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Beer-Lambert law"
+      }
+    ]
+  }
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Internal traffic: if this browser is flagged (localStorage quimcalc_interno = 1), GA4 sends no data -->
+  <script>
+    try {
+      if (localStorage.getItem('quimcalc_interno') === '1') {
+        window['ga-disable-G-JPQ3QTH9BN'] = true;
+      }
+    } catch (e) {}
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: defaults are set at the top of <head>
+    gtag('js', new Date());
+    gtag('config', 'G-JPQ3QTH9BN');
+  </script>
+  <script src="../../js/consent-banner.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="contenedor">
+      <div class="header__inner">
+        <a href="/en/" class="header__logo">Quim<span>Calc</span></a>
+        <nav class="header__nav" aria-label="Main navigation">
+          <a href="/en/#tools">Tools</a>
+          <a href="index.html" class="activo">Blog</a>
+          <a href="../about.html">About</a>
+          <a href="../contact.html">Contact</a>
+          <a href="../../blog/posts/ley-de-beer-lambert.html" class="header__idioma" hreflang="es" lang="es" title="Versión en español">ES</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="contenedor">
+
+      <nav class="breadcrumb breadcrumb--top" aria-label="Breadcrumb">
+        <a href="/en/">Home</a>
+        <span aria-hidden="true">›</span>
+        <a href="index.html">Blog</a>
+        <span aria-hidden="true">›</span>
+        <span>Beer-Lambert law</span>
+      </nav>
+
+      <div class="post-layout">
+
+        <!-- ARTICLE -->
+        <article>
+
+          <header class="post-header">
+            <p class="post-header__categoria">
+              <span style="color: #7C3AED;">Instrumentation</span>
+            </p>
+            <h1 class="post-header__titulo">
+              Beer-Lambert Law: Formula, Absorbance and Worked Examples
+            </h1>
+            <p class="post-header__resumen">
+              What each term in A = ε·l·c means, how to convert transmittance to absorbance, three worked examples and why the line curves at high concentrations.
+            </p>
+            <div class="post-header__meta">
+              <span class="post-header__meta-item post-header__autor">
+                By <a href="../about.html" lang="es">Sebastián Yedro</a>
+              </span>
+              <span class="post-header__meta-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                December 2026
+              </span>
+              <span class="post-header__meta-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                7 min read
+              </span>
+            </div>
+          </header>
+
+          <figure class="post-figura">
+            <img src="../../blog/posts/img/espectrofotometria-curva-calibracion.webp"
+                 alt="UV-Vis spectrophotometer on a lab bench next to an Erlenmeyer flask and test tubes with a green solution"
+                 class="post-figura__img" width="1699" height="926" loading="eager">
+          </figure>
+
+          <div class="post-contenido">
+
+            <p>
+              The Beer-Lambert law states that the absorbance of a solution is proportional to the concentration of the absorbing species and to the path length: <strong>A = ε · l · c</strong>. If you know the molar absorptivity (ε) and the cuvette path length (l), a single absorbance reading gives the concentration: c = A / (ε · l).
+            </p>
+
+            <p>
+              It is the basis of all quantitative UV-Vis spectrophotometry: phosphate and nitrate methods, protein and NADH assays, and the K<sub>232</sub> and K<sub>270</sub> extinction coefficients of olive oil all come from this one equation. This guide covers what each term means, how to convert transmittance to absorbance, three worked examples and why the law breaks down at high concentrations.
+            </p>
+
+            <h2 id="absorbance">Absorbance and transmittance</h2>
+
+            <p>
+              A spectrophotometer sends light of one wavelength (λ) through the sample and compares the intensity entering the cuvette (I<sub>0</sub>) with the intensity leaving it (I). Two quantities come out of that comparison:
+            </p>
+
+            <div class="post-formula" role="note" aria-label="Transmittance and absorbance formulas">
+              T = I / I<sub>0</sub> &nbsp;&nbsp;·&nbsp;&nbsp; %T = 100 · I / I<sub>0</sub>
+              <br>
+              A = log<sub>10</sub> (I<sub>0</sub> / I) = −log<sub>10</sub> T = 2 − log<sub>10</sub> (%T)
+            </div>
+
+            <p>
+              <strong>Transmittance</strong> (T) is the fraction of light that passes through the sample. <strong>Absorbance</strong> (A) is its negative logarithm, and it has no units. Absorbance is used instead of transmittance because it is the one that grows linearly with concentration: double the concentration and the absorbance doubles, while the transmittance falls exponentially.
+            </p>
+
+            <div class="ejemplo-bloque">
+              <strong>Handy equivalences</strong>
+              <p>A = 0 → 100 %T (nothing is absorbed)</p>
+              <p>A = 0.301 → 50 %T</p>
+              <p>A = 1 → 10 %T (only 10% of the light reaches the detector)</p>
+              <p>A = 2 → 1 %T</p>
+              <p>A = 3 → 0.1 %T</p>
+            </div>
+
+            <h2 id="beer-lambert">The Beer-Lambert law: formula and units</h2>
+
+            <div class="post-formula" role="note" aria-label="Beer-Lambert law">
+              A = ε · l · c
+              <br>
+              ε = molar absorptivity (L·mol⁻¹·cm⁻¹) &nbsp;·&nbsp; l = path length (cm) &nbsp;·&nbsp; c = concentration (mol/L)
+            </div>
+
+            <ul>
+              <li><strong>Molar absorptivity (ε):</strong> the absorbance of a 1 mol/L solution in a 1 cm cuvette. It depends on the substance, the wavelength, the solvent and sometimes the pH and temperature. It is also called the <strong>molar extinction coefficient</strong>; IUPAC recommends <strong>molar absorption coefficient</strong>. All three names refer to the same number.</li>
+              <li><strong>Path length (l):</strong> the thickness of solution the light crosses. The standard cuvette is 1.000 cm; 0.1, 0.5, 2, 5 and 10 cm cells are also available.</li>
+              <li><strong>Concentration (c):</strong> in mol/L when you use ε. If you work in g/L, the constant becomes the <strong>absorptivity</strong> <em>a</em> (L·g⁻¹·cm⁻¹), and ε = a · M, where M is the molar mass (you can get it with the <a href="../tools/molar-mass-calculator.html">molar mass calculator</a>).</li>
+            </ul>
+
+            <p>
+              Absorbances are <strong>additive</strong>: if several species in the cuvette absorb at the same λ, the measured absorbance is the sum of their contributions (A = ε<sub>1</sub>·l·c<sub>1</sub> + ε<sub>2</sub>·l·c<sub>2</sub> + …). That is why the blank contains everything except the analyte: zeroing the instrument on it subtracts what the cuvette, the solvent and the reagents absorb.
+            </p>
+
+            <h3>Specific absorbance (A<sup>1%</sup><sub>1 cm</sub>)</h3>
+
+            <p>
+              Pharmacopoeias (USP, Ph. Eur.) and fats and oils analysis often use, instead of ε, the absorbance of a 1% solution (1 g per 100 mL) in a 1 cm cell, called the specific absorbance or specific extinction coefficient. The K<sub>232</sub> and K<sub>270</sub> values of olive oil are exactly that: the absorbance at 232 or 270 nm divided by the concentration in g/100 mL and by the path length in cm. The conversion is:
+            </p>
+
+            <div class="post-formula" role="note" aria-label="Conversion from specific absorbance to molar absorptivity">
+              ε = A<sup>1%</sup><sub>1 cm</sub> · M / 10
+            </div>
+
+            <h2 id="examples">Worked examples</h2>
+
+            <div class="ejemplo-bloque">
+              <strong>1. Concentration from absorbance (NADH at 340 nm)</strong>
+              <p>NADH has ε = 6220 L·mol⁻¹·cm⁻¹ at 340 nm. A sample in a 1.000 cm cuvette reads A = 0.311.</p>
+              <p>c = A / (ε · l) = 0.311 / (6220 × 1.000) = 5.00 × 10⁻⁵ mol/L = <strong>50.0 µmol/L</strong></p>
+            </div>
+
+            <div class="ejemplo-bloque">
+              <strong>2. Molar absorptivity from a standard</strong>
+              <p>A 2.00 × 10⁻⁵ mol/L standard reads A = 0.480 in a 1.000 cm cuvette at the wavelength of maximum absorbance.</p>
+              <p>ε = A / (l · c) = 0.480 / (1.000 × 2.00 × 10⁻⁵) = <strong>2.40 × 10⁴ L·mol⁻¹·cm⁻¹</strong></p>
+              <p>Measured in a 0.500 cm cuvette, the same solution gives half the absorbance: A = 0.240.</p>
+            </div>
+
+            <div class="ejemplo-bloque">
+              <strong>3. From transmittance to absorbance (and concentration)</strong>
+              <p>An older instrument reports 40.0 %T. A = 2 − log<sub>10</sub>(40.0) = 2 − 1.602 = <strong>0.398</strong></p>
+              <p>With the ε from example 2 and a 1 cm cuvette: c = 0.398 / 24,000 = <strong>1.66 × 10⁻⁵ mol/L</strong></p>
+            </div>
+
+            <p>
+              So why build a calibration curve if ε is enough? Because the ε in reference tables was measured on another instrument, with another bandwidth and sometimes another solvent or pH. In colorimetric methods the color also depends on the reagent, the reaction time and the temperature. The usual practice is to measure several standards under your own conditions and use the slope of the line, which equals ε · l. The <a href="../tools/calibration-curve-calculator.html">calibration curve calculator</a> gives you the equation, R² and the concentration of your samples.
+            </p>
+
+            <h2 id="deviations">Why the Beer-Lambert law breaks down</h2>
+
+            <p>
+              The law holds exactly only under certain conditions: monochromatic light, dilute solutions and an absorbing species that does not change. When one of them fails, the plot of A against c curves, almost always downward (negative deviation).
+            </p>
+
+            <h3>Real deviations (in the solution itself)</h3>
+            <p>
+              At high concentrations, above roughly 0.01 mol/L, analyte molecules are close enough to affect each other's ability to absorb light. The refractive index of the solution also changes. This is not an instrument fault: it is a limit of the law.
+            </p>
+
+            <h3>Chemical deviations</h3>
+            <p>
+              If the analyte takes part in an equilibrium, diluting the solution shifts the proportion of each species, and each one has its own ε. Typical examples are dichromate turning into chromate with pH, acid-base indicators (the acid and base forms have different colors) and a weak acid that dissociates more as it is diluted. You avoid this by buffering the pH or measuring at an <strong>isosbestic point</strong>, the wavelength at which both forms absorb equally.
+            </p>
+
+            <h3>Instrumental deviations</h3>
+            <ul>
+              <li><strong>Polychromatic light:</strong> the instrument passes a band of wavelengths, not a single one. If ε changes a lot within that band, the line curves. That is why you measure at the absorption maximum (λ<sub>max</sub>), where the spectrum is flat.</li>
+              <li><strong>Stray light:</strong> a small fraction of light reaches the detector without passing through the sample, or at another wavelength. At high absorbance, when very little light gets through the sample, that fraction matters and the reading comes out lower than the true absorbance.</li>
+              <li><strong>Turbidity, bubbles or fluorescence:</strong> scattered light is read as absorbance, and fluorescence sends extra light to the detector. Filter or centrifuge turbid samples.</li>
+            </ul>
+
+            <h2 id="range">Useful absorbance range</h2>
+
+            <p>
+              The relative error in concentration is smallest near A ≈ 0.4 and stays low between <strong>0.1 and 1.0</strong>. Below 0.1 the difference from the blank is small and noise matters; above about 1.5 so little light reaches the detector that stray light and detector noise dominate. If a sample reads higher than your top standard, dilute it (for example with the <a href="../tools/dilution-calculator.html">C1V1 = C2V2 dilution calculator</a>) and multiply the result by the dilution factor. If it reads too low, use a longer cuvette.
+            </p>
+
+            <h2 id="measuring">How to measure well</h2>
+
+            <ul>
+              <li><strong>Choose the cuvette for the wavelength:</strong> ordinary glass or plastic works in the visible range; below about 340 nm you need quartz (or UV-grade plastic).</li>
+              <li><strong>Handle it by the frosted sides:</strong> light must pass through the clear faces, clean and free of fingerprints. Wipe the outside with lens tissue.</li>
+              <li><strong>Zero on the right blank:</strong> the same reagents and matrix as the samples, minus the analyte.</li>
+              <li><strong>Respect the color development time</strong> in colorimetric methods: reading too early or too late gives low or drifting absorbances.</li>
+              <li><strong>Rinse the cuvette with the next solution</strong> before filling it, and measure from the lowest to the highest concentration.</li>
+            </ul>
+
+            <p>
+              All of this only works if the standards are right: review <a href="how-to-prepare-standard-solutions.html">how to prepare standard solutions</a> and, if they span several orders of magnitude, use the <a href="../tools/serial-dilution-calculator.html">serial dilution calculator</a>.
+            </p>
+
+            <h2 id="faq">Frequently asked questions</h2>
+
+            <div class="faq-item">
+              <h3>What does the Beer-Lambert law state?</h3>
+              <p>
+                That the absorbance of a solution is proportional to the concentration of the absorbing species and to the path length: A = ε · l · c. The constant ε is the molar absorptivity, specific to each substance at each wavelength. The law holds well for dilute solutions and monochromatic light.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>How do you convert transmittance to absorbance?</h3>
+              <p>
+                Use A = −log<sub>10</sub> T when the transmittance is a fraction, or A = 2 − log<sub>10</sub>(%T) when it is a percentage. For example, 40 %T equals A = 0.398. The reverse is %T = 100 · 10<sup>−A</sup>.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>What are the units of molar absorptivity?</h3>
+              <p>
+                L·mol⁻¹·cm⁻¹ (sometimes written M⁻¹·cm⁻¹), because absorbance has no units and is divided by a concentration in mol/L and a path length in cm. If the concentration is in g/L, you use the absorptivity instead, in L·g⁻¹·cm⁻¹.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>Are molar absorptivity and molar extinction coefficient the same thing?</h3>
+              <p>
+                Yes. They are different names for the same constant ε in the Beer-Lambert law. IUPAC recommends molar absorption coefficient, but manuals and data sheets still use the other two.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>What is the maximum absorbance you can measure?</h3>
+              <p>
+                It depends on the instrument, but the safest range is 0.1 to 1.0. Many spectrophotometers read up to 2 or 3, but above about 1.5 stray light makes the reading come out low. If a sample is over range, dilute it.
+              </p>
+            </div>
+
+            <h2 id="sources">Sources</h2>
+            <ul>
+              <li>Harris, D. C. (2016). <em>Quantitative Chemical Analysis</em> (9th ed.). W. H. Freeman.</li>
+              <li>Skoog, D. A., Holler, F. J. and Crouch, S. R. (2018). <em>Principles of Instrumental Analysis</em> (7th ed.). Cengage Learning.</li>
+              <li>IUPAC. <em>Compendium of Chemical Terminology</em> (the Gold Book): absorbance, molar absorption coefficient.</li>
+              <li>International Olive Council. COI/T.20/Doc. No 19: spectrophotometric investigation in the ultraviolet.</li>
+            </ul>
+
+          </div><!-- /post-contenido -->
+
+          <aside class="post-autor" aria-label="About the author">
+            <div class="autor-tarjeta">
+              <div>
+                <p class="autor-tarjeta__etiqueta">About the author</p>
+                <p class="autor-tarjeta__nombre" lang="es">Sebastián Yedro</p>
+                <p class="autor-tarjeta__bio">Chemical technician and lab analyst in the edible oil industry. Writes about the calculations he uses every day in the lab.</p>
+                <div class="autor-acciones">
+                  <a href="https://www.linkedin.com/in/sebastian-yedro" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" style="vertical-align:-3px;margin-right:6px"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+                  <a href="../about.html">More about me →</a>
+                  <a href="index.html">More articles →</a>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="cta-herramienta">
+            <p class="cta-herramienta__texto">Have several standards? Enter concentration and absorbance to get the slope (ε·l), R² and the concentration of your samples.</p>
+            <a href="../tools/calibration-curve-calculator.html" class="btn btn--primario cta-herramienta__btn">Build your calibration curve →</a>
+          </div>
+
+          <!-- Share buttons -->
+          <div class="compartir">
+            <p class="compartir__etiqueta">Share:</p>
+            <div class="compartir__botones">
+              <a class="compartir__btn compartir__btn--fb"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on Facebook">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+                </svg>
+              </a>
+              <a class="compartir__btn compartir__btn--x"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on X (Twitter)">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              </a>
+              <a class="compartir__btn compartir__btn--li"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on LinkedIn">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+              </a>
+              <a class="compartir__btn compartir__btn--wa"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on WhatsApp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <script>
+            // Fills the share links with this post's English URL and title
+            (function () {
+              var url    = encodeURIComponent('https://quimcalc.com/en/blog/beer-lambert-law.html');
+              var titulo = encodeURIComponent('Beer-Lambert Law: Formula, Absorbance and Worked Examples');
+
+              var mapa = {
+                'compartir__btn--fb': 'https://www.facebook.com/sharer/sharer.php?u=' + url,
+                'compartir__btn--x' : 'https://twitter.com/intent/tweet?url=' + url + '&text=' + titulo,
+                'compartir__btn--li': 'https://www.linkedin.com/sharing/share-offsite/?url=' + url,
+                'compartir__btn--wa': 'https://wa.me/?text=' + titulo + '%20' + url,
+              };
+
+              Object.keys(mapa).forEach(function (clase) {
+                var btn = document.querySelector('.' + clase);
+                if (btn) btn.href = mapa[clase];
+              });
+            })();
+          </script>
+
+        </article>
+
+        <!-- SIDEBAR -->
+        <aside class="post-sidebar" aria-label="Related content">
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">In this article</p>
+            <ul class="toc-lista" role="list">
+              <li><a href="#absorbance">Absorbance and transmittance</a></li>
+              <li><a href="#beer-lambert">Formula and units</a></li>
+              <li><a href="#examples">Worked examples</a></li>
+              <li><a href="#deviations">Why the law breaks down</a></li>
+              <li><a href="#range">Useful absorbance range</a></li>
+              <li><a href="#measuring">How to measure well</a></li>
+              <li><a href="#faq">Frequently asked questions</a></li>
+              <li><a href="#sources">Sources</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">Related tools</p>
+            <ul class="herramientas-relacionadas" role="list">
+              <li><a href="../tools/calibration-curve-calculator.html">→ Calibration curve calculator</a></li>
+              <li><a href="../tools/dilution-calculator.html">→ Dilution calculator C1V1 = C2V2</a></li>
+              <li><a href="../tools/serial-dilution-calculator.html">→ Serial dilution calculator</a></li>
+              <li><a href="../tools/molar-mass-calculator.html">→ Molar mass calculator</a></li>
+              <li><a href="../tools/lod-loq-calculator.html">→ LOD and LOQ calculator</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">You may also like</p>
+            <ul class="herramientas-relacionadas" role="list">
+              <li><a href="how-to-prepare-standard-solutions.html">→ How to prepare standard solutions</a></li>
+              <li><a href="how-to-document-analytical-method-validation.html">→ How to document an analytical method validation</a></li>
+            </ul>
+          </div>
+
+        </aside>
+
+      </div><!-- /post-layout -->
+    </div><!-- /contenedor -->
+  </main>
+
+  <footer class="footer">
+    <div class="contenedor">
+      <div class="footer__grid">
+        <div class="footer__col footer__col--marca">
+          <a href="/en/" class="footer__logo">Quim<span>Calc</span></a>
+          <p class="footer__texto">Free calculators for the chemistry lab. Made by <a href="../about.html" lang="es">Sebastián Yedro</a>.</p>
+          <p class="footer__texto"><a href="https://www.linkedin.com/in/sebastian-yedro" target="_blank" rel="noopener">LinkedIn</a></p>
+        </div>
+        <nav class="footer__col" aria-label="Tools">
+          <p class="footer__titulo">Tools</p>
+          <ul class="footer__lista">
+            <li><a href="../tools/calibration-curve-calculator.html">Calibration curve</a></li>
+            <li><a href="../tools/lod-loq-calculator.html">LOD and LOQ</a></li>
+            <li><a href="../tools/concentrated-acid-dilution-calculator.html">Concentrated acid dilution</a></li>
+            <li><a href="../tools/karl-fischer-calculator.html">Karl Fischer</a></li>
+            <li><a href="/en/#tools">All tools</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="From the blog">
+          <p class="footer__titulo">From the blog</p>
+          <ul class="footer__lista">
+            <li><a href="how-to-standardize-naoh-with-khp.html">Standardize NaOH with KHP</a></li>
+            <li><a href="how-to-prepare-1m-hcl-from-37-hcl.html">1 M HCl from 37% HCl</a></li>
+            <li><a href="grubbs-vs-dixon-q-test.html">Grubbs vs Dixon Q test</a></li>
+            <li><a href="beer-lambert-law.html">Beer-Lambert law</a></li>
+            <li><a href="index.html">All articles</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Project">
+          <p class="footer__titulo">Project</p>
+          <ul class="footer__lista">
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy.html">Privacy</a></li>
+            <li><a href="../terms.html">Terms of use</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer__legal">© 2026 QuimCalc — Tools for the chemistry lab.</p>
+    </div>
+  </footer>
+
+  <script src="../../js/pwa-register.js"></script>
+  <script src="../../js/compartir.js"></script>
+
+  <!-- Vercel Speed Insights -->
+  <script type="module" src="../../js/init-speed-insights.js"></script>
+
+</body>
+</html>

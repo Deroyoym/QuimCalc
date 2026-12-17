@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Consent Mode v2: set before any Google tag (AdSense and gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // EEA, UK and Switzerland: denied until Google's consent banner grants it (AdSense > Privacy & messaging)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
+    // Rest of the world: denied until the visitor accepts our own notice (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+  <!-- Google AdSense: site tag only, no ad units. Loads Google's certified consent banner -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>
+
+  <title>How to Calibrate Volumetric Glassware (ISO 4787) | QuimCalc</title>
+  <meta name="description" content="Check volumetric flasks, pipettes and burettes by weighing water: the ISO 4787 Z factor, a Z table from 18 to 26 °C and a worked 100 mL flask example.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://quimcalc.com/en/blog/how-to-calibrate-volumetric-glassware.html">
+  <meta property="og:title" content="How to Calibrate Volumetric Glassware (ISO 4787) | QuimCalc">
+  <meta property="og:description" content="Check volumetric flasks, pipettes and burettes by weighing water: the ISO 4787 Z factor, a Z table from 18 to 26 °C and a worked 100 mL flask example.">
+  <meta property="og:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta property="og:site_name" content="QuimCalc">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Calibrate Volumetric Glassware (ISO 4787) | QuimCalc">
+  <meta name="twitter:description" content="Check volumetric flasks, pipettes and burettes by weighing water: the ISO 4787 Z factor, a Z table from 18 to 26 °C and a worked 100 mL flask example.">
+  <meta name="twitter:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta name="author" content="QuimCalc">
+  <meta name="article:published_time" content="2026-12-17">
+  <link rel="canonical" href="https://quimcalc.com/en/blog/how-to-calibrate-volumetric-glassware.html">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="es" href="https://quimcalc.com/blog/posts/como-calibrar-material-de-vidrio-volumetrico.html">
+  <link rel="alternate" hreflang="en" href="https://quimcalc.com/en/blog/how-to-calibrate-volumetric-glassware.html">
+  <link rel="alternate" hreflang="x-default" href="https://quimcalc.com/blog/posts/como-calibrar-material-de-vidrio-volumetrico.html">
+  <!-- /hreflang -->
+
+  <link rel="preload" href="../../styles.css" as="style">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="manifest" href="../../assets/site.webmanifest">
+  <meta name="theme-color" content="#1C2E22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QuimCalc">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "How to calibrate volumetric glassware by weighing (ISO 4787)",
+    "description": "Check volumetric flasks, pipettes and burettes by weighing water: the ISO 4787 Z factor, a Z table from 18 to 26 \u00b0C and a worked 100 mL flask example.",
+    "inLanguage": "en",
+    "image": "https://quimcalc.com/blog/posts/img/como-calibrar-material-de-vidrio-volumetrico.webp",
+    "datePublished": "2026-12-17",
+    "dateModified": "2026-12-17",
+    "author": {
+      "@type": "Person",
+      "name": "Sebasti\u00e1n Yedro",
+      "jobTitle": "Chemical Technician",
+      "url": "https://quimcalc.com/en/about.html",
+      "sameAs": [
+        "https://www.linkedin.com/in/sebastian-yedro"
+      ]
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "QuimCalc",
+      "url": "https://quimcalc.com/en/"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://quimcalc.com/en/blog/how-to-calibrate-volumetric-glassware.html"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How often should volumetric glassware be recalibrated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It depends on use and how critical the item is. In ISO/IEC 17025 labs, a common practice is to check critical glassware (flasks and pipettes used in quantitative methods) every 6 to 12 months, and immediately after a knock, a fall or heavy use. General-purpose glassware can be checked less often, as defined in the lab's own procedure."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What if a flask is outside the tolerance?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Don't use it for quantitative measurements. Either relabel it with its measured volume and use it only where accuracy is not critical, or discard it and replace it with a new, checked item."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is calibrating the same as verifying volumetric glassware?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not quite. A formal calibration, traceable to national standards, is usually done by an accredited calibration lab and produces a certificate. The gravimetric check in this guide is an internal verification any lab can do with its own analytical balance, to confirm that glassware is still within tolerance between formal calibrations."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use 1 g = 1 mL instead of the Z factor?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Only for rough work. At 22 \u00b0C, 99.6867 g of water occupies 100.02 mL at 20 \u00b0C, not 99.69 mL. Ignoring Z would make a perfectly good 100 mL flask look 0.3 mL short, three times its Class A tolerance."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://quimcalc.com/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://quimcalc.com/en/blog/index.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Calibrating volumetric glassware",
+        "item": "https://quimcalc.com/en/blog/how-to-calibrate-volumetric-glassware.html"
+      }
+    ]
+  }
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Internal traffic: if this browser is flagged (localStorage quimcalc_interno = 1), GA4 sends no data -->
+  <script>
+    try {
+      if (localStorage.getItem('quimcalc_interno') === '1') {
+        window['ga-disable-G-JPQ3QTH9BN'] = true;
+      }
+    } catch (e) {}
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: defaults are set at the top of <head>
+    gtag('js', new Date());
+    gtag('config', 'G-JPQ3QTH9BN');
+  </script>
+  <script src="../../js/consent-banner.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="contenedor">
+      <div class="header__inner">
+        <a href="/en/" class="header__logo">Quim<span>Calc</span></a>
+        <nav class="header__nav" aria-label="Main navigation">
+          <a href="/en/#tools">Tools</a>
+          <a href="index.html" class="activo">Blog</a>
+          <a href="../about.html">About</a>
+          <a href="../contact.html">Contact</a>
+          <a href="../../blog/posts/como-calibrar-material-de-vidrio-volumetrico.html" class="header__idioma" hreflang="es" lang="es" title="Versión en español">ES</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="contenedor">
+
+      <nav class="breadcrumb breadcrumb--top" aria-label="Breadcrumb">
+        <a href="/en/">Home</a>
+        <span aria-hidden="true">›</span>
+        <a href="index.html">Blog</a>
+        <span aria-hidden="true">›</span>
+        <span>Calibrating volumetric glassware</span>
+      </nav>
+
+      <div class="post-layout">
+
+        <article>
+
+          <header class="post-header">
+            <p class="post-header__categoria">
+              <span style="color: #DC2626;">Quality and standards</span>
+            </p>
+            <h1 class="post-header__titulo">
+              How to calibrate volumetric glassware by weighing (ISO 4787)
+            </h1>
+            <p class="post-header__resumen">
+              Volumetric flasks, pipettes and burettes lose accuracy with use, knocks and wear. Checking them by weighing water is quick, needs no special equipment and catches glassware that is out of tolerance before it spoils your results. This guide walks through the gravimetric method of ISO 4787.
+            </p>
+            <div class="post-header__meta">
+              <span class="post-header__meta-item post-header__autor">
+                By <a href="../about.html" lang="es">Sebastián Yedro</a>
+              </span>
+              <span class="post-header__meta-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                December 2026
+              </span>
+              <span class="post-header__meta-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                5 min read
+              </span>
+            </div>
+          </header>
+
+          <figure class="post-figura">
+            <img src="../../blog/posts/img/como-calibrar-material-de-vidrio-volumetrico.webp"
+                 alt="Volumetric flask on the pan of an analytical balance during a gravimetric calibration check."
+                 class="post-figura__img" loading="eager">
+          </figure>
+
+          <div class="post-contenido">
+
+            <p>
+              To calibrate volumetric glassware, weigh the water it contains or delivers at the mark, record the water temperature and convert mass to volume with the ISO 4787 correction factor Z: <strong>V<sub>20</sub> = m × Z</strong>. Then compare the volume at 20 °C with the tolerance of the glassware class.
+            </p>
+
+            <h2 id="why-check">Why you should check your own glassware</h2>
+
+            <p>
+              Volumetric glassware (flasks, pipettes, burettes) is made to tight tolerances, but that accuracy doesn't last forever. Repeated washing wears the glass, knocks can slightly distort the neck of a flask, and residues or scratches near the mark change the volume it contains or delivers.
+            </p>
+
+            <p>
+              Trusting the Class A or Class B marking without periodic checks is a risk, especially in labs accredited to ISO/IEC 17025, where metrological traceability of every instrument, glassware included, is a requirement.
+            </p>
+
+            <p>
+              The good news is that you don't need an outside calibration lab for routine checks. With an analytical balance, distilled water and a thermometer you can check your own glassware gravimetrically, the method described in ISO 4787 (and in ASTM E542 in the US). For how to use that glassware when you make up a standard, see <a href="how-to-prepare-standard-solutions.html">how to prepare standard solutions</a>.
+            </p>
+
+            <h2 id="what-you-need">What you need for the gravimetric method</h2>
+
+            <p>
+              The principle is simple: weigh the item empty and dry, fill it to the mark with distilled water (or use it to deliver water into a weighed vessel), weigh again, and convert the mass of water into volume using its density at the test temperature. For a reliable result you need:
+            </p>
+
+            <ul>
+              <li><strong>An analytical balance</strong> with 0.1 mg readability, or at least 1 mg for large volumes.</li>
+              <li><strong>Distilled or deionized water</strong>, free of air bubbles, at the temperature of the weighing room.</li>
+              <li><strong>A calibrated thermometer</strong> to record the water temperature during the test, because it sets the density.</li>
+              <li><strong>A timer</strong> for pipettes and burettes, to respect the delivery and waiting times given by the manufacturer.</li>
+              <li><strong>A stable environment</strong>, with no drafts or sudden temperature changes.</li>
+            </ul>
+
+            <p>
+              Let the glassware and the water reach the temperature of the weighing room before you start. A difference of a few degrees between water and air causes errors from evaporation and from expansion of the glass.
+            </p>
+
+            <h2 id="z-factor">The correction formula and the Z factor</h2>
+
+            <p>
+              Water density changes with temperature, and you also have to correct for air buoyancy on the weights and for thermal expansion of the glass. Instead of applying each correction separately, ISO 4787 combines them into a single tabulated factor, <strong>Z</strong>, that depends on the water temperature.
+            </p>
+
+            <div class="post-formula" role="note" aria-label="Volume correction with the Z factor">
+              V<sub>20</sub> = m × Z
+            </div>
+
+            <p>
+              <strong>V<sub>20</sub></strong> is the volume corrected to 20 °C (the reference temperature for volumetric glassware) in mL, <strong>m</strong> is the mass of water in g, and <strong>Z</strong> is the correction factor in mL/g at the water temperature. Z grows with temperature because water becomes less dense. Values for borosilicate glass at normal air pressure:
+            </p>
+
+            <div class="tabla-wrapper">
+              <table class="tabla-referencia">
+                <thead>
+                  <tr><th>Water temperature (°C)</th><th>Z (mL/g)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>18</td><td>1.0025</td></tr>
+                  <tr><td>19</td><td>1.0027</td></tr>
+                  <tr><td>20</td><td>1.0029</td></tr>
+                  <tr><td>21</td><td>1.0031</td></tr>
+                  <tr><td>22</td><td>1.0033</td></tr>
+                  <tr><td>23</td><td>1.0035</td></tr>
+                  <tr><td>24</td><td>1.0037</td></tr>
+                  <tr><td>25</td><td>1.0040</td></tr>
+                  <tr><td>26</td><td>1.0042</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              Air density 0.0012 g/mL, weights of 8.0 g/cm³, borosilicate 3.3 glass. The full table, including other glass types and air pressures, is in ISO 4787.
+            </p>
+
+            <h2 id="worked-example">Worked example: checking a 100 mL volumetric flask</h2>
+
+            <p>
+              A typical routine check in a QC lab:
+            </p>
+
+            <div class="ejemplo-bloque">
+              <strong>Data</strong>
+              <p>Class A volumetric flask, nominal volume 100 mL</p>
+              <p>Mass of the empty, dry flask: 48.2615 g</p>
+              <p>Mass of the flask filled to the mark with distilled water: 147.9482 g</p>
+              <p>Water temperature: 22 °C → Z = 1.0033 mL/g</p>
+            </div>
+
+            <div class="ejemplo-bloque">
+              <strong>Calculation</strong>
+              <p>m = 147.9482 g − 48.2615 g = 99.6867 g</p>
+              <p>V<sub>20</sub> = 99.6867 g × 1.0033 mL/g = 100.016 mL</p>
+              <p>Result: <strong>100.02 mL</strong> (volume at 20 °C), a deviation of +0.02 mL</p>
+            </div>
+
+            <p>
+              The tolerance for a 100 mL Class A flask is ± 0.10 mL under ISO 1042 and ± 0.08 mL under ASTM E288. The result, 100.02 mL, is inside both, so the flask stays in service for quantitative work. For a formal calibration, repeat the fill and weighing several times (many labs use 3 to 10) and report the mean and standard deviation.
+            </p>
+
+            <h3>When the result means the glassware must be withdrawn</h3>
+            <p>
+              If the checked volume is outside the tolerance of its class, withdraw the item from quantitative use and label it clearly. If you keep it for non-critical work, relabel it with its measured volume instead of the nominal one.
+            </p>
+
+            <h2 id="faq">Frequently asked questions</h2>
+
+            <div class="faq-item">
+              <h3>How often should volumetric glassware be recalibrated?</h3>
+              <p>
+                It depends on use and how critical the item is. In ISO/IEC 17025 labs, a common practice is to check critical glassware (flasks and pipettes used in quantitative methods) every 6 to 12 months, and immediately after a knock, a fall or heavy use. General-purpose glassware can be checked less often, as defined in the lab's own procedure.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>What if a flask is outside the tolerance?</h3>
+              <p>
+                Don't use it for quantitative measurements. Either relabel it with its measured volume and use it only where accuracy is not critical, or discard it and replace it with a new, checked item.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>Is calibrating the same as verifying volumetric glassware?</h3>
+              <p>
+                Not quite. A formal calibration, traceable to national standards, is usually done by an accredited calibration lab and produces a certificate. The gravimetric check in this guide is an internal verification any lab can do with its own analytical balance, to confirm that glassware is still within tolerance between formal calibrations.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>Can I use 1 g = 1 mL instead of the Z factor?</h3>
+              <p>
+                Only for rough work. At 22 °C, 99.6867 g of water occupies 100.02 mL at 20 °C, not 99.69 mL. Ignoring Z would make a perfectly good 100 mL flask look 0.3 mL short, three times its Class A tolerance.
+              </p>
+            </div>
+
+            <h2 id="references">References</h2>
+
+            <ul>
+              <li>ASTM E288. <em>Standard Specification for Laboratory Glass Volumetric Flasks</em>. ASTM International.</li>
+              <li>ASTM E542. <em>Standard Practice for Calibration of Laboratory Volumetric Apparatus</em>. ASTM International.</li>
+              <li>Harris, D. C. (2020). <em>Quantitative Chemical Analysis</em> (10th ed.). W. H. Freeman.</li>
+              <li>ISO 1042:1998. <em>Laboratory glassware — One-mark volumetric flasks</em>.</li>
+              <li>ISO 4787. <em>Laboratory glass and plastic ware — Volumetric instruments — Methods for testing of capacity and for use</em>.</li>
+              <li>Skoog, D. A., West, D. M., Holler, F. J., &amp; Crouch, S. R. (2014). <em>Fundamentals of Analytical Chemistry</em> (9th ed.). Cengage Learning.</li>
+            </ul>
+
+          </div>
+          <aside class="post-autor" aria-label="About the author">
+            <div class="autor-tarjeta">
+              <div>
+                <p class="autor-tarjeta__etiqueta">About the author</p>
+                <p class="autor-tarjeta__nombre" lang="es">Sebastián Yedro</p>
+                <p class="autor-tarjeta__bio">Chemical technician and lab analyst in the edible oil industry. Writes about the calculations he uses every day in the lab.</p>
+                <div class="autor-acciones">
+                  <a href="https://www.linkedin.com/in/sebastian-yedro" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" style="vertical-align:-3px;margin-right:6px"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+                  <a href="../about.html">More about me →</a>
+                  <a href="index.html">More articles →</a>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="cta-herramienta">
+            <p class="cta-herramienta__texto">Enter your repeated weighings and get the mean, standard deviation and CV%, and spot any odd weighing.</p>
+            <a href="../tools/grubbs-dixon-outlier-test.html" class="btn btn--primario cta-herramienta__btn">Analyze the replicate weighings →</a>
+          </div>
+
+          <!-- Share buttons -->
+          <div class="compartir">
+            <p class="compartir__etiqueta">Share:</p>
+            <div class="compartir__botones">
+
+              <a class="compartir__btn compartir__btn--fb"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on Facebook">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+                </svg>
+              </a>
+
+              <a class="compartir__btn compartir__btn--x"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on X (Twitter)">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              </a>
+
+              <a class="compartir__btn compartir__btn--li"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on LinkedIn">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+              </a>
+
+              <a class="compartir__btn compartir__btn--wa"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on WhatsApp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+                </svg>
+              </a>
+
+            </div>
+          </div>
+          <script>
+            // Fills the share links with this post's English URL and title
+            (function () {
+              var canon  = document.querySelector('link[rel="canonical"]');
+              var url    = encodeURIComponent(canon ? canon.href : window.location.href);
+              var titulo = encodeURIComponent(document.querySelector('h1').textContent.trim());
+
+              var mapa = {
+                'compartir__btn--fb': 'https://www.facebook.com/sharer/sharer.php?u=' + url,
+                'compartir__btn--x' : 'https://twitter.com/intent/tweet?url=' + url + '&text=' + titulo,
+                'compartir__btn--li': 'https://www.linkedin.com/sharing/share-offsite/?url=' + url,
+                'compartir__btn--wa': 'https://wa.me/?text=' + titulo + '%20' + url,
+              };
+
+              Object.keys(mapa).forEach(function (clase) {
+                var btn = document.querySelector('.' + clase);
+                if (btn) btn.href = mapa[clase];
+              });
+            })();
+          </script>
+        </article>
+
+        <aside class="post-sidebar" aria-label="Related content">
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">In this article</p>
+            <ul class="toc-lista" role="list">
+              <li><a href="#why-check">Why check your glassware</a></li>
+              <li><a href="#what-you-need">What you need</a></li>
+              <li><a href="#z-factor">Formula and Z factor</a></li>
+              <li><a href="#worked-example">Worked example: 100 mL flask</a></li>
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">Related tools</p>
+            <ul class="herramientas-relacionadas" role="list">
+              <li><a href="../tools/grubbs-dixon-outlier-test.html">→ Lab statistics and outlier test</a></li>
+              <li><a href="../tools/measurement-uncertainty-calculator.html">→ Measurement uncertainty calculator</a></li>
+              <li><a href="../tools/solution-from-solid-calculator.html">→ Solution from solid calculator</a></li>
+              <li><a href="../tools/serial-dilution-calculator.html">→ Serial dilution calculator</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">You may also like</p>
+            <ul class="herramientas-relacionadas" role="list">
+              <li><a href="how-to-prepare-standard-solutions.html">→ How to prepare standard solutions</a></li>
+              <li><a href="titration-uncertainty-budget-example.html">→ Titration uncertainty budget: worked example</a></li>
+              <li><a href="common-titration-errors.html">→ Common titration errors</a></li>
+            </ul>
+          </div>
+
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="contenedor">
+      <div class="footer__grid">
+        <div class="footer__col footer__col--marca">
+          <a href="/en/" class="footer__logo">Quim<span>Calc</span></a>
+          <p class="footer__texto">Free calculators for the chemistry lab. Made by <a href="../about.html" lang="es">Sebastián Yedro</a>.</p>
+          <p class="footer__texto"><a href="https://www.linkedin.com/in/sebastian-yedro" target="_blank" rel="noopener">LinkedIn</a></p>
+        </div>
+        <nav class="footer__col" aria-label="Tools">
+          <p class="footer__titulo">Tools</p>
+          <ul class="footer__lista">
+            <li><a href="../tools/calibration-curve-calculator.html">Calibration curve</a></li>
+            <li><a href="../tools/lod-loq-calculator.html">LOD and LOQ</a></li>
+            <li><a href="../tools/concentrated-acid-dilution-calculator.html">Concentrated acid dilution</a></li>
+            <li><a href="../tools/karl-fischer-calculator.html">Karl Fischer</a></li>
+            <li><a href="/en/#tools">All tools</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="From the blog">
+          <p class="footer__titulo">From the blog</p>
+          <ul class="footer__lista">
+            <li><a href="how-to-standardize-naoh-with-khp.html">Standardize NaOH with KHP</a></li>
+            <li><a href="how-to-prepare-1m-hcl-from-37-hcl.html">1 M HCl from 37% HCl</a></li>
+            <li><a href="grubbs-vs-dixon-q-test.html">Grubbs vs Dixon Q test</a></li>
+            <li><a href="beer-lambert-law.html">Beer-Lambert law</a></li>
+            <li><a href="index.html">All articles</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Project">
+          <p class="footer__titulo">Project</p>
+          <ul class="footer__lista">
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy.html">Privacy</a></li>
+            <li><a href="../terms.html">Terms of use</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer__legal">© 2026 QuimCalc — Tools for the chemistry lab.</p>
+    </div>
+  </footer>
+
+  <!-- Vercel Speed Insights -->
+  <script type="module" src="../../js/init-speed-insights.js"></script>
+  <script src="../../js/pwa-register.js"></script>
+  <script src="../../js/compartir.js"></script>
+
+</body>
+</html>

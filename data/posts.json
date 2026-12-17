@@ -13,6 +13,15 @@
     "og_highlight": {
       "valor": "1 mL → 100 mL",
       "texto": "de 1000 mg/L a 10 mg/L"
+    },
+    "en": {
+      "slug": "c1v1-c2v2-dilution-formula",
+      "title": "C₁V₁ = C₂V₂ Dilution Formula: What It Means, How to Use It, and Examples",
+      "description": "How much stock solution to take for a dilution: the C₁V₁ = C₂V₂ formula, which units you can use, three worked examples, the dilution factor and the mistakes that throw results off.",
+      "image_alt": "A 10 mL volumetric pipette with a pipette bulb transferring solution into a volumetric flask on a lab bench",
+      "minutes": 7,
+      "date": "December 2026",
+      "date_sort": "2026-12-17"
     }
   },
   {
@@ -29,6 +38,15 @@
     "og_highlight": {
       "valor": "8,3 mL",
       "texto": "por cada 100 mL de HCl 1 M"
+    },
+    "en": {
+      "slug": "how-to-prepare-1m-hcl-from-37-hcl",
+      "title": "How to Prepare 1 M HCl from 37% Concentrated HCl",
+      "description": "37% HCl is about 12.1 M, so 1 L of 1 M HCl takes about 83 mL of concentrated acid. The formula, worked examples for HCl and H₂SO₄, a reagent table, safety steps and how to standardize the result.",
+      "image_alt": "Bottle of 37 % hydrochloric acid next to 250, 100 and 50 mL volumetric flasks, a beaker, pipettes, safety goggles and gloves",
+      "minutes": 8,
+      "date": "December 2026",
+      "date_sort": "2026-12-17"
     }
   },
   {
@@ -41,7 +59,16 @@
     "date_sort": "2026-07-13",
     "minutes": 8,
     "image": "img/como-documentar-validacion-metodo-interno.webp",
-    "image_alt": "Informe técnico de validación metrológica impreso sobre una mesa de laboratorio limpia junto a material de vidrio."
+    "image_alt": "Informe técnico de validación metrológica impreso sobre una mesa de laboratorio limpia junto a material de vidrio.",
+    "en": {
+      "slug": "how-to-document-analytical-method-validation",
+      "title": "How to document analytical method validation: report structure and example",
+      "description": "The eight sections a method validation report needs, which ICH Q2(R2) parameters to include, a worked spike recovery and bias example, and how to close with uncertainty and sign-off.",
+      "image_alt": "Printed method validation report on a clean lab bench next to volumetric glassware.",
+      "minutes": 6,
+      "date": "December 2026",
+      "date_sort": "2026-12-17"
+    }
   },
   {
     "slug": "que-son-las-ppm-y-como-convertirlas",
@@ -53,7 +80,16 @@
     "date_sort": "2026-07-12",
     "minutes": 6,
     "image": "img/que-son-las-ppm-y-como-convertirlas.webp",
-    "image_alt": "Matraz aforado de vidrio y pipeta automática en un laboratorio químico con iluminación suave."
+    "image_alt": "Matraz aforado de vidrio y pipeta automática en un laboratorio químico con iluminación suave.",
+    "en": {
+      "slug": "what-is-ppm-and-how-to-convert-it",
+      "title": "What Is ppm and How to Convert It to mg/L or g/L",
+      "description": "In dilute water solutions 1 ppm = 1 mg/L. What ppm means, how to convert it to g/L, mg/kg and percent, when you need a density correction, and a worked lab example.",
+      "image_alt": "Glass volumetric flask and an automatic pipette in a chemistry lab under soft lighting",
+      "minutes": 5,
+      "date": "December 2026",
+      "date_sort": "2026-12-17"
+    }
   },
   {
     "slug": "dixon-o-grubbs-test-valores-anomalos",
@@ -65,7 +101,16 @@
     "date_sort": "2026-07-08",
     "minutes": 5,
     "image": "img/dixon-o-grubbs-test-valores-anomalos.webp",
-    "image_alt": "Gráfico estadístico en pantalla de laboratorio junto a tubos de ensayo."
+    "image_alt": "Gráfico estadístico en pantalla de laboratorio junto a tubos de ensayo.",
+    "en": {
+      "slug": "grubbs-vs-dixon-q-test",
+      "title": "Grubbs vs Dixon Q test: which outlier test should you use?",
+      "description": "Dixon's Q test suits 3 to 7 results; Grubbs' test is the ISO 5725 choice from there on. Formulas, critical value tables and one worked example run through both tests.",
+      "image_alt": "Statistical chart on a lab computer screen next to a rack of test tubes.",
+      "minutes": 7,
+      "date": "December 2026",
+      "date_sort": "2026-12-17"
+    }
   },
   {
     "slug": "como-armar-presupuesto-incertidumbre-volumetria",
@@ -77,7 +122,16 @@
     "date_sort": "2026-06-21",
     "minutes": 7,
     "image": "img/como-armar-presupuesto-incertidumbre-volumetria.webp",
-    "image_alt": "Bureta de vidrio graduada y balanza analítica en un laboratorio químico con iluminación suave."
+    "image_alt": "Bureta de vidrio graduada y balanza analítica en un laboratorio químico con iluminación suave.",
+    "en": {
+      "slug": "titration-uncertainty-budget-example",
+      "title": "Titration uncertainty budget: a worked example (GUM)",
+      "description": "A full GUM uncertainty budget for standardizing 0.1 M NaOH with KHP: balance, purity, burette tolerance, temperature and repeatability, combined and expanded to k = 2.",
+      "image_alt": "Graduated glass burette and analytical balance in a softly lit chemistry lab.",
+      "minutes": 7,
+      "date": "December 2026",
+      "date_sort": "2026-12-17"
+    }
   },
   {
     "slug": "como-calibrar-material-de-vidrio-volumetrico",
@@ -89,7 +143,16 @@
     "date_sort": "2026-06-17",
     "minutes": 6,
     "image": "img/como-calibrar-material-de-vidrio-volumetrico.webp",
-    "image_alt": "Matraz aforado sobre el platillo de una balanza analítica durante un ensayo de calibración gravimétrica."
+    "image_alt": "Matraz aforado sobre el platillo de una balanza analítica durante un ensayo de calibración gravimétrica.",
+    "en": {
+      "slug": "how-to-calibrate-volumetric-glassware",
+      "title": "How to calibrate volumetric glassware by weighing (ISO 4787)",
+      "description": "Flasks, pipettes and burettes drift out of tolerance with use. How to check them gravimetrically with the ISO 4787 Z factor, with a Z table and a worked 100 mL flask example.",
+      "image_alt": "Volumetric flask on the pan of an analytical balance during a gravimetric calibration check.",
+      "minutes": 5,
+      "date": "December 2026",
+      "date_sort": "2026-12-17"
+    }
   },
   {
     "slug": "como-preparar-soluciones-estandar-correctamente",
@@ -105,6 +168,15 @@
     "og_highlight": {
       "valor": "10–15 veces",
       "texto": "invertir el matraz después de aforar"
+    },
+    "en": {
+      "slug": "how-to-prepare-standard-solutions",
+      "title": "How to Prepare a Standard Solution: 5 Steps and Which Primary Standard to Use",
+      "description": "The 5 steps to prepare an accurate standard solution, which primary standard goes with each titrant and how to dry it, and the common mistakes that bias a titration.",
+      "image_alt": "Gloved hand holding a white card behind the neck of a 100 mL volumetric flask to read the meniscus against the calibration mark",
+      "minutes": 8,
+      "date": "December 2026",
+      "date_sort": "2026-12-17"
     }
   },
   {
@@ -129,7 +201,16 @@
     "date_sort": "2026-04-01",
     "minutes": 10,
     "image": "img/titulacion.webp",
-    "image_alt": "Indicador de pH en una titulación ácido-base"
+    "image_alt": "Indicador de pH en una titulación ácido-base",
+    "en": {
+      "slug": "common-titration-errors",
+      "title": "5 Common Titration Errors and How to Avoid Them",
+      "description": "From titrant standardization to the end point: the five systematic errors that most often bias acid-base and redox titrations, with their causes, their effect on the result and how to fix each one.",
+      "image_alt": "Indicator color change in an acid-base titration",
+      "minutes": 9,
+      "date": "December 2026",
+      "date_sort": "2026-12-17"
+    }
   },
   {
     "slug": "normalidad-vs-molaridad",
@@ -141,7 +222,16 @@
     "date_sort": "2026-04-01",
     "minutes": 10,
     "image": "img/molaridad-normalidad.webp",
-    "image_alt": "Material de vidrio de laboratorio para preparación de soluciones de distinta concentración"
+    "image_alt": "Material de vidrio de laboratorio para preparación de soluciones de distinta concentración",
+    "en": {
+      "slug": "normality-vs-molarity",
+      "title": "Normality vs Molarity: Differences, Formulas, and When to Use Each",
+      "description": "Molarity counts moles per liter; normality counts equivalents. How they relate through the equivalence factor, when each unit is used, and worked examples with acids, bases and redox titrants.",
+      "image_alt": "Laboratory glassware for preparing solutions of different concentrations",
+      "minutes": 7,
+      "date": "December 2026",
+      "date_sort": "2026-12-17"
+    }
   },
   {
     "slug": "ley-de-beer-lambert",
@@ -153,7 +243,16 @@
     "date_sort": "2026-04-01",
     "minutes": 9,
     "image": "img/espectrofotometria-curva-calibracion.webp",
-    "image_alt": "Espectrofotómetro UV-Vis sobre una mesada de laboratorio, junto a un Erlenmeyer y tubos de ensayo con solución verde"
+    "image_alt": "Espectrofotómetro UV-Vis sobre una mesada de laboratorio, junto a un Erlenmeyer y tubos de ensayo con solución verde",
+    "en": {
+      "slug": "beer-lambert-law",
+      "title": "Beer-Lambert Law: Formula, Absorbance and Worked Examples",
+      "description": "A = εlc step by step: absorbance and transmittance, molar absorptivity and its units, three worked examples and why the law stops holding at high concentrations.",
+      "image_alt": "UV-Vis spectrophotometer on a lab bench next to an Erlenmeyer flask and test tubes with a green solution",
+      "minutes": 7,
+      "date": "December 2026",
+      "date_sort": "2026-12-17"
+    }
   },
   {
     "slug": "reactivo-limitante-y-rendimiento",
@@ -169,6 +268,15 @@
     "og_highlight": {
       "valor": "0,0500 < 0,0799",
       "texto": "el HCl limita aunque tiene más moles"
+    },
+    "en": {
+      "slug": "limiting-reagent-and-percent-yield",
+      "title": "Limiting Reagent and Percent Yield: How to Calculate Them",
+      "description": "The limiting reagent is not always the one with fewer moles. Find it in 7 steps, calculate theoretical and percent yield, and check your result with the free calculator.",
+      "image_alt": "Analytical balance with weighed salicylic acid next to an Erlenmeyer flask and a Büchner funnel with filtered aspirin crystals",
+      "minutes": 8,
+      "date": "December 2026",
+      "date_sort": "2026-12-17"
     }
   },
   {
@@ -185,6 +293,15 @@
     "og_highlight": {
       "valor": "f = 0,9929",
       "texto": "tu NaOH «0,1 M» tiene 0,09929 mol/L"
+    },
+    "en": {
+      "slug": "how-to-standardize-naoh-with-khp",
+      "title": "How to Standardize NaOH with KHP and Calculate the Correction Factor",
+      "description": "To standardize 0.1 M NaOH you weigh about 0.51 g of KHP. Correction factor formula, 8-step procedure, a worked example with three replicates and the most common mistakes.",
+      "image_alt": "Burette with NaOH solution over an Erlenmeyer flask of potassium hydrogen phthalate showing the first faint pink of phenolphthalein, next to an analytical balance on a lab bench",
+      "minutes": 10,
+      "date": "December 2026",
+      "date_sort": "2026-12-17"
     }
   }
 ]
