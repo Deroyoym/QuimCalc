@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" data-herramienta="calculadora-rendimiento">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Consent Mode v2: set before any Google tag (AdSense and gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // EEA, UK and Switzerland: denied until Google's consent banner grants it (AdSense > Privacy & messaging)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
+    // Rest of the world: denied until the visitor accepts our own notice (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+  <!-- Google AdSense: site tag only, no ad units. Loads Google's certified consent banner -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>
+
+  <title>Percent Yield Calculator: Actual vs Theoretical | QuimCalc</title>
+  <meta name="description" content="Calculate the percent yield of a reaction from the actual and theoretical yield, or solve for either mass. Leave one field blank. Free, no sign-up.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quimcalc.com/en/tools/percent-yield-calculator.html">
+  <meta property="og:title" content="Percent Yield Calculator: Actual vs Theoretical | QuimCalc">
+  <meta property="og:description" content="Calculate the percent yield of a reaction from the actual and theoretical yield, or solve for either mass. Leave one field blank. Free, no sign-up.">
+  <meta property="og:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta property="og:site_name" content="QuimCalc">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Percent Yield Calculator: Actual vs Theoretical | QuimCalc">
+  <meta name="twitter:description" content="Calculate the percent yield of a reaction from the actual and theoretical yield, or solve for either mass. Leave one field blank. Free, no sign-up.">
+  <meta name="twitter:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta name="author" content="QuimCalc">
+  <link rel="canonical" href="https://quimcalc.com/en/tools/percent-yield-calculator.html">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="es" href="https://quimcalc.com/herramientas/calculadora-rendimiento.html">
+  <link rel="alternate" hreflang="en" href="https://quimcalc.com/en/tools/percent-yield-calculator.html">
+  <link rel="alternate" hreflang="x-default" href="https://quimcalc.com/herramientas/calculadora-rendimiento.html">
+  <!-- /hreflang -->
+
+  <link rel="preload" href="../../styles.css" as="style">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="manifest" href="../../assets/site.webmanifest">
+  <meta name="theme-color" content="#1C2E22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QuimCalc">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "dateModified": "2026-12-17",
+    "name": "Percent Yield Calculator",
+    "description": "Calculate the percent yield of a chemical reaction by comparing the actual and theoretical yield, or solve for either mass.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "url": "https://quimcalc.com/en/tools/percent-yield-calculator.html",
+    "featureList": [
+      "Percent yield from actual and theoretical yield",
+      "Theoretical yield from percent yield and actual yield",
+      "Expected actual yield from percent yield",
+      "Warning for yields above 100 %"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "provider": {
+      "@type": "Organization",
+      "name": "QuimCalc",
+      "url": "https://quimcalc.com/en/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "dateModified": "2026-12-17",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is a 100% yield possible?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In theory yes, but in practice there are always small losses. What is not possible with a pure product is a yield above 100 %: if you get more, the product is almost always wet, impure or contains residual solvent, or the theoretical yield was calculated wrong. The calculator still shows the value, with a warning, so you can check the drying and purity."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I calculate the theoretical yield?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "From the stoichiometry of the reaction: find the moles of the limiting reactant, multiply them by the product/limiting reactant coefficient ratio, and convert to grams with the molar mass of the product. If you do not know which reactant is limiting, convert each reactant to moles and divide by its coefficient: the smallest quotient is the limiting reactant. For the moles in a solution, use the molarity calculator."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between actual yield and theoretical yield?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The theoretical yield is the maximum mass of product the limiting reactant can give, calculated from the balanced equation. The actual yield is the mass you really weigh at the end, after isolating and drying the product. The percent yield compares the two."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://quimcalc.com/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://quimcalc.com/en/index.html#tools"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Percent yield calculator",
+        "item": "https://quimcalc.com/en/tools/percent-yield-calculator.html"
+      }
+    ]
+  }
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+
+  <!-- Internal traffic: if this browser is flagged (localStorage quimcalc_interno = 1), GA4 sends no data -->
+  <script>
+    try {
+      if (localStorage.getItem('quimcalc_interno') === '1') {
+        window['ga-disable-G-JPQ3QTH9BN'] = true;
+      }
+    } catch (e) {}
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: defaults are set at the top of <head>
+    gtag('js', new Date());
+    gtag('config', 'G-JPQ3QTH9BN');
+  </script>
+  <script src="../../js/consent-banner.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header"></header>
+
+  <main class="pagina-herramienta">
+    <div class="contenedor">
+
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/en/">Home</a>
+        <span aria-hidden="true">›</span>
+        <a href="/en/#tools">Tools</a>
+        <span aria-hidden="true">›</span>
+        <span>Percent yield calculator</span>
+      </nav>
+
+      <div class="pagina-herramienta__encabezado">
+        <h1 class="pagina-herramienta__titulo">Percent Yield Calculator</h1>
+        <p class="pagina-herramienta__descripcion">
+          Fill in two of the three fields and leave blank the one you want to calculate. It works for the percent yield, the theoretical yield or the actual yield.
+        </p>
+      </div>
+
+      <div class="calculadora" role="region" aria-label="Percent yield calculator">
+
+        <div class="ejemplo-bloque" style="margin-bottom: var(--espacio-lg);">
+          <strong>How to use it</strong>
+          <p>Fill in two fields and leave <strong>blank</strong> the one you want to calculate. Then press "Calculate".</p>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="masa-obtenida">Actual yield (g)</label>
+          <input
+            type="number"
+            id="masa-obtenida"
+            name="masa-obtenida"
+            placeholder="Leave blank if unknown"
+            min="0"
+            step="any"
+            aria-describedby="ayuda-obtenida"
+          >
+          <span class="ayuda" id="ayuda-obtenida">Mass of product you actually obtained at the end of the reaction or process</span>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="masa-teorica">Theoretical yield (g)</label>
+          <input
+            type="number"
+            id="masa-teorica"
+            name="masa-teorica"
+            placeholder="Leave blank if unknown"
+            min="0"
+            step="any"
+            aria-describedby="ayuda-teorica"
+          >
+          <span class="ayuda" id="ayuda-teorica">Maximum possible mass according to the stoichiometry of the reaction</span>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="rendimiento">Percent yield (%)</label>
+          <input
+            type="number"
+            id="rendimiento"
+            name="rendimiento"
+            placeholder="Leave blank if unknown"
+            min="0"
+            max="100"
+            step="any"
+          >
+          <span class="ayuda">A value between 0 and 100</span>
+        </div>
+
+        <button id="btn-calcular" class="btn btn--primario" type="button">
+          Calculate →
+        </button>
+
+        <div id="resultado" class="resultado" role="alert" aria-live="polite">
+          <p class="resultado__etiqueta" id="resultado-etiqueta">Result</p>
+          <p class="resultado__valor"    id="resultado-valor">—</p>
+          <p class="resultado__formula"  id="resultado-formula"></p>
+        </div>
+
+      </div>
+
+      <section class="seccion-educativa" aria-labelledby="what-is-percent-yield">
+
+        <h2 id="what-is-percent-yield">What is the percent yield of a reaction?</h2>
+
+        <p>
+          In practice, no chemical reaction gives exactly the amount of product predicted by stoichiometry. There are always losses: side reactions, product left on the glassware, losses during filtration and transfers, and so on. The <strong>percent yield</strong> tells you what fraction of the theoretical maximum you actually obtained.
+        </p>
+
+        <div class="ejemplo-bloque">
+          <strong>Formula</strong>
+          <p>Percent yield = (actual yield / theoretical yield) × 100</p>
+        </div>
+
+        <div class="ejemplo-bloque">
+          <strong>Example: aspirin synthesis</strong>
+          <p>Theoretical yield from stoichiometry: 5.20 g</p>
+          <p>Actual yield after filtration and drying: 4.35 g</p>
+          <p>Percent yield = (4.35 / 5.20) × 100 = <strong>83.65 %</strong></p>
+        </div>
+
+        <h2 id="theoretical-yield">How to calculate the theoretical yield</h2>
+
+        <ol>
+          <li>Convert the mass of each reactant to moles with its <a href="molar-mass-calculator.html">molar mass</a>.</li>
+          <li>Divide the moles of each reactant by its coefficient in the balanced equation. The smallest result identifies the limiting reactant.</li>
+          <li>Multiply the moles of limiting reactant by the product/limiting reactant coefficient ratio.</li>
+          <li>Convert those moles of product to grams with the molar mass of the product.</li>
+        </ol>
+
+        <h2 id="faq">Frequently asked questions</h2>
+
+        <div class="faq-item">
+          <h3>Is a 100% yield possible?</h3>
+          <p>
+            In theory yes, but in practice there are always small losses. What is not possible with a pure product is a yield above 100 %: if you get more, the product is almost always wet, impure or contains residual solvent, or the theoretical yield was calculated wrong. The calculator still shows the value, with a warning, so you can check the drying and purity.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>How do I calculate the theoretical yield?</h3>
+          <p>
+            From the stoichiometry of the reaction: find the moles of the limiting reactant, multiply them by the product/limiting reactant coefficient ratio, and convert to grams with the molar mass of the product. If you do not know which reactant is limiting, convert each reactant to moles and divide by its coefficient: the smallest quotient is the limiting reactant. For the moles in a solution, use the <a href="molarity-calculator.html">molarity calculator</a>.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>What is the difference between actual yield and theoretical yield?</h3>
+          <p>
+            The theoretical yield is the maximum mass of product the limiting reactant can give, calculated from the balanced equation. The actual yield is the mass you really weigh at the end, after isolating and drying the product. The percent yield compares the two.
+          </p>
+        </div>
+
+      </section>
+
+      <div class="bloque-blog-relacionado">
+        <p class="bloque-blog-relacionado__etiqueta">Related tools</p>
+        <ul class="otras-conversiones">
+          <li><a href="molar-mass-calculator.html">Molar mass calculator</a>: to convert grams to moles for each reactant and product.</li>
+          <li><a href="molarity-calculator.html">Molarity calculator</a>: moles of reactant in a solution.</li>
+        </ul>
+      </div>
+
+      <p class="ayuda">This calculator is also available <a href="../../herramientas/calculadora-rendimiento.html" hreflang="es" lang="es">in Spanish</a>.</p>
+
+    </div>
+  </main>
+
+  <footer class="footer"></footer>
+
+  <script src="../../js/medicion.js"></script>
+  <script src="../../herramientas/js/rendimiento.js"></script>
+
+  <script type="module" src="../../js/init-speed-insights.js"></script>
+  <script src="../../js/pwa-register.js"></script>
+  <script src="../../js/historial.js"></script>
+  <script src="../../js/compartir.js"></script>
+  <script src="../../js/copiar-resultado.js"></script>
+
+</body>
+</html>

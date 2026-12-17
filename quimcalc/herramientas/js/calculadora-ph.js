@@ -13,7 +13,47 @@
 
 document.addEventListener('DOMContentLoaded', function () {
 
-  function conComa(s) { return String(s).replace(/(\d)\.(\d)/g, '$1,$2'); }
+  /* Idioma de la página: la misma lógica sirve para /herramientas/ (es) y /en/tools/ (en) */
+  const EN = (document.documentElement.lang || '').slice(0, 2) === 'en';
+  const T = EN ? {
+    kaLabel: 'Ka (acid dissociation constant)',
+    kaAyuda: 'e.g. Ka of acetic acid = 1.8 × 10⁻⁵ → enter 0.000018 or 1.8e-5',
+    kbLabel: 'Kb (base dissociation constant)',
+    kbAyuda: 'e.g. Kb of ammonia = 1.8 × 10⁻⁵ → enter 0.000018 or 1.8e-5',
+    errConc: 'Enter a concentration greater than zero.',
+    agua: ' (includes the contribution of water, which is not negligible at this dilution)',
+    descAF: 'pH of the strong acid',
+    descBF: 'pH of the strong base',
+    errK: k => `Enter a valid ${k} value (greater than zero).`,
+    notaOk: (k, ph) => `the √(${k}·C) approximation is valid and would give pH ${ph}`,
+    notaNo: (k, ph) => `the √(${k}·C) approximation is not valid (> 5 %): it would have given pH ${ph}`,
+    exacta: 'exact solution',
+    disoc: 'dissociation',
+    descAD: 'pH of the weak acid',
+    descBD: 'pH of the weak base',
+    errRango: ph => `The calculated pH is ${ph}, outside the 0–14 range. Check the input data.`,
+    error: 'Error'
+  } : {
+    kaLabel: 'Ka (constante de acidez)',
+    kaAyuda: 'Ej: Ka del ácido acético = 1,8 × 10⁻⁵ → escribe 0,000018 o 1,8e-5',
+    kbLabel: 'Kb (constante de basicidad)',
+    kbAyuda: 'Ej: Kb del amoniaco = 1,8 × 10⁻⁵ → escribe 0,000018 o 1,8e-5',
+    errConc: 'Ingresa una concentración mayor a cero.',
+    agua: ' (incluye el aporte del agua: a esta dilución no es despreciable)',
+    descAF: 'pH del ácido fuerte',
+    descBF: 'pH de la base fuerte',
+    errK: k => `Ingresa un valor de ${k} válido (mayor a cero).`,
+    notaOk: (k, ph) => `la aproximación √(${k}·C) es válida y daría pH ${ph}`,
+    notaNo: (k, ph) => `la aproximación √(${k}·C) no es válida (> 5 %): habría dado pH ${ph}`,
+    exacta: 'solución exacta',
+    disoc: 'disociación',
+    descAD: 'pH del ácido débil',
+    descBD: 'pH de la base débil',
+    errRango: ph => `El pH calculado es ${ph}, fuera del rango 0–14. Verifica los datos ingresados.`,
+    error: 'Error'
+  };
+
+  function conComa(s) { return EN ? String(s) : String(s).replace(/(\d)\.(\d)/g, '$1,$2'); }
 
   /* ── Referencias ────────────────────────────────────────── */
   const selectTipo      = document.getElementById('tipo-sustancia');
@@ -36,11 +76,11 @@ document.addEventListener('DOMContentLoaded', function () {
     const label = campoKa.querySelector('label');
     const ayuda = campoKa.querySelector('.ayuda');
     if (tipo === 'acido-debil') {
-      label.textContent = 'Ka (constante de acidez)';
-      ayuda.innerHTML = 'Ej: Ka del ácido acético = 1,8 × 10⁻⁵ → escribe 0,000018 o 1,8e-5';
+      label.textContent = T.kaLabel;
+      ayuda.innerHTML = T.kaAyuda;
     } else {
-      label.textContent = 'Kb (constante de basicidad)';
-      ayuda.innerHTML = 'Ej: Kb del amoniaco = 1,8 × 10⁻⁵ → escribe 0,000018 o 1,8e-5';
+      label.textContent = T.kbLabel;
+      ayuda.innerHTML = T.kbAyuda;
     }
 
     bloqueResultado.classList.remove('visible');
@@ -54,7 +94,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     /* Validación de concentración */
     if (isNaN(C) || C <= 0) {
-      mostrarError('Ingresa una concentración mayor a cero.');
+      mostrarError(T.errConc);
       return;
     }
 
@@ -64,15 +104,15 @@ document.addEventListener('DOMContentLoaded', function () {
       /* Disociación completa: [X] = C, más el aporte del agua (Kw) */
       const x   = fuerte(C);
       const pX  = -Math.log10(x);
-      const agua = C < 1e-6 ? ' (incluye el aporte del agua: a esta dilución no es despreciable)' : '';
+      const agua = C < 1e-6 ? T.agua : '';
       if (tipo === 'acido-fuerte') {
         pH          = pX;
         formula     = `[H⁺] = ${cientifico(x)} M → pH = −log[H⁺] = ${pH.toFixed(4)}${agua}`;
-        descripcion = 'pH del ácido fuerte';
+        descripcion = T.descAF;
       } else {
         pH          = 14 - pX;
         formula     = `[OH⁻] = ${cientifico(x)} M → pOH = ${pX.toFixed(4)} → pH = 14 − pOH${agua}`;
-        descripcion = 'pH de la base fuerte';
+        descripcion = T.descBF;
       }
     }
 
@@ -80,7 +120,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const esAcido = tipo === 'acido-debil';
       const K = parseFloat(inputKa.value);
       if (isNaN(K) || K <= 0) {
-        mostrarError(`Ingresa un valor de ${esAcido ? 'Ka' : 'Kb'} válido (mayor a cero).`);
+        mostrarError(T.errK(esAcido ? 'Ka' : 'Kb'));
         return;
       }
       /* Solución exacta del equilibrio (balance de carga con Kw) */
@@ -95,17 +135,17 @@ document.addEventListener('DOMContentLoaded', function () {
       const ion  = esAcido ? '[H⁺]' : '[OH⁻]';
       const kNom = esAcido ? 'Ka' : 'Kb';
       const nota = disoc < 5
-        ? `la aproximación √(${kNom}·C) es válida y daría pH ${pHaprox.toFixed(2)}`
-        : `la aproximación √(${kNom}·C) no es válida (> 5 %): habría dado pH ${pHaprox.toFixed(2)}`;
-      formula = `${ion} = ${cientifico(x)} M (solución exacta)` +
+        ? T.notaOk(kNom, pHaprox.toFixed(2))
+        : T.notaNo(kNom, pHaprox.toFixed(2));
+      formula = `${ion} = ${cientifico(x)} M (${T.exacta})` +
                 (esAcido ? '' : ` → pOH = ${pX.toFixed(4)} → pH = 14 − pOH`) +
-                ` · disociación = ${disoc.toFixed(2)} % · ${nota}`;
-      descripcion = esAcido ? 'pH del ácido débil' : 'pH de la base débil';
+                ` · ${T.disoc} = ${disoc.toFixed(2)} % · ${nota}`;
+      descripcion = esAcido ? T.descAD : T.descBD;
     }
 
     /* Verificación de rango (pH debe estar entre 0 y 14) */
     if (pH < 0 || pH > 14) {
-      mostrarError(`El pH calculado es ${pH.toFixed(4)}, fuera del rango 0–14. Verifica los datos ingresados.`);
+      mostrarError(T.errRango(pH.toFixed(4)));
       return;
     }
 
@@ -157,7 +197,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function mostrarError(mensaje) {
     mensaje = conComa(mensaje);
     bloqueResultado.classList.add('resultado--error');
-    etiquetaResultado.textContent = 'Error';
+    etiquetaResultado.textContent = T.error;
     valorResultado.textContent    = mensaje;
     formulaResultado.textContent  = '';
     bloqueResultado.classList.add('visible');

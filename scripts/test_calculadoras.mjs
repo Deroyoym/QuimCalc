@@ -220,6 +220,16 @@ const CASOS = [
   CALC('dureza-agua', '0,5 mmol/L sin notación «e-1»',
     [fill('#valor-dureza', '0,5'), select('#unidad-de', 'mmol'), click()],
     [{ sel: RV, contiene: '50,045 mg/L CaCO₃' }, { sel: '#contenedor-resultados', no: 'e-' }]),
+  CALC('en/tools/water-hardness-calculator', '0.5 mmol/L sin notación «e-1» (EN)',
+    [fill('#valor-dureza', '0.5'), select('#unidad-de', 'mmol'), click()],
+    [{ sel: RV, contiene: '50.045 mg/L CaCO₃' }, { sel: '#contenedor-resultados', no: 'e-' },
+     { sel: '#contenedor-resultados', contiene: 'Soft water' }]),
+  CALC('en/tools/water-hardness-calculator', '10 gpg → 171.18 mg/L (EN)',
+    [fill('#valor-dureza', 10), select('#unidad-de', 'gpg'), click()],
+    [{ sel: RV, contiene: '171.18 mg/L CaCO₃' }, { sel: '#contenedor-resultados', contiene: 'Hard water' }]),
+  CALC('en/tools/water-hardness-calculator', 'Valor negativo: error (EN)',
+    [fill('#valor-dureza', -5), click()],
+    [{ sel: '#resultado', clase: 'resultado--error' }, { sel: RV, contiene: 'Enter a valid number' }]),
 
   // Temperatura
   CALC('conversor-temperatura', '121 °C → °F',
@@ -233,6 +243,15 @@ const CASOS = [
   CALC('calculadora-rendimiento', '> 100 %: resultado con aviso',
     [fill('#masa-obtenida', '5,3'), fill('#masa-teorica', '5,2'), click()],
     [{ sel: RV, contiene: '101,9' }, { sel: '#resultado-etiqueta', contiene: 'supera el 100' }]),
+  CALC('en/tools/percent-yield-calculator', '> 100 %: resultado con aviso (EN)',
+    [fill('#masa-obtenida', '5.3'), fill('#masa-teorica', '5.2'), click()],
+    [{ sel: RV, contiene: '101.9' }, { sel: '#resultado-etiqueta', contiene: 'above 100' }]),
+  CALC('en/tools/percent-yield-calculator', 'Aspirina 4.35/5.20 → 83.65 % (EN)',
+    [fill('#masa-obtenida', '4.35'), fill('#masa-teorica', '5.20'), click()],
+    [{ sel: RV, contiene: '83.6538%' }, { sel: '#resultado-etiqueta', contiene: 'Percent yield' }]),
+  CALC('en/tools/percent-yield-calculator', 'Tres campos completos: error (EN)',
+    [fill('#masa-obtenida', '4.35'), fill('#masa-teorica', '5.20'), fill('#rendimiento', 80), click()],
+    [{ sel: '#resultado', clase: 'resultado--error' }, { sel: RV, contiene: 'Leave exactly one field empty' }]),
 
   // Buffers
   CALC('calculadora-buffers', 'H-H válida: acético 0,1/0,1',
@@ -241,6 +260,15 @@ const CASOS = [
   CALC('calculadora-buffers', 'H-H no válida en 1e-4 M: aviso con pH exacto 4,88',
     [select('#incognita', 'ph'), fill('#pka', '4,76'), fill('#conc-base', '0,0001'), fill('#conc-acido', '0,0001'), click()],
     [{ sel: '#resultado-etiqueta', contiene: 'pH exacto (balance de carga, 25 °C) es 4,88' }]),
+  CALC('en/tools/buffer-calculator', 'H-H válida: acético 0.1/0.1 (EN)',
+    [select('#incognita', 'ph'), fill('#pka', '4.76'), fill('#conc-base', '0.1'), fill('#conc-acido', '0.1'), click()],
+    [{ sel: RV, contiene: 'pH = 4.76' }, { sel: '#resultado-etiqueta', no: '⚠️' }]),
+  CALC('en/tools/buffer-calculator', 'H-H no válida en 1e-4 M: aviso con pH exacto 4.88 (EN)',
+    [select('#incognita', 'ph'), fill('#pka', '4.76'), fill('#conc-base', '0.0001'), fill('#conc-acido', '0.0001'), click()],
+    [{ sel: '#resultado-etiqueta', contiene: 'exact pH (charge balance, 25 °C) is 4.88' }]),
+  CALC('en/tools/buffer-calculator', 'Sin pKa: error (EN)',
+    [select('#incognita', 'ph'), fill('#conc-base', '0.1'), fill('#conc-acido', '0.1'), click()],
+    [{ sel: '#resultado', clase: 'resultado--error' }, { sel: RV, contiene: 'Enter the pKa' }]),
 
   // Titulación
   CALC('calculadora-titulacion', 'Alícuota de un matraz: % corregido',
@@ -250,6 +278,16 @@ const CASOS = [
   CALC('calculadora-titulacion', 'Sin valencia: aviso',
     [fill('#n-titulante', '0,1'), fill('#v-titulante', '18,5'), fill('#v-muestra', 10), fill('#pm-analito', '60,05'), click()],
     [{ sel: '#resultado-extra', contiene: 'Falta la valencia' }]),
+  CALC('en/tools/titration-calculator', 'Alícuota de un matraz: % corregido (EN)',
+    [fill('#n-titulante', '0.1'), fill('#v-titulante', '18.5'), fill('#v-muestra', 10), fill('#valencia-analito', 1),
+     fill('#pm-analito', '60.05'), fill('#masa-muestra', 10), fill('#vol-matraz', 100), click()],
+    [{ sel: RV, contiene: '0.18500 N' }, { sel: '#resultado-extra', contiene: '11.109 %' }]),
+  CALC('en/tools/titration-calculator', 'Sin valencia: aviso (EN)',
+    [fill('#n-titulante', '0.1'), fill('#v-titulante', '18.5'), fill('#v-muestra', 10), fill('#pm-analito', '60.05'), click()],
+    [{ sel: '#resultado-extra', contiene: 'Analyte valence (n) missing' }]),
+  CALC('en/tools/titration-calculator', 'Normalidad del titulante 0: error (EN)',
+    [fill('#n-titulante', 0), fill('#v-titulante', '18.5'), fill('#v-muestra', 10), click()],
+    [{ sel: '#resultado', clase: 'resultado--error' }, { sel: RV, contiene: 'titrant normality' }]),
 
   // Masa molar
   ...[
@@ -406,6 +444,15 @@ const CASOS = [
   CALC('calculadora-ph', 'Ácido acético 0,1 M → pH 2,88',
     [select('#tipo-sustancia', 'acido-debil'), fill('#concentracion', '0,1'), fill('#ka', '1,8e-5'), click()],
     [{ sel: RV, contiene: '2,875' }]),
+  CALC('en/tools/ph-calculator', 'Acetic acid 0.1 M → pH 2.88 (EN)',
+    [select('#tipo-sustancia', 'acido-debil'), fill('#concentracion', '0.1'), fill('#ka', '1.8e-5'), click()],
+    [{ sel: RV, contiene: '2.875' }, { sel: '#resultado-formula', contiene: 'dissociation' }]),
+  CALC('en/tools/ph-calculator', '0.0100 M NaOH → pH 12.00 (EN)',
+    [select('#tipo-sustancia', 'base-fuerte'), fill('#concentracion', '0.0100'), click()],
+    [{ sel: RV, contiene: 'pH = 12.0000' }, { sel: '#resultado-etiqueta', contiene: 'strong base' }]),
+  CALC('en/tools/ph-calculator', 'Concentración 0: error (EN)',
+    [select('#tipo-sustancia', 'acido-fuerte'), fill('#concentracion', 0), click()],
+    [{ sel: '#resultado', clase: 'resultado--error' }, { sel: RV, contiene: 'greater than zero' }]),
   // Curva de calibración (ES/EN). Sin #resultado-valor: lo esperado va en los ids reales.
   ...(() => {
     const X = [0, 1, 2, 3, 4, 5], Y = ['0.002', '0.101', '0.205', '0.298', '0.402', '0.499'];

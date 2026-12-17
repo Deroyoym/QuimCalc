@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en" data-herramienta="calculadora-ph">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Consent Mode v2: set before any Google tag (AdSense and gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // EEA, UK and Switzerland: denied until Google's consent banner grants it (AdSense > Privacy & messaging)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
+    // Rest of the world: denied until the visitor accepts our own notice (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+  <!-- Google AdSense: site tag only, no ad units. Loads Google's certified consent banner -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>
+
+  <title>pH Calculator: Strong and Weak Acids and Bases | QuimCalc</title>
+  <meta name="description" content="Calculate the pH of strong and weak acids and bases from concentration and Ka or Kb. Exact equilibrium, % dissociation and worked examples. Free.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quimcalc.com/en/tools/ph-calculator.html">
+  <meta property="og:title" content="pH Calculator: Strong and Weak Acids and Bases | QuimCalc">
+  <meta property="og:description" content="Calculate the pH of strong and weak acids and bases from concentration and Ka or Kb. Exact equilibrium, % dissociation and worked examples. Free.">
+  <meta property="og:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta property="og:site_name" content="QuimCalc">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="pH Calculator: Strong and Weak Acids and Bases | QuimCalc">
+  <meta name="twitter:description" content="Calculate the pH of strong and weak acids and bases from concentration and Ka or Kb. Exact equilibrium, % dissociation and worked examples. Free.">
+  <meta name="twitter:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta name="author" content="QuimCalc">
+  <link rel="canonical" href="https://quimcalc.com/en/tools/ph-calculator.html">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="es" href="https://quimcalc.com/herramientas/calculadora-ph.html">
+  <link rel="alternate" hreflang="en" href="https://quimcalc.com/en/tools/ph-calculator.html">
+  <link rel="alternate" hreflang="x-default" href="https://quimcalc.com/herramientas/calculadora-ph.html">
+  <!-- /hreflang -->
+
+  <link rel="preload" href="../../styles.css" as="style">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../herramientas/css/calculadora-ph.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="manifest" href="../../assets/site.webmanifest">
+  <meta name="theme-color" content="#1C2E22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QuimCalc">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "dateModified": "2026-12-17",
+    "name": "pH Calculator",
+    "description": "Calculate the pH of strong and weak acids and bases from the concentration and Ka or Kb, solving the exact equilibrium.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "url": "https://quimcalc.com/en/tools/ph-calculator.html",
+    "featureList": [
+      "pH of strong acids and bases",
+      "pH of weak acids with Ka and weak bases with Kb",
+      "Exact equilibrium including water (no √(Ka·C) shortcut)",
+      "% dissociation and check of the √(Ka·C) approximation"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "provider": {
+      "@type": "Organization",
+      "name": "QuimCalc",
+      "url": "https://quimcalc.com/en/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "dateModified": "2026-12-17",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does the calculator use the √(Ka·C) approximation for weak acids?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It solves the equilibrium exactly, including the contribution of water, so it also works for dilute solutions or acids with a large Ka. It also reports the % dissociation and the pH the √(Ka·C) approximation would have given, which is only valid when dissociation is below 5 % (in practice, when C/Ka is greater than about 400)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What if the result is below 0 or above 14?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "pH values outside 0–14 are possible in theory for very concentrated solutions, but they usually mean that an input is wrong. The calculator warns you when this happens."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you calculate the pH of a strong acid?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Take the acid concentration as the H+ concentration and apply pH = −log[H+]. For 0.0100 M HCl, [H+] = 0.0100 mol/L and the pH is 2.00. The rule holds for monoprotic acids such as HCl, HNO3 or HClO4 at concentrations above about 10−6 M; below that, the H+ from water is no longer negligible."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is the pH of a weak acid not −log C?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Because a weak acid only partly dissociates. Applying −log C to 0.100 M acetic acid would give pH 1.00, but only about 1.3 % of the molecules dissociate: [H+] ≈ 1.32 × 10−3 M and the actual pH is 2.88."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you calculate the pH of a weak base like ammonia?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use Kb instead of Ka to get [OH−], then the pOH, and finally pH = 14.00 − pOH (at 25 °C). For 0.10 M NH3 with Kb = 1.8 × 10−5, [OH−] ≈ 1.33 × 10−3 M, the pOH is 2.88 and the pH is 11.12. If you only know the Ka of the conjugate acid (NH4+), Kb = Kw / Ka."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When can you not use the approximation [H+] = √(Ka·C)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "When the dissociated amount exceeds 5 % of the initial concentration, which in practice happens when C/Ka is below about 400. In that case, solve the quadratic equation from the ICE table. For example, 1.0 × 10−3 M acetic acid is 12 % dissociated and its pH is 3.91, not 3.88."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the pH of distilled water?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In theory, 7.00 at 25 °C. In practice, distilled water exposed to air usually reads about 5.6, because it dissolves CO2 and forms carbonic acid. That is why it is not a pH 7 reference for calibrating a pH meter: use certified buffer solutions instead."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://quimcalc.com/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://quimcalc.com/en/index.html#tools"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "pH calculator",
+        "item": "https://quimcalc.com/en/tools/ph-calculator.html"
+      }
+    ]
+  }
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+
+  <!-- Internal traffic: if this browser is flagged (localStorage quimcalc_interno = 1), GA4 sends no data -->
+  <script>
+    try {
+      if (localStorage.getItem('quimcalc_interno') === '1') {
+        window['ga-disable-G-JPQ3QTH9BN'] = true;
+      }
+    } catch (e) {}
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: defaults are set at the top of <head>
+    gtag('js', new Date());
+    gtag('config', 'G-JPQ3QTH9BN');
+  </script>
+  <script src="../../js/consent-banner.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header"></header>
+
+  <main class="pagina-herramienta">
+    <div class="contenedor">
+
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/en/">Home</a>
+        <span aria-hidden="true">›</span>
+        <a href="/en/#tools">Tools</a>
+        <span aria-hidden="true">›</span>
+        <span>pH calculator</span>
+      </nav>
+
+      <div class="pagina-herramienta__encabezado">
+        <h1 class="pagina-herramienta__titulo">pH Calculator</h1>
+        <p class="pagina-herramienta__descripcion">
+          Calculate the pH of strong acids, strong bases, weak acids and weak bases from the molar concentration. For weak acids and bases, enter Ka or Kb.
+        </p>
+      </div>
+
+      <div class="calculadora" role="region" aria-label="pH calculator">
+
+        <div class="campo-grupo">
+          <label for="tipo-sustancia">Type of substance</label>
+          <select id="tipo-sustancia" name="tipo-sustancia">
+            <option value="acido-fuerte">Strong acid (HCl, HNO₃, HClO₄...)</option>
+            <option value="base-fuerte">Strong base (NaOH, KOH, LiOH...)</option>
+            <option value="acido-debil">Weak acid (CH₃COOH, HF, HNO₂...)</option>
+            <option value="base-debil">Weak base (NH₃, amines...)</option>
+          </select>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="concentracion">Concentration (mol/L)</label>
+          <input
+            type="number"
+            id="concentracion"
+            name="concentracion"
+            placeholder="e.g. 0.1"
+            min="0"
+            step="any"
+            aria-describedby="ayuda-conc"
+          >
+          <span class="ayuda" id="ayuda-conc">Molar concentration of the solution</span>
+        </div>
+
+        <div id="campo-ka" class="campo-grupo" hidden>
+          <label for="ka">Ka (acid dissociation constant)</label>
+          <input
+            type="number"
+            id="ka"
+            name="ka"
+            placeholder="e.g. 0.000018"
+            min="0"
+            step="any"
+            aria-describedby="ayuda-ka"
+          >
+          <span class="ayuda" id="ayuda-ka">e.g. Ka of acetic acid = 1.8 × 10⁻⁵ → enter 0.000018 or 1.8e-5</span>
+        </div>
+
+        <div class="escala-ph" aria-hidden="true" title="pH scale: 0 (acidic) to 14 (basic)"></div>
+        <div class="escala-ph__etiquetas" aria-hidden="true">
+          <span>0 — Acidic</span>
+          <span>7 — Neutral</span>
+          <span>14 — Basic</span>
+        </div>
+
+        <button id="btn-calcular" class="btn btn--primario" type="button" style="margin-top: var(--espacio-lg);">
+          Calculate pH →
+        </button>
+
+        <div id="resultado" class="resultado" role="alert" aria-live="polite">
+          <p class="resultado__etiqueta" id="resultado-etiqueta">Result</p>
+          <p class="resultado__valor"    id="resultado-valor">—</p>
+          <p class="resultado__formula"  id="resultado-formula"></p>
+        </div>
+
+      </div><!-- /calculadora -->
+
+      <section class="seccion-educativa" aria-labelledby="ph-poh-formula">
+
+        <h2 id="ph-poh-formula">pH and pOH formulas</h2>
+
+        <p>
+          pH measures the acidity of an aqueous solution. It is defined as the negative logarithm of the hydrogen ion activity. In dilute solutions the activity is close to the <a href="molarity-calculator.html">molar concentration</a>, and that is how it is used in everyday lab work. pOH is defined in the same way for hydroxide ions (OH<sup>−</sup>).
+        </p>
+
+        <div class="post-formula" role="note" aria-label="pH and pOH formulas">
+          pH = −log[H<sup>+</sup>]  ·  pOH = −log[OH<sup>−</sup>]
+          <br>
+          pH + pOH = pK<sub>w</sub> = 14.00 (at 25 °C)
+        </div>
+
+        <p>
+          The sum of 14.00 only holds at 25 °C, because pK<sub>w</sub> changes with temperature (14.94 at 0 °C, 13.62 at 37 °C). Activity and concentration are not exactly the same either: in 0.010 M HCl, the pH read on a pH meter is about 2.04, not 2.00. For routine lab calculations, the approximation is good enough.
+        </p>
+
+        <h2 id="strong-acids-bases">How to calculate the pH of a strong acid or base</h2>
+
+        <p>
+          Monoprotic strong acids such as HCl, HNO<sub>3</sub> and HClO<sub>4</sub> dissociate completely: [H<sup>+</sup>] = C. Strong bases (NaOH, KOH) do the same with [OH<sup>−</sup>]: calculate the pOH first and then the pH.
+        </p>
+
+        <p>
+          Sulfuric acid is an exception. Only its first dissociation is complete; the second (HSO<sub>4</sub><sup>−</sup> ⇌ H<sup>+</sup> + SO<sub>4</sub><sup>2−</sup>) has K<sub>a2</sub> ≈ 1.0 × 10<sup>−2</sup>. In 0.0100 M H<sub>2</sub>SO<sub>4</sub>, [H<sup>+</sup>] lies between C and 2C and the pH is 1.85, not 2.00 or 1.70. For acids with more than one proton, see also the <a href="normality-calculator.html">normality calculator</a>.
+        </p>
+
+        <p>
+          The rule breaks down in very dilute solutions (below about 10<sup>−6</sup> M), where the H<sup>+</sup> from water is no longer negligible: 1.0 × 10<sup>−8</sup> M HCl has a pH of 6.98, not 8.00.
+        </p>
+
+        <h2 id="weak-acids">How to calculate the pH of a weak acid: ICE table and K<sub>a</sub></h2>
+
+        <p>
+          Weak acids such as acetic acid dissociate only partly. Most organic acids and bases (carboxylic acids, phenols, amines) are weak. The equilibrium is described by the acid dissociation constant K<sub>a</sub>; values for common acids are in the <a href="pka-table.html">pKa and K<sub>a</sub> table</a>:
+        </p>
+
+        <div class="post-formula" role="note" aria-label="Equilibrium and acid dissociation constant">
+          CH<sub>3</sub>COOH(aq) ⇌ H<sup>+</sup>(aq) + CH<sub>3</sub>COO<sup>−</sup>(aq)
+          <br>
+          K<sub>a</sub> = [H<sup>+</sup>][CH<sub>3</sub>COO<sup>−</sup>] / [CH<sub>3</sub>COOH]
+        </div>
+
+        <p>
+          An ICE table (Initial, Change, Equilibrium) organizes the concentrations, with x as the amount that dissociates:
+        </p>
+
+        <div class="tabla-wrapper">
+          <table class="tabla-referencia tabla-referencia--compacta">
+            <thead>
+              <tr><th></th><th>CH<sub>3</sub>COOH</th><th>H<sup>+</sup></th><th>CH<sub>3</sub>COO<sup>−</sup></th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Initial</td><td>C</td><td>0</td><td>0</td></tr>
+              <tr><td>Change</td><td>−x</td><td>+x</td><td>+x</td></tr>
+              <tr><td>Equilibrium</td><td>C − x</td><td>x</td><td>x</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Substituting into K<sub>a</sub> gives K<sub>a</sub> = x² / (C − x), a quadratic equation whose solution is:
+        </p>
+
+        <div class="post-formula" role="note" aria-label="Quadratic solution and approximation">
+          x = [H<sup>+</sup>] = (−K<sub>a</sub> + √(K<sub>a</sub>² + 4·K<sub>a</sub>·C)) / 2
+          <br>
+          If x is small compared with C: [H<sup>+</sup>] ≈ √(K<sub>a</sub>·C)
+        </div>
+
+        <p>
+          The approximation is valid when the dissociated fraction is below 5 % of C, which in practice means C/K<sub>a</sub> greater than about 400. Always check it at the end: % dissociation = x / C × 100.
+        </p>
+
+        <h2 id="weak-bases">pH of a weak base: ammonia</h2>
+
+        <p>
+          For a weak base the procedure is the same, using the base dissociation constant K<sub>b</sub> and [OH<sup>−</sup>]. If you only know the K<sub>a</sub> of the conjugate acid (for example, the ammonium ion, NH<sub>4</sub><sup>+</sup>), use K<sub>a</sub>·K<sub>b</sub> = K<sub>w</sub> (1.0 × 10<sup>−14</sup> at 25 °C) for the conjugate pair.
+        </p>
+
+        <div class="post-formula" role="note" aria-label="Weak base">
+          NH<sub>3</sub>(aq) + H<sub>2</sub>O(l) ⇌ NH<sub>4</sub><sup>+</sup>(aq) + OH<sup>−</sup>(aq)
+          <br>
+          [OH<sup>−</sup>] ≈ √(K<sub>b</sub>·C)  →  pOH  →  pH = 14.00 − pOH
+        </div>
+
+        <h2 id="worked-examples">Worked examples</h2>
+
+        <div class="ejemplo-bloque">
+          <b>Example 1: 0.0100 M HCl (strong acid)</b>
+          <p>[H<sup>+</sup>] = 0.0100 M → pH = −log(0.0100) = <b>2.00</b></p>
+        </div>
+
+        <div class="ejemplo-bloque">
+          <b>Example 2: 0.0100 M NaOH (strong base)</b>
+          <p>[OH<sup>−</sup>] = 0.0100 M → pOH = 2.00 → pH = 14.00 − 2.00 = <b>12.00</b></p>
+        </div>
+
+        <div class="ejemplo-bloque">
+          <b>Example 3: 0.100 M acetic acid (K<sub>a</sub> = 1.75 × 10<sup>−5</sup>, pK<sub>a</sub> = 4.756)</b>
+          <p>Approximation: [H<sup>+</sup>] = √(1.75 × 10<sup>−5</sup> × 0.100) = 1.32 × 10<sup>−3</sup> M → pH = <b>2.88</b></p>
+          <p>Check: 1.32 × 10<sup>−3</sup> / 0.100 × 100 = 1.3 %, below 5 %, so the approximation is valid. The quadratic gives the same pH, 2.88.</p>
+        </div>
+
+        <div class="ejemplo-bloque">
+          <b>Example 4: 0.10 M ammonia (K<sub>b</sub> = 1.8 × 10<sup>−5</sup>)</b>
+          <p>Approximation: [OH<sup>−</sup>] = √(1.8 × 10<sup>−5</sup> × 0.10) = 1.34 × 10<sup>−3</sup> M → pOH = 2.87 → pH = 11.13</p>
+          <p>Exact solution: [OH<sup>−</sup>] = 1.33 × 10<sup>−3</sup> M → pOH = 2.88 → pH = <b>11.12</b>. Dissociation is 1.3 %, so the difference is only rounding.</p>
+        </div>
+
+        <p>
+          You can check all four results with the calculator above, which solves the equilibrium exactly and reports the % dissociation.
+        </p>
+
+        <h2 id="when-the-approximation-fails">When the √(K<sub>a</sub>·C) approximation fails</h2>
+
+        <p>
+          The approximation fails when the acid is dilute or its K<sub>a</sub> is large relative to C. For example, with 1.0 × 10<sup>−3</sup> M acetic acid:
+        </p>
+
+        <div class="ejemplo-bloque">
+          <b>1.0 × 10<sup>−3</sup> M acetic acid</b>
+          <p>Approximation: [H<sup>+</sup>] = 1.32 × 10<sup>−4</sup> M → pH 3.88. But that implies 13.2 % dissociation, above 5 %, so it is not valid.</p>
+          <p>Quadratic equation: [H<sup>+</sup>] = 1.24 × 10<sup>−4</sup> M → pH = <b>3.91</b> (12.4 % dissociation).</p>
+        </div>
+
+        <p>
+          The same happens with acids of larger K<sub>a</sub>: 0.10 M HF (pK<sub>a</sub> 3.17) is 7.9 % dissociated and its pH is 2.10. In extremely dilute solutions (≲ 10<sup>−6</sup> M) even the quadratic is not enough: the H<sup>+</sup> from water has to be included in the balance.
+        </p>
+
+        <h2 id="common-mistakes">Common mistakes when calculating pH</h2>
+
+        <h3>1. Using −log C for a weak acid</h3>
+        <p>
+          For 0.100 M acetic acid it would give pH 1.00 instead of 2.88: a weak acid releases far fewer H<sup>+</sup> ions than its concentration.
+        </p>
+
+        <h3>2. Forgetting to convert pOH to pH</h3>
+        <p>
+          For bases, the formula gives the pOH. Reporting 2.00 as the pH of 0.0100 M NaOH is a frequent mistake: the pH is 12.00.
+        </p>
+
+        <h3>3. Using the approximation without the 5 % check</h3>
+        <p>
+          The √(K<sub>a</sub>·C) shortcut always gives a number, even when it is not valid. Calculate the % dissociation at the end and, if it is above 5 %, solve the quadratic.
+        </p>
+
+        <h3>4. Treating H<sub>2</sub>SO<sub>4</sub> as if both protons fully dissociated</h3>
+        <p>
+          Its second dissociation is partial: taking [H<sup>+</sup>] = 2C underestimates the pH (1.70 instead of 1.85 for 0.0100 M).
+        </p>
+
+        <h3>5. Using pH + pOH = 14 at any temperature</h3>
+        <p>
+          At 37 °C, pK<sub>w</sub> = 13.62: neutral water has a pH of 6.81, not 7.00.
+        </p>
+
+        <p>
+          If you add the salt of a weak acid (its conjugate base), the solution becomes a buffer and the pH is calculated with the Henderson-Hasselbalch equation: use the <a href="buffer-calculator.html">buffer calculator</a>.
+        </p>
+
+        <h2 id="faq">Frequently asked questions</h2>
+
+        <div class="faq-item">
+          <h3>Does the calculator use the √(Ka·C) approximation for weak acids?</h3>
+          <p>
+            No. It solves the equilibrium exactly, including the contribution of water, so it also works for dilute solutions or acids with a large Ka. It also reports the % dissociation and the pH the √(Ka·C) approximation would have given, which is only valid when dissociation is below 5 % (in practice, when C/Ka is greater than about 400).
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>What if the result is below 0 or above 14?</h3>
+          <p>
+            pH values outside 0–14 are possible in theory for very concentrated solutions, but they usually mean that an input is wrong. The calculator warns you when this happens.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>How do you calculate the pH of a strong acid?</h3>
+          <p>
+            Take the acid concentration as the H<sup>+</sup> concentration and apply pH = −log[H<sup>+</sup>]. For 0.0100 M HCl, [H<sup>+</sup>] = 0.0100 mol/L and the pH is 2.00. The rule holds for monoprotic acids such as HCl, HNO<sub>3</sub> or HClO<sub>4</sub> at concentrations above about 10<sup>−6</sup> M; below that, the H<sup>+</sup> from water is no longer negligible.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Why is the pH of a weak acid not −log C?</h3>
+          <p>
+            Because a weak acid only partly dissociates. Applying −log C to 0.100 M acetic acid would give pH 1.00, but only about 1.3 % of the molecules dissociate: [H<sup>+</sup>] ≈ 1.32 × 10<sup>−3</sup> M and the actual pH is 2.88.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>How do you calculate the pH of a weak base like ammonia?</h3>
+          <p>
+            Use K<sub>b</sub> instead of K<sub>a</sub> to get [OH<sup>−</sup>], then the pOH, and finally pH = 14.00 − pOH (at 25 °C). For 0.10 M NH<sub>3</sub> with K<sub>b</sub> = 1.8 × 10<sup>−5</sup>, [OH<sup>−</sup>] ≈ 1.33 × 10<sup>−3</sup> M, the pOH is 2.88 and the pH is 11.12. If you only know the K<sub>a</sub> of the conjugate acid (NH<sub>4</sub><sup>+</sup>), K<sub>b</sub> = K<sub>w</sub> / K<sub>a</sub>.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>When can you not use the approximation [H<sup>+</sup>] = √(K<sub>a</sub>·C)?</h3>
+          <p>
+            When the dissociated amount exceeds 5 % of the initial concentration, which in practice happens when C/K<sub>a</sub> is below about 400. In that case, solve the quadratic equation from the ICE table. For example, 1.0 × 10<sup>−3</sup> M acetic acid is 12 % dissociated and its pH is 3.91, not 3.88.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>What is the pH of distilled water?</h3>
+          <p>
+            In theory, 7.00 at 25 °C. In practice, distilled water exposed to air usually reads about 5.6, because it dissolves CO<sub>2</sub> and forms carbonic acid. That is why it is not a pH 7 reference for calibrating a pH meter: use certified buffer solutions instead.
+          </p>
+        </div>
+
+        <h2 id="references">References</h2>
+
+        <ul>
+          <li>Skoog, D. A., West, D. M., Holler, F. J. and Crouch, S. R. (2014). <em>Fundamentals of Analytical Chemistry</em> (9th ed.). Cengage Learning.</li>
+          <li>Harris, D. C. (2016). <em>Quantitative Chemical Analysis</em> (9th ed.). W. H. Freeman.</li>
+          <li>Rumble, J. R. (ed.). <em>CRC Handbook of Chemistry and Physics</em> (103rd ed.). CRC Press. (Dissociation constants and the ion product of water as a function of temperature.)</li>
+          <li>ISO 3696:1987. <em>Water for analytical laboratory use — Specification and test methods</em> (pH 5.0–7.5 for grade 3 water).</li>
+        </ul>
+
+      </section>
+
+      <div class="bloque-blog-relacionado">
+        <p class="bloque-blog-relacionado__etiqueta">Related tools</p>
+        <ul class="otras-conversiones">
+          <li><a href="buffer-calculator.html">Buffer calculator (Henderson-Hasselbalch)</a>: buffer pH, or the base/acid ratio for a target pH.</li>
+          <li><a href="pka-table.html">pKa table</a>: Ka and pKa values of common acids.</li>
+          <li><a href="titration-calculator.html">Titration calculator</a>: analyte concentration from the titrant volume used.</li>
+        </ul>
+      </div>
+
+      <p class="ayuda">This calculator is also available <a href="../../herramientas/calculadora-ph.html" hreflang="es" lang="es">in Spanish</a>.</p>
+
+    </div>
+  </main>
+
+  <footer class="footer"></footer>
+
+  <script src="../../js/medicion.js"></script>
+  <script src="../../herramientas/js/calculadora-ph.js"></script>
+
+  <script type="module" src="../../js/init-speed-insights.js"></script>
+  <script src="../../js/pwa-register.js"></script>
+  <script src="../../js/historial.js"></script>
+  <script src="../../js/compartir.js"></script>
+  <script src="../../js/copiar-resultado.js"></script>
+
+</body>
+</html>
