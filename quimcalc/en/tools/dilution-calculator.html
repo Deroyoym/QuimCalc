@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Consent Mode v2: set before any Google tag (AdSense and gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // EEA, UK and Switzerland: denied until Google's consent banner grants it (AdSense > Privacy & messaging)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
+    // Rest of the world: denied until the visitor accepts our own notice (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+  <!-- Google AdSense: site tag only, no ad units. Loads Google's certified consent banner -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>
+
+  <title>Dilution Calculator C1V1 = C2V2, with Examples | QuimCalc</title>
+  <meta name="description" content="Free C1V1 = C2V2 dilution calculator: leave one field empty and it solves for the unknown, with the dilution factor and the diluent volume to add.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quimcalc.com/en/tools/dilution-calculator.html">
+  <meta property="og:title" content="Dilution Calculator C1V1 = C2V2, with Examples | QuimCalc">
+  <meta property="og:description" content="Free C1V1 = C2V2 dilution calculator: leave one field empty and it solves for the unknown, with the dilution factor and the diluent volume to add.">
+  <meta property="og:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta property="og:site_name" content="QuimCalc">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dilution Calculator C1V1 = C2V2, with Examples | QuimCalc">
+  <meta name="twitter:description" content="Free C1V1 = C2V2 dilution calculator: leave one field empty and it solves for the unknown, with the dilution factor and the diluent volume to add.">
+  <meta name="twitter:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta name="author" content="QuimCalc">
+  <link rel="canonical" href="https://quimcalc.com/en/tools/dilution-calculator.html">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="es" href="https://quimcalc.com/herramientas/calculadora-diluciones.html">
+  <link rel="alternate" hreflang="en" href="https://quimcalc.com/en/tools/dilution-calculator.html">
+  <link rel="alternate" hreflang="x-default" href="https://quimcalc.com/herramientas/calculadora-diluciones.html">
+  <!-- /hreflang -->
+
+  <link rel="preload" href="../../styles.css" as="style">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="manifest" href="../../assets/site.webmanifest">
+  <meta name="theme-color" content="#1C2E22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QuimCalc">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "dateModified": "2026-12-17",
+    "name": "Dilution Calculator (C1V1 = C2V2)",
+    "description": "Solve the dilution equation C1V1 = C2V2 for any one unknown: initial concentration, volume to take, final concentration or final volume.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "url": "https://quimcalc.com/en/tools/dilution-calculator.html",
+    "featureList": [
+      "Solves for C1, V1, C2 or V2",
+      "Dilution factor",
+      "Volume of diluent to add",
+      "Works with any concentration unit"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0"
+    },
+    "provider": {
+      "@type": "Organization",
+      "name": "QuimCalc",
+      "url": "https://quimcalc.com/en/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "dateModified": "2026-12-17",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do the units have to be the same?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. C₁ and C₂ must be in the same concentration unit (both in mol/L, or both in mg/L, etc.). V₁ and V₂ must be in the same volume unit (both in mL, or both in L). The calculator does not convert units for you."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this equation work for any type of concentration?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, as long as the concentration is proportional to the amount of solute (molarity, normality, ppm, mg/L, % w/v). It does not apply directly to very concentrated solutions whose density changes significantly on dilution, such as 96 % sulfuric acid."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does dilution factor mean?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The dilution factor is the ratio V₂/V₁. If you take 10 mL and make it up to 100 mL, the factor is 10 (also written 1:10). The final concentration is always the initial concentration divided by that factor."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://quimcalc.com/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://quimcalc.com/en/index.html#tools"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Dilution calculator",
+        "item": "https://quimcalc.com/en/tools/dilution-calculator.html"
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Internal traffic: if this browser is flagged (localStorage quimcalc_interno = 1), GA4 sends no data -->
+  <script>
+    try {
+      if (localStorage.getItem('quimcalc_interno') === '1') {
+        window['ga-disable-G-JPQ3QTH9BN'] = true;
+      }
+    } catch (e) {}
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: defaults are set at the top of <head>
+    gtag('js', new Date());
+    gtag('config', 'G-JPQ3QTH9BN');
+  </script>
+  <script src="../../js/consent-banner.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header"></header>
+
+  <main class="pagina-herramienta">
+    <div class="contenedor">
+
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/en/">Home</a>
+        <span aria-hidden="true">›</span>
+        <a href="/en/#tools">Tools</a>
+        <span aria-hidden="true">›</span>
+        <span>Dilution calculator</span>
+      </nav>
+
+      <div class="pagina-herramienta__encabezado">
+        <h1 class="pagina-herramienta__titulo">Dilution Calculator: C₁V₁ = C₂V₂</h1>
+        <p class="pagina-herramienta__descripcion">
+          Fill in three of the four fields and leave empty the one you want to calculate. The tool solves for the unknown with C₁V₁ = C₂V₂.
+        </p>
+      </div>
+
+      <div class="calculadora" role="region" aria-label="Dilution calculator">
+
+        <div class="ejemplo-bloque" style="margin-bottom: var(--espacio-lg);">
+          <strong>How to use this calculator</strong>
+          <p>Enter the three values you know and leave <strong>empty</strong> the field you want to calculate. Then press "Calculate".</p>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="c1">C₁ — Initial concentration (stock solution)</label>
+          <input
+            type="number"
+            id="c1"
+            name="c1"
+            placeholder="Leave empty if it is the unknown"
+            min="0"
+            step="any"
+            aria-describedby="ayuda-c1"
+          >
+          <span class="ayuda" id="ayuda-c1">Concentration of the starting solution (any unit: M, ppm, mg/L, etc.)</span>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="v1">V₁ — Volume of stock solution to take</label>
+          <input
+            type="number"
+            id="v1"
+            name="v1"
+            placeholder="Leave empty if it is the unknown"
+            min="0"
+            step="any"
+            aria-describedby="ayuda-v1"
+          >
+          <span class="ayuda" id="ayuda-v1">Always use the same volume unit for V₁ and V₂ (e.g. both in mL)</span>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="c2">C₂ — Target final concentration</label>
+          <input
+            type="number"
+            id="c2"
+            name="c2"
+            placeholder="Leave empty if it is the unknown"
+            min="0"
+            step="any"
+          >
+          <span class="ayuda">Must be in the same unit as C₁</span>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="v2">V₂ — Target final volume</label>
+          <input
+            type="number"
+            id="v2"
+            name="v2"
+            placeholder="Leave empty if it is the unknown"
+            min="0"
+            step="any"
+          >
+          <span class="ayuda">Must be in the same unit as V₁</span>
+        </div>
+
+        <button id="btn-calcular" class="btn btn--primario" type="button">
+          Calculate →
+        </button>
+
+        <div id="resultado" class="resultado" role="alert" aria-live="polite">
+          <p class="resultado__etiqueta" id="resultado-etiqueta">Result</p>
+          <p class="resultado__valor"    id="resultado-valor">—</p>
+          <p class="resultado__formula"  id="resultado-formula"></p>
+        </div>
+
+      </div><!-- /calculadora -->
+
+      <section class="seccion-educativa" aria-labelledby="titulo-explicacion">
+
+        <h2 id="titulo-explicacion">What is C₁V₁ = C₂V₂?</h2>
+        <p>
+          The dilution equation states a simple principle: when you dilute a solution, <strong>the amount of solute does not change</strong>; only the volume of solvent increases. In other words, the moles of solute before and after the dilution are the same.
+        </p>
+        <p>
+          The formula has four variables: initial concentration (C₁), volume taken (V₁), final concentration (C₂) and final volume (V₂). If you know three of them, you can calculate the fourth.
+        </p>
+
+        <h2 id="titulo-ejemplo">Worked example</h2>
+        <div class="ejemplo-bloque">
+          <strong>Example: prepare 100 mL of 0.01 M HCl from 0.1 M HCl</strong>
+          <p><strong>Data:</strong> C₁ = 0.1 M · C₂ = 0.01 M · V₂ = 100 mL · V₁ = ?</p>
+          <p><strong>Calculation:</strong> V₁ = (C₂ × V₂) / C₁ = (0.01 × 100) / 0.1 = <strong>10 mL</strong></p>
+          <p><strong>Procedure:</strong> pipette 10 mL of the stock solution with a volumetric pipette into a 100 mL volumetric flask and dilute to the mark with deionized water.</p>
+        </div>
+
+        <p>
+          To start from a concentrated acid labeled in % w/w (37 % HCl, 96 % H<sub>2</sub>SO<sub>4</sub>), use the <a href="concentrated-acid-dilution-calculator.html">concentrated acid dilution calculator</a>, which takes the density into account. For a series of tubes, each made from the previous one, use the <a href="serial-dilution-calculator.html">serial dilution calculator</a>.
+        </p>
+
+        <h2 id="titulo-faq">Frequently asked questions</h2>
+
+        <div class="faq-item">
+          <h3>Do the units have to be the same?</h3>
+          <p>Yes. C₁ and C₂ must be in the same concentration unit (both in mol/L, or both in mg/L, etc.). V₁ and V₂ must be in the same volume unit (both in mL, or both in L). The calculator does not convert units for you.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Does this equation work for any type of concentration?</h3>
+          <p>Yes, as long as the concentration is proportional to the amount of solute (molarity, normality, ppm, mg/L, % w/v). It does not apply directly to very concentrated solutions whose density changes significantly on dilution, such as 96 % sulfuric acid.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>What does dilution factor mean?</h3>
+          <p>The dilution factor is the ratio V₂/V₁. If you take 10 mL and make it up to 100 mL, the factor is 10 (also written 1:10). The final concentration is always the initial concentration divided by that factor.</p>
+        </div>
+
+      </section>
+
+      <div class="bloque-blog-relacionado">
+        <p class="bloque-blog-relacionado__etiqueta">Related tools</p>
+        <ul class="otras-conversiones">
+          <li><a href="molarity-calculator.html">Molarity calculator</a>: how many grams to weigh for the stock solution, corrected for purity.</li>
+          <li><a href="serial-dilution-calculator.html">Serial dilution calculator</a>: a tube-by-tube table for 1:10, 1:5 or 1:2 series.</li>
+          <li><a href="ppm-to-mg-l-converter.html">ppm to mg/L converter</a>: when your standard is labeled in ppm.</li>
+        </ul>
+      </div>
+
+      <p class="ayuda">This calculator is also available <a href="../../herramientas/calculadora-diluciones.html" hreflang="es" lang="es">in Spanish</a>.</p>
+
+    </div>
+  </main>
+
+  <footer class="footer"></footer>
+
+  <script src="../../js/formato-numero.js"></script>
+  <script src="../../js/medicion.js"></script>
+  <script src="../../herramientas/js/diluciones.js"></script>
+  <script type="module" src="../../js/init-speed-insights.js"></script>
+  <script src="../../js/pwa-register.js"></script>
+  <script src="../../js/historial.js"></script>
+  <script src="../../js/compartir.js"></script>
+  <script src="../../js/copiar-resultado.js"></script>
+</body>
+</html>

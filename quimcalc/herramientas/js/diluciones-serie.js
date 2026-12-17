@@ -15,12 +15,54 @@
 
 document.addEventListener('DOMContentLoaded', function () {
 
-  function conComa(s) { return String(s).replace(/(\d)\.(\d)/g, '$1,$2'); }
+  /* Idioma de la página: la misma lógica sirve para /herramientas/ (es) y /en/tools/ (en) */
+  const EN = (document.documentElement.lang || '').slice(0, 2) === 'en';
+  const T = EN ? {
+    errC0: 'The initial concentration must be greater than zero.',
+    errFactor: 'The dilution factor must be greater than 1 (e.g. 10 for 1:10).',
+    errPasos: 'The number of steps must be a whole number from 1 to 20.',
+    errV: 'The final volume of each tube must be greater than zero.',
+    madre: 'Stock',
+    madreNota: 'Starting solution',
+    tubo: i => `Tube ${i}`,
+    etiqueta: (f, n) => `Series generated — Factor 1:${f} · ${n} steps`,
+    valor: n => `${n} dilutions`,
+    formula: (vt, vs) => `Transfer volume: ${vt} · Diluent volume: ${vs}`,
+    aria: 'Serial dilution table',
+    thTubo: 'Tube',
+    thConc: u => `Concentration (${u})`,
+    thFactor: 'Cumulative factor',
+    thTomar: 'Transfer',
+    thSolv: 'Add diluent',
+    error: 'Error'
+  } : {
+    errC0: 'La concentración inicial debe ser mayor a cero.',
+    errFactor: 'El factor de dilución debe ser mayor a 1 (ej: 10 para 1:10).',
+    errPasos: 'El número de pasos debe ser un entero entre 1 y 20.',
+    errV: 'El volumen final de cada tubo debe ser mayor a cero.',
+    madre: 'Madre',
+    madreNota: 'Solución de partida',
+    tubo: i => `Tubo ${i}`,
+    etiqueta: (f, n) => `Serie generada — Factor 1:${f} · ${n} pasos`,
+    valor: n => `${n} diluciones`,
+    formula: (vt, vs) => `Volumen de transferencia: ${vt} · Volumen de solvente: ${vs}`,
+    aria: 'Tabla de diluciones seriadas',
+    thTubo: 'Tubo',
+    thConc: u => `Concentración (${u})`,
+    thFactor: 'Factor acumulado',
+    thTomar: 'Tomar',
+    thSolv: 'Agregar solvente',
+    error: 'Error'
+  };
 
-  /* Factor acumulado: miles con espacio fino sin corte (no punto) y coma decimal */
+  /* Coma decimal para todo texto visible (en inglés, el número queda con punto) */
+  function conComa(s) { return EN ? String(s) : String(s).replace(/(\d)\.(\d)/g, '$1,$2'); }
+
+  /* Factor acumulado: en español, miles con espacio fino sin corte (no punto) y coma decimal;
+     en inglés, coma de miles y punto decimal */
   function fmtFactor(n) {
-    return n.toLocaleString('en-US', { maximumFractionDigits: 4 })
-      .replace(/,/g, '\u202F').replace('.', ',');
+    const s = n.toLocaleString('en-US', { maximumFractionDigits: 4 });
+    return EN ? s : s.replace(/,/g, '\u202F').replace('.', ',');
   }
 
   const inputConcInicial  = document.getElementById('conc-inicial');
@@ -44,10 +86,10 @@ document.addEventListener('DOMContentLoaded', function () {
     const unidad = selectUnidadConc.value;
 
     /* ── Validaciones ─────────────────────────────────────── */
-    if (isNaN(C0) || C0 <= 0)              { mostrarError('La concentración inicial debe ser mayor a cero.'); return; }
-    if (isNaN(factor) || factor <= 1)      { mostrarError('El factor de dilución debe ser mayor a 1 (ej: 10 para 1:10).'); return; }
-    if (!Number.isInteger(pasos) || pasos < 1 || pasos > 20) { mostrarError('El número de pasos debe ser un entero entre 1 y 20.'); return; }
-    if (isNaN(vFinal) || vFinal <= 0)      { mostrarError('El volumen final de cada tubo debe ser mayor a cero.'); return; }
+    if (isNaN(C0) || C0 <= 0)              { mostrarError(T.errC0); return; }
+    if (isNaN(factor) || factor <= 1)      { mostrarError(T.errFactor); return; }
+    if (!Number.isInteger(pasos) || pasos < 1 || pasos > 20) { mostrarError(T.errPasos); return; }
+    if (isNaN(vFinal) || vFinal <= 0)      { mostrarError(T.errV); return; }
 
     /* ── Cálculo de la serie ──────────────────────────────── */
     const vTransferencia = vFinal / factor;  /* Volumen que se pasa de un tubo al siguiente */
@@ -58,12 +100,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
     /* Fila 0: solución madre (punto de partida) */
     filas.push({
-      tubo:           'Madre',
+      tubo:           T.madre,
       concFinal:      C0,
       factorAcum:     1,
       vTransferencia: vTransferencia,
       vSolvente:      '—',
-      nota:           'Solución de partida'
+      nota:           T.madreNota
     });
 
     /* Filas 1 a N: cada paso de dilución */
@@ -71,7 +113,7 @@ document.addEventListener('DOMContentLoaded', function () {
     for (let i = 1; i <= pasos; i++) {
       concActual = concActual / factor;
       filas.push({
-        tubo:           `Tubo ${i}`,
+        tubo:           T.tubo(i),
         concFinal:      concActual,
         factorAcum:     Math.pow(factor, i),
         vTransferencia: i < pasos ? vTransferencia : '—', /* El último tubo no transfiere */
@@ -90,27 +132,27 @@ document.addEventListener('DOMContentLoaded', function () {
 
     /* Mostramos el resumen en el bloque de resultado */
     bloqueResultado.classList.remove('resultado--error');
-    etiquetaResultado.textContent = conComa(`Serie generada — Factor 1:${factor} · ${filas.length - 1} pasos`);
-    valorResultado.textContent    = `${filas.length - 1} diluciones`;
+    etiquetaResultado.textContent = conComa(T.etiqueta(factor, filas.length - 1));
+    valorResultado.textContent    = T.valor(filas.length - 1);
     formulaResultado.textContent  = conComa(
-      `Volumen de transferencia: ${QCFormato.volumen(vTransf, 4)} · Volumen de solvente: ${QCFormato.volumen(vSolv, 4)}`);
+      T.formula(QCFormato.volumen(vTransf, 4), QCFormato.volumen(vSolv, 4)));
     bloqueResultado.classList.add('visible');
 
     /* Construimos la tabla */
     const tabla = document.createElement('table');
     tabla.className  = 'tabla-serie';
     tabla.setAttribute('role', 'table');
-    tabla.setAttribute('aria-label', 'Tabla de diluciones seriadas');
+    tabla.setAttribute('aria-label', T.aria);
 
     /* Encabezados */
     tabla.innerHTML = `
       <thead>
         <tr>
-          <th scope="col">Tubo</th>
-          <th scope="col">Concentración (${unidad})</th>
-          <th scope="col">Factor acumulado</th>
-          <th scope="col">Tomar</th>
-          <th scope="col">Agregar solvente</th>
+          <th scope="col">${T.thTubo}</th>
+          <th scope="col">${T.thConc(unidad)}</th>
+          <th scope="col">${T.thFactor}</th>
+          <th scope="col">${T.thTomar}</th>
+          <th scope="col">${T.thSolv}</th>
         </tr>
       </thead>
       <tbody></tbody>
@@ -156,7 +198,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function mostrarError(mensaje) {
     mensaje = conComa(mensaje);
     bloqueResultado.classList.add('resultado--error');
-    etiquetaResultado.textContent = 'Error';
+    etiquetaResultado.textContent = T.error;
     valorResultado.textContent    = mensaje;
     formulaResultado.textContent  = '';
     bloqueResultado.classList.add('visible');

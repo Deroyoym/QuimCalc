@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Consent Mode v2: set before any Google tag (AdSense and gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // EEA, UK and Switzerland: denied until Google's consent banner grants it (AdSense > Privacy & messaging)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
+    // Rest of the world: denied until the visitor accepts our own notice (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+  <!-- Google AdSense: site tag only, no ad units. Loads Google's certified consent banner -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>
+
+  <title>ppm to mg/L Converter (and Back) with Density | QuimCalc</title>
+  <meta name="description" content="In water, 1 ppm = 1 mg/L. Convert ppm to mg/L and mg/L to ppm as you type, with a density correction and equivalents in %, g/L, mg/mL and ppb.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quimcalc.com/en/tools/ppm-to-mg-l-converter.html">
+  <meta property="og:title" content="ppm to mg/L Converter (and Back) with Density | QuimCalc">
+  <meta property="og:description" content="In water, 1 ppm = 1 mg/L. Convert ppm to mg/L and mg/L to ppm as you type, with a density correction and equivalents in %, g/L, mg/mL and ppb.">
+  <meta property="og:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta property="og:site_name" content="QuimCalc">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ppm to mg/L Converter (and Back) with Density | QuimCalc">
+  <meta name="twitter:description" content="In water, 1 ppm = 1 mg/L. Convert ppm to mg/L and mg/L to ppm as you type, with a density correction and equivalents in %, g/L, mg/mL and ppb.">
+  <meta name="twitter:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta name="author" content="QuimCalc">
+  <link rel="canonical" href="https://quimcalc.com/en/tools/ppm-to-mg-l-converter.html">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="es" href="https://quimcalc.com/herramientas/conversor-ppm-mgl.html">
+  <link rel="alternate" hreflang="en" href="https://quimcalc.com/en/tools/ppm-to-mg-l-converter.html">
+  <link rel="alternate" hreflang="x-default" href="https://quimcalc.com/herramientas/conversor-ppm-mgl.html">
+  <!-- /hreflang -->
+
+  <link rel="preload" href="../../styles.css" as="style">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="manifest" href="../../assets/site.webmanifest">
+  <meta name="theme-color" content="#1C2E22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QuimCalc">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "dateModified": "2026-12-17",
+    "name": "ppm to mg/L Converter",
+    "description": "Convert ppm to mg/L and mg/L to ppm with a density correction, and get the equivalents in %, mg/mL, g/L, µg/mL and ppb.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "url": "https://quimcalc.com/en/tools/ppm-to-mg-l-converter.html",
+    "featureList": [
+      "ppm to mg/L and mg/L to ppm",
+      "Density correction for non-aqueous or concentrated solutions",
+      "Equivalents in %, g/L, mg/mL, µg/mL and ppb",
+      "Converts as you type"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0"
+    },
+    "provider": {
+      "@type": "Organization",
+      "name": "QuimCalc",
+      "url": "https://quimcalc.com/en/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "dateModified": "2026-12-17",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is ppm the same as mg/L?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, in water and dilute aqueous solutions: 1 ppm = 1 mg/L, because a liter of water weighs almost exactly 1 kg. It is not the same when the density is far from 1 g/mL (concentrated solutions, organic solvents), in solids, where ppm means mg/kg, or in gases, where ppm usually means ppmv (volume/volume). In those cases, use mg/L = ppm × density (g/mL)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I convert ppm to percent?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Divide by 10,000, because 1 % equals 10,000 ppm. For example, 2,500 ppm = 0.25 %. If the ppm are mass/mass, the result is % w/w; in dilute water it matches the % w/v."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I convert ppm to mg/mL?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In aqueous solutions, divide by 1,000: 500 ppm = 500 mg/L = 0.5 mg/mL. If the density is not 1 g/mL, first convert to mg/L by multiplying the ppm by the density, then divide by 1,000."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many mg is 1 ppm?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It depends on the amount of sample: 1 ppm is 1 mg per kilogram of sample, which in water equals 1 mg per liter. For example, 250 mL of water with 1 ppm of a solute contains 0.25 mg of that solute."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is one part per million in mg/L?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "One part per million is one unit of solute per million units of sample. A million milligrams of water is 1 kg, which takes up practically 1 L; that is why, in water, 1 part per million equals 1 mg/L."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://quimcalc.com/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://quimcalc.com/en/index.html#tools"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "ppm to mg/L converter",
+        "item": "https://quimcalc.com/en/tools/ppm-to-mg-l-converter.html"
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Internal traffic: if this browser is flagged (localStorage quimcalc_interno = 1), GA4 sends no data -->
+  <script>
+    try {
+      if (localStorage.getItem('quimcalc_interno') === '1') {
+        window['ga-disable-G-JPQ3QTH9BN'] = true;
+      }
+    } catch (e) {}
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: defaults are set at the top of <head>
+    gtag('js', new Date());
+    gtag('config', 'G-JPQ3QTH9BN');
+  </script>
+  <script src="../../js/consent-banner.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header"></header>
+
+  <main class="pagina-herramienta">
+    <div class="contenedor">
+
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/en/">Home</a>
+        <span aria-hidden="true">›</span>
+        <a href="/en/#tools">Tools</a>
+        <span aria-hidden="true">›</span>
+        <span>ppm to mg/L converter</span>
+      </nav>
+
+      <div class="pagina-herramienta__encabezado">
+        <h1 class="pagina-herramienta__titulo">ppm to mg/L Converter (and mg/L to ppm)</h1>
+        <p class="pagina-herramienta__descripcion">
+          This calculator converts ppm to mg/L and mg/L to ppm as you type, corrects for density when the solution is not water, and gives the equivalents in %, mg/mL, g/L, µg/mL and ppb. To go from molarity to normality, use the <a href="normality-calculator.html">normality calculator</a>.
+        </p>
+      </div>
+
+      <div class="respuesta-rapida" role="note">
+        <strong>Quick answer:</strong> in water and dilute solutions, <strong>1 ppm = 1 mg/L</strong>. It only changes when the density moves away from 1 g/mL.
+      </div>
+
+      <div class="calculadora" role="region" aria-label="Unit converter">
+
+        <div id="panel-ppm">
+          <div class="campo-grupo">
+            <label for="dir-ppm">Conversion direction</label>
+            <select id="dir-ppm" name="dir-ppm">
+              <option value="ppm-a-mgl">ppm → mg/L</option>
+              <option value="mgl-a-ppm">mg/L → ppm</option>
+            </select>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="valor-ppm">Value to convert</label>
+            <input
+              type="number"
+              id="valor-ppm"
+              name="valor-ppm"
+              placeholder="e.g. 50"
+              min="0"
+              step="any"
+              aria-describedby="ayuda-ppm"
+            >
+            <span class="ayuda" id="ayuda-ppm">In water and dilute solutions 1 ppm = 1 mg/L. The result also shows %, mg/mL, g/L, µg/mL and ppb.</span>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="densidad-ppm">Solution density (g/mL)</label>
+            <input
+              type="number"
+              id="densidad-ppm"
+              name="densidad-ppm"
+              value="1"
+              min="0"
+              step="0.001"
+              aria-describedby="ayuda-densidad-ppm"
+            >
+            <span class="ayuda" id="ayuda-densidad-ppm">Leave it at 1 for dilute aqueous solutions. Change it only for concentrated solutions or non-aqueous solvents.</span>
+          </div>
+        </div>
+
+        <button id="btn-calcular" class="btn btn--primario" type="button">
+          Convert →
+        </button>
+
+        <div id="resultado" class="resultado" role="alert" aria-live="polite">
+          <p class="resultado__etiqueta" id="resultado-etiqueta">Result</p>
+          <p class="resultado__valor"    id="resultado-valor">—</p>
+          <p class="resultado__formula"  id="resultado-formula"></p>
+          <ul class="resultado__equivalencias" id="resultado-equivalencias" aria-label="Equivalents of the result" hidden></ul>
+        </div>
+
+      </div><!-- /calculadora -->
+
+      <section class="seccion-educativa" aria-labelledby="titulo-ppm-mgl">
+
+        <h2 id="titulo-ppm-mgl">Is ppm the same as mg/L?</h2>
+        <p>
+          <strong>Yes, in water and dilute aqueous solutions: 1 ppm = 1 mg/L.</strong> ppm is mass/mass (mg of solute per kg of sample) and mg/L is mass/volume; they match because a liter of water weighs practically 1 kg (density ≈ 1 g/mL).
+        </p>
+        <p>The equivalence <strong>no longer holds</strong> when:</p>
+        <ul>
+          <li><strong>The density is not 1 g/mL:</strong> concentrated solutions (brines, concentrated acids) or organic solvents such as ethanol (0.79 g/mL).</li>
+          <li><strong>The sample is a solid:</strong> in soils, foods or powders, ppm means mg/kg, and converting it to mg/L makes no sense.</li>
+          <li><strong>The sample is a gas:</strong> in air, ppm usually means ppmv (volume/volume), which is converted to mg/m³ with the molar mass and the temperature.</li>
+        </ul>
+
+        <div class="conversion-formula" role="note" aria-label="ppm to mg/L conversion formula with density">
+          <p class="conversion-formula__ecuacion">mg/L = ppm × density (g/mL)</p>
+          <p class="conversion-formula__ecuacion">ppm = mg/L ÷ density (g/mL)</p>
+          <p class="conversion-formula__nota">With density = 1 g/mL (water) the number does not change: 1 ppm = 1 mg/L.</p>
+        </div>
+
+        <h2>1 ppm conversion table</h2>
+        <p>Valid for dilute aqueous solutions (density ≈ 1 g/mL):</p>
+        <div class="tabla-wrapper">
+          <table class="tabla-referencia tabla-referencia--compacta">
+            <thead>
+              <tr><th scope="col">Unit</th><th scope="col">1 ppm equals</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>mg/L</td><td>1</td></tr>
+              <tr><td>µg/mL</td><td>1</td></tr>
+              <tr><td>mg/mL</td><td>0.001</td></tr>
+              <tr><td>g/L</td><td>0.001</td></tr>
+              <tr><td>% (w/w or w/v)</td><td>0.0001</td></tr>
+              <tr><td>ppb (µg/L)</td><td>1,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Handy shortcuts: from ppm to %, divide by 10,000; from ppm to mg/mL or g/L, divide by 1,000; from ppm to ppb, multiply by 1,000.
+        </p>
+
+        <h2>Worked lab examples</h2>
+        <div class="ejemplo-bloque">
+          <strong>Residual chlorine in drinking water</strong>
+          <p>A sample contains 1.5 ppm of free chlorine. How many mg of chlorine are in a 250 mL glass?</p>
+          <p><strong>Result:</strong> 1.5 ppm = 1.5 mg/L → 1.5 mg/L × 0.250 L = <strong>0.375 mg</strong> of chlorine.</p>
+        </div>
+        <div class="ejemplo-bloque">
+          <strong>Metal in a saline effluent (density 1.02 g/mL)</strong>
+          <p>The lab reports 4.08 mg/L of zinc and the discharge permit is written in ppm. How many ppm is that?</p>
+          <p><strong>Result:</strong> ppm = 4.08 mg/L ÷ 1.02 g/mL = <strong>4.00 ppm</strong>. Without the density correction you would report 4.08 ppm, 2 % too high.</p>
+        </div>
+        <div class="ejemplo-bloque">
+          <strong>Water in ethanol (density 0.79 g/mL)</strong>
+          <p>An ethanol contains 50 ppm of water (w/w). How many mg of water are there per liter?</p>
+          <p><strong>Result:</strong> mg/L = 50 ppm × 0.79 g/mL = <strong>39.5 mg/L</strong>. Here ppm and mg/L are <em>not</em> the same.</p>
+        </div>
+        <div class="ejemplo-bloque">
+          <strong>Standard for a calibration curve</strong>
+          <p>You have a 1,000 ppm stock standard and need 100 mL of a 5 ppm working standard. How much stock do you pipette?</p>
+          <p><strong>Result:</strong> C₁ × V₁ = C₂ × V₂ → V₁ = 5 ppm × 100 mL ÷ 1,000 ppm = <strong>0.5 mL</strong>, made up to 100 mL with water.</p>
+        </div>
+        <p>
+          Need to go from molarity to normality or calculate an equivalent weight? Use the <a href="normality-calculator.html">normality calculator</a>, which includes the equivalence factors of 15 reagents.
+        </p>
+
+        <h2>Frequently asked questions</h2>
+
+        <div class="faq-item">
+          <h3>Is ppm the same as mg/L?</h3>
+          <p>Yes, in water and dilute aqueous solutions: 1 ppm = 1 mg/L, because a liter of water weighs almost exactly 1 kg. It is not the same when the density is far from 1 g/mL (concentrated solutions, organic solvents), in solids, where ppm means mg/kg, or in gases, where ppm usually means ppmv (volume/volume). In those cases, use mg/L = ppm × density (g/mL).</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>How do I convert ppm to percent?</h3>
+          <p>Divide by 10,000, because 1 % equals 10,000 ppm. For example, 2,500 ppm = 0.25 %. If the ppm are mass/mass, the result is % w/w; in dilute water it matches the % w/v.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>How do I convert ppm to mg/mL?</h3>
+          <p>In aqueous solutions, divide by 1,000: 500 ppm = 500 mg/L = 0.5 mg/mL. If the density is not 1 g/mL, first convert to mg/L by multiplying the ppm by the density, then divide by 1,000.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>How many mg is 1 ppm?</h3>
+          <p>It depends on the amount of sample: 1 ppm is 1 mg per kilogram of sample, which in water equals 1 mg per liter. For example, 250 mL of water with 1 ppm of a solute contains 0.25 mg of that solute.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>What is one part per million in mg/L?</h3>
+          <p>One part per million is one unit of solute per million units of sample. A million milligrams of water is 1 kg, which takes up practically 1 L; that is why, in water, 1 part per million equals 1 mg/L.</p>
+        </div>
+
+        <h2>Other conversions</h2>
+        <ul class="otras-conversiones">
+          <li><a href="concentration-converter.html">Concentration converter</a>: convert between mol/L, mmol/L, g/L, mg/dL and other units with the molar mass.</li>
+          <li><a href="percent-concentration-calculator.html">Percent concentration calculator (% w/w, % w/v and % v/v)</a>: calculate or prepare solutions in percent (and convert % w/v to g/L).</li>
+          <li><a href="dilution-calculator.html">Dilution calculator C₁V₁ = C₂V₂</a>: prepare a dilute working standard from a stock standard.</li>
+          <li><a href="calibration-curve-calculator.html">Calibration curve calculator</a>: get the line and R² and interpolate your samples.</li>
+        </ul>
+
+      </section>
+
+      <p class="ayuda">This calculator is also available <a href="../../herramientas/conversor-ppm-mgl.html" hreflang="es" lang="es">in Spanish</a>.</p>
+
+    </div>
+  </main>
+
+  <footer class="footer"></footer>
+
+  <script src="../../js/formato-numero.js"></script>
+  <script src="../../js/medicion.js"></script>
+  <script src="../../herramientas/js/conversor.js"></script>
+  <script type="module" src="../../js/init-speed-insights.js"></script>
+  <script src="../../js/pwa-register.js"></script>
+  <script src="../../js/historial.js"></script>
+  <script src="../../js/compartir.js"></script>
+  <script src="../../js/copiar-resultado.js"></script>
+</body>
+</html>

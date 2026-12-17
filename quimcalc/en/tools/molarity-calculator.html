@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Consent Mode v2: set before any Google tag (AdSense and gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // EEA, UK and Switzerland: denied until Google's consent banner grants it (AdSense > Privacy & messaging)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
+    // Rest of the world: denied until the visitor accepts our own notice (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+  <!-- Google AdSense: site tag only, no ad units. Loads Google's certified consent banner -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>
+
+  <title>Molarity Calculator: Mass to Weigh with Purity | QuimCalc</title>
+  <meta name="description" content="Find how many grams to weigh for a molar solution, corrected for reagent purity. Molarity formula M = n/V, worked examples and common mistakes.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quimcalc.com/en/tools/molarity-calculator.html">
+  <meta property="og:title" content="Molarity Calculator: Mass to Weigh with Purity | QuimCalc">
+  <meta property="og:description" content="Find how many grams to weigh for a molar solution, corrected for reagent purity. Molarity formula M = n/V, worked examples and common mistakes.">
+  <meta property="og:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta property="og:site_name" content="QuimCalc">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Molarity Calculator: Mass to Weigh with Purity | QuimCalc">
+  <meta name="twitter:description" content="Find how many grams to weigh for a molar solution, corrected for reagent purity. Molarity formula M = n/V, worked examples and common mistakes.">
+  <meta name="twitter:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta name="author" content="QuimCalc">
+  <link rel="canonical" href="https://quimcalc.com/en/tools/molarity-calculator.html">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="es" href="https://quimcalc.com/herramientas/calculadora-molaridad.html">
+  <link rel="alternate" hreflang="en" href="https://quimcalc.com/en/tools/molarity-calculator.html">
+  <link rel="alternate" hreflang="x-default" href="https://quimcalc.com/herramientas/calculadora-molaridad.html">
+  <!-- /hreflang -->
+
+  <link rel="preload" href="../../styles.css" as="style">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="manifest" href="../../assets/site.webmanifest">
+  <meta name="theme-color" content="#1C2E22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QuimCalc">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "dateModified": "2026-12-17",
+    "name": "Molarity Calculator",
+    "description": "Calculate the mass of solute to weigh for a solution of given molarity and volume, corrected for reagent purity.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "url": "https://quimcalc.com/en/tools/molarity-calculator.html",
+    "featureList": [
+      "Mass of solute from molarity, volume and molar mass",
+      "Correction for reagent purity",
+      "Volume in mL or L",
+      "Instant result, no sign-up"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0"
+    },
+    "provider": {
+      "@type": "Organization",
+      "name": "QuimCalc",
+      "url": "https://quimcalc.com/en/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "dateModified": "2026-12-17",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What if I don't know the molar mass of the reagent?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The molar mass (or molecular weight) is printed on the reagent bottle and on the supplier's product page. You can also find it in the safety data sheet (SDS), or calculate it by adding up the atomic masses in the formula with a periodic table or the molar mass calculator."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does the result change so much if I change the purity from 100 % to 98 %?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It looks like a small difference, but it matters in chemical analysis. Dividing by 0.98 instead of 1.00 raises the required mass by 2 %. For high-accuracy solutions, such as calibration standards, using the right purity avoids a systematic error in every analysis that follows."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you calculate molarity from grams?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "First convert grams of solute to moles by dividing by the molar mass (n = m / MM). Then divide by the volume of solution in liters (M = n / V). For example, 4.00 g of NaOH (40.00 g/mol) is 0.100 mol; dissolved and made up to 250.0 mL, it gives a 0.400 M solution."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does a 1 M solution mean?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It contains 1 mole of solute per liter of solution. For NaCl (58.44 g/mol), you weigh out 58.44 g of salt, dissolve it and make up to 1 L in a volumetric flask. It is not the same as adding 1 L of water: what counts is the volume of the final solution, not the volume of solvent."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between molarity and molality?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Molarity (M) is moles of solute per liter of solution; molality (m) is moles of solute per kilogram of solvent. Volume changes with temperature and mass does not, so molality is temperature-independent and is used for colligative properties. Analytical chemistry almost always works with molarity."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you convert molarity to g/L?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Multiply the molarity by the molar mass of the solute: g/L = M × MM. A 0.1 M NaOH solution (40.00 g/mol) contains 4.00 g/L. To go from g/L to molarity, divide by the molar mass. The concentration converter does this conversion instantly."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does molarity change with temperature?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, slightly. Molarity depends on the volume of the solution, and that volume increases as the liquid warms up. That is why volumetric glassware is calibrated at 20 °C and critical methods state the working temperature."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which molar mass do I use if the reagent is a hydrate?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The molar mass of the whole hydrate, including the water of crystallization. For Na₂SO₄·10H₂O (sodium sulfate decahydrate) use 322.19 g/mol, not the 142.04 g/mol of anhydrous Na₂SO₄. The water is part of the mass you weigh, so it has to be in the calculation. The solution from a solid calculator is handy for this case."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://quimcalc.com/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://quimcalc.com/en/index.html#tools"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Molarity calculator",
+        "item": "https://quimcalc.com/en/tools/molarity-calculator.html"
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Internal traffic: if this browser is flagged (localStorage quimcalc_interno = 1), GA4 sends no data -->
+  <script>
+    try {
+      if (localStorage.getItem('quimcalc_interno') === '1') {
+        window['ga-disable-G-JPQ3QTH9BN'] = true;
+      }
+    } catch (e) {}
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: defaults are set at the top of <head>
+    gtag('js', new Date());
+    gtag('config', 'G-JPQ3QTH9BN');
+  </script>
+  <script src="../../js/consent-banner.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header"></header>
+
+  <main class="pagina-herramienta">
+    <div class="contenedor">
+
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/en/">Home</a>
+        <span aria-hidden="true">›</span>
+        <a href="/en/#tools">Tools</a>
+        <span aria-hidden="true">›</span>
+        <span>Molarity calculator</span>
+      </nav>
+
+      <div class="pagina-herramienta__encabezado">
+        <h1 class="pagina-herramienta__titulo">Molarity Calculator: How Much to Weigh</h1>
+        <p class="pagina-herramienta__descripcion">
+          Enter the target molarity, the final volume, the molar mass and the purity of the reagent to find how many grams to weigh out.
+        </p>
+      </div>
+
+      <div class="calculadora" role="region" aria-label="Molarity calculator">
+
+        <div class="campo-grupo">
+          <label for="molaridad">Target concentration (mol/L)</label>
+          <input
+            type="number"
+            id="molaridad"
+            name="molaridad"
+            placeholder="e.g. 0.1"
+            min="0"
+            step="any"
+            aria-describedby="ayuda-molaridad"
+          >
+          <span class="ayuda" id="ayuda-molaridad">The final molarity you need (M)</span>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="volumen">Final volume</label>
+          <div class="campo-fila">
+            <input
+              type="number"
+              id="volumen"
+              name="volumen"
+              placeholder="e.g. 500"
+              min="0"
+              step="any"
+            >
+            <select id="unidad-volumen" name="unidad-volumen" aria-label="Volume unit">
+              <option value="mL">mL</option>
+              <option value="L">L</option>
+            </select>
+          </div>
+          <span class="ayuda">Volume of solution you need to prepare</span>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="peso-molecular">Molar mass of the solute (g/mol)</label>
+          <input
+            type="number"
+            id="peso-molecular"
+            name="peso-molecular"
+            placeholder="e.g. 40.00 (NaOH)"
+            min="0"
+            step="any"
+          >
+          <span class="ayuda">Check the reagent label, or work it out with the <a href="molar-mass-calculator.html">molar mass calculator</a></span>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="pureza">Reagent purity (% w/w)</label>
+          <input
+            type="number"
+            id="pureza"
+            name="pureza"
+            placeholder="e.g. 98"
+            min="1"
+            max="100"
+            step="any"
+            value="100"
+          >
+          <span class="ayuda">If the reagent is 100 % pure, keep the default value</span>
+        </div>
+
+        <button id="btn-calcular" class="btn btn--primario" type="button">
+          Calculate mass →
+        </button>
+
+        <div id="resultado" class="resultado" role="alert" aria-live="polite">
+          <p class="resultado__etiqueta" id="resultado-etiqueta">Result</p>
+          <p class="resultado__valor"    id="resultado-valor">—</p>
+          <p class="resultado__formula"  id="resultado-formula"></p>
+        </div>
+
+      </div><!-- /calculadora -->
+
+      <section class="seccion-educativa" aria-labelledby="definicion">
+
+        <h2 id="definicion">What is molarity?</h2>
+        <p>
+          <strong>Molarity</strong>, or molar concentration (symbol M), tells you how many <strong>moles of solute</strong> are dissolved in one liter of solution: M = n / V. It is the most widely used concentration unit in analytical chemistry, biochemistry and industrial processes, because it links the amount of substance directly to volumes you can measure.
+        </p>
+        <p>
+          Its usual unit is <strong>mol/L</strong>, accepted for use with the SI (the coherent SI unit is mol/m³). In the lab you simply say "molar" and write M: a 0.1 M NaOH solution contains 0.1 mol of sodium hydroxide in every liter of solution.
+        </p>
+
+        <div class="post-formula" role="note" aria-label="Molarity formula">
+          M = n / V
+          <br>
+          where M = molarity (mol/L); n = moles of solute (mol); V = volume of solution (L)
+        </div>
+
+        <h2 id="calcular-molaridad">How to calculate molarity from grams</h2>
+        <p>
+          If you know the mass of solute you weighed, first convert it to moles by dividing by the molar mass (MM), then divide by the volume of solution in liters:
+        </p>
+
+        <div class="post-formula" role="note" aria-label="Molarity from mass formula">
+          M = m / (MM × V)
+          <br>
+          where m = mass of solute (g); MM = molar mass (g/mol); V = volume of solution (L)
+        </div>
+
+        <div class="ejemplo-bloque">
+          <b>Example: 4.00 g of NaOH made up to 250.0 mL</b>
+          <p>n = 4.00 g / 40.00 g/mol = 0.100 mol</p>
+          <p>M = 0.100 mol / 0.2500 L = <b>0.400 M</b></p>
+        </div>
+
+        <p>
+          To get the molar mass of any compound from its formula, use the <a href="molar-mass-calculator.html">molar mass calculator</a>.
+        </p>
+
+        <h2 id="calcular-masa">How do you calculate how much to weigh?</h2>
+        <p>
+          In practice, what you need to know is not how many moles you need (a balance does not read moles) but <strong>how many grams</strong> to weigh out. To go from moles to grams, use the molar mass (MM, also called molecular weight) of the compound:
+        </p>
+
+        <div class="post-formula" role="note" aria-label="Mass to weigh formula">
+          mass (g) = M × V (L) × MM
+          <br>
+          Corrected for purity: mass (g) = (M × V (L) × MM) / (purity / 100)
+        </div>
+
+        <p>
+          The purity factor matters because lab reagents are almost never 100 % pure. NaOH at 97 % means the other 3 % is sodium carbonate, water or other impurities. If you do not correct for purity, you weigh less active reagent than you need and the actual concentration ends up lower than the nominal one.
+        </p>
+
+        <div class="ejemplo-bloque">
+          <b>Example 1: 0.1000 M NaOH in 500.0 mL, purity 97 %</b>
+          <p>Data: M = 0.1000 mol/L · V = 500.0 mL = 0.5000 L · MM(NaOH) = 40.00 g/mol · purity = 97 %</p>
+          <p>mass = (0.1000 × 0.5000 × 40.00) / (97/100) = 2.000 / 0.97 = <b>2.0619 g</b></p>
+          <p>Procedure: weigh out 2.0619 g of NaOH, dissolve it in deionized water and make up to the mark in a 500 mL volumetric flask. NaOH is not a primary standard (it picks up water and CO<sub>2</sub> from the air), so the solution must be <a href="titrant-standardization-calculator.html">standardized against potassium hydrogen phthalate (KHP)</a> to find its actual concentration.</p>
+        </div>
+
+        <p>
+          This is exactly the calculation the molarity calculator does, purity correction included, so you can use it to check your result or to prepare any other volume.
+        </p>
+
+        <div class="ejemplo-bloque">
+          <b>Example 2: 0.05000 M H<sub>2</sub>SO<sub>4</sub> in 1.000 L, purity 98 %</b>
+          <p>Data: M = 0.05000 mol/L · V = 1.000 L · MM(H<sub>2</sub>SO<sub>4</sub>) = 98.07 g/mol · purity = 98 %</p>
+          <p>mass = (0.05000 × 1.000 × 98.07) / (98/100) = 4.9035 / 0.98 = <b>5.004 g</b></p>
+          <p>Concentrated sulfuric acid is a dense liquid (density 1.84 g/mL), so in practice you measure it by volume instead of weighing it: 5.004 g ÷ 1.84 g/mL ≈ <b>2.72 mL</b>. For this case, the <a href="concentrated-acid-dilution-calculator.html">concentrated acid dilution calculator</a> works directly with the % w/w and the density. As with NaOH, standardize the resulting solution before you use it.</p>
+          <p><b>Safety:</b> always add acid to water. Put water in the flask first and add the acid slowly, swirling, in a fume hood: the dilution releases a lot of heat.</p>
+        </div>
+
+        <h2 id="diferencias">Molarity vs. other concentration units</h2>
+        <p>
+          Molarity is not the only way to express concentration. Depending on the context, the lab also uses:
+        </p>
+        <ul>
+          <li><strong>Normality (N):</strong> equivalents per liter; it accounts for reacting capacity. For HCl, 1 M = 1 N; for H<sub>2</sub>SO<sub>4</sub>, 1 M = 2 N in acid-base reactions (when both protons react). IUPAC considers it obsolete, but many pharmacopeial and standard methods still use it. Convert between M and N with the <a href="normality-calculator.html">normality calculator</a>.</li>
+          <li><strong>% w/v:</strong> grams of solute per 100 mL of solution. Common for buffers and general-purpose reagents.</li>
+          <li><strong>% w/w:</strong> grams of solute per 100 g of solution. Suppliers use it for concentrated acids (37 % HCl, 98 % H<sub>2</sub>SO<sub>4</sub>). See the <a href="percent-concentration-calculator.html">percent concentration calculator (% w/w, % w/v and % v/v)</a>.</li>
+          <li><strong>ppm:</strong> a mass fraction (mg/kg). In dilute aqueous solutions it is roughly equal to mg/L, and it is used for very low concentrations, such as in water and environmental analysis. See the <a href="ppm-to-mg-l-converter.html">ppm to mg/L converter</a>.</li>
+          <li><strong>Molality (m):</strong> moles of solute per kilogram of solvent. It does not depend on temperature, which is why it is used for colligative properties.</li>
+        </ul>
+        <p>
+          The advantage of molarity over percentages is that it makes stoichiometry easy: when you mix reagents, moles relate directly to the coefficients of the chemical equation, with no extra conversions.
+        </p>
+
+        <h2 id="errores">Common mistakes when preparing molar solutions</h2>
+
+        <h3>1. Adding volumes of water instead of making up to the mark</h3>
+        <p>
+          The most frequent mistake is to dissolve the reagent in 400 mL of water in a beaker and then add 100 mL more to "reach" 500 mL. Dissolving the reagent changes the volume. The right way is to dissolve it in less water and then <strong>dilute to the mark</strong> in a volumetric flask, adding water until the bottom of the meniscus sits on the line.
+        </p>
+
+        <h3>2. Not correcting for purity</h3>
+        <p>
+          Reagent purity is essential in analytical work. Analytical-grade NaOH is typically 97 to 99 % pure, depending on the lot. If you prepare a 0.1 M solution without correcting for 97 % purity, the actual concentration will be 0.097 M, and that 3 % error carries over into every analysis that uses the solution.
+        </p>
+
+        <h3>3. Not letting the solution cool before making up to volume</h3>
+        <p>
+          Some reagents, such as NaOH, release heat when they dissolve. If you make up to the mark while the solution is warm, the volume shrinks as it cools and the actual concentration ends up higher than the nominal one. Wait until the solution is at room temperature.
+        </p>
+
+        <h3>4. Confusing volume of solvent with volume of solution</h3>
+        <p>
+          M = n / V uses the <em>total volume of solution</em>, not the volume of water you add. If the final solution must be 500 mL, use a 500 mL volumetric flask, however much water you used to dissolve the solid.
+        </p>
+
+        <h2 id="titulo-faq">Frequently asked questions</h2>
+
+        <div class="faq-item">
+          <h3>What if I don't know the molar mass of the reagent?</h3>
+          <p>The molar mass (or molecular weight) is printed on the reagent bottle and on the supplier's product page. You can also find it in the safety data sheet (SDS), or calculate it by adding up the atomic masses in the formula with a periodic table or the <a href="molar-mass-calculator.html">molar mass calculator</a>.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Why does the result change so much if I change the purity from 100 % to 98 %?</h3>
+          <p>It looks like a small difference, but it matters in chemical analysis. Dividing by 0.98 instead of 1.00 raises the required mass by 2 %. For high-accuracy solutions, such as calibration standards, using the right purity avoids a systematic error in every analysis that follows.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>How do you calculate molarity from grams?</h3>
+          <p>First convert grams of solute to moles by dividing by the molar mass (n = m / MM). Then divide by the volume of solution in liters (M = n / V). For example, 4.00 g of NaOH (40.00 g/mol) is 0.100 mol; dissolved and made up to 250.0 mL, it gives a 0.400 M solution.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>What does a 1 M solution mean?</h3>
+          <p>It contains 1 mole of solute per liter of solution. For NaCl (58.44 g/mol), you weigh out 58.44 g of salt, dissolve it and make up to 1 L in a volumetric flask. It is not the same as adding 1 L of water: what counts is the volume of the final solution, not the volume of solvent.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>What is the difference between molarity and molality?</h3>
+          <p>Molarity (M) is moles of solute per liter of solution; molality (m) is moles of solute per kilogram of solvent. Volume changes with temperature and mass does not, so molality is temperature-independent and is used for colligative properties. Analytical chemistry almost always works with molarity.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>How do you convert molarity to g/L?</h3>
+          <p>Multiply the molarity by the molar mass of the solute: g/L = M × MM. A 0.1 M NaOH solution (40.00 g/mol) contains 4.00 g/L. To go from g/L to molarity, divide by the molar mass. The <a href="concentration-converter.html">concentration converter</a> does this conversion instantly.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Does molarity change with temperature?</h3>
+          <p>Yes, slightly. Molarity depends on the volume of the solution, and that volume increases as the liquid warms up. That is why volumetric glassware is calibrated at 20 °C and critical methods state the working temperature.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Which molar mass do I use if the reagent is a hydrate?</h3>
+          <p>The molar mass of the whole hydrate, including the water of crystallization. For Na₂SO₄·10H₂O (sodium sulfate decahydrate) use 322.19 g/mol, not the 142.04 g/mol of anhydrous Na₂SO₄. The water is part of the mass you weigh, so it has to be in the calculation. The <a href="solution-from-solid-calculator.html">solution from a solid calculator</a> is handy for this case.</p>
+        </div>
+
+      </section>
+
+      <div class="bloque-blog-relacionado">
+        <p class="bloque-blog-relacionado__etiqueta">Related tools</p>
+        <ul class="otras-conversiones">
+          <li><a href="titrant-standardization-calculator.html">Titrant standardization</a>: NaOH and many other reagents are not primary standards; standardize the solution after you prepare it.</li>
+          <li><a href="normality-calculator.html">Normality and equivalent weight</a>: if you need the concentration in N.</li>
+          <li><a href="dilution-calculator.html">Dilution calculator (C₁V₁ = C₂V₂)</a>: to dilute the solution you just prepared.</li>
+        </ul>
+      </div>
+
+      <p class="ayuda">This calculator is also available <a href="../../herramientas/calculadora-molaridad.html" hreflang="es" lang="es">in Spanish</a>.</p>
+
+    </div>
+  </main>
+
+  <footer class="footer"></footer>
+
+  <script src="../../js/formato-numero.js"></script>
+  <script src="../../js/medicion.js"></script>
+  <script src="../../herramientas/js/molaridad.js"></script>
+  <script type="module" src="../../js/init-speed-insights.js"></script>
+  <script src="../../js/pwa-register.js"></script>
+  <script src="../../js/historial.js"></script>
+  <script src="../../js/compartir.js"></script>
+  <script src="../../js/copiar-resultado.js"></script>
+</body>
+</html>
