@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Consent Mode v2: set before any Google tag (AdSense and gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // EEA, UK and Switzerland: denied until Google's consent banner grants it (AdSense > Privacy & messaging)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
+    // Rest of the world: denied until the visitor accepts our own notice (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+  <!-- Google AdSense: site tag only, no ad units. Loads Google's certified consent banner -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>
+
+  <title>Titration Uncertainty Budget: Worked Example | QuimCalc</title>
+  <meta name="description" content="Build an uncertainty budget for a titration step by step: NaOH standardized with KHP, Type A and B components, combined and expanded uncertainty.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://quimcalc.com/en/blog/titration-uncertainty-budget-example.html">
+  <meta property="og:title" content="Titration Uncertainty Budget: Worked Example | QuimCalc">
+  <meta property="og:description" content="Build an uncertainty budget for a titration step by step: NaOH standardized with KHP, Type A and B components, combined and expanded uncertainty.">
+  <meta property="og:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta property="og:site_name" content="QuimCalc">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Titration Uncertainty Budget: Worked Example | QuimCalc">
+  <meta name="twitter:description" content="Build an uncertainty budget for a titration step by step: NaOH standardized with KHP, Type A and B components, combined and expanded uncertainty.">
+  <meta name="twitter:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta name="author" content="QuimCalc">
+  <meta name="article:published_time" content="2026-12-17">
+  <link rel="canonical" href="https://quimcalc.com/en/blog/titration-uncertainty-budget-example.html">
+  <!-- hreflang -->
+  <!-- /hreflang -->
+
+  <link rel="preload" href="../../styles.css" as="style">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="manifest" href="../../assets/site.webmanifest">
+  <meta name="theme-color" content="#1C2E22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QuimCalc">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Titration uncertainty budget: a worked example (GUM)",
+    "description": "Build an uncertainty budget for a titration step by step: NaOH standardized with KHP, Type A and B components, combined and expanded uncertainty.",
+    "inLanguage": "en",
+    "image": "https://quimcalc.com/blog/posts/img/como-armar-presupuesto-incertidumbre-volumetria.webp",
+    "datePublished": "2026-12-17",
+    "dateModified": "2026-12-17",
+    "author": {
+      "@type": "Person",
+      "name": "Sebasti\u00e1n Yedro",
+      "jobTitle": "Chemical Technician",
+      "url": "https://quimcalc.com/en/about.html",
+      "sameAs": [
+        "https://www.linkedin.com/in/sebastian-yedro"
+      ]
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "QuimCalc",
+      "url": "https://quimcalc.com/en/"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://quimcalc.com/en/blog/titration-uncertainty-budget-example.html"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does analyst repeatability already include the burette error?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not entirely. Repeatability captures the random scatter of the operator's technique, but it can't see systematic effects such as the manufacturer's tolerance of the glassware or the lab temperature being away from 20 \u00b0C. Those go into the budget as separate Type B components."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I have to calculate the budget every time I run a titration?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. You build the budget once, usually during method validation, and express it as a relative uncertainty. As long as the equipment, reagents, calibrations and conditions stay the same, you can apply that relative uncertainty to routine results. Review it when something changes."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why divide by the square root of 3?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A tolerance such as \u00b1 0.03 mL gives only limits, not a standard deviation. If any value between the limits is equally likely, the distribution is rectangular and its standard deviation is the half-width divided by \u221a3. If the source states a confidence level, for example a certificate with k = 2, divide by that coverage factor instead."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is k = 2 always right for the expanded uncertainty?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It gives about 95 % coverage when the combined uncertainty has enough effective degrees of freedom, which is the normal case when Type B terms dominate. If the budget is dominated by a Type A term from only a few replicates, use the Welch-Satterthwaite formula and a t-value instead."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://quimcalc.com/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://quimcalc.com/en/blog/index.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Titration uncertainty budget",
+        "item": "https://quimcalc.com/en/blog/titration-uncertainty-budget-example.html"
+      }
+    ]
+  }
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Internal traffic: if this browser is flagged (localStorage quimcalc_interno = 1), GA4 sends no data -->
+  <script>
+    try {
+      if (localStorage.getItem('quimcalc_interno') === '1') {
+        window['ga-disable-G-JPQ3QTH9BN'] = true;
+      }
+    } catch (e) {}
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: defaults are set at the top of <head>
+    gtag('js', new Date());
+    gtag('config', 'G-JPQ3QTH9BN');
+  </script>
+  <script src="../../js/consent-banner.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header"></header>
+
+  <main>
+    <div class="contenedor">
+
+      <nav class="breadcrumb breadcrumb--top" aria-label="Breadcrumb">
+        <a href="/en/">Home</a>
+        <span aria-hidden="true">›</span>
+        <a href="index.html">Blog</a>
+        <span aria-hidden="true">›</span>
+        <span>Titration uncertainty budget</span>
+      </nav>
+
+      <div class="post-layout">
+
+        <article>
+
+          <header class="post-header">
+            <p class="post-header__categoria">
+              <span style="color: #DC2626;">Quality and standards</span>
+            </p>
+            <h1 class="post-header__titulo">
+              Titration uncertainty budget: a worked example (GUM)
+            </h1>
+            <p class="post-header__resumen">
+              A titration result is not complete without its uncertainty. An uncertainty budget lists every source of variability, puts a number on each one and combines them, so you know how good your result really is. Here is a complete worked example for standardizing NaOH with KHP, following the GUM.
+            </p>
+            <div class="post-header__meta">
+              <span class="post-header__meta-item post-header__autor">
+                By <a href="../about.html" lang="es">Sebastián Yedro</a>
+              </span>
+              <span class="post-header__meta-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                December 2026
+              </span>
+              <span class="post-header__meta-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                7 min read
+              </span>
+            </div>
+          </header>
+
+          <figure class="post-figura">
+            <img src="../../blog/posts/img/como-armar-presupuesto-incertidumbre-volumetria.webp"
+                 alt="Graduated glass burette and analytical balance in a softly lit chemistry lab."
+                 class="post-figura__img" loading="eager">
+          </figure>
+
+          <div class="post-contenido">
+
+            <p>
+              An <strong>uncertainty budget</strong> for a titration is a table that lists every input of your calculation (mass, purity, molar mass, burette volume, repeatability), its standard uncertainty and its share of the total. You combine the relative uncertainties as a root sum of squares and multiply by k = 2 to report an expanded uncertainty at about 95 % confidence.
+            </p>
+
+            <h2 id="why-budget">Why your lab needs an uncertainty budget</h2>
+
+            <p>
+              A titration gives you a number, but on its own that number is incomplete. ISO/IEC 17025 requires accredited labs to evaluate measurement uncertainty, and the Eurachem/CITAC guide shows how to do it for analytical methods. The uncertainty is the interval of reasonable doubt around your result.
+            </p>
+
+            <p>
+              It matters in practice. In edible oil QC or wastewater testing, the uncertainty can decide whether a result meets a customer's specification or a regulatory limit. It also shows you where to spend effort: the budget tells you which component dominates, so you know whether a better balance, a better burette or more replicates would actually help.
+            </p>
+
+            <h2 id="model">Step 1: Write the measurement equation</h2>
+
+            <p>
+              Everything starts from the equation you use to calculate the result. For a 0.1 M NaOH solution standardized against potassium hydrogen phthalate (KHP), it is:
+            </p>
+
+            <div class="post-formula" role="note" aria-label="NaOH concentration from KHP standardization">
+              c<sub>NaOH</sub> = (1000 × m<sub>KHP</sub> × P<sub>KHP</sub>) / (M<sub>KHP</sub> × V)
+            </div>
+
+            <p>
+              Here c<sub>NaOH</sub> is in mol/L, m<sub>KHP</sub> is the mass of KHP in g, P<sub>KHP</sub> its purity as a mass fraction, M<sub>KHP</sub> its molar mass (204.22 g/mol) and V the titrant volume in mL. The full procedure is in <a href="how-to-standardize-naoh-with-khp.html">how to standardize NaOH with KHP</a>. Each term in the equation brings its own uncertainty, plus one more that isn't in the equation: the repeatability of the whole procedure.
+            </p>
+
+            <h2 id="sources">Step 2: Identify the sources and classify them</h2>
+
+            <p>
+              The GUM (JCGM 100:2008) splits uncertainty components into two groups by how you evaluate them:
+            </p>
+
+            <ul>
+              <li><strong>Type A:</strong> evaluated statistically from your own replicates, such as the standard deviation of repeated standardizations.</li>
+              <li><strong>Type B:</strong> taken from other information, such as a balance calibration certificate, the certificate of the KHP or the tolerance printed on the burette.</li>
+            </ul>
+
+            <p>
+              When a Type B source gives only limits (± a) and no confidence level, assume a rectangular distribution and divide by √3. Volumetric glassware tolerances are the classic case. How to keep the weighing and the glassware contributions small is covered in <a href="how-to-prepare-standard-solutions.html">how to prepare standard solutions</a> and <a href="how-to-calibrate-volumetric-glassware.html">how to calibrate volumetric glassware</a>.
+            </p>
+
+            <h2 id="worked-example">Step 3: Worked example, component by component</h2>
+
+            <p>
+              Data: 0.4133 g of KHP (certified purity 99.95 ± 0.05 %) titrated with NaOH, using 20.00 mL from a 25 mL Class A burette. The result is c = 1000 × 0.4133 × 0.9995 / (204.22 × 20.00) = <strong>0.10114 mol/L</strong>. Five replicate standardizations gave a relative standard deviation of 0.08 %.
+            </p>
+
+            <div class="ejemplo-bloque">
+              <strong>Mass of KHP (Type B)</strong>
+              <p>The balance certificate gives ± 0.2 mg per reading. Rectangular distribution: 0.2 / √3 = 0.115 mg.</p>
+              <p>Weighing by difference takes two readings: u(m) = 0.115 × √2 = <strong>0.163 mg</strong></p>
+              <p>Relative: 0.000163 g / 0.4133 g = 3.95 × 10<sup>−4</sup></p>
+            </div>
+
+            <div class="ejemplo-bloque">
+              <strong>Purity of KHP (Type B)</strong>
+              <p>Certificate: 99.95 ± 0.05 %, no confidence level stated → rectangular.</p>
+              <p>u(P) = 0.0005 / √3 = <strong>0.00029</strong> (relative: 2.89 × 10<sup>−4</sup>)</p>
+            </div>
+
+            <div class="ejemplo-bloque">
+              <strong>Molar mass of KHP (Type B)</strong>
+              <p>From the IUPAC atomic weight uncertainties, u(M) ≈ 0.0038 g/mol.</p>
+              <p>Relative: 0.0038 / 204.22 = 1.9 × 10<sup>−5</sup>, which is negligible next to the others.</p>
+            </div>
+
+            <div class="ejemplo-bloque">
+              <strong>Burette volume (Type B)</strong>
+              <p>Tolerance of the 25 mL Class A burette: ± 0.03 mL → u₁ = 0.03 / √3 = 0.0173 mL</p>
+              <p>Temperature: the lab can be up to ± 3 °C away from the 20 °C reference. With the volume expansion coefficient of water (2.1 × 10<sup>−4</sup> /°C): 20.00 × 2.1 × 10<sup>−4</sup> × 3 = ± 0.0126 mL → u₂ = 0.0126 / √3 = 0.0073 mL</p>
+              <p>u(V) = √(0.0173² + 0.0073²) = <strong>0.0188 mL</strong> (relative: 9.39 × 10<sup>−4</sup>)</p>
+            </div>
+
+            <div class="ejemplo-bloque">
+              <strong>Repeatability (Type A)</strong>
+              <p>Relative standard deviation of the replicate standardizations: 0.08 % → 8.0 × 10<sup>−4</sup></p>
+              <p>This term already includes the random part of weighing, reading the burette and judging the end point, so those are not counted again.</p>
+            </div>
+
+            <h2 id="combined-expanded">Step 4: Combine and expand</h2>
+
+            <p>
+              For an equation made only of products and quotients, the relative standard uncertainties combine as a root sum of squares. The budget in one table:
+            </p>
+
+            <div class="tabla-wrapper">
+              <table class="tabla-referencia">
+                <thead>
+                  <tr><th>Component</th><th>Type</th><th>Relative u</th><th>Share of variance</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Mass of KHP</td><td>B</td><td>3.95 × 10<sup>−4</sup></td><td>9 %</td></tr>
+                  <tr><td>Purity of KHP</td><td>B</td><td>2.89 × 10<sup>−4</sup></td><td>5 %</td></tr>
+                  <tr><td>Molar mass of KHP</td><td>B</td><td>0.19 × 10<sup>−4</sup></td><td>&lt; 0.1 %</td></tr>
+                  <tr><td>Burette volume</td><td>B</td><td>9.39 × 10<sup>−4</sup></td><td>50 %</td></tr>
+                  <tr><td>Repeatability</td><td>A</td><td>8.0 × 10<sup>−4</sup></td><td>36 %</td></tr>
+                  <tr><td><strong>Combined</strong></td><td></td><td><strong>1.33 × 10<sup>−3</sup></strong></td><td>100 %</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="post-formula" role="note" aria-label="Combined and expanded uncertainty">
+              u<sub>c</sub>(c)/c = √(Σ (u<sub>i</sub>/x<sub>i</sub>)²) &nbsp;&nbsp;·&nbsp;&nbsp; U = k × u<sub>c</sub> &nbsp;(k = 2 → about 95 %)
+            </div>
+
+            <div class="ejemplo-bloque">
+              <strong>Result</strong>
+              <p>u<sub>c</sub> = 0.10114 × 1.33 × 10<sup>−3</sup> = 0.000134 mol/L</p>
+              <p>U = 2 × 0.000134 = 0.00027 mol/L</p>
+              <p>Report: <strong>c(NaOH) = 0.10114 ± 0.00027 mol/L</strong> (expanded uncertainty, coverage factor k = 2, about 95 % confidence)</p>
+            </div>
+
+            <p>
+              The budget says something useful: half of the variance comes from the burette. A burette calibrated by weighing, used with its own correction instead of the ± 0.03 mL tolerance, would cut the total more than a better balance. You can enter the same components in the <a href="../tools/measurement-uncertainty-calculator.html">measurement uncertainty calculator</a> and change them to see the effect.
+            </p>
+
+            <h2 id="tips">Tips for a budget that holds up in an audit</h2>
+
+            <h3>Don't count the same effect twice</h3>
+            <p>
+              If your repeatability comes from complete replicate standardizations, it already covers the random scatter of weighing and end-point reading. Add only the systematic parts (calibration tolerances, purity, temperature) as Type B terms.
+            </p>
+
+            <h3>Watch the end point bias</h3>
+            <p>
+              Repeatability doesn't catch a systematic end-point error, such as an indicator that changes color slightly after the equivalence point. If you correct with a blank titration, the uncertainty of the blank belongs in the budget too. See <a href="common-titration-errors.html">common titration errors</a> for the usual suspects.
+            </p>
+
+            <h3>Round the uncertainty first, then the result</h3>
+            <p>
+              Give U with one or two significant figures and round the result to the same decimal place: 0.10114 ± 0.00027 mol/L, not 0.101139 ± 0.000269 mol/L.
+            </p>
+
+            <h2 id="faq">Frequently asked questions</h2>
+
+            <div class="faq-item">
+              <h3>Does analyst repeatability already include the burette error?</h3>
+              <p>
+                Not entirely. Repeatability captures the random scatter of the operator's technique, but it can't see systematic effects such as the manufacturer's tolerance of the glassware or the lab temperature being away from 20 °C. Those go into the budget as separate Type B components.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>Do I have to calculate the budget every time I run a titration?</h3>
+              <p>
+                No. You build the budget once, usually during method validation, and express it as a relative uncertainty. As long as the equipment, reagents, calibrations and conditions stay the same, you can apply that relative uncertainty to routine results. Review it when something changes.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>Why divide by the square root of 3?</h3>
+              <p>
+                A tolerance such as ± 0.03 mL gives only limits, not a standard deviation. If any value between the limits is equally likely, the distribution is rectangular and its standard deviation is the half-width divided by √3. If the source states a confidence level, for example a certificate with k = 2, divide by that coverage factor instead.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>Is k = 2 always right for the expanded uncertainty?</h3>
+              <p>
+                It gives about 95 % coverage when the combined uncertainty has enough effective degrees of freedom, which is the normal case when Type B terms dominate. If the budget is dominated by a Type A term from only a few replicates, use the Welch-Satterthwaite formula and a t-value instead.
+              </p>
+            </div>
+
+            <h2 id="references">References</h2>
+
+            <ul>
+              <li>Eurachem/CITAC. (2012). <em>Quantifying Uncertainty in Analytical Measurement</em> (3rd ed., Guide CG 4).</li>
+              <li>ISO/IEC 17025:2017. <em>General requirements for the competence of testing and calibration laboratories</em>.</li>
+              <li>JCGM 100:2008. <em>Evaluation of measurement data — Guide to the expression of uncertainty in measurement (GUM)</em>.</li>
+              <li>Miller, J. N., &amp; Miller, J. C. (2018). <em>Statistics and Chemometrics for Analytical Chemistry</em> (7th ed.). Pearson.</li>
+              <li>Skoog, D. A., West, D. M., Holler, F. J., &amp; Crouch, S. R. (2014). <em>Fundamentals of Analytical Chemistry</em> (9th ed.). Cengage Learning.</li>
+            </ul>
+
+          </div>
+          <aside class="post-autor" aria-label="About the author">
+            <div class="autor-tarjeta">
+              <div>
+                <p class="autor-tarjeta__etiqueta">About the author</p>
+                <p class="autor-tarjeta__nombre" lang="es">Sebastián Yedro</p>
+                <p class="autor-tarjeta__bio">Chemical technician and lab analyst in the edible oil industry. Writes about the calculations he uses every day in the lab.</p>
+                <div class="autor-acciones">
+                  <a href="https://www.linkedin.com/in/sebastian-yedro" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" style="vertical-align:-3px;margin-right:6px"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+                  <a href="../about.html">More about me →</a>
+                  <a href="index.html">More articles →</a>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="cta-herramienta">
+            <p class="cta-herramienta__texto">Enter each component and get the combined and expanded uncertainty, with the share of each source.</p>
+            <a href="../tools/measurement-uncertainty-calculator.html" class="btn btn--primario cta-herramienta__btn">Open the uncertainty calculator →</a>
+          </div>
+
+          <!-- Share buttons -->
+          <div class="compartir">
+            <p class="compartir__etiqueta">Share:</p>
+            <div class="compartir__botones">
+
+              <a class="compartir__btn compartir__btn--fb"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on Facebook">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+                </svg>
+              </a>
+
+              <a class="compartir__btn compartir__btn--x"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on X (Twitter)">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              </a>
+
+              <a class="compartir__btn compartir__btn--li"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on LinkedIn">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+              </a>
+
+              <a class="compartir__btn compartir__btn--wa"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on WhatsApp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+                </svg>
+              </a>
+
+            </div>
+          </div>
+          <script>
+            // Fills the share links with this post's English URL and title
+            (function () {
+              var canon  = document.querySelector('link[rel="canonical"]');
+              var url    = encodeURIComponent(canon ? canon.href : window.location.href);
+              var titulo = encodeURIComponent(document.querySelector('h1').textContent.trim());
+
+              var mapa = {
+                'compartir__btn--fb': 'https://www.facebook.com/sharer/sharer.php?u=' + url,
+                'compartir__btn--x' : 'https://twitter.com/intent/tweet?url=' + url + '&text=' + titulo,
+                'compartir__btn--li': 'https://www.linkedin.com/sharing/share-offsite/?url=' + url,
+                'compartir__btn--wa': 'https://wa.me/?text=' + titulo + '%20' + url,
+              };
+
+              Object.keys(mapa).forEach(function (clase) {
+                var btn = document.querySelector('.' + clase);
+                if (btn) btn.href = mapa[clase];
+              });
+            })();
+          </script>
+        </article>
+
+        <aside class="post-sidebar" aria-label="Related content">
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">In this article</p>
+            <ul class="toc-lista" role="list">
+              <li><a href="#why-budget">Why you need a budget</a></li>
+              <li><a href="#model">Step 1: Measurement equation</a></li>
+              <li><a href="#sources">Step 2: Type A and Type B</a></li>
+              <li><a href="#worked-example">Step 3: Worked example</a></li>
+              <li><a href="#combined-expanded">Step 4: Combine and expand</a></li>
+              <li><a href="#tips">Audit tips</a></li>
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">Related tools</p>
+            <ul class="herramientas-relacionadas" role="list">
+              <li><a href="../tools/measurement-uncertainty-calculator.html">→ Measurement uncertainty calculator</a></li>
+              <li><a href="../tools/titrant-standardization-calculator.html">→ Titrant standardization calculator</a></li>
+              <li><a href="../tools/titration-calculator.html">→ Titration calculator</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">You may also like</p>
+            <ul class="herramientas-relacionadas" role="list">
+              <li><a href="how-to-standardize-naoh-with-khp.html">→ How to standardize NaOH with KHP</a></li>
+              <li><a href="how-to-calibrate-volumetric-glassware.html">→ How to calibrate volumetric glassware</a></li>
+              <li><a href="grubbs-vs-dixon-q-test.html">→ Grubbs vs Dixon Q test</a></li>
+            </ul>
+          </div>
+
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer"></footer>
+
+  <!-- Vercel Speed Insights -->
+  <script type="module" src="../../js/init-speed-insights.js"></script>
+  <script src="../../js/pwa-register.js"></script>
+  <script src="../../js/compartir.js"></script>
+
+</body>
+</html>

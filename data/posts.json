@@ -41,7 +41,16 @@
     "date_sort": "2026-07-13",
     "minutes": 8,
     "image": "img/como-documentar-validacion-metodo-interno.webp",
-    "image_alt": "Informe técnico de validación metrológica impreso sobre una mesa de laboratorio limpia junto a material de vidrio."
+    "image_alt": "Informe técnico de validación metrológica impreso sobre una mesa de laboratorio limpia junto a material de vidrio.",
+    "en": {
+      "slug": "how-to-document-analytical-method-validation",
+      "title": "How to document analytical method validation: report structure and example",
+      "description": "The eight sections a method validation report needs, which ICH Q2(R2) parameters to include, a worked spike recovery and bias example, and how to close with uncertainty and sign-off.",
+      "image_alt": "Printed method validation report on a clean lab bench next to volumetric glassware.",
+      "minutes": 6,
+      "date": "December 2026",
+      "date_sort": "2026-12-17"
+    }
   },
   {
     "slug": "que-son-las-ppm-y-como-convertirlas",
@@ -65,7 +74,16 @@
     "date_sort": "2026-07-08",
     "minutes": 5,
     "image": "img/dixon-o-grubbs-test-valores-anomalos.webp",
-    "image_alt": "Gráfico estadístico en pantalla de laboratorio junto a tubos de ensayo."
+    "image_alt": "Gráfico estadístico en pantalla de laboratorio junto a tubos de ensayo.",
+    "en": {
+      "slug": "grubbs-vs-dixon-q-test",
+      "title": "Grubbs vs Dixon Q test: which outlier test should you use?",
+      "description": "Dixon's Q test suits 3 to 7 results; Grubbs' test is the ISO 5725 choice from there on. Formulas, critical value tables and one worked example run through both tests.",
+      "image_alt": "Statistical chart on a lab computer screen next to a rack of test tubes.",
+      "minutes": 7,
+      "date": "December 2026",
+      "date_sort": "2026-12-17"
+    }
   },
   {
     "slug": "como-armar-presupuesto-incertidumbre-volumetria",
@@ -77,7 +95,16 @@
     "date_sort": "2026-06-21",
     "minutes": 7,
     "image": "img/como-armar-presupuesto-incertidumbre-volumetria.webp",
-    "image_alt": "Bureta de vidrio graduada y balanza analítica en un laboratorio químico con iluminación suave."
+    "image_alt": "Bureta de vidrio graduada y balanza analítica en un laboratorio químico con iluminación suave.",
+    "en": {
+      "slug": "titration-uncertainty-budget-example",
+      "title": "Titration uncertainty budget: a worked example (GUM)",
+      "description": "A full GUM uncertainty budget for standardizing 0.1 M NaOH with KHP: balance, purity, burette tolerance, temperature and repeatability, combined and expanded to k = 2.",
+      "image_alt": "Graduated glass burette and analytical balance in a softly lit chemistry lab.",
+      "minutes": 7,
+      "date": "December 2026",
+      "date_sort": "2026-12-17"
+    }
   },
   {
     "slug": "como-calibrar-material-de-vidrio-volumetrico",
@@ -89,7 +116,16 @@
     "date_sort": "2026-06-17",
     "minutes": 6,
     "image": "img/como-calibrar-material-de-vidrio-volumetrico.webp",
-    "image_alt": "Matraz aforado sobre el platillo de una balanza analítica durante un ensayo de calibración gravimétrica."
+    "image_alt": "Matraz aforado sobre el platillo de una balanza analítica durante un ensayo de calibración gravimétrica.",
+    "en": {
+      "slug": "how-to-calibrate-volumetric-glassware",
+      "title": "How to calibrate volumetric glassware by weighing (ISO 4787)",
+      "description": "Flasks, pipettes and burettes drift out of tolerance with use. How to check them gravimetrically with the ISO 4787 Z factor, with a Z table and a worked 100 mL flask example.",
+      "image_alt": "Volumetric flask on the pan of an analytical balance during a gravimetric calibration check.",
+      "minutes": 5,
+      "date": "December 2026",
+      "date_sort": "2026-12-17"
+    }
   },
   {
     "slug": "como-preparar-soluciones-estandar-correctamente",
