@@ -85,6 +85,10 @@
     "title": "Solución desde sólido con pureza",
     "icon_svg": "<svg viewBox=\"0 0 24 24\"><line x1=\"12\" y1=\"2\" x2=\"12\" y2=\"22\"/><line x1=\"3\" y1=\"6\" x2=\"21\" y2=\"6\"/><path d=\"M6 6l-3 7a3 3 0 0 0 6 0L6 6z\"/><path d=\"M18 6l-3 7a3 3 0 0 0 6 0L18 6z\"/></svg>",
     "precache": false,
+    "en": {
+      "slug": "solution-from-solid-calculator",
+      "title": "Solution from a solid with purity"
+    },
     "categoria": "Concentración y diluciones"
   },
   {
@@ -156,6 +160,10 @@
     "title": "Diluciones seriadas",
     "icon_svg": "<svg viewBox=\"0 0 24 24\"><circle cx=\"5\" cy=\"12\" r=\"3\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><circle cx=\"18\" cy=\"12\" r=\"1\"/><line x1=\"8\" y1=\"12\" x2=\"10\" y2=\"12\"/><line x1=\"14\" y1=\"12\" x2=\"17\" y2=\"12\"/></svg>",
     "precache": false,
+    "en": {
+      "slug": "serial-dilution-calculator",
+      "title": "Serial dilution calculator"
+    },
     "categoria": "Concentración y diluciones"
   },
   {
@@ -212,6 +220,10 @@
     "title": "Conversor ppm ↔ mg/L",
     "icon_svg": "<svg viewBox=\"0 0 24 24\"><path d=\"M7 16V4m0 0L3 8m4-4l4 4\"/><path d=\"M17 8v12m0 0l4-4m-4 4l-4-4\"/></svg>",
     "precache": false,
+    "en": {
+      "slug": "ppm-to-mg-l-converter",
+      "title": "ppm to mg/L converter"
+    },
     "categoria": "Conversores"
   },
   {
@@ -219,6 +231,10 @@
     "title": "Calculadora de diluciones",
     "icon_svg": "<svg viewBox=\"0 0 24 24\"><path d=\"M9 3h6l3 7H6L9 3z\"/><path d=\"M6 10l-2 11h16L18 10\"/><line x1=\"12\" y1=\"14\" x2=\"12\" y2=\"18\"/><line x1=\"9\" y1=\"16\" x2=\"15\" y2=\"16\"/></svg>",
     "precache": true,
+    "en": {
+      "slug": "dilution-calculator",
+      "title": "Dilution calculator (C1V1 = C2V2)"
+    },
     "js": "diluciones.js",
     "categoria": "Concentración y diluciones",
     "nombre_portada": "Diluciones C₁V₁ = C₂V₂"
@@ -228,6 +244,10 @@
     "title": "Calculadora de molaridad",
     "icon_svg": "<svg viewBox=\"0 0 24 24\"><path d=\"M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18\"/></svg>",
     "precache": true,
+    "en": {
+      "slug": "molarity-calculator",
+      "title": "Molarity calculator"
+    },
     "js": "molaridad.js",
     "categoria": "Concentración y diluciones",
     "nombre_portada": "Molaridad y masa"
