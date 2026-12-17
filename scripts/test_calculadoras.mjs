@@ -238,6 +238,15 @@ const CASOS = [
   CALC('conversor-temperatura', '−500 °F: bajo el cero absoluto',
     [fill('#valor-temp', -500), select('#unidad-de', 'F'), select('#unidad-a', 'K'), click()],
     [{ sel: '#resultado', clase: 'resultado--error' }]),
+  CALC('en/tools/temperature-converter', '121 °C → °F (EN)',
+    [fill('#valor-temp', 121), select('#unidad-de', 'C'), select('#unidad-a', 'F'), click()],
+    [{ sel: RV, contiene: '249.8' }]),
+  CALC('en/tools/temperature-converter', '−500 °F: below absolute zero (EN)',
+    [fill('#valor-temp', -500), select('#unidad-de', 'F'), select('#unidad-a', 'K'), click()],
+    [{ sel: '#resultado', clase: 'resultado--error' }, { sel: RV, contiene: 'absolute zero' }]),
+  CALC('en/tools/temperature-converter', 'Negative kelvin: error (EN)',
+    [fill('#valor-temp', -5), select('#unidad-de', 'K'), select('#unidad-a', 'C'), click()],
+    [{ sel: '#resultado', clase: 'resultado--error' }]),
 
   // Rendimiento
   CALC('calculadora-rendimiento', '> 100 %: resultado con aviso',
@@ -296,11 +305,44 @@ const CASOS = [
   ].map(([f, esp]) => CALC('masa-molar', `Fórmula ${f}`, [fill('#formula', f), click()], [{ sel: RV, contiene: esp }])),
   ...['h2o', 'fe2O3', 'H2O()', 'Xx2', 'H2O·'].map(f =>
     CALC('masa-molar', `Fórmula inválida «${f}»: error`, [fill('#formula', f), click()], [{ sel: '#resultado', clase: 'resultado--error' }])),
+  ...[
+    ['H2SO4', '98.072 g/mol'], ['NaCl', '58.440 g/mol'], ['CuSO4·5H2O', '249.677 g/mol'], ['CuSO4*5H2O', '249.677 g/mol'],
+    ['K4[Fe(CN)6]', '368.345 g/mol'], ['2H2O', '36.030 g/mol'], ['Bi(NO3)3', '394.992 g/mol'], ['((CH3)3C)2O', '130.231 g/mol'],
+  ].map(([f, esp]) => CALC('en/tools/molar-mass-calculator', `Formula ${f} (EN)`, [fill('#formula', f), click()],
+    [{ sel: RV, contiene: esp }, { sel: '#resultado-etiqueta', contiene: 'Molar mass of' }])),
+  ...['h2o', 'fe2O3', 'H2O()', 'Xx2', 'H2O·'].map(f =>
+    CALC('en/tools/molar-mass-calculator', `Invalid formula «${f}»: error (EN)`, [fill('#formula', f), click()], [{ sel: '#resultado', clase: 'resultado--error' }])),
+  CALC('en/tools/molar-mass-calculator', 'Unknown element: message in English (EN)',
+    [fill('#formula', 'Xx2'), click()],
+    [{ sel: '#resultado', clase: 'resultado--error' }, { sel: RV, contiene: 'Unknown element' }]),
 
   // Concentración %
   CALC('concentracion-pp', '25 g en 225 g de agua → 10 % p/p',
     [select('#tipo-porc', 'pp'), fill('#masa-soluto', 25), fill('#masa-solvente', 225), click()],
     [{ sel: RV, contiene: '10 % p/p' }]),
+  CALC('en/tools/percent-concentration-calculator', '25 g in 225 g of water → 10 % w/w (EN)',
+    [select('#tipo-porc', 'pp'), fill('#masa-soluto', 25), fill('#masa-solvente', 225), click()],
+    [{ sel: RV, contiene: '10 % w/w' }]),
+  CALC('en/tools/percent-concentration-calculator', 'Normal saline: 0.9 % w/v in 500 mL → 4.5 g (EN)',
+    [select('#tipo-porc', 'pv'), fill('#masa-solvente', 500), fill('#porc-pp', '0.9'), click()],
+    [{ sel: RV, contiene: '4.5 g' }, { sel: '#resultado-etiqueta', contiene: 'Mass of solute' }]),
+  CALC('en/tools/percent-concentration-calculator', 'Only one field filled: error (EN)',
+    [select('#tipo-porc', 'pp'), fill('#masa-soluto', 25), click()],
+    [{ sel: '#resultado', clase: 'resultado--error' }, { sel: RV, contiene: 'Fill in two fields' }]),
+  CALC('en/tools/percent-concentration-calculator', '% v/v: solute ≥ solution, error (EN)',
+    [select('#tipo-porc', 'vv'), fill('#masa-soluto', 300), fill('#masa-solvente', 250), click()],
+    [{ sel: '#resultado', clase: 'resultado--error' }]),
+
+  // Conversor de concentración (EN): recalcula en vivo; Enter cuenta como un cálculo
+  CALC('en/tools/concentration-converter', '0.1 mol/L NaCl → 5.844 g/L (EN)',
+    [select('#unidad-entrada', 'mol/L'), fill('#masa-molar', '58.44'), fill('#valor', '0.1'), press('#valor', 'Enter')],
+    [{ sel: '#conv-grid', contiene: '5.844' }, { sel: '#conv-grid', contiene: '5844' }, { sel: '#conv-grid', no: 'requires M' }]),
+  CALC('en/tools/concentration-converter', '100 mg/dL without molar mass: mass units only (EN)',
+    [select('#unidad-entrada', 'mg/dL'), fill('#valor', 100), press('#valor', 'Enter')],
+    [{ sel: '#conv-grid', contiene: 'requires M' }, { sel: '#conv-grid', contiene: 'Without the molar mass' }]),
+  CALC('en/tools/concentration-converter', 'Negative concentration: error (EN)',
+    [select('#unidad-entrada', 'mol/L'), fill('#valor', -1)],
+    [{ sel: '#error-msg', clase: 'resultado--error' }, { sel: '#error-texto', contiene: 'Enter a valid concentration' }]),
 
   // Karl Fischer
   CALC('calculadora-karl-fischer', 'Factor con agua pura (ejemplo del post)',
@@ -903,7 +945,7 @@ for (const c of CASOS.filter(c => c.pagina.includes(FILTRO))) {
       /Todavía no hay|No components added yet|No points added yet/.test(e.contiene || '') || e.contiene === '—');
     const disparos = c.pasos.filter(([acc, sel, val]) => (acc === 'click' && sel === '#btn-calcular') || (acc === 'press' && val === 'Enter')).length;
     // Herramientas que recalculan en vivo: un solo evento, 1,5 s después del último cambio
-    const diferida = /curva-calibracion|calibration-curve|conversor-concentracion/.test(c.pagina);
+    const diferida = /curva-calibracion|calibration-curve|conversor-concentracion|concentration-converter/.test(c.pagina);
     if (diferida) await page.waitForTimeout(1700);
     const eventos = await page.evaluate(() => window.__eventos);
     const esperados = esError ? 0 : (diferida ? Math.min(disparos, 1) : disparos);

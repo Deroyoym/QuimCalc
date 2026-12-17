@@ -22,6 +22,10 @@
     "title": "Conversor de concentración molar y másica",
     "icon_svg": "<svg viewBox=\"0 0 24 24\"><path d=\"M4 7h16M4 12h16M4 17h10\"/><path d=\"M18 14l3 3-3 3\"/></svg>",
     "precache": false,
+    "en": {
+      "slug": "concentration-converter",
+      "title": "Concentration converter"
+    },
     "categoria": "Conversores",
     "nombre_portada": "Conversor mol/L ↔ g/L, mg/dL"
   },
@@ -213,6 +217,10 @@
     "icon_svg": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 2L2 7l10 5 10-5-10-5z\"/><path d=\"M2 17l10 5 10-5\"/><path d=\"M2 12l10 5 10-5\"/></svg>",
     "precache": true,
     "js": "masa-molar.js",
+    "en": {
+      "slug": "molar-mass-calculator",
+      "title": "Molar mass calculator"
+    },
     "categoria": "Concentración y diluciones"
   },
   {
@@ -220,6 +228,10 @@
     "title": "Conversor de temperatura",
     "icon_svg": "<svg viewBox=\"0 0 24 24\"><path d=\"M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z\"/></svg>",
     "precache": false,
+    "en": {
+      "slug": "temperature-converter",
+      "title": "Temperature converter"
+    },
     "categoria": "Conversores",
     "nombre_portada": "Temperatura °C / °F / K"
   },
@@ -228,6 +240,10 @@
     "title": "Concentración en % (p/p, p/v, v/v)",
     "icon_svg": "<svg viewBox=\"0 0 24 24\"><circle cx=\"9\" cy=\"9\" r=\"3\"/><circle cx=\"15\" cy=\"15\" r=\"3\"/><line x1=\"6\" y1=\"18\" x2=\"18\" y2=\"6\"/></svg>",
     "precache": false,
+    "en": {
+      "slug": "percent-concentration-calculator",
+      "title": "Percent concentration calculator"
+    },
     "categoria": "Concentración y diluciones",
     "nombre_portada": "Porcentaje p/p, p/v y v/v"
   },

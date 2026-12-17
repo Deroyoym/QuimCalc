@@ -1,25 +1,45 @@
     /* ── Conversor de concentración ampliado ── */
 
-    /* Coma decimal para todo número que se muestra o se copia */
-    function conComa(s) { return String(s).replace(/(\d)\.(\d)/g, '$1,$2'); }
+    /* Idioma de la página: la misma lógica sirve para /herramientas/ (es) y /en/tools/ (en) */
+    var EN = (document.documentElement.lang || '').slice(0, 2) === 'en';
+    var T = EN ? {
+      molares: 'Molar', masicas: 'Mass', clinicas: 'Clinical', ambiental: 'Environmental',
+      requiere: 'requires M',
+      copiar: 'Click to copy',
+      errValor: 'Enter a valid concentration, greater than or equal to zero.',
+      errConvertir: 'The value entered could not be converted.',
+      notaSoloMasa: 'Without the molar mass, only mass units are converted. Enter the molar mass to also see mol/L, mmol/L and µmol/L.',
+      notaEquiv: 'ppm, ppb, µg/mL and mg/L are equivalent for dilute aqueous solutions (ρ ≈ 1 g/mL). Click any result to copy it.'
+    } : {
+      molares: 'Molares', masicas: 'Másicas', clinicas: 'Clínicas', ambiental: 'Ambiental',
+      requiere: 'requiere M',
+      copiar: 'Clic para copiar',
+      errValor: 'Ingresa una concentración válida, mayor o igual a cero.',
+      errConvertir: 'No se pudo convertir el valor ingresado.',
+      notaSoloMasa: 'Sin masa molar se convierte solo entre unidades de masa. Ingresa la masa molar para ver también mol/L, mmol/L y µmol/L.',
+      notaEquiv: 'Las unidades ppm, ppb, µg/mL y mg/L son equivalentes para soluciones acuosas diluidas (ρ ≈ 1 g/mL). Haz clic en cualquier resultado para copiarlo.'
+    };
+
+    /* Coma decimal para todo número que se muestra o se copia (en inglés, punto) */
+    function conComa(s) { return EN ? String(s) : String(s).replace(/(\d)\.(\d)/g, '$1,$2'); }
 
     /* Todas las unidades y su info */
     var UNIDADES = [
       /* Molares */
-      { id:'mol/L',   label:'mol/L',            grupo:'Molares',   necesitaM:false  },
-      { id:'mmol/L',  label:'mmol/L (mM)',       grupo:'Molares',   necesitaM:false  },
-      { id:'umol/L',  label:'µmol/L (µM)',       grupo:'Molares',   necesitaM:false  },
+      { id:'mol/L',   label:'mol/L',            grupo:T.molares,   necesitaM:false  },
+      { id:'mmol/L',  label:'mmol/L (mM)',       grupo:T.molares,   necesitaM:false  },
+      { id:'umol/L',  label:'µmol/L (µM)',       grupo:T.molares,   necesitaM:false  },
       /* Másicas por litro */
-      { id:'g/L',     label:'g/L',               grupo:'Másicas',   necesitaM:true   },
-      { id:'mg/L',    label:'mg/L',              grupo:'Másicas',   necesitaM:true   },
-      { id:'ug/L',    label:'µg/L',              grupo:'Másicas',   necesitaM:true   },
+      { id:'g/L',     label:'g/L',               grupo:T.masicas,   necesitaM:true   },
+      { id:'mg/L',    label:'mg/L',              grupo:T.masicas,   necesitaM:true   },
+      { id:'ug/L',    label:'µg/L',              grupo:T.masicas,   necesitaM:true   },
       /* Clínicas / especiales */
-      { id:'mg/dL',   label:'mg/dL',             grupo:'Clínicas',  necesitaM:true   },
-      { id:'ugmL',    label:'µg/mL (= mg/L)',    grupo:'Clínicas',  necesitaM:true   },
-      { id:'pct_mv',  label:'% m/v',             grupo:'Clínicas',  necesitaM:true   },
+      { id:'mg/dL',   label:'mg/dL',             grupo:T.clinicas,  necesitaM:true   },
+      { id:'ugmL',    label:'µg/mL (= mg/L)',    grupo:T.clinicas,  necesitaM:true   },
+      { id:'pct_mv',  label:EN ? '% w/v' : '% m/v', grupo:T.clinicas,  necesitaM:true   },
       /* Ambiental */
-      { id:'ppm',     label:'ppm ≈ mg/L (aq.)',  grupo:'Ambiental', necesitaM:true   },
-      { id:'ppb',     label:'ppb ≈ µg/L (aq.)', grupo:'Ambiental', necesitaM:true   },
+      { id:'ppm',     label:'ppm ≈ mg/L (aq.)',  grupo:T.ambiental, necesitaM:true   },
+      { id:'ppb',     label:'ppb ≈ µg/L (aq.)', grupo:T.ambiental, necesitaM:true   },
     ];
 
     /* Convertir a mol/L (referencia interna) */
@@ -89,7 +109,7 @@
 
       if (!valStr || isNaN(val) || val < 0) {
         if (valStr && (isNaN(val) || val < 0)) {
-          document.getElementById('error-texto').textContent = 'Ingresa una concentración válida, mayor o igual a cero.';
+          document.getElementById('error-texto').textContent = T.errValor;
           errorDiv.style.display = 'block';
         }
         renderGrid(null, null, false);
@@ -108,7 +128,7 @@
       var molL = aMolL(val, unidadIn, M);
       if (isNaN(molL)) {
         errorDiv.style.display = 'block';
-        document.getElementById('error-texto').textContent = 'No se pudo convertir el valor ingresado.';
+        document.getElementById('error-texto').textContent = T.errConvertir;
         if (window.cancelarCalculoDiferido) cancelarCalculoDiferido('conversor-concentracion');
         return;
       }
@@ -141,7 +161,7 @@
         var valorStr;
         if (!puedeCalcular) {
           var sinDato = molL === null && !soloMasa;
-          valorStr = !sinDato && faltaM ? '— (requiere M)' : '—';
+          valorStr = !sinDato && faltaM ? '— (' + T.requiere + ')' : '—';
         } else if (soloMasa) {
           valorStr = formatearValor(gL / A_GL[u.id]);
         } else {
@@ -152,11 +172,11 @@
         var claseCard = 'conv-card' +
           (esActiva ? ' activa' : '') +
           (faltaM ? ' necesita-m' : '');
-        var claseValor = 'conv-card__valor' + (valorStr === '—' || valorStr.includes('requiere') ? ' placeholder' : '');
+        var claseValor = 'conv-card__valor' + (valorStr === '—' || valorStr.includes(T.requiere) ? ' placeholder' : '');
 
         html +=
           '<div class="' + claseCard + '" role="listitem"' +
-          (puedeCalcular ? ' data-valor="' + valorStr + ' ' + u.label.replace(/<[^>]+>/g, '') + '" title="Clic para copiar"' : '') +
+          (puedeCalcular ? ' data-valor="' + valorStr + ' ' + u.label.replace(/<[^>]+>/g, '') + '" title="' + T.copiar + '"' : '') +
           '>' +
           '<span class="conv-card__unidad">' + u.label + '</span>' +
           '<span class="' + claseValor + '">' + conComa(valorStr) + '</span>' +
@@ -165,16 +185,16 @@
 
       /* Nota equivalencias */
       if (soloMasa) {
-        html += '<p class="conv-nota">Sin masa molar se convierte solo entre unidades de masa. Ingresa la masa molar para ver también mol/L, mmol/L y µmol/L.</p>';
+        html += '<p class="conv-nota">' + T.notaSoloMasa + '</p>';
       } else if (tieneMolar) {
-        html += '<p class="conv-nota">Las unidades ppm, ppb, µg/mL y mg/L son equivalentes para soluciones acuosas diluidas (ρ ≈ 1 g/mL). Haz clic en cualquier resultado para copiarlo.</p>';
+        html += '<p class="conv-nota">' + T.notaEquiv + '</p>';
       }
 
       grid.innerHTML = html;
     }
 
     function copiar(el, texto) {
-      if (!texto || texto.includes('requiere') || texto === '—') return;
+      if (!texto || texto.includes(T.requiere) || texto === '—') return;
       navigator.clipboard.writeText(conComa(texto)).then(function() {
         var toast = document.getElementById('copy-toast');
         toast.classList.add('visible');
