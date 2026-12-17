@@ -13,6 +13,15 @@
     "og_highlight": {
       "valor": "1 mL → 100 mL",
       "texto": "de 1000 mg/L a 10 mg/L"
+    },
+    "en": {
+      "slug": "c1v1-c2v2-dilution-formula",
+      "title": "C₁V₁ = C₂V₂ Dilution Formula: What It Means, How to Use It, and Examples",
+      "description": "How much stock solution to take for a dilution: the C₁V₁ = C₂V₂ formula, which units you can use, three worked examples, the dilution factor and the mistakes that throw results off.",
+      "image_alt": "A 10 mL volumetric pipette with a pipette bulb transferring solution into a volumetric flask on a lab bench",
+      "minutes": 7,
+      "date": "December 2026",
+      "date_sort": "2026-12-17"
     }
   },
   {
@@ -29,6 +38,15 @@
     "og_highlight": {
       "valor": "8,3 mL",
       "texto": "por cada 100 mL de HCl 1 M"
+    },
+    "en": {
+      "slug": "how-to-prepare-1m-hcl-from-37-hcl",
+      "title": "How to Prepare 1 M HCl from 37% Concentrated HCl",
+      "description": "37% HCl is about 12.1 M, so 1 L of 1 M HCl takes about 83 mL of concentrated acid. The formula, worked examples for HCl and H₂SO₄, a reagent table, safety steps and how to standardize the result.",
+      "image_alt": "Bottle of 37 % hydrochloric acid next to 250, 100 and 50 mL volumetric flasks, a beaker, pipettes, safety goggles and gloves",
+      "minutes": 8,
+      "date": "December 2026",
+      "date_sort": "2026-12-17"
     }
   },
   {
@@ -53,7 +71,16 @@
     "date_sort": "2026-07-12",
     "minutes": 6,
     "image": "img/que-son-las-ppm-y-como-convertirlas.webp",
-    "image_alt": "Matraz aforado de vidrio y pipeta automática en un laboratorio químico con iluminación suave."
+    "image_alt": "Matraz aforado de vidrio y pipeta automática en un laboratorio químico con iluminación suave.",
+    "en": {
+      "slug": "what-is-ppm-and-how-to-convert-it",
+      "title": "What Is ppm and How to Convert It to mg/L or g/L",
+      "description": "In dilute water solutions 1 ppm = 1 mg/L. What ppm means, how to convert it to g/L, mg/kg and percent, when you need a density correction, and a worked lab example.",
+      "image_alt": "Glass volumetric flask and an automatic pipette in a chemistry lab under soft lighting",
+      "minutes": 5,
+      "date": "December 2026",
+      "date_sort": "2026-12-17"
+    }
   },
   {
     "slug": "dixon-o-grubbs-test-valores-anomalos",
@@ -105,6 +132,15 @@
     "og_highlight": {
       "valor": "10–15 veces",
       "texto": "invertir el matraz después de aforar"
+    },
+    "en": {
+      "slug": "how-to-prepare-standard-solutions",
+      "title": "How to Prepare a Standard Solution: 5 Steps and Which Primary Standard to Use",
+      "description": "The 5 steps to prepare an accurate standard solution, which primary standard goes with each titrant and how to dry it, and the common mistakes that bias a titration.",
+      "image_alt": "Gloved hand holding a white card behind the neck of a 100 mL volumetric flask to read the meniscus against the calibration mark",
+      "minutes": 8,
+      "date": "December 2026",
+      "date_sort": "2026-12-17"
     }
   },
   {
@@ -141,7 +177,16 @@
     "date_sort": "2026-04-01",
     "minutes": 10,
     "image": "img/molaridad-normalidad.webp",
-    "image_alt": "Material de vidrio de laboratorio para preparación de soluciones de distinta concentración"
+    "image_alt": "Material de vidrio de laboratorio para preparación de soluciones de distinta concentración",
+    "en": {
+      "slug": "normality-vs-molarity",
+      "title": "Normality vs Molarity: Differences, Formulas, and When to Use Each",
+      "description": "Molarity counts moles per liter; normality counts equivalents. How they relate through the equivalence factor, when each unit is used, and worked examples with acids, bases and redox titrants.",
+      "image_alt": "Laboratory glassware for preparing solutions of different concentrations",
+      "minutes": 7,
+      "date": "December 2026",
+      "date_sort": "2026-12-17"
+    }
   },
   {
     "slug": "ley-de-beer-lambert",
