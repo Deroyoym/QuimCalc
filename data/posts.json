@@ -303,5 +303,31 @@
       "date": "December 2026",
       "date_sort": "2026-12-17"
     }
+  },
+  {
+    "slug": "how-to-make-a-calibration-curve",
+    "solo_en": true,
+    "title": "How to Make a Calibration Curve and Find an Unknown Concentration",
+    "description": "Calibration curve example: 6 iron standards, slope, intercept, R² and residuals, and an unknown of 50.4 mg/L. Each step explained, plus a free calculator.",
+    "category": "Instrumentación",
+    "category_color": "#7C3AED",
+    "date": "December 2026",
+    "date_sort": "2026-12-22",
+    "minutes": 8,
+    "image": "img/como-construir-curva-de-calibracion.webp",
+    "image_alt": "Five cuvettes on a white lab bench holding blue solutions that range from colorless to deep blue, a set of calibration standards of increasing concentration",
+    "en": {
+      "slug": "how-to-make-a-calibration-curve",
+      "title": "How to Make a Calibration Curve and Find an Unknown Concentration",
+      "description": "Calibration curve example: 6 iron standards, slope, intercept, R² and residuals, and an unknown of 50.4 mg/L. Each step explained, plus a free calculator.",
+      "image_alt": "Five cuvettes on a white lab bench holding blue solutions that range from colorless to deep blue, a set of calibration standards of increasing concentration",
+      "minutes": 8,
+      "date": "December 2026",
+      "date_sort": "2026-12-22",
+      "og_highlight": {
+        "valor": "50.4 ± 0.4 mg/L",
+        "texto": "Fe from a 6-point curve"
+      }
+    }
   }
 ]

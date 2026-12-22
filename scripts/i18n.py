@@ -21,6 +21,8 @@
 # con un objeto opcional:  "en": {"slug": "...", "title": "..."}
 # Un par solo cuenta como activo si el archivo inglés EXISTE: así se
 # puede declarar el slug antes de traducir sin publicar enlaces rotos.
+# Un post que existe solo en inglés lleva "solo_en": true en posts.json; como
+# no tiene archivo en español, nunca forma par (sin hreflang ni selector ES).
 # ============================================================
 import json
 import os

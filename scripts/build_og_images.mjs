@@ -107,7 +107,8 @@ function updateMeta(slug, title) {
 
 const posts = JSON.parse(readFileSync(resolve(ROOT, 'data/posts.json'), 'utf-8'));
 const pedidos = process.argv.slice(2);
-const lista = pedidos.length ? posts.filter((p) => pedidos.includes(p.slug)) : posts;
+// Los posts "solo_en" no tienen página en español: su og:image es la genérica del sitio en inglés
+const lista = (pedidos.length ? posts.filter((p) => pedidos.includes(p.slug)) : posts).filter((p) => !p.solo_en);
 if (pedidos.length && lista.length !== pedidos.length) {
   console.error('✗ Slugs no encontrados en data/posts.json:', pedidos.filter((s) => !posts.some((p) => p.slug === s)));
   process.exit(1);
