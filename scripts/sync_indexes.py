@@ -18,6 +18,7 @@ Uso:
 
 Cuando agregar una entrada:
   • Post  → agregar objeto a data/posts.json y ejecutar este script
+            (un post que existe solo en inglés lleva "solo_en": true)
   • Tool  → agregar objeto a data/tools.json y ejecutar este script
 """
 
@@ -253,7 +254,7 @@ def fecha_contenido(loc, hoy):
     return fecha
 
 
-def update_sitemap(posts, tools):
+def update_sitemap(posts, tools, solo_en=()):
     today = date.today().strftime('%Y-%m-%d')
 
     # Cada URL lleva su propio lastmod: la fecha del último cambio real
@@ -285,6 +286,15 @@ def update_sitemap(posts, tools):
     url_en = {i18n.url(es): i18n.url(en) for es, en in pares.items()}
     en_urls = [(url_en[loc], pr, fq, lm) for loc, pr, fq, lm in static + tool_urls + post_urls
                if loc in url_en]
+
+    # Posts solo en inglés (sin par en español): entran con su URL inglesa
+    solo_en_urls = [
+        (f'https://quimcalc.com/en/blog/{p["en"]["slug"]}.html', '0.7', 'monthly',
+         p['en'].get('date_sort') or p.get('date_sort') or today)
+        for p in solo_en
+        if os.path.exists(os.path.join(SITE, 'en', 'blog', p['en']['slug'] + '.html'))
+    ]
+    post_urls += solo_en_urls
 
     all_urls = static + tool_urls + post_urls + en_urls
     fecha_post = {loc: lm for loc, _, _, lm in post_urls}
@@ -607,9 +617,12 @@ def main():
     # Ordenar posts por fecha descendente
     posts.sort(key=lambda p: p.get('date_sort', ''), reverse=True)
 
-    update_blog_index(posts, categorias)
+    # Los posts marcados "solo_en": true existen solo en inglés (sin página en
+    # blog/posts/): no van al índice del blog en español ni a su sitemap ES.
+    posts_es = [p for p in posts if not p.get('solo_en')]
+    update_blog_index(posts_es, categorias)
     update_en_blog_index(posts, categorias)
-    update_sitemap(posts, tools)
+    update_sitemap(posts_es, tools, [p for p in posts if p.get('solo_en')])
     update_hreflang()
     update_en_home(tools, posts)
     update_es_home(tools, posts)

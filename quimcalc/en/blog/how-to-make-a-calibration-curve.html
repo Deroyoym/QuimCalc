@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Consent Mode v2: set before any Google tag (AdSense and gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // EEA, UK and Switzerland: denied until Google's consent banner grants it (AdSense > Privacy & messaging)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
+    // Rest of the world: denied until the visitor accepts our own notice (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+  <!-- Google AdSense: site tag only, no ad units. Loads Google's certified consent banner -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>
+
+  <title>How to Make a Calibration Curve in 5 Steps | QuimCalc</title>
+  <meta name="description" content="Calibration curve example: 6 iron standards, slope, intercept, R² and residuals, and an unknown of 50.4 mg/L. Each step explained, plus a free calculator.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://quimcalc.com/en/blog/how-to-make-a-calibration-curve.html">
+  <meta property="og:title" content="How to Make a Calibration Curve in 5 Steps | QuimCalc">
+  <meta property="og:description" content="Calibration curve example: 6 iron standards, slope, intercept, R² and residuals, and an unknown of 50.4 mg/L. Each step explained, plus a free calculator.">
+  <meta property="og:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How to Make a Calibration Curve in 5 Steps — QuimCalc">
+  <meta property="og:site_name" content="QuimCalc">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-12-22">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Make a Calibration Curve in 5 Steps | QuimCalc">
+  <meta name="twitter:description" content="Calibration curve example: 6 iron standards, slope, intercept, R² and residuals, and an unknown of 50.4 mg/L. Each step explained, plus a free calculator.">
+  <meta name="twitter:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta name="author" content="QuimCalc">
+  <link rel="canonical" href="https://quimcalc.com/en/blog/how-to-make-a-calibration-curve.html">
+  <link rel="preload" href="../../styles.css" as="style">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="manifest" href="../../assets/site.webmanifest">
+  <meta name="theme-color" content="#1C2E22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QuimCalc">
+
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Make a Calibration Curve and Find an Unknown Concentration",
+    "description": "Calibration curve example: 6 iron standards, slope, intercept, R² and residuals, and an unknown of 50.4 mg/L. Each step explained, plus a free calculator.",
+    "image": "https://quimcalc.com/blog/posts/img/how-to-make-a-calibration-curve.webp",
+    "datePublished": "2026-12-22",
+    "dateModified": "2026-12-22",
+    "author": {
+      "@type": "Person",
+      "name": "Sebasti\u00e1n Yedro",
+      "jobTitle": "Chemical technician",
+      "url": "https://quimcalc.com/en/about.html",
+      "sameAs": [
+        "https://www.linkedin.com/in/sebastian-yedro"
+      ],
+      "image": "https://quimcalc.com/assets/autor-sebastian-yedro.webp"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "QuimCalc",
+      "url": "https://quimcalc.com/en/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://quimcalc.com/assets/android-chrome-512x512.png"
+      }
+    },
+    "mainEntityOfPage": "https://quimcalc.com/en/blog/how-to-make-a-calibration-curve.html",
+    "inLanguage": "en"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "en",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do you find an unknown concentration from a calibration curve?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Measure the sample's signal under the same conditions as the standards, then rearrange the line equation: x = (y − b) / m, where m is the slope and b the intercept. Multiply the result by any dilution factor applied to the sample, and report it only if the signal falls inside the range of the standards."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is R² = 0.999 enough to prove linearity?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. R² can exceed 0.998 even when the points curve slightly at the top of the range. Plot the residuals against concentration: they should scatter randomly around zero. A U shape or a steady trend means the response is not linear, so narrow the range instead of forcing a straight line through a curve."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I force the calibration curve through zero?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Only if the intercept is not statistically different from zero (compare it with t times its standard deviation) and the method allows it. In most routine work, keep the fitted intercept: forcing the line through the origin when the intercept is real biases every result, especially near the bottom of the range."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I report a sample that falls outside the calibration range?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. A result outside the range of the standards is an extrapolation, and the line may not hold there. Dilute the sample so its signal falls inside the range, ideally near the middle, measure it again and multiply by the dilution factor. If it reads below the LOQ, report it as “< LOQ” or concentrate the sample."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How often should I prepare a new calibration curve?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It depends on the method and on how stable the instrument is. Many labs prepare a new curve on each analysis day and run a mid-range check standard every 10 to 20 samples. If the check deviates by more than the acceptance limit set in the method, they recalibrate before measuring more samples."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://quimcalc.com/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://quimcalc.com/en/blog/index.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Calibration curve"
+      }
+    ]
+  }
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Internal traffic: if this browser is flagged (localStorage quimcalc_interno = 1), GA4 sends no data -->
+  <script>
+    try {
+      if (localStorage.getItem('quimcalc_interno') === '1') {
+        window['ga-disable-G-JPQ3QTH9BN'] = true;
+      }
+    } catch (e) {}
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: defaults are set at the top of <head>
+    gtag('js', new Date());
+    gtag('config', 'G-JPQ3QTH9BN');
+  </script>
+  <script src="../../js/consent-banner.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="contenedor">
+      <div class="header__inner">
+        <a href="/en/" class="header__logo">Quim<span>Calc</span></a>
+        <nav class="header__nav" aria-label="Main navigation">
+          <a href="/en/#tools">Tools</a>
+          <a href="index.html" class="activo">Blog</a>
+          <a href="../downloads.html">Downloads</a>
+          <a href="../about.html">About</a>
+          <a href="../contact.html">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="contenedor">
+
+      <nav class="breadcrumb breadcrumb--top" aria-label="Breadcrumb">
+        <a href="/en/">Home</a>
+        <span aria-hidden="true">›</span>
+        <a href="index.html">Blog</a>
+        <span aria-hidden="true">›</span>
+        <span>Calibration curve</span>
+      </nav>
+
+      <div class="post-layout">
+
+        <!-- ARTICLE -->
+        <article>
+
+          <header class="post-header">
+            <p class="post-header__categoria">
+              <span style="color: #7C3AED;">Instrumentation</span>
+            </p>
+            <h1 class="post-header__titulo">
+              How to Make a Calibration Curve and Find an Unknown Concentration
+            </h1>
+            <p class="post-header__resumen">
+              From preparing the standards to reporting the result: fit the line, check that it is really linear and back-calculate the sample concentration. Includes a full worked example.
+            </p>
+            <div class="post-header__meta">
+              <span class="post-header__meta-item post-header__autor">
+                By <a href="../about.html" lang="es">Sebastián Yedro</a>
+              </span>
+              <span class="post-header__meta-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                December 2026
+              </span>
+              <span class="post-header__meta-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                8 min read
+              </span>
+            </div>
+          </header>
+
+          <figure class="post-figura">
+            <img src="../../blog/posts/img/how-to-make-a-calibration-curve.webp"
+                 alt="Six spectrophotometer cuvettes on a white lab bench, from a colorless blank to a deep red-orange iron-phenanthroline standard, with a UV-Vis spectrophotometer and volumetric flasks behind"
+                 class="post-figura__img" width="1536" height="864" loading="eager">
+          </figure>
+
+          <div class="post-contenido">
+
+            <p>
+              To make a calibration curve, measure the signal of at least five standards of known concentration plus a blank, fit a line y = m·x + b by least squares, check the residuals, and calculate the unknown as x = (y − b) / m, multiplied by any dilution factor.
+            </p>
+
+            <p>
+              This guide walks through each step, from preparing the standards to reporting the result: how to plan the range, how to fit the line, how to check that it really is linear (R² alone is not enough) and how to back-calculate the sample, with a full worked example.
+            </p>
+
+            <h2 id="what-is-a-calibration-curve">What is a calibration curve?</h2>
+
+            <p>
+              A calibration curve (also called a standard curve) relates the signal of an instrument to the concentration of the analyte. You measure a set of standards of known concentration, fit a line through the points and then use that line to convert the signal of an unknown sample into a concentration.
+            </p>
+
+            <p>For a linear response, the model is:</p>
+
+            <div class="post-formula" role="note" aria-label="Linear calibration model">
+              y = m·x + b
+            </div>
+
+            <p>
+              where <em>y</em> is the signal (absorbance, peak area, emission intensity…), <em>x</em> is the concentration, <em>m</em> is the slope (the sensitivity of the method) and <em>b</em> is the intercept (the signal predicted at zero concentration). In UV-Vis spectrophotometry, the slope is ε·l from the <a href="beer-lambert-law.html">Beer-Lambert law</a> when c is in mol/L; with c in mg/L, m = ε·l / (1000·M). The <a href="../tools/calibration-curve-calculator.html">calibration curve calculator</a> fits the line and back-calculates your samples.
+            </p>
+
+            <h2 id="prepare-standards">Step 1: Plan and prepare the standards</h2>
+
+            <ul>
+              <li><strong>Define the calibration range first.</strong> The expected sample concentrations should fall near the middle of the curve, not at its ends.</li>
+              <li><strong>Use at least five standards plus a blank</strong>, evenly spaced. Even spacing avoids a single isolated point (usually the top one) dominating the slope. ICH Q2 asks for at least five concentrations; Eurachem suggests six plus a blank to study linearity.</li>
+              <li><strong>Prepare them independently when you can.</strong> A <a href="../tools/serial-dilution-calculator.html">serial dilution</a> is quick, but an error in the first step carries into every standard. Diluting each standard directly from the stock solution with <a href="how-to-calibrate-volumetric-glassware.html">Class A glassware</a> is safer.</li>
+              <li><strong>Match the matrix.</strong> Standards should contain the same reagents, acid and solvent as the samples, so that standards, blank and samples share the same background. The reagent blank is a standard with everything except the analyte.</li>
+            </ul>
+
+            <p>
+              If you need the volumes, the <a href="../tools/dilution-calculator.html">C<sub>1</sub>V<sub>1</sub> = C<sub>2</sub>V<sub>2</sub> dilution calculator</a> gives them directly, and the guide on <a href="how-to-prepare-standard-solutions.html">how to prepare standard solutions</a> covers the stock solution.
+            </p>
+
+            <h2 id="measure">Step 2: Measure the standards and samples</h2>
+
+            <ul>
+              <li>Zero the instrument with water or the pure solvent, and measure the reagent blank as the first calibration point (x = 0).</li>
+              <li>Measure the standards from lowest to highest concentration to limit carryover.</li>
+              <li>Measure the samples in the same session and under the same conditions (wavelength, cuvette, temperature, reaction time).</li>
+              <li>Replicates help: measuring each sample two or three times lowers the uncertainty of the result.</li>
+            </ul>
+
+            <h2 id="fit-the-line">Step 3: Fit the line (slope and intercept)</h2>
+
+            <p>The least-squares slope and intercept are:</p>
+
+            <div class="post-formula" role="note" aria-label="Least-squares slope and intercept">
+              m = Σ(x<sub>i</sub> − x̄)(y<sub>i</sub> − ȳ) / Σ(x<sub>i</sub> − x̄)²
+              <br>
+              b = ȳ − m·x̄
+            </div>
+
+            <p>
+              Any spreadsheet does this (SLOPE and INTERCEPT in Excel), and so does our <a href="../tools/calibration-curve-calculator.html">calibration curve calculator</a>. Keep all decimal places in intermediate steps and round only the final result.
+            </p>
+
+            <h2 id="check-linearity">Step 4: Check linearity (not just R²)</h2>
+
+            <p>A high R² is necessary but not sufficient. A set of points that bends slightly can still give R² = 0.998. Look at three things:</p>
+
+            <ol>
+              <li><strong>Residuals</strong> (y<sub>i</sub> − ŷ<sub>i</sub>), the difference between each measured signal and the value predicted by the line (ŷ<sub>i</sub>). Plot them against concentration. They should scatter randomly around zero. A U shape or a steady trend means the response is curving, usually at the top of the range.</li>
+              <li><strong>Residual standard deviation</strong>, s<sub>y/x</sub> = √[Σ(y<sub>i</sub> − ŷ<sub>i</sub>)² / (n − 2)], where n is the number of calibration points (blank included). It tells you how far points typically sit from the line, in signal units.</li>
+              <li><strong>The intercept.</strong> It should be small compared with the signal of your lowest standard. A large intercept points to a contaminated blank or a matrix effect. To test it, compare b with t·s<sub>b</sub>, where s<sub>b</sub> = s<sub>y/x</sub> · √[Σx<sub>i</sub>² / (n·Σ(x<sub>i</sub> − x̄)²)] and t has n − 2 degrees of freedom.</li>
+            </ol>
+
+            <p>
+              If the top standard falls below the line, drop it, narrow the range and refit rather than forcing a straight line through a curve, and document the reason in the validation record. The guide on <a href="how-to-document-analytical-method-validation.html">how to document an analytical method validation</a> shows how to report the residual plot.
+            </p>
+
+            <h2 id="calculate-unknown">Step 5: Calculate the unknown concentration</h2>
+
+            <p>Rearrange the equation:</p>
+
+            <div class="post-formula" role="note" aria-label="Back-calculated concentration">
+              x<sub>0</sub> = (y<sub>0</sub> − b) / m
+            </div>
+
+            <p>
+              Then multiply by any dilution factor you applied to the sample. Only report results whose signal falls inside the calibration range; never extrapolate. Results below the LOQ are reported as “&lt; LOQ”.
+            </p>
+
+            <p>The standard deviation of the result, for a sample measured k times, is approximately:</p>
+
+            <div class="post-formula" role="note" aria-label="Standard deviation of the back-calculated concentration">
+              s<sub>x0</sub> = (s<sub>y/x</sub> / m) · √[ 1/k + 1/n + (y<sub>0</sub> − ȳ)² / (m²·Σ(x<sub>i</sub> − x̄)²) ]
+            </div>
+
+            <p>
+              Notice that the last term is smallest when y<sub>0</sub> is close to ȳ. That is why samples should land near the middle of the curve.
+            </p>
+
+            <h2 id="worked-example">Worked example: iron by UV-Vis at 510 nm</h2>
+
+            <p>
+              In this example, total iron is determined by the 1,10-phenanthroline method at 510 nm, after reducing it with hydroxylamine. Five standards and a blank (six calibration points) cover 0 to 10 mg/L Fe. For color development, 25.0 mL of each standard is made up to 100 mL with the reagents, so the concentrations below refer to the standards before that 1:4 dilution. An effluent sample is diluted 1:10 (1 mL made up to 10 mL) and then treated exactly like the standards.
+            </p>
+
+            <div class="tabla-wrapper">
+              <table class="tabla-referencia">
+                <thead>
+                  <tr><th>Fe (mg/L)</th><th>Absorbance</th><th>Residual</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>0</td><td>0.004</td><td>+0.0003</td></tr>
+                  <tr><td>2</td><td>0.101</td><td>−0.0017</td></tr>
+                  <tr><td>4</td><td>0.205</td><td>+0.0033</td></tr>
+                  <tr><td>6</td><td>0.297</td><td>−0.0037</td></tr>
+                  <tr><td>8</td><td>0.402</td><td>+0.0023</td></tr>
+                  <tr><td>10</td><td>0.498</td><td>−0.0007</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <ol>
+              <li><strong>Means.</strong> x̄ = 5.000 mg/L; ȳ = 0.25117. Σ(x<sub>i</sub> − x̄)² = 70.0.</li>
+              <li><strong>Slope and intercept</strong> (here y = A and x = c).<br>
+                m = 0.04950 L/mg<br>
+                b = 0.25117 − 0.04950 × 5.000 = 0.00367<br>
+                <strong>A = 0.04950·c + 0.00367</strong></li>
+              <li><strong>Linearity.</strong> R² = 0.9998. The residuals (last column of the table) scatter around zero with no trend; the largest one (0.0037) is 1.3·s<sub>y/x</sub>, below the 2·s<sub>y/x</sub> flag the calculator uses.<br>
+                s<sub>y/x</sub> = √(0.0000333 / 4) = <strong>0.00289</strong> (absorbance).<br>
+                The intercept (0.00367) is small compared with the signal of the 2 mg/L standard (0.101). Its standard deviation is s<sub>b</sub> = 0.0021, so t = 0.00367 / 0.0021 = 1.75, below t(0.975; 4) = 2.78: the intercept is not significantly different from zero.</li>
+              <li><strong>Unknown.</strong> The diluted sample, read three times, gives a mean absorbance of 0.253.<br>
+                c (diluted) = (0.253 − 0.00367) / 0.04950 = <strong>5.04 mg/L</strong><br>
+                The result falls inside the calibration range (0 to 10 mg/L), close to the middle.</li>
+              <li><strong>Dilution factor.</strong> A 1:10 dilution gives a dilution factor of 10.<br>
+                c (sample) = 5.04 × 10 = <strong>50.4 mg/L Fe</strong></li>
+              <li><strong>Uncertainty from the curve.</strong><br>
+                s<sub>x0</sub> = (0.00289 / 0.04950) · √[1/3 + 1/6 + (0.253 − 0.25117)² / (0.04950² × 70.0)] = 0.041 mg/L in the diluted solution, or 0.41 mg/L in the sample.<br>
+                <strong>Result: 50.4 ± 0.4 mg/L Fe</strong> (± 1 standard deviation, calibration contribution only).</li>
+            </ol>
+
+            <p>
+              For a 95% confidence interval, multiply by t with n − 2 = 4 degrees of freedom (2.78): ±1.1 mg/L. The 1 mL pipette adds about 0.17 mg/L on its own, so a larger aliquot (10 mL made up to 100 mL) reduces that contribution. To combine the calibration with the weighing and volumetric contributions, use the <a href="../tools/measurement-uncertainty-calculator.html">measurement uncertainty calculator</a>.
+            </p>
+
+            <p>
+              The same residual standard deviation gives a quick estimate of the limit of detection (LOD) and the limit of quantification (LOQ). In the diluted solution, LOD ≈ 3.3·s<sub>y/x</sub> / m = 0.19 mg/L and LOQ ≈ 10·s<sub>y/x</sub> / m = 0.58 mg/L; in the original sample (×10), about 1.9 and 5.8 mg/L. It is a rough estimate: the LOQ falls below the first standard, so confirm it with standards near that level. The <a href="../tools/lod-loq-calculator.html">LOD and LOQ calculator</a> does this step for you.
+            </p>
+
+            <h2 id="common-mistakes">Common calibration curve mistakes</h2>
+
+            <ul>
+              <li><strong>Trusting R² alone.</strong> Always look at the residuals.</li>
+              <li><strong>Extrapolating.</strong> A sample above the top standard must be diluted and measured again.</li>
+              <li><strong>Subtracting the blank twice.</strong> If the blank is already a point on the curve (x = 0), do not also subtract it from the samples.</li>
+              <li><strong>Forcing the line through zero</strong> without checking that the intercept is negligible.</li>
+              <li><strong>Reusing yesterday's curve</strong> without a check standard (a mid-range standard measured to confirm the curve). Lamps drift and reagents age.</li>
+              <li><strong>Preparing standards in a different matrix</strong> from the samples, which can shift the slope.</li>
+            </ul>
+
+            <h2 id="faq">Frequently asked questions</h2>
+
+            <div class="faq-item">
+              <h3>How do you find an unknown concentration from a calibration curve?</h3>
+              <p>
+                Measure the sample's signal under the same conditions as the standards, then rearrange the line equation: x = (y − b) / m, where m is the slope and b the intercept. Multiply the result by any dilution factor applied to the sample, and report it only if the signal falls inside the range of the standards.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>Is R² = 0.999 enough to prove linearity?</h3>
+              <p>
+                No. R² can exceed 0.998 even when the points curve slightly at the top of the range. Plot the residuals against concentration: they should scatter randomly around zero. A U shape or a steady trend means the response is not linear, so narrow the range instead of forcing a straight line through a curve.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>Should I force the calibration curve through zero?</h3>
+              <p>
+                Only if the intercept is not statistically different from zero (compare it with t times its standard deviation) and the method allows it. In most routine work, keep the fitted intercept: forcing the line through the origin when the intercept is real biases every result, especially near the bottom of the range.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>Can I report a sample that falls outside the calibration range?</h3>
+              <p>
+                No. A result outside the range of the standards is an extrapolation, and the line may not hold there. Dilute the sample so its signal falls inside the range, ideally near the middle, measure it again and multiply by the dilution factor. If it reads below the LOQ, report it as “&lt; LOQ” or concentrate the sample.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>How often should I prepare a new calibration curve?</h3>
+              <p>
+                It depends on the method and on how stable the instrument is. Many labs prepare a new curve on each analysis day and run a mid-range check standard every 10 to 20 samples. If the check deviates by more than the acceptance limit set in the method, they recalibrate before measuring more samples.
+              </p>
+            </div>
+
+            <h2 id="sources">Sources</h2>
+            <ul>
+              <li>Miller, J. N. and Miller, J. C. (2010). <em>Statistics and Chemometrics for Analytical Chemistry</em> (6th ed.). Pearson (Chapter 5, Calibration Methods).</li>
+              <li>Eurachem (2014). <em>The Fitness for Purpose of Analytical Methods</em> (2nd ed.).</li>
+              <li>ICH (2023). <em>Q2(R2) Validation of Analytical Procedures</em>.</li>
+              <li>APHA, AWWA and WEF (2023). <em>Standard Methods for the Examination of Water and Wastewater</em> (24th ed.), method 3500-Fe B (phenanthroline method).</li>
+            </ul>
+
+          </div><!-- /post-contenido -->
+
+
+          <aside class="post-autor" aria-label="About the author">
+            <div class="autor-tarjeta">
+              <div>
+                <p class="autor-tarjeta__etiqueta">About the author</p>
+                <p class="autor-tarjeta__nombre" lang="es">Sebastián Yedro</p>
+                <p class="autor-tarjeta__bio">Chemical technician and lab analyst in the edible oil industry. Writes about the calculations he uses every day in the lab.</p>
+                <div class="autor-acciones">
+                  <a href="https://www.linkedin.com/in/sebastian-yedro" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" style="vertical-align:-3px;margin-right:6px"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+                  <a href="../about.html">More about me →</a>
+                  <a href="index.html">More articles →</a>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="cta-herramienta">
+            <p class="cta-herramienta__texto">Have your standards ready? Enter the concentrations and signals to get the slope, intercept, R², residuals and the concentration of your samples.</p>
+            <a href="../tools/calibration-curve-calculator.html" class="btn btn--primario cta-herramienta__btn">Build your calibration curve →</a>
+          </div>
+
+          <aside class="bloque-planilla" aria-label="Related Excel template" data-planilla="curva-calibracion">
+            <p class="bloque-planilla__etiqueta">Free Excel template</p>
+            <p class="bloque-planilla__texto">Prefer a spreadsheet? The free calibration curve template runs the linear regression, interpolates your unknowns and calculates LOD and LOQ. No macros.</p>
+            <a href="https://yedro.gumroad.com/l/ivmazn" class="btn btn--primario bloque-planilla__btn" target="_blank" rel="noopener">Get the free template →</a>
+            <a href="../downloads.html" class="bloque-planilla__mas">See all downloads</a>
+            <script src="../../js/planillas.js" defer></script>
+          </aside>
+
+          <!-- Share buttons -->
+          <div class="compartir">
+            <p class="compartir__etiqueta">Share:</p>
+            <div class="compartir__botones">
+              <a class="compartir__btn compartir__btn--fb"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on Facebook">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+                </svg>
+              </a>
+              <a class="compartir__btn compartir__btn--x"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on X (Twitter)">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              </a>
+              <a class="compartir__btn compartir__btn--li"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on LinkedIn">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+              </a>
+              <a class="compartir__btn compartir__btn--wa"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on WhatsApp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <script>
+            // Fills the share links with this post's English URL and title
+            (function () {
+              var url    = encodeURIComponent('https://quimcalc.com/en/blog/how-to-make-a-calibration-curve.html');
+              var titulo = encodeURIComponent('How to Make a Calibration Curve and Find an Unknown Concentration');
+
+              var mapa = {
+                'compartir__btn--fb': 'https://www.facebook.com/sharer/sharer.php?u=' + url,
+                'compartir__btn--x' : 'https://twitter.com/intent/tweet?url=' + url + '&text=' + titulo,
+                'compartir__btn--li': 'https://www.linkedin.com/sharing/share-offsite/?url=' + url,
+                'compartir__btn--wa': 'https://wa.me/?text=' + titulo + '%20' + url,
+              };
+
+              Object.keys(mapa).forEach(function (clase) {
+                var btn = document.querySelector('.' + clase);
+                if (btn) btn.href = mapa[clase];
+              });
+            })();
+          </script>
+
+
+        </article>
+
+        <!-- SIDEBAR -->
+        <aside class="post-sidebar" aria-label="Related content">
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">In this article</p>
+            <ul class="toc-lista" role="list">
+              <li><a href="#what-is-a-calibration-curve">What a calibration curve is</a></li>
+              <li><a href="#prepare-standards">Step 1: Prepare the standards</a></li>
+              <li><a href="#measure">Step 2: Measure</a></li>
+              <li><a href="#fit-the-line">Step 3: Fit the line</a></li>
+              <li><a href="#check-linearity">Step 4: Check linearity</a></li>
+              <li><a href="#calculate-unknown">Step 5: Calculate the unknown</a></li>
+              <li><a href="#worked-example">Worked example</a></li>
+              <li><a href="#common-mistakes">Common mistakes</a></li>
+              <li><a href="#faq">Frequently asked questions</a></li>
+              <li><a href="#sources">Sources</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">Related tools</p>
+            <ul class="herramientas-relacionadas" role="list">
+              <li><a href="../tools/calibration-curve-calculator.html">→ Calibration curve calculator</a></li>
+              <li><a href="../tools/lod-loq-calculator.html">→ LOD and LOQ calculator</a></li>
+              <li><a href="../tools/dilution-calculator.html">→ Dilution calculator C1V1 = C2V2</a></li>
+              <li><a href="../tools/serial-dilution-calculator.html">→ Serial dilution calculator</a></li>
+              <li><a href="../tools/measurement-uncertainty-calculator.html">→ Measurement uncertainty calculator</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">You may also like</p>
+            <ul class="herramientas-relacionadas" role="list">
+              <li><a href="beer-lambert-law.html">→ Beer-Lambert law: formula and worked examples</a></li>
+              <li><a href="how-to-document-analytical-method-validation.html">→ How to document an analytical method validation</a></li>
+              <li><a href="how-to-prepare-standard-solutions.html">→ How to prepare standard solutions</a></li>
+            </ul>
+          </div>
+
+        </aside>
+
+      </div><!-- /post-layout -->
+    </div><!-- /contenedor -->
+  </main>
+
+  <footer class="footer">
+    <div class="contenedor">
+      <div class="footer__grid">
+        <div class="footer__col footer__col--marca">
+          <a href="/en/" class="footer__logo">Quim<span>Calc</span></a>
+          <p class="footer__texto">Free calculators for the chemistry lab. Made by <a href="../about.html" lang="es">Sebastián Yedro</a>.</p>
+          <p class="footer__texto"><a href="https://www.linkedin.com/in/sebastian-yedro" target="_blank" rel="noopener">LinkedIn</a></p>
+        </div>
+        <nav class="footer__col" aria-label="Tools">
+          <p class="footer__titulo">Tools</p>
+          <ul class="footer__lista">
+            <li><a href="../tools/calibration-curve-calculator.html">Calibration curve</a></li>
+            <li><a href="../tools/lod-loq-calculator.html">LOD and LOQ</a></li>
+            <li><a href="../tools/concentrated-acid-dilution-calculator.html">Concentrated acid dilution</a></li>
+            <li><a href="../tools/karl-fischer-calculator.html">Karl Fischer</a></li>
+            <li><a href="/en/#tools">All tools</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="From the blog">
+          <p class="footer__titulo">From the blog</p>
+          <ul class="footer__lista">
+            <li><a href="how-to-standardize-naoh-with-khp.html">Standardize NaOH with KHP</a></li>
+            <li><a href="how-to-prepare-1m-hcl-from-37-hcl.html">1 M HCl from 37% HCl</a></li>
+            <li><a href="grubbs-vs-dixon-q-test.html">Grubbs vs Dixon Q test</a></li>
+            <li><a href="beer-lambert-law.html">Beer-Lambert law</a></li>
+            <li><a href="index.html">All articles</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Project">
+          <p class="footer__titulo">Project</p>
+          <ul class="footer__lista">
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../downloads.html">Downloads</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy.html">Privacy</a></li>
+            <li><a href="../terms.html">Terms of use</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer__legal">© 2026 QuimCalc — Tools for the chemistry lab.</p>
+    </div>
+  </footer>
+
+
+  <script src="../../js/pwa-register.js"></script>
+  <script src="../../js/compartir.js"></script>
+
+  <!-- Vercel Speed Insights -->
+  <script type="module" src="../../js/init-speed-insights.js"></script>
+
+</body>
+</html>
