@@ -1116,6 +1116,25 @@ if ('interno'.includes(FILTRO) || FILTRO === '') {
   const normal = await p3.evaluate(() => window['ga-disable-G-JPQ3QTH9BN'] === undefined);
   desactivado && normal ? ok('Tráfico interno: quimcalc_interno = 1 desactiva GA4; sin la marca, no') : falla('Tráfico interno', `con marca: ${desactivado}; sin marca sin desactivar: ${normal}`);
   await p3.close(); await ctx2.close();
+
+  // interno.html: el botón pone la marca, la portada queda sin GA4, y el mismo botón la quita
+  const ctx4 = await browser.newContext();
+  await ctx4.route(/googletagmanager|google-analytics|googlesyndication|fundingchoices|_vercel|fonts\.(googleapis|gstatic)/, r => r.abort());
+  const p4 = await ctx4.newPage();
+  const marca = () => p4.evaluate(() => localStorage.getItem('quimcalc_interno'));
+  const gaApagado = async () => { await p4.goto(`${BASE}/`, { waitUntil: 'load' }); return p4.evaluate(() => window['ga-disable-G-JPQ3QTH9BN'] === true); };
+  await p4.goto(`${BASE}/interno.html`, { waitUntil: 'load' });
+  const inicial = await marca();
+  const sinMedicion = await p4.evaluate(() => typeof window.gtag === 'undefined' && !document.querySelector('script[src]'));
+  await p4.click('#boton');
+  const puesta = await marca() === '1' && await gaApagado();
+  await p4.goto(`${BASE}/interno.html`, { waitUntil: 'load' });
+  await p4.click('#boton');
+  const quitada = await marca() === null && !(await gaApagado());
+  inicial === null && sinMedicion && puesta && quitada
+    ? ok('interno.html: el botón excluye el navegador de GA4 y lo vuelve a incluir')
+    : falla('interno.html', `inicial: ${inicial}; sin medición: ${sinMedicion}; puesta: ${puesta}; quitada: ${quitada}`);
+  await ctx4.close();
 }
 
 // 3. Tablas de referencia
