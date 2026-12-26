@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Página de uso interno: sin enlaces desde el sitio, fuera del sitemap y sin
+       etiquetas de medición ni de anuncios a propósito. Pone o quita la marca
+       quimcalc_interno, que cada página lee antes de cargar gtag.js. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Excluir este dispositivo — QuimCalc</title>
+  <link rel="icon" href="/assets/favicon.ico">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <main>
+    <div class="contenedor" style="padding: var(--espacio-2xl) var(--espacio-lg); max-width: 520px; text-align: center;">
+
+      <h1 style="font-family: var(--fuente-titulo); font-size: 1.75rem; margin-bottom: var(--espacio-md);">
+        Excluir este dispositivo
+      </h1>
+
+      <p id="estado" role="status" style="font-weight: 600; margin-bottom: var(--espacio-md);">Se necesita JavaScript para usar esta página.</p>
+
+      <button type="button" id="boton" class="btn btn--primario" hidden></button>
+
+      <p style="color: var(--color-texto-suave); font-size: 0.9rem; margin: var(--espacio-lg) 0;">
+        Vale para Google Analytics en este navegador, con cualquier conexión, hasta que se borren los datos del sitio. En modo incógnito o en otro navegador hay que repetirlo.
+      </p>
+
+      <a href="/">Ir a QuimCalc</a>
+
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      var CLAVE = 'quimcalc_interno';
+      var estado = document.getElementById('estado');
+      var boton = document.getElementById('boton');
+
+      function excluido() { return localStorage.getItem(CLAVE) === '1'; }
+
+      function mostrar() {
+        var si = excluido();
+        estado.textContent = si
+          ? '✓ Las visitas de este navegador no se cuentan.'
+          : 'Las visitas de este navegador se cuentan.';
+        boton.textContent = si ? 'Volver a contar mis visitas' : 'Excluir este dispositivo';
+        boton.hidden = false;
+      }
+
+      function sinAlmacenamiento() {
+        estado.textContent = 'Este navegador no permite guardar datos del sitio, así que no se puede excluir.';
+        boton.hidden = true;
+      }
+
+      boton.addEventListener('click', function () {
+        try {
+          if (excluido()) { localStorage.removeItem(CLAVE); } else { localStorage.setItem(CLAVE, '1'); }
+          mostrar();
+        } catch (e) { sinAlmacenamiento(); }
+      });
+
+      try { mostrar(); } catch (e) { sinAlmacenamiento(); }
+    })();
+  </script>
+
+</body>
+</html>

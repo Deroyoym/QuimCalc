@@ -254,6 +254,7 @@ Shortcuts PWA: Molaridad, Diluciones, pH, Masa Molar.
 ## 10. Analytics y monitoreo
 
 - **Google Analytics:** `G-JPQ3QTH9BN` — activo en todas las páginas
+- **Excluir un dispositivo de GA4:** abrir `/interno.html` en ese navegador y tocar el botón (pone `quimcalc_interno` en localStorage). Página sin enlaces, con noindex y fuera del sitemap
 - **Vercel Speed Insights:** configurado
 - **Search Console:** verificado. Datos mayo-junio 2026: `lod-loq.html` 121 imp / 0.83% CTR, `dureza-agua.html` 88 imp / 0% CTR (snippets reescritos en jun-2026)
 

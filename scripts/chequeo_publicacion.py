@@ -24,9 +24,10 @@ DOMINIO = 'https://quimcalc.com/'
 ADSENSE = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
            '?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>')
 ADS_TXT = 'google.com, pub-6257588891834572, DIRECT, f08c47fec0942fa0'
-# Sin etiquetas de Google a propósito: página offline del service worker
-# y archivo de verificación de Search Console (su contenido no se toca).
-SIN_ETIQUETAS = {'offline.html', 'google3c7b1d6ccb347f0a.html'}
+# Sin etiquetas de Google a propósito: página offline del service worker,
+# archivo de verificación de Search Console (su contenido no se toca) y la
+# página interna que excluye un dispositivo de Google Analytics.
+SIN_ETIQUETAS = {'offline.html', 'google3c7b1d6ccb347f0a.html', 'interno.html'}
 
 fallos = []
 
