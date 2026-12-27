@@ -9,10 +9,11 @@
 #      URLs (redirigen, y Google las informa como «Página con redirección»);
 #   2. las URLs del sitemap existen como archivo y no tienen noindex;
 #   3. los enlaces de herramientas al blog apuntan a archivos que existen;
-#   4. la etiqueta de AdSense aparece una sola vez por página;
+#   4. la etiqueta de AdSense no aparece en ninguna página mientras
+#      ADSENSE_ACTIVO sea False, y aparece una sola vez si es True;
 #   5. ads.txt existe en la raíz publicada;
 #   6. gtag.js: loader y config una vez, y el Consent Mode por región
-#      va antes de AdSense y de gtag.js.
+#      va antes de gtag.js (y de AdSense, si está activo).
 # Uso:  python3 scripts/chequeo_publicacion.py   (sale con 1 si algo falla)
 # ============================================================
 import os
@@ -22,6 +23,9 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, 'quimcalc')
 DOMINIO = 'https://quimcalc.com/'
+# Etiqueta sacada en diciembre de 2026 hasta que convenga pedir la revisión de
+# AdSense. ads.txt se conserva. Para volver: revertir ese commit.
+ADSENSE_ACTIVO = False
 ADSENSE = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
            '?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>')
 ADS_TXT = 'google.com, pub-6257588891834572, DIRECT, f08c47fec0942fa0'
@@ -113,19 +117,22 @@ for p in todas:
     if p in SIN_ETIQUETAS:
         continue
     t = leer(p)
-    if t.count('adsbygoogle.js') != 1 or t.count(ADSENSE) != 1 or '<ins class="adsbygoogle"' in t:
+    veces = 1 if ADSENSE_ACTIVO else 0
+    if t.count('adsbygoogle.js') != veces or t.count(ADSENSE) != veces or '<ins class="adsbygoogle"' in t:
         mal_ads.append(p)
     loader = t.count('<script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>')
     config = t.count("gtag('config', 'G-JPQ3QTH9BN');")
     reg = t.find("region: ['AT'")
+    gtag_js = t.find('googletagmanager.com/gtag/js')
+    orden = reg < t.find('adsbygoogle.js') < gtag_js if ADSENSE_ACTIVO else reg < gtag_js
     if loader != 1 or config != 1 or t.count("gtag('js', new Date());") != 1 or reg < 0 \
-            or not (reg < t.find('adsbygoogle.js') < t.find('googletagmanager.com/gtag/js')) \
+            or not orden \
             or t.count("gtag('consent', 'default'") != 2:
         mal_gtag.append(p)
 con = len(todas) - len(SIN_ETIQUETAS)
-print(f'4. AdSense una sola vez y sin bloques de anuncios: {con - len(mal_ads)}/{con} páginas'
+print(f'4. AdSense {"una sola vez y sin bloques de anuncios" if ADSENSE_ACTIVO else "ausente (sacado a propósito)"}: {con - len(mal_ads)}/{con} páginas'
       f'  (excluidas a propósito: {", ".join(sorted(SIN_ETIQUETAS))})')
-print(f'6. gtag intacto (loader + js + config una vez) y Consent Mode por región antes de AdSense y gtag.js:'
+print(f'6. gtag intacto (loader + js + config una vez) y Consent Mode por región antes de gtag.js:'
       f' {con - len(mal_gtag)}/{con} páginas')
 fallos += [f'AdSense: {x}' for x in mal_ads] + [f'gtag: {x}' for x in mal_gtag]
 

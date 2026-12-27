@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Consent Mode v2: va antes de cualquier etiqueta de Google (AdSense y gtag.js) -->
+  <!-- Consent Mode v2: va antes de cualquier etiqueta de Google (gtag.js) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    // EEE, Reino Unido y Suiza: denegado hasta que lo otorgue el banner de consentimiento de Google (AdSense > Privacidad y mensajes)
+    // EEE, Reino Unido y Suiza: denegado hasta que la persona acepte el aviso propio (js/consent-banner.js)
     gtag('consent', 'default', {
       ad_storage: 'denied',
       ad_user_data: 'denied',
@@ -24,8 +24,6 @@
       analytics_storage: 'denied'
     });
   </script>
-  <!-- Google AdSense: solo la etiqueta del sitio, sin bloques de anuncios. Carga el banner de consentimiento certificado de Google -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>
 
   <title>Política de Privacidad | QuimCalc</title>
   <meta name="description" content="Política de privacidad de QuimCalc: los cálculos corren en tu navegador, sin registro ni publicidad. Google Analytics solo con tu consentimiento.">
@@ -166,11 +164,6 @@
         </p>
         <p>
           Además, usamos <strong>Vercel Web Analytics</strong>, el servicio de estadísticas de nuestro proveedor de alojamiento. Mide visitas y páginas vistas de forma anónima y agregada: <strong>no usa cookies</strong> ni recoge datos personales que permitan identificarte. Por eso funciona aunque rechaces las cookies de Google Analytics.
-        </p>
-
-        <!-- Publicidad y gestor de consentimiento de Google -->
-        <p>
-          <strong>Google AdSense y gestor de consentimiento de Google.</strong> El sitio carga la etiqueta de <strong>Google AdSense</strong>, el servicio de publicidad de Google, como preparación para mostrar anuncios más adelante; por ahora no muestra ninguno. Cuando haya anuncios, Google y sus socios podrán usar <strong>cookies publicitarias</strong> (por ejemplo, <code>__gads</code>, <code>__gpi</code> o <code>IDE</code>) para mostrarlos, limitar cuántas veces ves el mismo y medir su rendimiento, y, solo si lo autorizas, para personalizarlos según tu navegación en este y otros sitios. Si estás en el Espacio Económico Europeo, el Reino Unido o Suiza, el consentimiento lo gestiona el <strong>gestor de consentimiento de Google</strong>, una plataforma certificada en el Marco de Transparencia y Consentimiento (TCF) de IAB Europe: verás su aviso en lugar del nuestro, y Google Analytics y las cookies publicitarias quedan desactivados hasta que elijas. Puedes cambiar tu elección desde el enlace de privacidad que agrega ese gestor o borrando los datos del sitio en tu navegador. En el resto del mundo, el aviso propio descrito más arriba controla también las cookies publicitarias. Más información en <a href="https://policies.google.com/technologies/partner-sites?hl=es" target="_blank" rel="noopener noreferrer">cómo usa Google la información de los sitios que usan sus servicios</a>; puedes desactivar los anuncios personalizados en la <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">configuración de anuncios de Google</a>.
         </p>
 
         <!-- Menores -->

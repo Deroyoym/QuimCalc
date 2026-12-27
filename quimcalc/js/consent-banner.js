@@ -2,7 +2,13 @@
    AVISO DE COOKIES PROPIO (Google Consent Mode v2)
    Archivo: js/consent-banner.js
 
-   Quién decide el consentimiento según la región:
+   SIN ADSENSE (situación actual, desde diciembre de 2026): las
+   páginas no cargan adsbygoogle.js, así que no hay banner de Google.
+   Este aviso se muestra en todo el mundo, Europa incluida, sin
+   esperas, y solo habilita la medición de Google Analytics.
+
+   CON ADSENSE (si la etiqueta vuelve al <head>, este archivo la
+   detecta solo), quién decide depende de la región:
    • EEE, Reino Unido y Suiza → el banner de consentimiento
      certificado de Google (AdSense > Privacidad y mensajes), que
      carga adsbygoogle.js y actualiza solo el Consent Mode. Este
@@ -11,7 +17,7 @@
      Rechazar, y la decisión se guarda en localStorage.
 
    Los valores por defecto (todo denegado) se definen al principio
-   del <head> de cada página, antes de cargar AdSense y gtag.js.
+   del <head> de cada página, antes de cargar gtag.js (y AdSense).
 
    Cómo se sabe la región: el banner de Google expone la API TCF
    (window.__tcfapi), que informa gdprApplies = true en el EEE, el
@@ -35,6 +41,9 @@
   var ESPERA_EUROPA = 4000;  /* ms que se espera al banner de Google con zona horaria europea */
   var LIMITE_TCF = 15000;    /* ms durante los que se sigue atento a la API TCF */
 
+  /* ¿La página carga AdSense, y con él el banner de consentimiento de Google? */
+  var HAY_ADSENSE = !!document.querySelector('script[src*="adsbygoogle.js"]');
+
   var almacen;
   try { almacen = window.localStorage; } catch (e) { almacen = null; }
 
@@ -48,11 +57,13 @@
 
   function actualizarConsentimiento(estado) {
     if (typeof window.gtag !== 'function') return;
+    /* Sin AdSense, el aviso solo pregunta por la medición: lo publicitario sigue denegado. */
+    var publicidad = HAY_ADSENSE ? estado : 'denied';
     window.gtag('consent', 'update', {
       analytics_storage: estado,
-      ad_storage: estado,
-      ad_user_data: estado,
-      ad_personalization: estado
+      ad_storage: publicidad,
+      ad_user_data: publicidad,
+      ad_personalization: publicidad
     });
   }
 
@@ -132,7 +143,7 @@
     document.body.appendChild(banner);
   }
 
-  /* Fuera del EEE, el Reino Unido y Suiza: el comportamiento de siempre. */
+  /* Sin AdSense, en todo el mundo; con AdSense, fuera del EEE, el Reino Unido y Suiza. */
   function modoPropio() {
     if (modoPropioActivo) return;
     modoPropioActivo = true;
@@ -150,7 +161,9 @@
   }
 
   /* ── Arranque ───────────────────────────────────────────── */
-  if (zonaHorariaEuropea()) {
+  if (!HAY_ADSENSE) {
+    modoPropio();
+  } else if (zonaHorariaEuropea()) {
     var resuelto = false;
     escucharTcf(function (aplica) {
       if (resuelto) { if (aplica) modoGoogle(); return; }
