@@ -1,8 +1,10 @@
 /* ============================================================
-   CONVERSOR ppm ↔ mg/L
+   CONVERSOR ppm ↔ mg/L (y %, mg/mL, g/L, ppb)
    Archivo: herramientas/js/conversor.js
 
    Convierte ppm ↔ mg/L corrigiendo por la densidad de la solución.
+   Las opciones del <select id="dir-ppm"> definen qué pares ofrece cada
+   página: el valor es «origen-a-destino» con las claves de UNIDADES.
    Recalcula mientras se escribe; el botón «Convertir» muestra
    además los errores. Molaridad ↔ normalidad está en
    calculadora-normalidad.html.
@@ -19,16 +21,14 @@ document.addEventListener('DOMContentLoaded', function () {
   const T = EN ? {
     errValor: 'Enter a valid number (zero or greater).',
     errDensidad: 'Density must be a number greater than 0 (or leave it empty to use 1 g/mL).',
-    fPpmMgl: 'mg/L = ppm × density (g/mL)',
-    fMglPpm: 'ppm = mg/L ÷ density (g/mL)',
+    densidad: 'density (g/mL)',
     pctMv: '% w/v (g/100 mL)',
     pctMm: '% w/w',
     error: 'Error'
   } : {
     errValor: 'Ingresa un valor numérico válido (mayor o igual a cero).',
     errDensidad: 'La densidad debe ser un número mayor que 0 (o déjala vacía para usar 1 g/mL).',
-    fPpmMgl: 'mg/L = ppm × densidad (g/mL)',
-    fMglPpm: 'ppm = mg/L ÷ densidad (g/mL)',
+    densidad: 'densidad (g/mL)',
     pctMv: '% m/v (g/100 mL)',
     pctMm: '% m/m',
     error: 'Error'
@@ -36,6 +36,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* Coma decimal para todo texto visible (en inglés, el número queda con punto) */
   function conComa(s) { return EN ? String(s) : String(s).replace(/(\d)\.(\d)/g, '$1,$2'); }
+
+  /* ── Unidades ───────────────────────────────────────────
+     masa: true  → masa/masa (referida a ppm = mg/kg)
+     masa: false → masa/volumen (referida a mg/L)
+     Pasar de una familia a la otra necesita la densidad.
+     f = cuántas ppm (o mg/L) vale 1 unidad.
+     ──────────────────────────────────────────────────────── */
+  const UNIDADES = {
+    ppm:  { txt: 'ppm',    masa: true,  f: 1 },
+    pct:  { txt: T.pctMm,  masa: true,  f: 10000 },
+    ppb:  { txt: 'ppb',    masa: true,  f: 0.001 },
+    mgl:  { txt: 'mg/L',   masa: false, f: 1 },
+    mgml: { txt: 'mg/mL',  masa: false, f: 1000 },
+    gl:   { txt: 'g/L',    masa: false, f: 1000 }
+  };
 
   /* ── Referencias a elementos del HTML ──────────────────── */
   const botonCalcular    = document.getElementById('btn-calcular');
@@ -64,7 +79,8 @@ document.addEventListener('DOMContentLoaded', function () {
     const enVivo = modo === 'vivo';
     const texto = String(inputPpm.value).trim();
     const valor = parseFloat(inputPpm.value);
-    const dir   = selectDirPpm.value; /* "ppm-a-mgl" o "mgl-a-ppm" */
+    const par   = selectDirPpm.value.split('-a-'); /* 'ppm-a-mgl' → ['ppm', 'mgl'] */
+    const de = UNIDADES[par[0]], a = UNIDADES[par[1]];
 
     if (texto === '' || isNaN(valor) || valor < 0) {
       if (enVivo) return ocultar();
@@ -81,16 +97,21 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     }
 
-    let ppm, mgl, res;
-    if (dir === 'ppm-a-mgl') {
-      ppm = valor; mgl = valor * densidad;
-      res = [formatear(mgl) + ' mg/L', T.fPpmMgl,
-             `${valor} ppm × ${densidad} g/mL = ${formatear(mgl)} mg/L`];
-    } else {
-      mgl = valor; ppm = valor / densidad;
-      res = [formatear(ppm) + ' ppm', T.fMglPpm,
-             `${valor} mg/L ÷ ${densidad} g/mL = ${formatear(ppm)} ppm`];
-    }
+    /* Todo pasa por ppm (masa/masa) y mg/L (masa/volumen) */
+    let ppm, mgl;
+    if (de.masa) { ppm = valor * de.f; mgl = ppm * densidad; }
+    else         { mgl = valor * de.f; ppm = mgl / densidad; }
+    const salida = formatear((a.masa ? ppm : mgl) / a.f) + ' ' + a.txt;
+
+    /* Pasos: primero la densidad (solo si cambia de masa/masa a masa/volumen), después la potencia de 10 */
+    const factor = Number((de.f / a.f).toPrecision(12));
+    const escala = factor === 1 ? '' : factor > 1 ? ' × ' + formatear(factor) : ' ÷ ' + formatear(1 / factor);
+    const signo  = de.masa === a.masa ? '' : de.masa ? ' × ' : ' ÷ ';
+    const res = [
+      salida,
+      a.txt + ' = ' + de.txt + (signo ? signo + T.densidad : '') + escala,
+      `${valor} ${de.txt}` + (signo ? `${signo}${densidad} g/mL` : '') + escala + ` = ${salida}`
+    ];
     mostrarResultado(res[0], res[1], res[2], !enVivo);
     mostrarEquivalencias(ppm, mgl);
     if (window.QCSiguientePaso) {

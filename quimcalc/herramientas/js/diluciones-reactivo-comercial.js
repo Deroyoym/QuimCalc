@@ -12,6 +12,8 @@
         return 'The target concentration (' + cf + ' mol/L) is higher than the concentration of the stock reagent (' + cs + ' mol/L). This dilution is not possible.';
       },
       etiqueta: 'Volume of concentrated reagent to measure',
+      frasco: function (c) { return 'Bottle concentration: ' + c + ' mol/L.'; },
+      tipico: ' Typical values: check them against your label.',
       pasos: function (v, material, vFinalLabel) {
         return [
           'Working in a fume hood, measure ' + v + ' mL of the reagent with ' + material,
@@ -39,6 +41,8 @@
         return 'La concentración deseada (' + cf + ' mol/L) supera la concentración del reactivo puro (' + cs + ' mol/L). No es posible esta dilución.';
       },
       etiqueta: 'Volumen a tomar del reactivo comercial',
+      frasco: function (c) { return 'Concentración del frasco: ' + c + ' mol/L.'; },
+      tipico: ' Valores típicos: compáralos con tu etiqueta.',
       pasos: function (v, material, vFinalLabel) {
         return [
           'Dentro de la campana, mide ' + v + ' mL del reactivo con ' + material,
@@ -70,7 +74,40 @@
       });
       document.getElementById('unidad-c').addEventListener('change', limpiar);
       document.getElementById('unidad-v').addEventListener('change', limpiar);
+      iniciarReactivos();
     });
+
+    /* ── Lista de reactivos (opcional: <select id="reactivo"> en la página) ──
+       Cada <option> trae data-densidad, data-pureza y data-masa. Al elegir uno
+       se completan los tres campos, que siguen editables. #conc-frasco muestra
+       la molaridad del frasco apenas hay datos, sin esperar al cálculo. */
+    function iniciarReactivos() {
+      var sel = document.getElementById('reactivo');
+      var frasco = document.getElementById('conc-frasco');
+      if (!sel || !frasco) return;
+      var campos = ['densidad', 'pureza', 'masa-molar'].map(function (id) { return document.getElementById(id); });
+
+      function mostrarFrasco() {
+        var v = campos.map(function (c) { return parseFloat(c.value); });
+        var valido = v[0] > 0 && v[1] > 0 && v[1] <= 100 && v[2] > 0;
+        frasco.textContent = valido
+          ? conComa(T.frasco((v[0] * 10 * v[1] / v[2]).toFixed(2))) + (sel.value ? T.tipico : '')
+          : '';
+      }
+
+      sel.addEventListener('change', function () {
+        var d = sel.options[sel.selectedIndex].dataset;
+        if (sel.value) {
+          campos[0].value = d.densidad;
+          campos[1].value = d.pureza;
+          campos[2].value = d.masa;
+        }
+        limpiar();
+        mostrarFrasco();
+      });
+      campos.forEach(function (c) { c.addEventListener('input', mostrarFrasco); });
+      mostrarFrasco();
+    }
 
     function limpiar() {
       if (window.QCSiguientePaso) QCSiguientePaso.ocultar();
@@ -169,8 +206,10 @@
         ]);
       }
 
-      /* Alerta de seguridad para reactivos con densidad > 1.1 */
-      if (densidad > 1.1) {
+      /* Alerta de seguridad: reactivos con densidad > 1.1 o elegidos de la lista
+         (el acético glacial y el amoníaco son menos densos, pero también la necesitan) */
+      var elegido = document.getElementById('reactivo');
+      if (densidad > 1.1 || (elegido && elegido.value)) {
         document.getElementById('alerta-seguridad').classList.add('visible');
       }
     }
