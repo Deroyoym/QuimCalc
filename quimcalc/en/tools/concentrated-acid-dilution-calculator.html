@@ -26,18 +26,18 @@
   </script>
 
   <title>Acid Dilution Calculator: HCl, Sulfuric, Nitric | QuimCalc</title>
-  <meta name="description" content="How many mL of 37% HCl, 96% H2SO4 or 65% HNO3 for a 1 M solution? Enter the % w/w and density from the bottle and get the volume to measure.">
+  <meta name="description" content="Pick HCl, sulfuric, nitric, phosphoric or acetic acid, set the molarity and volume, and get the mL of concentrate to measure, step by step.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://quimcalc.com/en/tools/concentrated-acid-dilution-calculator.html">
   <meta property="og:title" content="Acid Dilution Calculator: HCl, Sulfuric, Nitric | QuimCalc">
-  <meta property="og:description" content="How many mL of 37% HCl, 96% H2SO4 or 65% HNO3 for a 1 M solution? Enter the % w/w and density from the bottle and get the volume to measure.">
+  <meta property="og:description" content="Pick HCl, sulfuric, nitric, phosphoric or acetic acid, set the molarity and volume, and get the mL of concentrate to measure, step by step.">
   <meta property="og:image" content="https://quimcalc.com/assets/og-image.png">
   <meta property="og:site_name" content="QuimCalc">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="es_ES">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Acid Dilution Calculator: HCl, Sulfuric, Nitric | QuimCalc">
-  <meta name="twitter:description" content="How many mL of 37% HCl, 96% H2SO4 or 65% HNO3 for a 1 M solution? Enter the % w/w and density from the bottle and get the volume to measure.">
+  <meta name="twitter:description" content="Pick HCl, sulfuric, nitric, phosphoric or acetic acid, set the molarity and volume, and get the mL of concentrate to measure, step by step.">
   <meta name="twitter:image" content="https://quimcalc.com/assets/og-image.png">
   <meta name="author" content="QuimCalc">
   <link rel="canonical" href="https://quimcalc.com/en/tools/concentrated-acid-dilution-calculator.html">
@@ -66,7 +66,7 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "dateModified": "2026-10-26",
+    "dateModified": "2026-12-27",
     "name": "Concentrated Acid Dilution Calculator",
     "description": "Calculate the volume of a concentrated acid, base or other stock reagent to measure for a solution of given concentration and volume, from its % w/w, density and molar mass.",
     "applicationCategory": "EducationalApplication",
@@ -75,6 +75,7 @@
     "isAccessibleForFree": true,
     "url": "https://quimcalc.com/en/tools/concentrated-acid-dilution-calculator.html",
     "featureList": [
+      "Preset density, purity and molar mass for common concentrated acids and bases",
       "Molarity of the concentrated reagent",
       "Volume to measure",
       "Suggested measuring glassware",
@@ -95,7 +96,7 @@
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "dateModified": "2026-10-26",
+    "dateModified": "2026-12-27",
     "mainEntity": [
       {
         "@type": "Question",
@@ -103,6 +104,22 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "With typical concentrated HCl (37 % w/w, density 1.19 g/mL), the stock is about 12.08 mol/L. You need about 8.3 mL for 100 mL of 1 M HCl, 41.4 mL for 500 mL and 82.8 mL for 1 L. For 1 L of 0.1 M HCl, about 8.3 mL is enough. Use the assay and density on your own bottle for the exact volume."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the molarity of concentrated HCl, H₂SO₄ and HNO₃?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "With typical label values, 37 % HCl is about 12.1 M, 96 % sulfuric acid about 18.0 M, 65 % nitric acid about 14.3 M and 70 % nitric acid about 15.7 M. The formula is molarity = density (g/mL) × 10 × % w/w / molar mass (g/mol)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I make 1 M sulfuric acid from 96 % H₂SO₄?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For 1 L, measure 55.5 mL of 96 % sulfuric acid (density 1.84 g/mL, 18.0 M) and add it slowly, while stirring, to about 500 mL of water. The mixture gets very hot: keep the container in a cold water bath, let it cool to room temperature and make up to 1 L."
         }
       },
       {
@@ -205,9 +222,9 @@
       </nav>
 
       <div class="pagina-herramienta__encabezado">
-        <h1 class="pagina-herramienta__titulo">Concentrated Acid Dilution Calculator</h1>
+        <h1 class="pagina-herramienta__titulo">Acid Dilution Calculator: HCl, Sulfuric, Nitric and Other Concentrated Acids</h1>
         <p class="pagina-herramienta__descripcion">
-          Find how many milliliters of a concentrated acid, base or other stock reagent to measure for a solution of given concentration and volume. Enter the density, the purity (% w/w) and the molar mass from the bottle label.
+          Pick the acid (HCl, sulfuric, nitric, phosphoric, acetic) and get the molarity of the bottle, the mL of concentrate to measure and the preparation steps for your concentration and volume. For any other reagent, enter the density, the % w/w and the molar mass from the label.
         </p>
       </div>
 
@@ -216,8 +233,25 @@
         <!-- Reagent properties -->
         <fieldset style="border:none;padding:0;margin:0 0 var(--espacio-lg);">
           <legend class="rotulo-seccion rotulo-seccion--fuerte">
-            Concentrated reagent properties
+            Concentrated reagent
           </legend>
+
+          <div class="campo-grupo">
+            <label for="reactivo">Acid or base</label>
+            <select id="reactivo" aria-describedby="conc-frasco">
+              <option value="">Other: enter the label values</option>
+              <option value="hcl-37" data-densidad="1.19" data-pureza="37" data-masa="36.46">Hydrochloric acid, HCl 37 %</option>
+              <option value="h2so4-96" data-densidad="1.84" data-pureza="96" data-masa="98.08">Sulfuric acid, H₂SO₄ 96 %</option>
+              <option value="hno3-65" data-densidad="1.39" data-pureza="65" data-masa="63.01">Nitric acid, HNO₃ 65 %</option>
+              <option value="hno3-70" data-densidad="1.41" data-pureza="70" data-masa="63.01">Nitric acid, HNO₃ 70 %</option>
+              <option value="h3po4-85" data-densidad="1.69" data-pureza="85" data-masa="97.99">Phosphoric acid, H₃PO₄ 85 %</option>
+              <option value="acetic-998" data-densidad="1.05" data-pureza="99.8" data-masa="60.05">Glacial acetic acid, CH₃COOH 99.8 %</option>
+              <option value="nh3-25" data-densidad="0.91" data-pureza="25" data-masa="17.03">Ammonia, NH₃ (aq) 25 %</option>
+              <option value="nh3-28" data-densidad="0.90" data-pureza="28" data-masa="17.03">Ammonia, NH₃ (aq) 28 %</option>
+              <option value="naoh-50" data-densidad="1.53" data-pureza="50" data-masa="40.00">Sodium hydroxide, NaOH (aq) 50 %</option>
+            </select>
+            <span class="ayuda" id="conc-frasco" role="status" aria-live="polite"></span>
+          </div>
 
           <div class="campo-grupo">
             <label for="densidad">Density (g/mL)</label>
@@ -340,22 +374,41 @@
           <p>3. In a fume hood, measure the acid with a graduated cylinder, add it slowly to about 250 mL of distilled water in a 500 mL volumetric flask, let it cool and make up to the mark.</p>
         </div>
 
-        <p>Quick reference for 37 % HCl (density 1.19 g/mL):</p>
+        <h2>Acid dilution chart: mL of concentrate for 1 L</h2>
+        <p>
+          Volume of concentrated reagent, in mL, to measure for 1 L of solution, with the typical densities listed below. For 500 mL, take half; for 100 mL, a tenth.
+        </p>
         <div class="tabla-wrapper">
           <table class="tabla-referencia tabla-referencia--compacta">
             <thead>
-              <tr><th>Solution to prepare</th><th>37 % HCl to measure</th></tr>
+              <tr><th scope="col">Concentrate</th><th scope="col">0.1 M</th><th scope="col">0.5 M</th><th scope="col">1 M</th><th scope="col">2 M</th></tr>
             </thead>
             <tbody>
-              <tr><td>100 mL of 1 M HCl</td><td>≈ 8.3 mL</td></tr>
-              <tr><td>500 mL of 1 M HCl</td><td>≈ 41.4 mL</td></tr>
-              <tr><td>1 L of 1 M HCl</td><td>≈ 82.8 mL</td></tr>
-              <tr><td>1 L of 0.1 M HCl</td><td>≈ 8.3 mL</td></tr>
+              <tr><td>HCl 37 %</td><td>8.28</td><td>41.4</td><td>82.8</td><td>166</td></tr>
+              <tr><td>H<sub>2</sub>SO<sub>4</sub> 96 %</td><td>5.55</td><td>27.8</td><td>55.5</td><td>111</td></tr>
+              <tr><td>HNO<sub>3</sub> 65 %</td><td>6.97</td><td>34.9</td><td>69.7</td><td>139</td></tr>
+              <tr><td>HNO<sub>3</sub> 70 %</td><td>6.38</td><td>31.9</td><td>63.8</td><td>128</td></tr>
+              <tr><td>H<sub>3</sub>PO<sub>4</sub> 85 %</td><td>6.82</td><td>34.1</td><td>68.2</td><td>136</td></tr>
+              <tr><td>Glacial acetic acid 99.8 %</td><td>5.73</td><td>28.7</td><td>57.3</td><td>115</td></tr>
+              <tr><td>NH<sub>3</sub> (aq) 28 %</td><td>6.76</td><td>33.8</td><td>67.6</td><td>135</td></tr>
             </tbody>
           </table>
         </div>
+        <p>
+          If your procedure asks for normality, convert it first: for a full acid-base neutralization, 1 N H<sub>2</sub>SO<sub>4</sub> is 0.5 M, while HCl and HNO<sub>3</sub> have the same value in N and M. The <a href="normality-calculator.html">normality calculator</a> does it for 15 reagents.
+        </p>
 
-        <h2>Typical concentrated reagents</h2>
+        <h2>How to dilute an acid to a given % w/w</h2>
+        <p>
+          When the target is a percentage by mass, weigh instead of measuring volumes. You don't need the density of the diluted acid:
+        </p>
+        <div class="ejemplo-bloque">
+          <strong>1 kg of 10 % w/w HCl from 37 % HCl</strong>
+          <p>Mass of concentrate = final mass × target % / stock % = 1000 g × 10 / 37 = <strong>270 g</strong> of 37 % HCl (about 227 mL at 1.19 g/mL).</p>
+          <p>Water = 1000 g − 270 g = <strong>730 g</strong>. Put the water in first and add the acid slowly while stirring, in a fume hood.</p>
+        </div>
+
+        <h2>Molarity of concentrated acids and bases</h2>
         <p>
           Typical values at 20 °C. The exact assay and density vary with the manufacturer and the lot, so for accurate work use the values on the label or the certificate of analysis.
         </p>
@@ -368,14 +421,17 @@
               <tr><td>Hydrochloric acid, HCl</td><td>37</td><td>1.18–1.19</td><td>12.0–12.1 M</td></tr>
               <tr><td>Sulfuric acid, H<sub>2</sub>SO<sub>4</sub></td><td>95–98</td><td>1.84</td><td>17.8–18.4 M</td></tr>
               <tr><td>Nitric acid, HNO<sub>3</sub></td><td>65</td><td>1.39</td><td>14.3–14.4 M</td></tr>
+              <tr><td>Nitric acid, HNO<sub>3</sub></td><td>70</td><td>1.41–1.42</td><td>15.7–15.8 M</td></tr>
               <tr><td>Phosphoric acid, H<sub>3</sub>PO<sub>4</sub></td><td>85</td><td>1.69</td><td>14.7 M</td></tr>
               <tr><td>Glacial acetic acid, CH<sub>3</sub>COOH</td><td>99.8</td><td>1.05</td><td>17.4 M</td></tr>
               <tr><td>Ammonia, NH<sub>3</sub> (aq)</td><td>25</td><td>0.91</td><td>13.3–13.4 M</td></tr>
+              <tr><td>Ammonia, NH<sub>3</sub> (aq)</td><td>28</td><td>0.90</td><td>14.8 M</td></tr>
+              <tr><td>Sodium hydroxide, NaOH (aq)</td><td>50</td><td>1.53</td><td>19.1 M</td></tr>
             </tbody>
           </table>
         </div>
         <p>
-          Concentrated ammonia (ammonium hydroxide) is also sold at 28–30 %, with a molarity close to 14.8 M: check the label before you calculate.
+          Concentrated ammonia (ammonium hydroxide) is sold at 25 % or at 28–30 %, so check the label before you calculate.
         </p>
 
         <h2>Frequently asked questions</h2>
@@ -383,6 +439,16 @@
         <div class="faq-item">
           <h3>How much 37 % HCl do I need to make 1 M HCl?</h3>
           <p>With typical concentrated HCl (37 % w/w, density 1.19 g/mL), the stock is about 12.08 mol/L. You need about 8.3 mL for 100 mL of 1 M HCl, 41.4 mL for 500 mL and 82.8 mL for 1 L. For 1 L of 0.1 M HCl, about 8.3 mL is enough. Use the assay and density on your own bottle for the exact volume.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>What is the molarity of concentrated HCl, H₂SO₄ and HNO₃?</h3>
+          <p>With typical label values, 37 % HCl is about 12.1 M, 96 % sulfuric acid about 18.0 M, 65 % nitric acid about 14.3 M and 70 % nitric acid about 15.7 M. The formula is molarity = density (g/mL) × 10 × % w/w / molar mass (g/mol).</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>How do I make 1 M sulfuric acid from 96 % H₂SO₄?</h3>
+          <p>For 1 L, measure 55.5 mL of 96 % sulfuric acid (density 1.84 g/mL, 18.0 M) and add it slowly, while stirring, to about 500 mL of water. The mixture gets very hot: keep the container in a cold water bath, let it cool to room temperature and make up to 1 L.</p>
         </div>
 
         <div class="faq-item">
