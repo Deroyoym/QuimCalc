@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Consent Mode v2: va antes de cualquier etiqueta de Google (AdSense y gtag.js) -->
+  <!-- Consent Mode v2: va antes de cualquier etiqueta de Google (gtag.js) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    // EEE, Reino Unido y Suiza: denegado hasta que lo otorgue el banner de consentimiento de Google (AdSense > Privacidad y mensajes)
+    // EEE, Reino Unido y Suiza: denegado hasta que la persona acepte el aviso propio (js/consent-banner.js)
     gtag('consent', 'default', {
       ad_storage: 'denied',
       ad_user_data: 'denied',
@@ -24,8 +24,6 @@
       analytics_storage: 'denied'
     });
   </script>
-  <!-- Google AdSense: solo la etiqueta del sitio, sin bloques de anuncios. Carga el banner de consentimiento certificado de Google -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6257588891834572" crossorigin="anonymous"></script>
 
   <title>Normalidad vs. molaridad: diferencias y cuándo usarlas</title>
   <meta name="description" content="Normalidad y molaridad: en qué se diferencian, cómo se calculan, cuándo usar cada una y ejemplos resueltos con ácidos, bases y oxidantes.">
