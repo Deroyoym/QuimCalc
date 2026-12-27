@@ -1881,6 +1881,10 @@ tr.oculta { display: none; }
     align-items: stretch;
     text-align: left;
   }
+  /* En columna, los 320px de base pasarían a ser alto y no ancho */
+  .consent-banner__texto {
+    flex: 0 1 auto;
+  }
   .consent-banner__acciones {
     justify-content: flex-end;
   }
