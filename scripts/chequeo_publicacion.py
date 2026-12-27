@@ -5,7 +5,8 @@
 # Revisa las páginas publicadas (quimcalc/ sin admin/ ni node_modules/,
 # igual que .vercelignore):
 #   1. ningún href a index.html (salvo blog/index.html, cuyo canonical
-#      es /blog/index.html) ni a en/index.html;
+#      es /blog/index.html) ni a en/index.html, y ningún JSON-LD con esas
+#      URLs (redirigen, y Google las informa como «Página con redirección»);
 #   2. las URLs del sitemap existen como archivo y no tienen noindex;
 #   3. los enlaces de herramientas al blog apuntan a archivos que existen;
 #   4. la etiqueta de AdSense aparece una sola vez por página;
@@ -71,6 +72,10 @@ for p in todas:
 print(f'1. href a index.html / en/index.html: {len(a_portada)}'
       f'  (a blog/index.html, intencionales: {a_blog})')
 fallos += [f'href a portada: {x}' for x in a_portada]
+PORTADA_ABS = re.compile(r'https://quimcalc\.com/(?:en/)?index\.html')
+a_portada_abs = [p for p in todas if PORTADA_ABS.search(leer(p))]
+print(f'   URL absoluta a index.html (JSON-LD, og, canonical): {len(a_portada_abs)}')
+fallos += [f'URL absoluta a index.html: {x}' for x in a_portada_abs]
 
 # 2. sitemap
 sitemap = open(os.path.join(SITE, 'sitemap.xml'), encoding='utf-8').read()
