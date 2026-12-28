@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Consent Mode v2: set before any Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // EEA, UK and Switzerland: denied until the visitor accepts our own notice (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
+    // Rest of the world: denied until the visitor accepts our own notice (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+
+  <title>How to Calculate LOD and LOQ (Worked Example) | QuimCalc</title>
+  <meta name="description" content="LOD and LOQ worked example: phosphate at 880 nm, 3.3σ/S from the curve vs 10 blanks (0.017 vs 0.009 mg/L) and which value to report. Free calculator.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://quimcalc.com/en/blog/how-to-calculate-lod-and-loq.html">
+  <meta property="og:title" content="How to Calculate LOD and LOQ (Worked Example) | QuimCalc">
+  <meta property="og:description" content="LOD and LOQ worked example: phosphate at 880 nm, 3.3σ/S from the curve vs 10 blanks (0.017 vs 0.009 mg/L) and which value to report. Free calculator.">
+  <meta property="og:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How to Calculate LOD and LOQ (Worked Example) — QuimCalc">
+  <meta property="og:site_name" content="QuimCalc">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-12-28">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Calculate LOD and LOQ (Worked Example) | QuimCalc">
+  <meta name="twitter:description" content="LOD and LOQ worked example: phosphate at 880 nm, 3.3σ/S from the curve vs 10 blanks (0.017 vs 0.009 mg/L) and which value to report. Free calculator.">
+  <meta name="twitter:image" content="https://quimcalc.com/assets/og-image.png">
+  <meta name="author" content="QuimCalc">
+  <link rel="canonical" href="https://quimcalc.com/en/blog/how-to-calculate-lod-and-loq.html">
+  <link rel="preload" href="../../styles.css" as="style">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="manifest" href="../../assets/site.webmanifest">
+  <meta name="theme-color" content="#1C2E22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QuimCalc">
+
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Calculate LOD and LOQ: Formulas and a Worked Example",
+    "description": "LOD and LOQ worked example: phosphate at 880 nm, 3.3σ/S from the curve vs 10 blanks (0.017 vs 0.009 mg/L) and which value to report. Free calculator.",
+    "image": "https://quimcalc.com/blog/posts/img/how-to-calculate-lod-and-loq.webp",
+    "datePublished": "2026-12-28",
+    "dateModified": "2026-12-28",
+    "author": {
+      "@type": "Person",
+      "name": "Sebasti\u00e1n Yedro",
+      "jobTitle": "Chemical technician",
+      "url": "https://quimcalc.com/en/about.html",
+      "sameAs": [
+        "https://www.linkedin.com/in/sebastian-yedro"
+      ],
+      "image": "https://quimcalc.com/assets/autor-sebastian-yedro.webp"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "QuimCalc",
+      "url": "https://quimcalc.com/en/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://quimcalc.com/assets/android-chrome-512x512.png"
+      }
+    },
+    "mainEntityOfPage": "https://quimcalc.com/en/blog/how-to-calculate-lod-and-loq.html",
+    "inLanguage": "en"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "en",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why are 3.3 and 10 used in the LOD and LOQ formulas?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The factor 3.3 comes from adding the one-sided normal (z) values for a 5% false-positive and a 5% false-negative rate (1.645 + 1.645), assuming the standard deviation is well known (Currie). The k = 3 of IUPAC is the same criterion, rounded. The factor 10 is a convention: at that level the relative standard deviation of a result is roughly 10%."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which standard deviation should I use in 3.3σ/S?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ICH Q2 accepts the standard deviation of blank responses, the residual standard deviation of the regression (sy/x, the “standard error” in Excel) or the standard deviation of the y-intercepts of several regression lines. They give different limits, so state which one you used in the validation report and build the curve with standards close to the expected limit."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I calculate LOD and LOQ in Excel?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Put the concentrations in one column and the signals in another. Use =SLOPE(y,x) for the slope and =STEYX(y,x) for the residual standard deviation. Then LOD = 3.3*STEYX(y,x)/SLOPE(y,x) and LOQ = 10*STEYX(y,x)/SLOPE(y,x), both in concentration units. Check the result with the LOD and LOQ calculator and confirm the LOQ with spiked samples."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do I get a different LOD with blanks and with the calibration curve?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Each method measures a different source of noise. The residual standard deviation includes the scatter of every standard across the range, so it usually gives a higher LOD than blank replicates, which only show the noise near zero. That is normal: report the method you used and confirm the LOQ with spiked samples at that level."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many blank replicates do I need for the LOD?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "At least 7, and preferably 10 or more, independent blanks, each prepared from scratch and ideally measured in different runs, if possible. Reading the same blank solution ten times in a row only measures instrument repeatability, so the standard deviation comes out too small and the LOD looks better than the method really is."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://quimcalc.com/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://quimcalc.com/en/blog/index.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "How to calculate LOD and LOQ"
+      }
+    ]
+  }
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Internal traffic: if this browser is flagged (localStorage quimcalc_interno = 1), GA4 sends no data -->
+  <script>
+    try {
+      if (localStorage.getItem('quimcalc_interno') === '1') {
+        window['ga-disable-G-JPQ3QTH9BN'] = true;
+      }
+    } catch (e) {}
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: defaults are set at the top of <head>
+    gtag('js', new Date());
+    gtag('config', 'G-JPQ3QTH9BN');
+  </script>
+  <script src="../../js/consent-banner.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="contenedor">
+      <div class="header__inner">
+        <a href="/en/" class="header__logo">Quim<span>Calc</span></a>
+        <nav class="header__nav" aria-label="Main navigation">
+          <a href="/en/#tools">Tools</a>
+          <a href="index.html" class="activo">Blog</a>
+          <a href="../downloads.html">Downloads</a>
+          <a href="../about.html">About</a>
+          <a href="../contact.html">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="contenedor">
+
+      <nav class="breadcrumb breadcrumb--top" aria-label="Breadcrumb">
+        <a href="/en/">Home</a>
+        <span aria-hidden="true">›</span>
+        <a href="index.html">Blog</a>
+        <span aria-hidden="true">›</span>
+        <span>How to calculate LOD and LOQ</span>
+      </nav>
+
+      <div class="post-layout">
+
+        <!-- ARTICLE -->
+        <article>
+
+          <header class="post-header">
+            <p class="post-header__categoria">
+              <span style="color: #DC2626;">Quality and standards</span>
+            </p>
+            <h1 class="post-header__titulo">
+              How to Calculate LOD and LOQ: Formulas and a Worked Example
+            </h1>
+            <p class="post-header__resumen">
+              Blank replicates, the calibration curve and signal-to-noise: the formulas, a worked example with real numbers and how to choose, report and confirm the result.
+            </p>
+            <div class="post-header__meta">
+              <span class="post-header__meta-item post-header__autor">
+                By <a href="../about.html" lang="es">Sebastián Yedro</a>
+              </span>
+              <span class="post-header__meta-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                December 2026
+              </span>
+              <span class="post-header__meta-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                8 min read
+              </span>
+            </div>
+          </header>
+
+          <figure class="post-figura">
+            <img src="../../blog/posts/img/how-to-calculate-lod-and-loq.webp"
+                 alt="Gloved hand pipetting a nearly colorless blank into a cuvette next to a UV-Vis spectrophotometer, with flasks and vials on the lab bench"
+                 class="post-figura__img" width="2103" height="748" loading="eager">
+          </figure>
+
+          <div class="post-contenido">
+
+            <p>
+              To calculate LOD and LOQ, measure at least 10 independent blanks, convert them to concentration and use LOD = 3·s and LOQ = 10·s. Alternatively, take the slope (S) and the residual standard deviation (σ) of the calibration curve: LOD = 3.3·σ/S and LOQ = 10·σ/S. In chromatography, use the concentrations that give S/N = 3 and 10.
+            </p>
+
+            <p>
+              This guide explains each approach, applies two of them to the same data in a worked example, shows why they give different limits and how to choose, report and confirm the result.
+            </p>
+
+            <h2 id="lod-vs-loq">LOD vs LOQ: what each limit means for a result</h2>
+
+            <p>
+              The <strong>limit of detection (LOD)</strong> is the lowest concentration that you can reliably distinguish from a blank. The <strong>limit of quantification (LOQ)</strong>, also called limit of quantitation, is the lowest concentration that you can measure with acceptable precision and trueness.
+            </p>
+
+            <p>In practice, that gives three zones for a result:</p>
+
+            <ul>
+              <li><strong>Below the LOD:</strong> report “not detected” or “&lt; LOD”.</li>
+              <li><strong>Between the LOD and the LOQ:</strong> the analyte is present, but the number is not reliable. Report “detected, &lt; LOQ”.</li>
+              <li><strong>Above the LOQ:</strong> report the concentration.</li>
+            </ul>
+
+            <p>
+              Both limits are part of method validation under ICH Q2(R2), Eurachem and ISO/IEC 17025. There are three common ways to calculate them, and the <a href="../tools/lod-loq-calculator.html">LOD and LOQ calculator</a> applies all three.
+            </p>
+
+            <h2 id="blank-method">Method 1: LOD and LOQ from blank replicates</h2>
+
+            <p>
+              Measure 7 to 10 independent blanks (10 is better), or samples with a very low level of analyte. Convert each reading to concentration with the calibration line, c = (A − intercept) / slope, then calculate the standard deviation of those concentrations (s<sub>blank</sub>). Before you do, check the replicates for outliers with the <a href="../tools/grubbs-dixon-outlier-test.html">Grubbs and Dixon outlier test calculator</a>.
+            </p>
+
+            <div class="post-formula" role="note" aria-label="LOD and LOQ from blank replicates">
+              LOD = 3·s<sub>blank</sub>
+              <br>
+              LOQ = 10·s<sub>blank</sub>
+            </div>
+
+            <p>
+              This is the IUPAC criterion (k = 3) and the form in Eurachem (2014, section 6.2) for results corrected for the blank. If your results are not blank-corrected, or you work in signal units, add the mean of the blanks: LOD = x̄<sub>blank</sub> + 3·s<sub>blank</sub> and LOQ = x̄<sub>blank</sub> + 10·s<sub>blank</sub>. The calculator uses this second form; when the blanks are converted with the intercept, their mean is close to zero and both forms give practically the same limits. This approach is the most direct, because it measures the noise exactly where the limit matters: near zero.
+            </p>
+
+            <h2 id="calibration-curve-method">Method 2: LOD and LOQ from the calibration curve (3.3σ/S)</h2>
+
+            <p>ICH Q2 lets you estimate the limits from the calibration curve:</p>
+
+            <div class="post-formula" role="note" aria-label="LOD and LOQ from the calibration curve">
+              LOD = 3.3·σ / S
+              <br>
+              LOQ = 10·σ / S
+            </div>
+
+            <p>
+              where <em>S</em> is the slope of the curve (m in the <a href="how-to-make-a-calibration-curve.html">guide on how to make a calibration curve</a>) and <em>σ</em> is a standard deviation of the response. The usual choice is the residual standard deviation of the regression, s<sub>y/x</sub> (the “standard error” in Excel's regression output):
+            </p>
+
+            <div class="post-formula" role="note" aria-label="Residual standard deviation">
+              s<sub>y/x</sub> = √[Σ(y<sub>i</sub> − ŷ<sub>i</sub>)² / (n − 2)]
+            </div>
+
+            <p>
+              ICH Q2 also accepts the standard deviation of the y-intercepts of several regression lines; in practice, the standard error of the intercept of a single line is often used instead, and it gives a different value. Build the curve with standards close to the expected limit: a curve that goes up to 100 times the LOD gives a poor estimate. The <a href="../tools/calibration-curve-calculator.html">calibration curve calculator</a> gives you the slope and s<sub>y/x</sub> (reported as Se).
+            </p>
+
+            <h3 id="excel">Calculating 3.3σ/S in Excel</h3>
+
+            <p>
+              Put the concentrations in one column (x) and the signals in another (y). Then =SLOPE(y,x) gives S, =STEYX(y,x) gives s<sub>y/x</sub> (with n − 2 degrees of freedom) and =INTERCEPT(y,x) gives the intercept. The limits are =3.3*STEYX(y,x)/SLOPE(y,x) and =10*STEYX(y,x)/SLOPE(y,x), both in concentration units.
+            </p>
+
+            <h2 id="signal-to-noise-method">Method 3: Signal-to-noise ratio (S/N = 3 and 10)</h2>
+
+            <p>
+              This approach is common in chromatography and other techniques with a visible baseline. Compare the height of the analyte peak with the baseline noise (the signal-to-noise ratio, S/N):
+            </p>
+
+            <ul>
+              <li><strong>LOD:</strong> concentration that gives S/N ≈ 3</li>
+              <li><strong>LOQ:</strong> concentration that gives S/N ≈ 10</li>
+            </ul>
+
+            <p>
+              Inject a low standard of concentration C, read its S/N from the chromatography software and scale: LOD ≈ C × 3 / (S/N) and LOQ ≈ C × 10 / (S/N). This assumes a linear response and constant noise. Check how your software measures noise: peak-to-peak noise is typically about 5 to 6 times the root mean square (RMS) noise, and pharmacopoeias (Ph. Eur. 2.2.46, USP &lt;621&gt;) define S/N = 2H/h. In the calculator, you can also enter the peak-to-peak noise and the slope.
+            </p>
+
+            <h2 id="worked-example">Worked example: LOD and LOQ of phosphate at 880 nm</h2>
+
+            <p>
+              Phosphate is determined as P by the molybdenum blue method at 880 nm (1 cm cell). Five standards and a blank (six calibration points) give this curve:
+            </p>
+
+            <div class="tabla-wrapper">
+              <table class="tabla-referencia">
+                <thead>
+                  <tr><th>P (mg/L)</th><th>Absorbance</th><th>Residual</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>0</td><td>0.003</td><td>−0.0003</td></tr>
+                  <tr><td>0.1</td><td>0.052</td><td>−0.0011</td></tr>
+                  <tr><td>0.2</td><td>0.104</td><td>+0.0012</td></tr>
+                  <tr><td>0.4</td><td>0.201</td><td>−0.0014</td></tr>
+                  <tr><td>0.6</td><td>0.306</td><td>+0.0041</td></tr>
+                  <tr><td>0.8</td><td>0.399</td><td>−0.0025</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <ol>
+              <li><strong>Regression.</strong> A least-squares fit gives:<br>
+                S (slope) = 0.4978 L/mg; intercept = 0.00327<br>
+                <strong>A = 0.4978·c + 0.00327</strong></li>
+              <li><strong>Residual standard deviation.</strong> Σ(residuals)² = 2.72 × 10<sup>−5</sup> (from the unrounded residuals), with n − 2 = 4:<br>
+                s<sub>y/x</sub> = √(2.72 × 10<sup>−5</sup> / 4) = <strong>0.00261</strong> (absorbance)</li>
+              <li><strong>LOD and LOQ from the curve (Method 2).</strong><br>
+                LOD = 3.3 × 0.00261 / 0.4978 = <strong>0.017 mg/L P</strong><br>
+                LOQ = 10 × 0.00261 / 0.4978 = <strong>0.052 mg/L P</strong></li>
+              <li><strong>LOD and LOQ from blanks (Method 1).</strong> Ten independent reagent blanks gave absorbances of 0.004, 0.002, 0.005, 0.003, 0.001, 0.004, 0.006, 0.003, 0.002 and 0.004. Converted with c = (A − 0.00327) / 0.4978, they give 0.0015, −0.0026, 0.0035, −0.0005, −0.0046, 0.0015, 0.0055, −0.0005, −0.0026 and 0.0015 mg/L:<br>
+                x̄<sub>blank</sub> = 0.0003 mg/L; s<sub>blank</sub> = 0.0030 mg/L<br>
+                LOD = 3 × 0.0030 = <strong>0.009 mg/L P</strong><br>
+                LOQ = 10 × 0.0030 = <strong>0.030 mg/L P</strong><br>
+                Adding the mean, as the calculator does, gives 0.0093 and 0.0305 mg/L: practically the same.</li>
+              <li><strong>Compare and decide.</strong> The curve gives limits about 1.7 to 1.9 times as high as those from the blanks. That is expected: s<sub>y/x</sub> includes the scatter of all the standards, up to 0.8 mg/L (about 46 times the LOD), while the blanks only show the noise near zero. A conservative, defensible choice is to report the higher values (LOD 0.017 mg/L, LOQ 0.052 mg/L).<br>
+                Because that LOQ is below the lowest standard (0.1 mg/L), add a 0.05 mg/L standard so the working range starts at the LOQ. Then confirm the LOQ by analyzing a few samples spiked at about 0.05 mg/L: if the precision (relative standard deviation, RSD) and the recovery meet your acceptance criteria, the LOQ holds. The <a href="../tools/recovery-bias-calculator.html">recovery and bias calculator</a> gives both.</li>
+            </ol>
+
+            <p>
+              You can check these numbers with the <a href="../tools/lod-loq-calculator.html">LOD and LOQ calculator</a>: choose the blank replicates method and paste the ten concentrations above, or choose the calibration curve method and enter s<sub>y/x</sub> and the slope.
+            </p>
+
+            <h2 id="which-method">Blank, curve or S/N: which method to use</h2>
+
+            <div class="tabla-wrapper">
+              <table class="tabla-referencia">
+                <thead>
+                  <tr><th>Method</th><th>Best for</th><th>Watch out for</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Blank replicates</td><td>Techniques where the blank gives a measurable signal (UV-Vis, ICP, titrations with a blank)</td><td>Blanks measured in one run underestimate the noise</td></tr>
+                  <tr><td>Calibration curve</td><td>Quick estimate from data you already have; accepted by ICH Q2</td><td>Overestimates the LOD if the curve spans a wide range</td></tr>
+                  <tr><td>Signal-to-noise</td><td>Chromatography and spectra with a visible baseline</td><td>Depends on how the software calculates noise</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              ICH Q2 also accepts visual evaluation, and it only requires the LOD and LOQ for impurity tests and limit tests, not for assays. Whatever the method, write down which one you used and the σ you chose, as explained in <a href="how-to-document-analytical-method-validation.html">how to document an analytical method validation</a>. Two labs can get different LODs for the same analytical method simply because they calculated them differently.
+            </p>
+
+            <h2 id="common-mistakes">Common mistakes when calculating LOD and LOQ</h2>
+
+            <ul>
+              <li><strong>Measuring one blank ten times.</strong> That gives the repeatability of the instrument, not of the method. Prepare independent blanks.</li>
+              <li><strong>Using the standard deviation of the signal in Method 1</strong> without converting it to concentration with the calibration line.</li>
+              <li><strong>Calculating the LOQ and never checking it.</strong> The formula gives an estimate; spiked samples at that level confirm it.</li>
+              <li><strong>Reporting numbers below the LOQ</strong> as if they were normal results.</li>
+              <li><strong>Forgetting the dilution factor.</strong> If samples are diluted before measurement, the limit in the original sample is higher by the same factor.</li>
+              <li><strong>Reusing an old LOD</strong> after changing the instrument, the reagent lot or the matrix.</li>
+            </ul>
+
+            <h2 id="faq">Frequently asked questions</h2>
+
+            <div class="faq-item">
+              <h3>Why are 3.3 and 10 used in the LOD and LOQ formulas?</h3>
+              <p>
+                The factor 3.3 comes from adding the one-sided normal (z) values for a 5% false-positive and a 5% false-negative rate (1.645 + 1.645), assuming the standard deviation is well known (Currie). The k = 3 of IUPAC is the same criterion, rounded. The factor 10 is a convention: at that level the relative standard deviation of a result is roughly 10%.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>Which standard deviation should I use in 3.3σ/S?</h3>
+              <p>
+                ICH Q2 accepts the standard deviation of blank responses, the residual standard deviation of the regression (s<sub>y/x</sub>, the “standard error” in Excel) or the standard deviation of the y-intercepts of several regression lines. They give different limits, so state which one you used in the validation report and build the curve with standards close to the expected limit.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>How do I calculate LOD and LOQ in Excel?</h3>
+              <p>
+                Put the concentrations in one column and the signals in another. Use =SLOPE(y,x) for the slope and =STEYX(y,x) for the residual standard deviation. Then LOD = 3.3*STEYX(y,x)/SLOPE(y,x) and LOQ = 10*STEYX(y,x)/SLOPE(y,x), both in concentration units. Check the result with the LOD and LOQ calculator and confirm the LOQ with spiked samples.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>Why do I get a different LOD with blanks and with the calibration curve?</h3>
+              <p>
+                Each method measures a different source of noise. The residual standard deviation includes the scatter of every standard across the range, so it usually gives a higher LOD than blank replicates, which only show the noise near zero. That is normal: report the method you used and confirm the LOQ with spiked samples at that level.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>How many blank replicates do I need for the LOD?</h3>
+              <p>
+                At least 7, and preferably 10 or more, independent blanks, each prepared from scratch and ideally measured in different runs, if possible. Reading the same blank solution ten times in a row only measures instrument repeatability, so the standard deviation comes out too small and the LOD looks better than the method really is.
+              </p>
+            </div>
+
+            <h2 id="sources">Sources</h2>
+            <ul>
+              <li>ICH (2023). <em>Q2(R2) Validation of Analytical Procedures</em>.</li>
+              <li>Eurachem (2014). <em>The Fitness for Purpose of Analytical Methods</em> (2nd ed.), section 6.2: limit of detection and limit of quantification.</li>
+              <li>Currie, L. A. (1995). Nomenclature in evaluation of analytical methods including detection and quantification capabilities. <em>Pure and Applied Chemistry</em>, 67(10), 1699–1723.</li>
+              <li>Miller, J. N. and Miller, J. C. (2010). <em>Statistics and Chemometrics for Analytical Chemistry</em> (6th ed.). Pearson (Chapter 5).</li>
+            </ul>
+
+          </div><!-- /post-contenido -->
+
+
+          <aside class="post-autor" aria-label="About the author">
+            <div class="autor-tarjeta">
+              <div>
+                <p class="autor-tarjeta__etiqueta">About the author</p>
+                <p class="autor-tarjeta__nombre" lang="es">Sebastián Yedro</p>
+                <p class="autor-tarjeta__bio">Chemical technician and lab analyst in the edible oil industry. Writes about the calculations he uses every day in the lab.</p>
+                <div class="autor-acciones">
+                  <a href="https://www.linkedin.com/in/sebastian-yedro" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" style="vertical-align:-3px;margin-right:6px"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+                  <a href="../about.html">More about me →</a>
+                  <a href="index.html">More articles →</a>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="cta-herramienta">
+            <p class="cta-herramienta__texto">Have your blank readings or regression data? Get the LOD and LOQ with the blank replicates, calibration curve or signal-to-noise method.</p>
+            <a href="../tools/lod-loq-calculator.html" class="btn btn--primario cta-herramienta__btn">Calculate LOD and LOQ →</a>
+          </div>
+
+          <aside class="bloque-planilla" aria-label="Related Excel template" data-planilla="curva-calibracion">
+            <p class="bloque-planilla__etiqueta">Free Excel template</p>
+            <p class="bloque-planilla__texto">Prefer a spreadsheet? The free Excel calibration curve template runs the linear regression, interpolates your unknowns and calculates LOD and LOQ. No macros.</p>
+            <a href="https://yedro.gumroad.com/l/ivmazn" class="btn btn--primario bloque-planilla__btn" target="_blank" rel="noopener">Get the free template →</a>
+            <a href="../downloads.html" class="bloque-planilla__mas">See all downloads</a>
+            <script src="../../js/planillas.js" defer></script>
+          </aside>
+
+          <!-- Share buttons -->
+          <div class="compartir">
+            <p class="compartir__etiqueta">Share:</p>
+            <div class="compartir__botones">
+              <a class="compartir__btn compartir__btn--fb"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on Facebook">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+                </svg>
+              </a>
+              <a class="compartir__btn compartir__btn--x"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on X (Twitter)">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              </a>
+              <a class="compartir__btn compartir__btn--li"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on LinkedIn">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+              </a>
+              <a class="compartir__btn compartir__btn--wa"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Share on WhatsApp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <script>
+            // Fills the share links with this post's English URL and title
+            (function () {
+              var url    = encodeURIComponent('https://quimcalc.com/en/blog/how-to-calculate-lod-and-loq.html');
+              var titulo = encodeURIComponent('How to Calculate LOD and LOQ: Formulas and a Worked Example');
+
+              var mapa = {
+                'compartir__btn--fb': 'https://www.facebook.com/sharer/sharer.php?u=' + url,
+                'compartir__btn--x' : 'https://twitter.com/intent/tweet?url=' + url + '&text=' + titulo,
+                'compartir__btn--li': 'https://www.linkedin.com/sharing/share-offsite/?url=' + url,
+                'compartir__btn--wa': 'https://wa.me/?text=' + titulo + '%20' + url,
+              };
+
+              Object.keys(mapa).forEach(function (clase) {
+                var btn = document.querySelector('.' + clase);
+                if (btn) btn.href = mapa[clase];
+              });
+            })();
+          </script>
+
+
+        </article>
+
+        <!-- SIDEBAR -->
+        <aside class="post-sidebar" aria-label="Related content">
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">In this article</p>
+            <ul class="toc-lista" role="list">
+              <li><a href="#lod-vs-loq">LOD vs LOQ</a></li>
+              <li><a href="#blank-method">Method 1: Blank replicates</a></li>
+              <li><a href="#calibration-curve-method">Method 2: Calibration curve</a></li>
+              <li><a href="#signal-to-noise-method">Method 3: Signal-to-noise</a></li>
+              <li><a href="#worked-example">Worked example</a></li>
+              <li><a href="#which-method">Which method to use</a></li>
+              <li><a href="#common-mistakes">Common mistakes</a></li>
+              <li><a href="#faq">Frequently asked questions</a></li>
+              <li><a href="#sources">Sources</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">Related tools</p>
+            <ul class="herramientas-relacionadas" role="list">
+              <li><a href="../tools/lod-loq-calculator.html">→ LOD and LOQ calculator</a></li>
+              <li><a href="../tools/calibration-curve-calculator.html">→ Calibration curve calculator</a></li>
+              <li><a href="../tools/recovery-bias-calculator.html">→ Recovery and bias calculator</a></li>
+              <li><a href="../tools/grubbs-dixon-outlier-test.html">→ Grubbs and Dixon outlier test</a></li>
+              <li><a href="../tools/measurement-uncertainty-calculator.html">→ Measurement uncertainty calculator</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">You may also like</p>
+            <ul class="herramientas-relacionadas" role="list">
+              <li><a href="how-to-make-a-calibration-curve.html">→ How to make a calibration curve</a></li>
+              <li><a href="how-to-document-analytical-method-validation.html">→ How to document an analytical method validation</a></li>
+              <li><a href="grubbs-vs-dixon-q-test.html">→ Grubbs vs Dixon Q test</a></li>
+            </ul>
+          </div>
+
+        </aside>
+
+      </div><!-- /post-layout -->
+    </div><!-- /contenedor -->
+  </main>
+
+  <footer class="footer">
+    <div class="contenedor">
+      <div class="footer__grid">
+        <div class="footer__col footer__col--marca">
+          <a href="/en/" class="footer__logo">Quim<span>Calc</span></a>
+          <p class="footer__texto">Free calculators for the chemistry lab. Made by <a href="../about.html" lang="es">Sebastián Yedro</a>.</p>
+          <p class="footer__texto"><a href="https://www.linkedin.com/in/sebastian-yedro" target="_blank" rel="noopener">LinkedIn</a></p>
+        </div>
+        <nav class="footer__col" aria-label="Tools">
+          <p class="footer__titulo">Tools</p>
+          <ul class="footer__lista">
+            <li><a href="../tools/calibration-curve-calculator.html">Calibration curve</a></li>
+            <li><a href="../tools/lod-loq-calculator.html">LOD and LOQ</a></li>
+            <li><a href="../tools/concentrated-acid-dilution-calculator.html">Concentrated acid dilution</a></li>
+            <li><a href="../tools/karl-fischer-calculator.html">Karl Fischer</a></li>
+            <li><a href="/en/#tools">All tools</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="From the blog">
+          <p class="footer__titulo">From the blog</p>
+          <ul class="footer__lista">
+            <li><a href="how-to-standardize-naoh-with-khp.html">Standardize NaOH with KHP</a></li>
+            <li><a href="how-to-prepare-1m-hcl-from-37-hcl.html">1 M HCl from 37% HCl</a></li>
+            <li><a href="grubbs-vs-dixon-q-test.html">Grubbs vs Dixon Q test</a></li>
+            <li><a href="beer-lambert-law.html">Beer-Lambert law</a></li>
+            <li><a href="index.html">All articles</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Project">
+          <p class="footer__titulo">Project</p>
+          <ul class="footer__lista">
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../downloads.html">Downloads</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy.html">Privacy</a></li>
+            <li><a href="../terms.html">Terms of use</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer__legal">© 2026 QuimCalc — Tools for the chemistry lab.</p>
+    </div>
+  </footer>
+
+
+  <script src="../../js/pwa-register.js"></script>
+  <script src="../../js/compartir.js"></script>
+
+  <!-- Vercel Speed Insights -->
+  <script type="module" src="../../js/init-speed-insights.js"></script>
+
+</body>
+</html>

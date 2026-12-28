@@ -248,7 +248,7 @@
               placeholder="e.g.&#10;0.0021&#10;0.0019&#10;0.0023&#10;0.0018&#10;0.0022&#10;0.0020&#10;0.0024&#10;0.0019&#10;0.0021&#10;0.0020"
               aria-describedby="ayuda-blanco"
             ></textarea>
-            <span class="ayuda" id="ayuda-blanco">At least 5 readings; 10 or more are recommended. If your readings are signals (absorbance, area), convert them to concentration with the calibration slope first, or use the calibration curve method.</span>
+            <span class="ayuda" id="ayuda-blanco">At least 5 readings; 10 or more independent blanks are recommended. If your readings are signals (absorbance, area), convert them to concentration with the calibration slope first, or use the calibration curve method.</span>
           </div>
         </div>
 
@@ -324,7 +324,7 @@
 
         <div class="ejemplo-bloque">
           <strong>Blank method (ISO 11843 / IUPAC) — suitable for most cases</strong>
-          <p>Measure the blank at least 10 times and calculate the mean and the standard deviation (s):</p>
+          <p>Measure at least 10 independent blanks (each prepared from scratch, ideally in different runs) and calculate the mean and the standard deviation (s):</p>
           <ul>
             <li><strong>LOD</strong> = mean + 3 × s</li>
             <li><strong>LOQ</strong> = mean + 10 × s</li>
@@ -349,6 +349,8 @@
           </ul>
           <p>Widely used in HPLC, GC and atomic absorption when the baseline noise can be measured directly on the chromatogram or spectrum.</p>
         </div>
+
+        <p>For a worked example that applies the blank and calibration curve methods to the same data, and explains why they disagree, see <a href="../blog/how-to-calculate-lod-and-loq.html">how to calculate LOD and LOQ step by step</a>.</p>
 
         <h2>Frequently asked questions</h2>
 
