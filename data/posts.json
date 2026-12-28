@@ -329,5 +329,31 @@
         "texto": "Fe from a 6-point curve"
       }
     }
+  },
+  {
+    "slug": "how-to-calculate-lod-and-loq",
+    "solo_en": true,
+    "title": "How to Calculate LOD and LOQ: Formulas and a Worked Example",
+    "description": "LOD and LOQ worked example: phosphate at 880 nm, 3.3σ/S from the curve vs 10 blanks (0.017 vs 0.009 mg/L) and which value to report. Free calculator.",
+    "category": "Normativa y calidad",
+    "category_color": "#DC2626",
+    "date": "December 2026",
+    "date_sort": "2026-12-28",
+    "minutes": 8,
+    "image": "img/how-to-calculate-lod-and-loq.webp",
+    "image_alt": "Gloved hand pipetting a nearly colorless blank into a cuvette next to a UV-Vis spectrophotometer, with flasks and vials on the lab bench",
+    "en": {
+      "slug": "how-to-calculate-lod-and-loq",
+      "title": "How to Calculate LOD and LOQ: Formulas and a Worked Example",
+      "description": "LOD and LOQ worked example: phosphate at 880 nm, 3.3σ/S from the curve vs 10 blanks (0.017 vs 0.009 mg/L) and which value to report. Free calculator.",
+      "image_alt": "Gloved hand pipetting a nearly colorless blank into a cuvette next to a UV-Vis spectrophotometer, with flasks and vials on the lab bench",
+      "minutes": 8,
+      "date": "December 2026",
+      "date_sort": "2026-12-28",
+      "og_highlight": {
+        "valor": "LOD 0.017 mg/L",
+        "texto": "phosphate, 3.3σ/S vs blanks"
+      }
+    }
   }
 ]
