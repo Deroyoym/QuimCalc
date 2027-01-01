@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Consent Mode v2: va antes de cualquier etiqueta de Google (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // EEE, Reino Unido y Suiza: denegado hasta que la persona acepte el aviso propio (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+      wait_for_update: 500
+    });
+    // Resto del mundo: denegado hasta que la persona acepte el aviso propio (js/consent-banner.js)
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+  </script>
+
+  <title>Dureza del agua con EDTA: fórmula y 8 pasos | QuimCalc</title>
+  <meta name="description" content="Con 50 mL de muestra, cada mL de EDTA 0,01 M suma unos 20 mg/L de dureza. Reactivos, buffer pH 10, ejemplo con 3 réplicas y conversor de unidades gratis.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://quimcalc.com/blog/posts/dureza-agua-edta.html">
+  <link rel="canonical" href="https://quimcalc.com/blog/posts/dureza-agua-edta.html" />
+  <meta property="og:title" content="Dureza del agua con EDTA: fórmula y 8 pasos | QuimCalc">
+  <meta property="og:description" content="Con 50 mL de muestra, cada mL de EDTA 0,01 M suma unos 20 mg/L de dureza. Reactivos, buffer pH 10, ejemplo con 3 réplicas y conversor de unidades gratis.">
+  <meta property="og:image" content="https://quimcalc.com/blog/posts/img/og/dureza-agua-edta.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dureza del agua con EDTA: procedimiento, buffer pH 10 y cálculo — QuimCalc">
+  <meta property="og:site_name" content="QuimCalc">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dureza del agua con EDTA: fórmula y 8 pasos | QuimCalc">
+  <meta name="twitter:description" content="Con 50 mL de muestra, cada mL de EDTA 0,01 M suma unos 20 mg/L de dureza. Reactivos, buffer pH 10, ejemplo con 3 réplicas y conversor de unidades gratis.">
+  <meta name="twitter:image" content="https://quimcalc.com/blog/posts/img/og/dureza-agua-edta.jpg">
+  <meta name="author" content="QuimCalc">
+  <meta property="article:published_time" content="2027-01-01">
+  <link rel="preload" href="../../styles.css" as="style">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="manifest" href="../../assets/site.webmanifest">
+  <meta name="theme-color" content="#1C2E22">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QuimCalc">
+
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Dureza del agua con EDTA: procedimiento, buffer pH 10 y cálculo",
+    "description": "Con 50 mL de muestra, cada mL de EDTA 0,01 M suma unos 20 mg/L de dureza. Reactivos, buffer pH 10, ejemplo con 3 réplicas y conversor de unidades gratis.",
+    "image": "https://quimcalc.com/blog/posts/img/dureza-agua-edta.webp",
+    "datePublished": "2027-01-01",
+    "dateModified": "2027-01-01",
+    "author": {
+      "@type": "Person",
+      "@id": "https://quimcalc.com/sobre-el-proyecto.html#sobre-mi",
+      "name": "Sebastián Yedro",
+      "jobTitle": "Técnico Químico",
+      "url": "https://quimcalc.com/sobre-el-proyecto.html#sobre-mi",
+      "sameAs": [
+        "https://www.linkedin.com/in/sebastian-yedro"
+      ],
+      "image": "https://quimcalc.com/assets/autor-sebastian-yedro.webp"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "QuimCalc",
+      "url": "https://quimcalc.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://quimcalc.com/assets/android-chrome-512x512.png"
+      }
+    },
+    "mainEntityOfPage": "https://quimcalc.com/blog/posts/dureza-agua-edta.html",
+    "inLanguage": "es"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "dateModified": "2027-01-01",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Cuánto dura el buffer amoniacal de pH 10?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Bien tapado, alrededor de un mes. El amoníaco se evapora cada vez que abres el frasco y el pH baja, así que conviene preparar poca cantidad y anotar la fecha. Descártalo cuando 1 a 2 mL ya no lleven la muestra a pH 10,0 ± 0,1."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Por qué la muestra queda azul antes de agregar el EDTA?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Porque casi no hay calcio ni magnesio libres que formen el complejo rojo con el indicador. Es lo normal en agua destilada o ablandada. Si esperabas dureza, comprueba que el pH sea 10,0 ± 0,1 y repite la titulación con un volumen de muestra mayor."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cómo se mide la dureza de un agua muy blanda?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Con un volumen de muestra mayor, para gastar un volumen de EDTA que puedas leer con buena precisión en la bureta. Aumenta el buffer y el indicador en la misma proporción, verifica que el pH siga en 10,0 ± 0,1 y resta siempre el blanco: con gastos pequeños, pesa mucho más en el resultado."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué indicador se puede usar en lugar del negro de eriocromo T?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "La calmagita. También trabaja a pH 10, vira de rojo a azul y en solución es más estable que el negro de eriocromo T. La murexida y el ácido calconcarboxílico no lo reemplazan: se usan a pH 12 a 13 y dan solo la dureza cálcica, no la total."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Se puede calcular la dureza con la normalidad del EDTA?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sí, pero no en la misma fórmula. En los métodos que usan normalidad se cuentan dos equivalentes por mol, así que la normalidad del EDTA es el doble de su molaridad. Si pones la normalidad donde la fórmula pide mol/L, la dureza sale el doble de la real. Divide antes la normalidad entre 2."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://quimcalc.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://quimcalc.com/blog/index.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Dureza del agua con EDTA"
+      }
+    ]
+  }
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Tráfico interno: si este navegador está marcado (localStorage quimcalc_interno = 1), GA4 no envía datos -->
+  <script>
+    try {
+      if (localStorage.getItem('quimcalc_interno') === '1') {
+        window['ga-disable-G-JPQ3QTH9BN'] = true;
+      }
+    } catch (e) {}
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPQ3QTH9BN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: los valores por defecto se definen al principio del <head>
+    gtag('js', new Date());
+    gtag('config', 'G-JPQ3QTH9BN');
+  </script>
+  <script src="../../js/consent-banner.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="contenedor">
+      <div class="header__inner">
+        <a href="/" class="header__logo">Quim<span>Calc</span></a>
+        <nav class="header__nav" aria-label="Navegación principal">
+          <a href="/#herramientas">Herramientas</a>
+          <a href="../index.html" class="activo">Blog</a>
+          <a href="../../descargas.html">Descargas</a>
+          <a href="../../sobre-el-proyecto.html">Sobre el proyecto</a>
+          <a href="../../contacto.html">Contacto</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="contenedor">
+
+      <nav class="breadcrumb breadcrumb--top" aria-label="Ubicación en el sitio">
+        <a href="/">Inicio</a>
+        <span aria-hidden="true">›</span>
+        <a href="../index.html">Blog</a>
+        <span aria-hidden="true">›</span>
+        <span>Dureza del agua con EDTA</span>
+      </nav>
+
+      <div class="post-layout">
+
+        <!-- ── ARTÍCULO ────────────────────────────────── -->
+        <article>
+
+          <header class="post-header">
+            <p class="post-header__categoria">
+              <span style="color: #D97706;">Análisis volumétrico</span>
+            </p>
+            <h1 class="post-header__titulo">
+              Dureza del agua con EDTA: procedimiento, buffer pH 10 y cálculo
+            </h1>
+            <p class="post-header__resumen">
+              Cómo medir la dureza total por titulación con EDTA: la fórmula en mg/L de CaCO₃, qué reactivos usar, cómo preparar el buffer amoniacal y un ejemplo resuelto con tres réplicas.
+            </p>
+            <div class="post-header__meta">
+              <span class="post-header__meta-item post-header__autor">
+                Por <a href="/sobre-el-proyecto.html#sobre-mi">Sebastián Yedro</a>
+              </span>
+              <span class="post-header__meta-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                Enero 2027
+              </span>
+              <span class="post-header__meta-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                12 min de lectura
+              </span>
+            </div>
+          </header>
+
+          <figure class="post-figura">
+            <img src="img/dureza-agua-edta.webp"
+                 alt="Matraz Erlenmeyer con la muestra de agua en azul bajo la punta de una bureta, al terminar la titulación con EDTA; detrás, otro matraz en rojo vino, antes del punto final"
+                 class="post-figura__img" width="1536" height="864" loading="eager">
+          </figure>
+
+          <div class="post-contenido">
+
+            <p>
+              La <strong>dureza total del agua</strong> se determina titulando (valorando) la muestra con <strong>EDTA 0,01 M</strong> a pH 10, con negro de eriocromo T como indicador, hasta que pasa de rojo vino a azul. Con 50 mL de muestra, cada mL de EDTA equivale a unos 20 mg/L de CaCO<sub>3</sub>.
+            </p>
+
+            <p>
+              Es un método rápido, barato y normalizado (<em>Standard Methods</em> 2340 C). En esta guía verás la fórmula, los reactivos y su preparación, el procedimiento paso a paso, un ejemplo resuelto con tres réplicas y los errores que más desvían el resultado.
+            </p>
+
+            <h2 id="que-se-mide">Qué mide la titulación con EDTA</h2>
+
+            <p>
+              El EDTA (ácido etilendiaminotetraacético, que se usa como sal disódica) forma complejos 1:1 muy estables con la mayoría de los iones metálicos de carga 2+ y 3+. En el agua natural, los que aportan casi toda la dureza son el <strong>calcio</strong> y el <strong>magnesio</strong>:
+            </p>
+
+            <div class="post-formula" role="note" aria-label="Reacciones del EDTA con calcio y magnesio">
+              Ca<sup>2+</sup>(ac) + HY<sup>3−</sup>(ac) → CaY<sup>2−</sup>(ac) + H<sup>+</sup>(ac)<br>
+              Mg<sup>2+</sup>(ac) + HY<sup>3−</sup>(ac) → MgY<sup>2−</sup>(ac) + H<sup>+</sup>(ac)
+            </div>
+
+            <p>
+              En las fórmulas, Y<sup>4−</sup> es el EDTA sin sus cuatro protones ácidos. A pH 10 predomina HY<sup>3−</sup> (cerca del 70 %) y el resto es casi todo Y<sup>4−</sup>. La reacción libera H<sup>+</sup>: por eso hace falta un buffer.
+            </p>
+
+            <p>
+              Como la reacción es 1:1, cada mol de EDTA gastado equivale a un mol de Ca<sup>2+</sup> o de Mg<sup>2+</sup>. Por convención, el total se expresa como si todo fuera carbonato de calcio (100,09 g/mol).
+            </p>
+
+            <p>
+              El indicador, <strong>negro de eriocromo T</strong> (NET; en inglés, EBT), forma con el magnesio un complejo rojo vino, más débil que el del EDTA. En el punto final, el EDTA le quita al indicador el magnesio que queda, y el indicador libre es azul a pH 10.
+            </p>
+
+            <h2 id="formula">Fórmula para calcular la dureza total (mg/L de CaCO<sub>3</sub>)</h2>
+
+            <p>Con la molaridad real del EDTA:</p>
+
+            <div class="post-formula" role="note" aria-label="Fórmula de la dureza total con la molaridad del EDTA">
+              Dureza (mg/L de CaCO<sub>3</sub>) = (V<sub>EDTA</sub> − V<sub>blanco</sub>) × M<sub>EDTA</sub> × 100,09 × 1000 / V<sub>muestra</sub>
+            </div>
+
+            <ul>
+              <li><strong>V<sub>EDTA</sub>:</strong> volumen gastado con la muestra, en mL.</li>
+              <li><strong>V<sub>blanco</sub>:</strong> volumen gastado en el blanco, en mL.</li>
+              <li><strong>M<sub>EDTA</sub>:</strong> molaridad real (nominal × factor), en mol/L.</li>
+              <li><strong>100,09:</strong> masa molar del CaCO<sub>3</sub>, en g/mol (el mismo número en mg/mmol).</li>
+              <li><strong>V<sub>muestra</sub>:</strong> volumen de muestra <strong>original</strong>, en mL, sin contar el agua de dilución. Si tomaste 25,0 mL y los diluiste a 50 mL, usa 25,0.</li>
+            </ul>
+
+            <p>
+              Algunos métodos usan el título <em>B</em> del EDTA, es decir, los mg de CaCO<sub>3</sub> que equivalen a 1 mL de la solución:
+            </p>
+
+            <div class="post-formula" role="note" aria-label="Fórmula de la dureza total con el título del EDTA">
+              Dureza (mg/L de CaCO<sub>3</sub>) = (V<sub>EDTA</sub> − V<sub>blanco</sub>) × <em>B</em> × 1000 / V<sub>muestra</sub>
+            </div>
+
+            <p>
+              Un atajo útil: 1,00 mL de EDTA 0,01000 M equivale a 1,001 mg de CaCO<sub>3</sub>. Con 50 mL de muestra, eso es 1,001 × 1000 / 50 ≈ 20 mg/L por cada mL.
+            </p>
+
+            <h2 id="reactivos">Reactivos: EDTA 0,01 M, patrón de CaCO<sub>3</sub> e indicador</h2>
+
+            <ol>
+              <li><strong>EDTA 0,01 M.</strong> Disuelve 3,722 g de Na<sub>2</sub>H<sub>2</sub>Y·2H<sub>2</sub>O (372,24 g/mol) en agua destilada y afora a 1 L en un matraz aforado (o volumétrico). Si la pureza del frasco es menor, <a href="../../herramientas/solucion-desde-solido.html">corrige la masa de EDTA según la pureza</a>. Guarda la solución (disolución) en polietileno o en vidrio borosilicato: el vidrio común cede calcio y magnesio, que consumen EDTA.</li>
+              <li><strong>Patrón de CaCO<sub>3</sub> (1,000 mg/mL).</strong> Pesa 1,000 g de CaCO<sub>3</sub> de calidad patrón primario, <a href="como-preparar-soluciones-estandar-correctamente.html#patrones-primarios">secado a 105–110 °C durante 1–2 h</a> y enfriado en un desecador.
+                <ul>
+                  <li>Ponlo en un matraz Erlenmeyer de 500 mL con un embudo en la boca y agrega poco a poco HCl 1+1 hasta disolverlo; bastan unos 4 mL. «1+1» significa un volumen de HCl concentrado y un volumen de agua.</li>
+                  <li>Agrega 200 mL de agua destilada, hierve unos minutos para eliminar el CO<sub>2</sub> y deja enfriar.</li>
+                  <li>Agrega unas gotas de <a href="../../herramientas/tabla-indicadores.html">rojo de metilo</a> y ajusta a un naranja intermedio con amoníaco 3 mol/L o HCl 1+1.</li>
+                  <li>Pasa todo a un matraz aforado, con los enjuagues, y afora a 1 L.</li>
+                </ul>
+              </li>
+              <li><strong>Buffer de pH 10.</strong> La receta está en la <a href="#buffer-ph-10">sección siguiente</a>.</li>
+              <li><strong>Negro de eriocromo T.</strong> La forma más estable es la mezcla sólida: 0,5 g de NET molidos con 100 g de NaCl. La solución en trietanolamina (0,5 g en 100 g) se conserva mejor que las acuosas o alcohólicas, que se degradan en días, pero también pierde nitidez con el tiempo.</li>
+            </ol>
+
+            <h3 id="estandarizar-edta">Cómo estandarizar el EDTA con CaCO<sub>3</sub></h3>
+
+            <p>
+              Titula 10,00 mL del patrón (10,00 mg de CaCO<sub>3</sub>), diluidos a 50 mL, con el mismo procedimiento y el mismo buffer que las muestras. Hazlo por triplicado y resta el blanco:
+            </p>
+
+            <div class="post-formula" role="note" aria-label="Título y molaridad real del EDTA">
+              <em>B</em> (mg de CaCO<sub>3</sub>/mL) = 10,00 / (V<sub>EDTA</sub> − V<sub>blanco</sub>)<br>
+              M<sub>EDTA</sub> (mol/L) = 10,00 / [100,09 × (V<sub>EDTA</sub> − V<sub>blanco</sub>)]
+            </div>
+
+            <p>
+              Por ejemplo, con 9,92 mL gastados y un blanco de 0,05 mL: M<sub>EDTA</sub> = 10,00 / (100,09 × 9,87) = <strong>0,01012 mol/L</strong>, es decir, un factor de 1,012. El factor se calcula <a href="estandarizacion-naoh-factor-correccion.html">igual que al estandarizar NaOH con biftalato</a>.
+            </p>
+
+            <p>
+              También puedes obtenerlo con la <a href="../../herramientas/factor-correccion-estandarizacion.html">calculadora de factor de corrección</a>: elige EDTA con carbonato de calcio e introduce 0,01000 g como masa del patrón. Los avisos de masa o volumen bajos son normales con esta alícuota.
+            </p>
+
+            <h2 id="buffer-ph-10">Cómo preparar el buffer (tampón) amoniacal de pH 10</h2>
+
+            <p>
+              A pH 10, los complejos de calcio y magnesio son estables y el NET vira con nitidez. A un pH más bajo, el viraje se pierde; a uno más alto, aumenta el riesgo de que precipiten carbonato de calcio e hidróxido de magnesio. El par amonio/amoníaco sirve porque su <a href="../../herramientas/tabla-pka.html#amonio">pKa es 9,25 a 25 °C</a>.
+            </p>
+
+            <p>
+              <strong>Seguridad:</strong> el amoníaco concentrado es <strong>corrosivo</strong>, causa quemaduras en la piel y los ojos, y su vapor irrita gravemente las vías respiratorias. Trabaja en una campana de extracción (vitrina de gases, en España), con guantes, gafas y bata. No lo mezcles con lejía (cloro).
+            </p>
+
+            <p>
+              <strong>Receta habitual para 250 mL:</strong> disuelve 16,9 g de NH<sub>4</sub>Cl en 143 mL de amoníaco concentrado, agrega 1,25 g de sal de magnesio del EDTA (MgEDTA) y afora a 250 mL con agua destilada.
+            </p>
+
+            <p>
+              Si no tienes MgEDTA, disuelve 1,179 g de Na<sub>2</sub>H<sub>2</sub>Y·2H<sub>2</sub>O y 0,780 g de MgSO<sub>4</sub>·7H<sub>2</sub>O en 50 mL de agua. Agrega esa solución a la de NH<sub>4</sub>Cl y amoníaco antes de aforar. Son 3,17 mmol de cada sal; si la relación no queda exacta, el blanco ayuda a detectarlo y corregirlo.
+            </p>
+
+            <p>
+              <strong>¿Para qué sirve el MgEDTA?</strong> El calcio de la muestra desplaza al magnesio de esa sal, y el magnesio libre es el que colorea el indicador. Así el viraje es nítido aunque el agua tenga poco magnesio. No cambia el resultado, porque aporta la misma cantidad de metal que de EDTA.
+            </p>
+
+            <h3 id="por-que-ph-10">Por qué da pH 10: cálculo rápido</h3>
+
+            <ul>
+              <li><strong>NH<sub>4</sub>Cl:</strong> 16,9 g / 53,49 g/mol = 0,316 mol.</li>
+              <li><strong>NH<sub>3</sub> al 28 %</strong> (unos 14,8 mol/L): 0,143 L × 14,8 mol/L = 2,12 mol.</li>
+              <li><strong>pH</strong> = 9,25 + log(2,12 / 0,316) = 9,25 + 0,83 ≈ <strong>10,1</strong>.</li>
+            </ul>
+
+            <p>
+              Con amoníaco al 25 % (unos 13,4 mol/L) da 10,0. El cálculo es aproximado: la fuerza iónica sube un poco el pH real y los H<sup>+</sup> que libera el EDTA lo bajan. El pKa aumenta con el frío (cerca de 9,4 a 20 °C), y un frasco de amoníaco que se abre a menudo tiene menos NH<sub>3</sub> del que indica la etiqueta.
+            </p>
+
+            <p>
+              Por eso, verifica cada lote con el pHmetro: 1 a 2 mL de buffer en 50 mL de muestra deben dar un pH de 10,0 ± 0,1. Para otra proporción de NH<sub>3</sub> y NH<sub>4</sub>Cl, usa la <a href="../../herramientas/calculadora-buffers.html">calculadora de buffers</a>.
+            </p>
+
+            <h2 id="procedimiento">Procedimiento: dureza total en 8 pasos</h2>
+
+            <ol>
+              <li><strong>Elige el volumen de muestra</strong> para gastar menos de 15 mL de EDTA y terminar a tiempo. Para agua de red (del grifo o de la llave) suelen bastar 50,0 mL. Si esperas más de unos 300 mg/L de CaCO<sub>3</sub>, toma 25,0 mL y dilúyelos a unos 50 mL con agua destilada.</li>
+              <li><strong>Mide la muestra</strong> con una pipeta aforada (o volumétrica) y pásala a un matraz Erlenmeyer de 250 mL. Si está fría, deja que llegue a temperatura ambiente.</li>
+              <li><strong>Agrega 1 a 2 mL de buffer.</strong> Con cada lote nuevo, verifica el pH en una alícuota aparte.</li>
+              <li><strong>Agrega el indicador:</strong> una punta de espátula (unos 0,2 g) de la mezcla sólida NET/NaCl. La muestra debe quedar rojo vino.</li>
+              <li><strong>Titula con EDTA</strong> sin dejar de agitar: rápido al principio y gota a gota cerca del final.</li>
+              <li><strong>Detén la titulación en el azul puro</strong>, sin tintes rojizos. Las últimas gotas reaccionan más lento: espera 3 a 5 segundos entre una y otra.</li>
+              <li><strong>Termina en menos de 5 minutos</strong> desde que agregas el buffer, para evitar que precipite CaCO<sub>3</sub>.</li>
+              <li><strong>Haz un blanco</strong> con 50 mL de agua destilada y los mismos reactivos, y titula cada muestra <strong>por triplicado</strong>.</li>
+            </ol>
+
+            <p>
+              <strong>Seguridad y residuos:</strong> prepara el HCl 1+1 agregando el ácido sobre el agua, nunca al revés. No mezcles los restos de buffer con ácidos concentrados ni con lejía (cloro). Recoge los residuos amoniacales y gestiónalos según las normas de tu laboratorio.
+            </p>
+
+            <h2 id="ejemplo-resuelto">Ejemplo resuelto: agua de red con tres réplicas</h2>
+
+            <p>
+              <strong>Datos:</strong> EDTA 0,01 M nominal con factor 1,012 (M<sub>EDTA</sub> = 0,01012 mol/L), muestras de 50,0 mL y blanco de 0,05 mL.
+            </p>
+
+            <div class="tabla-wrapper">
+              <table class="tabla-referencia tabla-referencia--compacta tabla-referencia--formulas">
+                <thead>
+                  <tr><th scope="col">Réplica</th><th scope="col">V<sub>EDTA</sub> (mL)</th><th scope="col">V neto (mL)</th><th scope="col">Dureza (mg/L de CaCO<sub>3</sub>)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1</td><td>9,35</td><td>9,30</td><td>188,4</td></tr>
+                  <tr><td>2</td><td>9,30</td><td>9,25</td><td>187,4</td></tr>
+                  <tr><td>3</td><td>9,40</td><td>9,35</td><td>189,4</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              Los valores por réplica llevan una cifra de más para no acumular redondeos; el resultado final se informa con tres cifras significativas.
+            </p>
+
+            <ol>
+              <li><strong>Volumen neto medio:</strong> (9,30 + 9,25 + 9,35) / 3 = 9,30 mL.</li>
+              <li><strong>Dureza:</strong> 9,30 × 0,01012 × 100,09 × 1000 / 50,0 = 188,4, es decir, <strong>188 mg/L de CaCO<sub>3</sub></strong>.</li>
+              <li><strong>Precisión:</strong> desviación estándar (desviación típica, en España) = 0,05 mL; coeficiente de variación (CV) = 0,54 %. Puedes <a href="../../herramientas/estadistica-laboratorio.html">calcular la media y el CV de tus réplicas</a> en línea.</li>
+              <li><strong>En otras unidades:</strong> 18,8 °fH (grados franceses) o 10,6 °dH (grados alemanes).</li>
+            </ol>
+
+            <p>
+              Ese CV queda apenas por encima del 0,5 % que se suele tomar como orientación para réplicas de rutina. Con un gasto de unos 9 mL, una sola gota (0,05 mL) ya representa un 0,5 %: una bureta de 10 mL, con divisiones más finas, ayuda a mejorarlo.
+            </p>
+
+            <p>
+              Según la escala del Servicio Geológico de EE. UU. (USGS), por encima de 180 mg/L el agua se considera <strong>muy dura</strong>; otras tablas usan cortes distintos. Para ver cómo varía en una zona real, consulta los <a href="dureza-agua-gran-rosario.html">valores de dureza del agua en el Gran Rosario</a>.
+            </p>
+
+            <h3 id="sin-factor">Qué pasa si no usas el factor</h3>
+
+            <p>
+              Con la molaridad nominal (0,01000 mol/L) el resultado da 186 mg/L: un error del 1,2 % por defecto que afecta a todas las muestras. Repetir la titulación no lo revela, porque es un error sistemático: todas las réplicas se desvían igual. Por eso conviene estandarizar el EDTA al preparar cada lote y volver a hacerlo de forma periódica.
+            </p>
+
+            <h2 id="dureza-calcica">Cómo separar la dureza cálcica y la magnésica</h2>
+
+            <p>La titulación a pH 10 da la suma de calcio y magnesio. Para separarlos:</p>
+
+            <ul>
+              <li><strong>Dureza cálcica:</strong> agrega unos 2 mL de NaOH 1 mol/L a otra alícuota de 50 mL y comprueba que el pH quede entre 12 y 13. El NaOH es corrosivo: usa guantes y gafas. El magnesio precipita como Mg(OH)<sub>2</sub> y el EDTA titula solo el calcio. Como indicador, usa murexida (de rosa a violeta) o ácido calconcarboxílico (de rojo a azul).</li>
+              <li><strong>Dureza magnésica:</strong> dureza total menos dureza cálcica, ambas en mg/L de CaCO<sub>3</sub>.</li>
+            </ul>
+
+            <p>
+              Titula de inmediato, porque a ese pH también puede precipitar CaCO<sub>3</sub>. Si hay mucho magnesio, diluye la muestra: el precipitado arrastra calcio y la dureza cálcica queda por debajo de la real.
+            </p>
+
+            <p>
+              En la industria, esta separación importa para el agua de calderas y torres de enfriamiento, donde el calcio forma incrustaciones de carbonato y el magnesio, de silicatos.
+            </p>
+
+            <h2 id="errores-comunes">Errores comunes en la titulación con EDTA</h2>
+
+            <h3>1. Trabajar con el pH fuera de rango</h3>
+            <p>
+              Con un pH bajo (menor que 9,5, aproximadamente), el viraje es difuso y se adelanta, y el resultado queda por debajo del real. Una causa típica es un buffer viejo que perdió amoníaco. Con un pH alto (mayor que 10,5, aproximadamente) precipitan con más facilidad el carbonato de calcio y el hidróxido de magnesio, y el resultado también es bajo.
+            </p>
+
+            <h3>2. Usar un buffer sin magnesio</h3>
+            <p>
+              Si el buffer no lleva MgEDTA y el agua tiene poco magnesio, el viraje empieza antes de tiempo y es gradual, así que el resultado queda por debajo del real. Si ocurre al estandarizar con CaCO<sub>3</sub> puro, el efecto es el contrario: el título <em>B</em> sale alto y todas las durezas también.
+            </p>
+
+            <h3>3. Indicador degradado o en exceso</h3>
+            <p>
+              El NET en solución, sobre todo acuosa o alcohólica, se degrada y da virajes grisáceos. Con demasiado indicador, el cambio es gradual y difícil de ver. Usa la mezcla sólida y siempre la misma cantidad.
+            </p>
+
+            <h3>4. Titular rápido al final</h3>
+            <p>
+              Cerca del punto final la reacción es lenta, sobre todo en muestras frías. Si te pasas, el resultado es mayor que el real.
+            </p>
+
+            <h3>5. Metales que bloquean el indicador</h3>
+            <p>
+              El cobre, el níquel, el cobalto, el aluminio y el hierro(III) pueden bloquear el indicador, incluso en concentraciones bajas: la muestra sigue roja aunque haya exceso de EDTA. Otros, como el manganeso y el zinc, también reaccionan con el EDTA y dan un resultado alto.
+            </p>
+            <p>
+              Para esos casos, el método prevé inhibidores como el sulfuro de sodio. <strong>Nunca lo mezcles con ácidos:</strong> libera sulfuro de hidrógeno (H<sub>2</sub>S), un gas muy tóxico.
+            </p>
+
+            <h3>6. Tardar más de 5 minutos</h3>
+            <p>
+              A pH 10, el calcio precipita poco a poco como carbonato. El resultado queda por debajo del real, o el rojo reaparece después del punto final cuando el precipitado se redisuelve. Agrega el buffer justo antes de titular, no a todas las muestras juntas.
+            </p>
+
+            <p>
+              Varios de estos errores se repiten en otras titulaciones: consulta <a href="errores-comunes-titulacion.html">los 5 errores más comunes en titulaciones</a>.
+            </p>
+
+            <h2 id="preguntas-frecuentes">Preguntas frecuentes</h2>
+
+            <div class="faq-item">
+              <h3>¿Cuánto dura el buffer amoniacal de pH 10?</h3>
+              <p>
+                Bien tapado, alrededor de un mes. El amoníaco se evapora cada vez que abres el frasco y el pH baja, así que conviene preparar poca cantidad y anotar la fecha. Descártalo cuando 1 a 2 mL ya no lleven la muestra a pH 10,0 ± 0,1.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>¿Por qué la muestra queda azul antes de agregar el EDTA?</h3>
+              <p>
+                Porque casi no hay calcio ni magnesio libres que formen el complejo rojo con el indicador. Es lo normal en agua destilada o ablandada. Si esperabas dureza, comprueba que el pH sea 10,0 ± 0,1 y repite la titulación con un volumen de muestra mayor.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>¿Cómo se mide la dureza de un agua muy blanda?</h3>
+              <p>
+                Con un volumen de muestra mayor, para gastar un volumen de EDTA que puedas leer con buena precisión en la bureta. Aumenta el buffer y el indicador en la misma proporción, verifica que el pH siga en 10,0 ± 0,1 y resta siempre el blanco: con gastos pequeños, pesa mucho más en el resultado.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>¿Qué indicador se puede usar en lugar del negro de eriocromo T?</h3>
+              <p>
+                La calmagita. También trabaja a pH 10, vira de rojo a azul y en solución es más estable que el negro de eriocromo T. La murexida y el ácido calconcarboxílico no lo reemplazan: se usan a pH 12 a 13 y dan solo la dureza cálcica, no la total.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>¿Se puede calcular la dureza con la normalidad del EDTA?</h3>
+              <p>
+                Sí, pero no en la misma fórmula. En los métodos que usan normalidad se cuentan dos equivalentes por mol, así que la normalidad del EDTA es el doble de su molaridad. Si pones la normalidad donde la fórmula pide mol/L, la dureza sale el doble de la real. Divide antes la normalidad entre 2.
+              </p>
+            </div>
+
+            <h2 id="fuentes-consultadas">Fuentes consultadas</h2>
+
+            <ul>
+              <li>APHA, AWWA y WEF. <em>Standard Methods for the Examination of Water and Wastewater</em>, método 2340 C: dureza por titulación con EDTA.</li>
+              <li>Harris, D. C. (2016). <em>Análisis químico cuantitativo</em> (9.ª ed.). Reverté. Capítulo de titulaciones con EDTA.</li>
+              <li>Skoog, D. A., West, D. M., Holler, F. J. y Crouch, S. R. (2014). <em>Fundamentos de química analítica</em> (9.ª ed.). Cengage Learning. Capítulo de valoraciones complejométricas.</li>
+              <li>U.S. Geological Survey. <a href="https://www.usgs.gov/water-science-school/science/hardness-water" target="_blank" rel="noopener"><em>Hardness of Water</em></a> (escala de clasificación, en inglés).</li>
+            </ul>
+
+          </div><!-- /post-contenido -->
+          <aside class="post-autor" aria-label="Sobre el autor">
+            <div class="autor-tarjeta">
+              <div>
+                <p class="autor-tarjeta__etiqueta">Sobre el autor</p>
+                <p class="autor-tarjeta__nombre">Sebastián Yedro</p>
+                <p class="autor-tarjeta__bio">Técnico Químico y analista de laboratorio en la industria aceitera. Escribe sobre los cálculos que usa en el día a día y arma las herramientas de QuimCalc.</p>
+                <div class="autor-acciones">
+                  <a href="https://www.linkedin.com/in/sebastian-yedro" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" style="vertical-align:-3px;margin-right:6px"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+                  <a href="/sobre-el-proyecto.html#sobre-mi">Más sobre mí →</a>
+                  <a href="/blog/index.html">Más artículos →</a>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="cta-herramienta">
+            <p class="cta-herramienta__texto">Convierte el resultado a cualquier unidad. Introduce los mg/L de CaCO₃ que obtuviste (en el ejemplo, 188,4, sin redondear) y verás su equivalente en grados franceses (°fH), grados alemanes (°dH), miliequivalentes por litro (mEq/L) y granos por galón (gpg), con la clasificación del agua. Gratis y sin registro.</p>
+            <a href="../../herramientas/dureza-agua.html" class="btn btn--primario cta-herramienta__btn">Convertir la dureza del agua →</a>
+          </div>
+
+          <!-- planilla:inicio -->
+          <aside class="bloque-planilla" aria-label="Planilla de Excel relacionada" data-planilla="preparacion-de-soluciones">
+            <p class="bloque-planilla__etiqueta">Planilla de Excel</p>
+            <p class="bloque-planilla__texto">¿Preparas soluciones todas las semanas? Esta planilla calcula cuánto pesar o medir corregido por pureza y densidad, lleva el factor de cada estandarización y arma el registro y los rótulos de los frascos. Sin macros.</p>
+            <a href="https://yedro.gumroad.com/l/egqra" class="btn btn--primario bloque-planilla__btn" target="_blank" rel="noopener">Ver la planilla (12 USD) →</a>
+            <a href="../../descargas.html" class="bloque-planilla__mas">Ver todas las descargas</a>
+            <script src="../../js/planillas.js" defer></script>
+          </aside>
+          <!-- planilla:fin -->
+
+          <!-- Botones de compartir -->
+          <div class="compartir">
+            <p class="compartir__etiqueta">Compartir:</p>
+            <div class="compartir__botones">
+          
+              <a class="compartir__btn compartir__btn--fb"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Compartir en Facebook">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+                </svg>
+              </a>
+          
+              <a class="compartir__btn compartir__btn--x"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Compartir en X (Twitter)">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              </a>
+          
+              <a class="compartir__btn compartir__btn--li"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Compartir en LinkedIn">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+              </a>
+          
+              <a class="compartir__btn compartir__btn--wa"
+                 href="#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Compartir por WhatsApp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+                </svg>
+              </a>
+          
+            </div>
+          </div>
+          <script>
+            // Rellena los links de compartir con la URL y título del post actual
+            (function () {
+              var url    = encodeURIComponent(window.location.href);
+              var titulo = encodeURIComponent(document.title);
+          
+              var mapa = {
+                'compartir__btn--fb': 'https://www.facebook.com/sharer/sharer.php?u=' + url,
+                'compartir__btn--x' : 'https://twitter.com/intent/tweet?url=' + url + '&text=' + titulo,
+                'compartir__btn--li': 'https://www.linkedin.com/sharing/share-offsite/?url=' + url,
+                'compartir__btn--wa': 'https://wa.me/?text=' + titulo + '%20' + url,
+              };
+          
+              Object.keys(mapa).forEach(function (clase) {
+                var btn = document.querySelector('.' + clase);
+                if (btn) btn.href = mapa[clase];
+              });
+            })();
+          </script>
+
+        </article>
+
+        <!-- ── SIDEBAR ──────────────────────────────────── -->
+        <aside class="post-sidebar" aria-label="Contenido relacionado">
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">En este artículo</p>
+            <ul class="toc-lista" role="list">
+              <li><a href="#que-se-mide">Qué mide el EDTA</a></li>
+              <li><a href="#formula">Fórmula de la dureza total</a></li>
+              <li><a href="#reactivos">Reactivos</a></li>
+              <li><a href="#estandarizar-edta">Estandarizar el EDTA</a></li>
+              <li><a href="#buffer-ph-10">Buffer de pH 10</a></li>
+              <li><a href="#procedimiento">Procedimiento en 8 pasos</a></li>
+              <li><a href="#ejemplo-resuelto">Ejemplo resuelto</a></li>
+              <li><a href="#dureza-calcica">Dureza cálcica y magnésica</a></li>
+              <li><a href="#errores-comunes">Errores comunes</a></li>
+              <li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li>
+              <li><a href="#fuentes-consultadas">Fuentes consultadas</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">Herramientas relacionadas</p>
+            <ul class="herramientas-relacionadas" role="list">
+              <li><a href="../../herramientas/dureza-agua.html">→ Conversor de dureza del agua</a></li>
+              <li><a href="../../herramientas/factor-correccion-estandarizacion.html">→ Factor de corrección</a></li>
+              <li><a href="../../herramientas/calculadora-buffers.html">→ Calculadora de buffers</a></li>
+              <li><a href="../../herramientas/estadistica-laboratorio.html">→ Estadística para laboratorio</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <p class="sidebar-card__titulo">También te puede interesar</p>
+            <ul class="herramientas-relacionadas" role="list">
+              <li><a href="dureza-agua-gran-rosario.html">→ Dureza del agua en el Gran Rosario</a></li>
+              <li><a href="estandarizacion-naoh-factor-correccion.html">→ Estandarización de NaOH con biftalato</a></li>
+              <li><a href="errores-comunes-titulacion.html">→ Los 5 errores más comunes en titulaciones</a></li>
+            </ul>
+          </div>
+
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="contenedor">
+      <div class="footer__grid">
+        <div class="footer__col footer__col--marca">
+          <a href="/" class="footer__logo">Quim<span>Calc</span></a>
+          <p class="footer__texto">Herramientas gratuitas para el laboratorio químico. Hecho por <a href="../../sobre-el-proyecto.html#sobre-mi">Sebastián Yedro</a>.</p>
+          <p class="footer__texto"><a href="https://www.linkedin.com/in/sebastian-yedro" target="_blank" rel="noopener">LinkedIn</a></p>
+        </div>
+        <nav class="footer__col" aria-label="Herramientas">
+          <p class="footer__titulo">Herramientas</p>
+          <ul class="footer__lista">
+            <li><a href="../../herramientas/tabla-indicadores.html">Tabla de indicadores</a></li>
+            <li><a href="../../herramientas/curva-calibracion.html">Curva de calibración</a></li>
+            <li><a href="../../herramientas/conversor-ppm-mgl.html">Conversor ppm ↔ mg/L</a></li>
+            <li><a href="../../herramientas/conversor-concentracion.html">Conversor de concentración</a></li>
+            <li><a href="../../herramientas/tabla-pka.html">Tabla de pKa</a></li>
+            <li><a href="/#herramientas">Ver las 27 herramientas</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Del blog">
+          <p class="footer__titulo">Del blog</p>
+          <ul class="footer__lista">
+            <li><a href="estandarizacion-naoh-factor-correccion.html">Estandarizar NaOH con biftalato</a></li>
+            <li><a href="normalidad-vs-molaridad.html">Normalidad vs. molaridad</a></li>
+            <li><a href="que-son-las-ppm-y-como-convertirlas.html">Qué son las ppm</a></li>
+            <li><a href="como-preparar-soluciones-estandar-correctamente.html">Preparar una solución estándar</a></li>
+            <li><a href="../index.html">Todos los artículos</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Proyecto">
+          <p class="footer__titulo">Proyecto</p>
+          <ul class="footer__lista">
+            <li><a href="../../sobre-el-proyecto.html">Sobre el proyecto</a></li>
+            <li><a href="../../descargas.html">Descargas</a></li>
+            <li><a href="../../contacto.html">Contacto</a></li>
+            <li><a href="../../politicas-de-privacidad.html">Privacidad</a></li>
+            <li><a href="../../terminos-de-uso.html">Términos de uso</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer__legal">© 2026 QuimCalc — Herramientas para laboratorio químico.</p>
+    </div>
+  </footer>
+
+  <!-- Vercel Speed Insights -->
+  <script type="module" src="../../js/init-speed-insights.js"></script>
+  <script src="../../js/pwa-register.js"></script>
+  <script src="../../js/compartir.js"></script>
+
+</body>
+</html>
