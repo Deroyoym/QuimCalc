@@ -371,5 +371,21 @@
       "valor": "2,77 g + 11,35 g",
       "texto": "1 L de tampón fosfato 0,1 M, pH 7,4"
     }
+  },
+  {
+    "slug": "dureza-agua-edta",
+    "title": "Dureza del agua con EDTA: procedimiento, buffer pH 10 y cálculo",
+    "description": "Con 50 mL de muestra, cada mL de EDTA 0,01 M suma unos 20 mg/L de dureza. Reactivos, buffer pH 10, ejemplo con 3 réplicas y conversor de unidades gratis.",
+    "category": "Análisis volumétrico",
+    "category_color": "#D97706",
+    "date": "Enero 2027",
+    "date_sort": "2027-01-01",
+    "minutes": 12,
+    "image": "img/dureza-agua-edta.webp",
+    "image_alt": "Matraz Erlenmeyer con la muestra de agua en azul bajo la punta de una bureta, al terminar la titulación con EDTA; detrás, otro matraz en rojo vino, antes del punto final",
+    "og_highlight": {
+      "valor": "1 mL ≈ 20 mg/L",
+      "texto": "EDTA 0,01 M, 50 mL de muestra"
+    }
   }
 ]
