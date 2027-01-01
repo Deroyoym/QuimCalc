@@ -2069,6 +2069,15 @@ tr.oculta { display: none; }
   min-width: 0;
 }
 
+/* Encabezados con fórmulas o unidades (NaH₂PO₄, mL, g/mol): sin mayúsculas y con salto de línea */
+.tabla-referencia--formulas thead th {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  white-space: normal;
+}
+
 .otras-conversiones {
   list-style: none;
   padding: 0;
