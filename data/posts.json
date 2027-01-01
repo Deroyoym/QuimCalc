@@ -355,5 +355,21 @@
         "texto": "phosphate, 3.3σ/S vs blanks"
       }
     }
+  },
+  {
+    "slug": "como-preparar-tampon-fosfato",
+    "title": "Cómo preparar un tampón fosfato (buffer) a pH 7,4: cuánto pesar y ejemplo de 1 L",
+    "description": "Cuánto NaH₂PO₄ y Na₂HPO₄ pesar para 1 L de tampón fosfato 0,1 M a pH 7,4, según la sal sea anhidra o hidratada. Ejemplo resuelto y calculadora gratis.",
+    "category": "Química básica",
+    "category_color": "#1A5C38",
+    "date": "Enero 2027",
+    "date_sort": "2027-01-01",
+    "minutes": 9,
+    "image": "img/como-preparar-tampon-fosfato.webp",
+    "image_alt": "Electrodo de pH sumergido en un vaso de precipitados con solución incolora, sujeto a un soporte junto a un pHmetro en una mesa de laboratorio",
+    "og_highlight": {
+      "valor": "2,77 g + 11,35 g",
+      "texto": "1 L de tampón fosfato 0,1 M, pH 7,4"
+    }
   }
 ]

@@ -77,6 +77,7 @@ PAGINAS = {
     'blog/posts/como-preparar-soluciones-estandar-correctamente.html': 'preparacion-de-soluciones',
     'blog/posts/como-preparar-hcl-1m-desde-hcl-37.html': 'preparacion-de-soluciones',
     'blog/posts/estandarizacion-naoh-factor-correccion.html': 'preparacion-de-soluciones',
+    'blog/posts/como-preparar-tampon-fosfato.html': 'preparacion-de-soluciones',
     'blog/posts/formula-dilucion-c1v1-c2v2.html': 'preparacion-de-soluciones',
     'blog/posts/normalidad-vs-molaridad.html': 'preparacion-de-soluciones',
     'herramientas/calculadora-molaridad.html': 'preparacion-de-soluciones',
